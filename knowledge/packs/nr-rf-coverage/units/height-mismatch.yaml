@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.rf.height-mismatch
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Antenna or terrain elevation metadata invalidates footprint comparison
+hypothesis: Incorrect height above local ground or absolute elevation changes modeled
+  paths and angular geometry; disagreement may be inventory rather than a field fault.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Incorrect height above local ground or absolute elevation changes modeled
+    paths and angular geometry; disagreement may be inventory rather than a field
+    fault.
+  decision_question: Does verified height contradict the model or asset inventory?
+  applicability: Distinguish antenna mounting center, ground reference, coordinate
+    datum and model height convention.
+  confounders:
+  - Outdated terrain
+  - wrong panel
+  - survey error
+  - model coordinate mismatch
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_height_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_height_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.downtilt-mismatch
+- nr.rf.terrain-shadow
+- nr.rf.model-miscalibration
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified as-built antenna elevation or ground reference differs from
+    modeled/inventory height with documented uncertainty.
+  required: true
+  condition:
+    metric: rf_height_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Correction of the geometry in an authorized calibrated comparison materially
+    reduces spatial discrepancy.
+  required: true
+  condition:
+    metric: rf_height_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent antenna identity and coordinate datum checks support the
+    height discrepancy.
+  required: true
+  condition:
+    metric: rf_height_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile surveyed height, terrain datum, panel identity and model assumptions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm inventory/model correction independently; no physical height change is
+    implied.

@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rf.sampling-gap
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Unobserved or sparsely sampled area mistaken for weak coverage
+hypothesis: Connected-only or sparse measurement datasets censor inaccessible or unused
+  areas. Empty or small-sample bins are unknown, not evidence of absence of service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Connected-only or sparse measurement datasets censor inaccessible or
+    unused areas. Empty or small-sample bins are unknown, not evidence of absence
+    of service.
+  decision_question: Is there sufficient representative observation to classify coverage
+    at all?
+  applicability: Document sampling windows, device eligibility, location uncertainty
+    and independent surveys or access evidence.
+  confounders:
+  - Actual dead zone
+  - low population
+  - privacy suppression
+  - measurement setup
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_sampling_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_sampling_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.dead-zone
+- nr.rf.cohort-selection
+- nr.rf.location-error
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Affected map area lacks sufficient representative eligible measurements
+    under locally defined sampling requirement.
+  required: true
+  condition:
+    metric: rf_sampling_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent survey or comparable sample availability demonstrates uncertainty
+    not encoded in the original coverage classification.
+  required: true
+  condition:
+    metric: rf_sampling_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Sampling/censoring mechanism is documented so observations of no service
+    are distinguished from no observations.
+  required: true
+  condition:
+    metric: rf_sampling_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review sample counts and selection/collection context; mark uncertain areas
+    and seek approved existing evidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Do not assign weak or strong coverage solely from absent samples; report uncertainty
+    explicitly.

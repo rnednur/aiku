@@ -1,0 +1,2067 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.rf-coverage
+version: 0.5.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft RF, coverage, interference, antenna and beam investigations
+  for NR; includes measurement and model-discrepancy alternatives. Unvalidated, read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: rf_anomaly_observed
+sources:
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context.
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: PUSCH power control, SS/PBCH block and control monitoring, link recovery
+    and TDD slot-format procedures in applicable configurations.
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN architecture, radio and beam management, mobility and serving cell
+    operation.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: MAC procedures including beam failure recovery, random access, serving cell
+    activation and power headroom reporting.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: '5G performance measurements: scope, timing, defined radio performance measurements
+    and aggregation.'
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: UE capabilities including supported bands, feature sets and applicable radio
+    combinations.
+- id: '38.133'
+  title: 3GPP TS 38.133 — NR requirements for support of radio resource management
+  version: 17.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/17.15.00_60/ts_138133v171500p.pdf
+  scope: Applicable measurement accuracy, measurement timing, radio link monitoring
+    and beam failure detection/recovery requirements.
+- id: 38.101-1
+  title: 3GPP TS 38.101-1 — NR UE radio transmission and reception, FR1 standalone
+  version: 15.19.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.19.00_60/ts_13810101v151900p.pdf
+  scope: FR1 standalone UE radio requirements; configured output power and receiver
+    adjacent-channel selectivity, blocking and intermodulation under applicable configurations.
+- id: '38.215'
+  title: 3GPP TS 38.215 — NR physical layer measurements
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.05.00_60/ts_138215v170500p.pdf
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts.'
+- id: '38.211'
+  title: 3GPP TS 38.211 — NR physical channels and modulation
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/17.10.00_60/ts_138211v171000p.pdf
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH
+    block and CSI-RS resources.'
+- id: '38.901'
+  title: 3GPP TR 38.901 — Study on channel model for frequencies from 0.5 to 100 GHz
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/17.00.00_60/tr_138901v170000p.pdf
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction.'
+- id: P.2109
+  title: ITU-R Recommendation P.2109-2 — Prediction of building entry loss
+  version: 2 (2023-08)
+  url: https://www.itu.int/rec/R-REC-P.2109-2-202308-I/en
+  scope: Statistical building entry loss prediction; not a measured loss or a model
+    of every building.
+- id: '38.104'
+  title: 3GPP TS 38.104 — NR base station radio transmission and reception
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138104/17.11.00_60/ts_138104v171100p.pdf
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests
+    (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: rf_adjacent_interference_corroboration
+  unit: flag
+  definition: Wanted-channel impairment varies with adjacent activity after matching
+    desired power and overlapping co-channel load.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_adjacent_interference_discriminator
+  unit: flag
+  definition: Frequency separation and receiver context support adjacent-channel coupling
+    rather than ordinary co-channel overlap.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_adjacent_interference_observation
+  unit: flag
+  definition: Calibrated spectrum or receiver evidence shows elevated adjacent-channel
+    energy correlated with the affected wanted channel.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_anomaly_observed
+  unit: flag
+  definition: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_azimuth_mismatch_corroboration
+  unit: flag
+  definition: Location-matched signal/serving distribution shows a consistent horizontal
+    displacement in the corresponding direction.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_azimuth_mismatch_discriminator
+  unit: flag
+  definition: Independent panel/cell identity and propagation checks rule out simple
+    labeling or obstruction mismatch.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_azimuth_mismatch_observation
+  unit: flag
+  definition: Verified as-built orientation or inventory audit differs from the approved
+    planned orientation beyond its uncertainty.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_basement_coverage_corroboration
+  unit: flag
+  definition: Matched above-grade or entrance observations demonstrate a substantial
+    difference in same-band eligible service.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_basement_coverage_discriminator
+  unit: flag
+  definition: Available indoor coverage infrastructure/status is known and evaluated
+    as an alternative explanation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_basement_coverage_observation
+  unit: flag
+  definition: Verified basement/underground measurements show poor eligible radio
+    availability.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_coverage_hole_corroboration
+  unit: flag
+  definition: Comparable nearby regions exhibit viable beams and alternate measured
+    beams in the affected area are insufficient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_coverage_hole_discriminator
+  unit: flag
+  definition: Measurement opportunity, beam association and deployment/antenna geometry
+    support a real gap rather than unobserved beams.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_coverage_hole_observation
+  unit: flag
+  definition: Multiple matched observations show weak or unusable relevant beam coverage
+    in a spatially coherent area.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_failure_corroboration
+  unit: flag
+  definition: Control/data service gaps align with verified failure event timing.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_failure_discriminator
+  unit: flag
+  definition: Monitored resource configuration and observed link quality support the
+    event; exclude unrelated radio-link failure or normal beam reporting.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_failure_observation
+  unit: flag
+  definition: Authorized UE/network trace verifies an applicable beam failure detection
+    or triggered recovery event in the affected context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_selection_corroboration
+  unit: flag
+  definition: Actual beam-state/selection evidence confirms the candidate was available
+    and serving choice persisted during impairment.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_selection_discriminator
+  unit: flag
+  definition: Matched outcome and timing establish the alternative was relevant to
+    actual service, not just a higher unrelated SSB measurement.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_selection_observation
+  unit: flag
+  definition: Relevant serving beam or data resource remains underperforming while
+    a comparable eligible candidate has materially better observed quality.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_switch_instability_corroboration
+  unit: flag
+  definition: Payload delay or control quality degradation repeatedly aligns with
+    transition intervals.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_switch_instability_discriminator
+  unit: flag
+  definition: Independent trajectory or RF variation context distinguishes normal
+    adaptation from unexplained switching impact.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_beam_switch_instability_observation
+  unit: flag
+  definition: Actual beam-state transitions recur abnormally often relative to comparable
+    motion/channel conditions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_better_neighbor_corroboration
+  unit: flag
+  definition: Affected serving service or quality remains poor during these verified
+    alternate opportunities.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_better_neighbor_discriminator
+  unit: flag
+  definition: Configuration/eligibility and observed event context support a plausible
+    serving-selection discrepancy rather than intended policy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_better_neighbor_observation
+  unit: flag
+  definition: Matched measurements show a persistently better viable alternate RF
+    path than serving path under comparable reference context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_branch_imbalance_corroboration
+  unit: flag
+  definition: Spatial/link quality degradation aligns with the affected branch configuration
+    across matched samples.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_branch_imbalance_discriminator
+  unit: flag
+  definition: Intended branch weighting, calibration and direction are verified; whole-cell
+    averages alone are insufficient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_branch_imbalance_observation
+  unit: flag
+  definition: Matched branch-level health or power evidence shows persistent unexpected
+    asymmetry against approved context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_clutter_shadow_corroboration
+  unit: flag
+  definition: Matched measurements show a spatially consistent deficit behind or around
+    that obstruction absent in comparator regions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_clutter_shadow_discriminator
+  unit: flag
+  definition: Antenna/configuration and operational state remain comparable, or differences
+    have been explicitly isolated.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_clutter_shadow_observation
+  unit: flag
+  definition: Verified local obstruction intersects the relevant propagation path
+    for affected positions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cochannel_interference_corroboration
+  unit: flag
+  definition: Plausible contributing co-channel transmissions are verified to overlap
+    victim resources and time.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cochannel_interference_discriminator
+  unit: flag
+  definition: Matched comparisons or passive spectrum/evidence distinguish the candidate
+    overlap from weak desired signal or adjacent-channel impairment.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cochannel_interference_observation
+  unit: flag
+  definition: Independent relevant co-channel interference or quality evidence rises
+    while desired signal is comparable in matched samples.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cohort_selection_corroboration
+  unit: flag
+  definition: Matched within-cohort signal/quality retains baseline while fixed-composition
+    reweighting explains the aggregate shift.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cohort_selection_discriminator
+  unit: flag
+  definition: Independent controls and consistent methodology quantify residual degradation
+    rather than hiding sparse groups.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_cohort_selection_observation
+  unit: flag
+  definition: Eligible measurement population, route or device/band composition materially
+    differs between periods.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_corridor_gap_corroboration
+  unit: flag
+  definition: Comparable adjacent route segments demonstrate materially better service
+    using consistent measurement semantics.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_corridor_gap_discriminator
+  unit: flag
+  definition: Location/time and mobility evidence establish the gap is not due solely
+    to skipped samples or one isolated transition.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_corridor_gap_observation
+  unit: flag
+  definition: Repeated authorized route observations show a contiguous distance interval
+    of poor eligible radio service.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_coverage_gap_corroboration
+  unit: flag
+  definition: Survey or neighbor observations identify insufficient usable alternatives
+    from the bounding sectors.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_coverage_gap_discriminator
+  unit: flag
+  definition: Operational state confirms the measured gap is not solely a temporary
+    unavailable layer.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_coverage_gap_observation
+  unit: flag
+  definition: Spatially coherent measured gap shows inadequate best eligible signal/service
+    between covered areas.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_crosslink_interference_corroboration
+  unit: flag
+  definition: Receiver interference is concentrated in confirmed overlap intervals
+    versus matched non-overlap intervals.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_crosslink_interference_discriminator
+  unit: flag
+  definition: Clock alignment and actual configuration/observations verify the overlap
+    rather than a timestamp artifact.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_crosslink_interference_observation
+  unit: flag
+  definition: Victim UL resource timing overlaps independently observed plausible
+    DL transmission resources.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_csi_aging_corroboration
+  unit: flag
+  definition: Prediction/selection error or receive-quality discrepancy increases
+    with age under comparable channel variability.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_csi_aging_discriminator
+  unit: flag
+  definition: Time alignment and independent motion/interference evidence distinguish
+    aging from unrelated link degradation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_csi_aging_observation
+  unit: flag
+  definition: Verified measurement/report-to-use interval or applicable evidence age
+    increases in affected intervals.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_data_beam_mismatch_corroboration
+  unit: flag
+  definition: Independent resource/beam association shows the two measurements represent
+    different spatial/resource contexts relevant to the impaired service.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_data_beam_mismatch_discriminator
+  unit: flag
+  definition: Matched interference, load and measurement definitions distinguish data-beam
+    discrepancy from unrelated scheduling or demand.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_data_beam_mismatch_observation
+  unit: flag
+  definition: Observed SSB quality is viable while actual associated data-beam quality
+    or delivery is degraded in the same context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dead_zone_corroboration
+  unit: flag
+  definition: Neighbor/alternate carrier checks show no viable eligible service path
+    under the same conditions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dead_zone_discriminator
+  unit: flag
+  definition: Failure stage and survey trace distinguish RF availability from registration,
+    policy or core failure.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dead_zone_observation
+  unit: flag
+  definition: Independent survey or failed-access observations repeatedly establish
+    no usable eligible NR path in the defined area and time.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_deep_indoor_corroboration
+  unit: flag
+  definition: Near-envelope interior service is viable while deeper matched interior
+    locations show poor eligible coverage.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_deep_indoor_discriminator
+  unit: flag
+  definition: Separate floor change, indoor system and competing carriers from interior-depth
+    effect.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_deep_indoor_observation
+  unit: flag
+  definition: Paired indoor route measurements show a reproducible depth or partition-related
+    attenuation gradient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dominance_tie_corroboration
+  unit: flag
+  definition: Ambiguous dominance region is repeatable across matched time or samples
+    with resolved identity.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dominance_tie_discriminator
+  unit: flag
+  definition: Actual serving selection and service/quality context distinguish harmless
+    overlap from detrimental ambiguity.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_dominance_tie_observation
+  unit: flag
+  definition: Multiple independently resolved eligible cells have comparable measured
+    quality/power with margin within locally defined uncertain envelope.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_downtilt_mismatch_corroboration
+  unit: flag
+  definition: Matched near/far or height-resolved signal pattern shifts consistently
+    with the documented elevation difference.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_downtilt_mismatch_discriminator
+  unit: flag
+  definition: Azimuth, identity, power and independent path obstruction checks are
+    controlled.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_downtilt_mismatch_observation
+  unit: flag
+  definition: Verified mechanical/electrical tilt state or effective pattern differs
+    from the approved design with known measurement uncertainty.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_excess_overlap_corroboration
+  unit: flag
+  definition: Quality loss or undesirable serving instability is associated with overlap
+    rather than weak best-source signal.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_excess_overlap_discriminator
+  unit: flag
+  definition: Mobility/redundancy requirements and relevant resource overlap are assessed
+    independently before labeling excess.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_excess_overlap_observation
+  unit: flag
+  definition: Multiple viable co-channel source footprints overlap beyond the approved
+    comparative design context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_external_interference_corroboration
+  unit: flag
+  definition: Known plausible authorized network activity does not explain the observed
+    spectral/time signature within available evidence.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_external_interference_discriminator
+  unit: flag
+  definition: Independent observation at another calibrated point or interval corroborates
+    the energy or receiver effect.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_external_interference_observation
+  unit: flag
+  definition: Calibrated observations show unexplained energy coinciding with affected
+    wanted resources or receiver impairment.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_height_mismatch_corroboration
+  unit: flag
+  definition: Correction of the geometry in an authorized calibrated comparison materially
+    reduces spatial discrepancy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_height_mismatch_discriminator
+  unit: flag
+  definition: Independent antenna identity and coordinate datum checks support the
+    height discrepancy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_height_mismatch_observation
+  unit: flag
+  definition: Verified as-built antenna elevation or ground reference differs from
+    modeled/inventory height with documented uncertainty.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_high_band_eligibility_corroboration
+  unit: flag
+  definition: Eligible comparison UEs with valid measurements show the supposedly
+    missing layer is observable.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_high_band_eligibility_discriminator
+  unit: flag
+  definition: Matched location/time and deployment status exclude geographic or temporary
+    coverage differences.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_high_band_eligibility_observation
+  unit: flag
+  definition: Reported missing layer is concentrated in UEs or intervals without verified
+    band/measurement eligibility.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_indoor_system_gap_corroboration
+  unit: flag
+  definition: Matched floor-specific measurements show weak service in its intended
+    area despite verified measurement opportunity.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_indoor_system_gap_discriminator
+  unit: flag
+  definition: Outdoor macro alternatives, indoor system state and identity are independently
+    assessed to distinguish source loss from ordinary penetration.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_indoor_system_gap_observation
+  unit: flag
+  definition: Approved indoor system inventory or operational evidence shows an expected
+    eligible source missing or not providing intended contribution.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_insufficient_overlap_corroboration
+  unit: flag
+  definition: Observed adverse transition outcomes or resilience deficits align with
+    insufficient usable overlap.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_insufficient_overlap_discriminator
+  unit: flag
+  definition: Measurement opportunity, identity, mobility state and deployment intent
+    are established.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_insufficient_overlap_observation
+  unit: flag
+  definition: Matched route/area observations show a gap or very narrow interval with
+    two viable eligible serving alternatives.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermittent_interference_corroboration
+  unit: flag
+  definition: Radio quality drops align repeatedly with the episodes despite comparable
+    desired signal conditions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermittent_interference_discriminator
+  unit: flag
+  definition: Independent event timing and matched non-event observations distinguish
+    actual interference from averaging or trace artifact.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermittent_interference_observation
+  unit: flag
+  definition: Time-resolved calibrated evidence shows repeated transient increases
+    in undesired energy at affected resources.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermodulation_corroboration
+  unit: flag
+  definition: Time correlation with independently observed contributing signals distinguishes
+    the feature from stable unrelated noise.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermodulation_discriminator
+  unit: flag
+  definition: Independent approved inspection or existing passive measurement corroborates
+    the candidate; product arithmetic alone is insufficient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_intermodulation_observation
+  unit: flag
+  definition: Measured unwanted spectral feature occurs in the affected receive band
+    and is consistent with plausible mixing context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_location_error_corroboration
+  unit: flag
+  definition: Restricting to verified location context or uncertainty-aware aggregation
+    changes the anomaly footprint materially.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_location_error_discriminator
+  unit: flag
+  definition: Independent location or survey context corroborates displacement; RF
+    power alone cannot establish coordinates.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_location_error_observation
+  unit: flag
+  definition: Location quality or join lineage shows material uncertainty/displacement
+    relative to the proposed spatial feature.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_low_band_only_corroboration
+  unit: flag
+  definition: Deployment and capability evidence confirms the intended higher-band
+    layer is configured and eligible in the evaluated area.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_low_band_only_discriminator
+  unit: flag
+  definition: Observed higher-band deficit persists after checking relevant measurement
+    opportunity and operational state.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_low_band_only_observation
+  unit: flag
+  definition: Eligible low-band measurements support usable service while matched
+    higher-band observations are inadequate.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_measurement_scope_corroboration
+  unit: flag
+  definition: Recomputation under a consistent validated measurement context removes
+    or materially reduces the discrepancy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_measurement_scope_discriminator
+  unit: flag
+  definition: Independent observations confirm whether any actual service/quality
+    defect remains under the matched context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_measurement_scope_observation
+  unit: flag
+  definition: Observed comparison combines mismatched signal/resource types, directions,
+    units or aggregation definitions.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_model_miscalibration_corroboration
+  unit: flag
+  definition: Independent inventory/geometry or model applicability evidence identifies
+    a concrete model-input mismatch.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_model_miscalibration_discriminator
+  unit: flag
+  definition: An authorized offline re-evaluation improves held-out residuals or demonstrates
+    repeatable mismatch while actual matched network observations remain stable.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_model_miscalibration_observation
+  unit: flag
+  definition: Residuals are systematic across a defined model/input context and persist
+    with validated measurement scope.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_noise_floor_shift_corroboration
+  unit: flag
+  definition: Wanted quality or sensitivity declines across matched desired signals
+    when the elevated baseline is present.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_noise_floor_shift_discriminator
+  unit: flag
+  definition: Measurement calibration, gain/report semantics and known activity are
+    assessed independently.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_noise_floor_shift_observation
+  unit: flag
+  definition: Receiver noise baseline measured on appropriate comparable resources
+    increases across multiple intervals.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_overshoot_corroboration
+  unit: flag
+  definition: Paired eligible local-cell observations demonstrate overlap or unintended
+    dominance in that region.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_overshoot_discriminator
+  unit: flag
+  definition: Physical geometry, propagation context and identity verification support
+    the same sector attribution and exclude intentional coverage.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_overshoot_observation
+  unit: flag
+  definition: The identified sector repeatedly serves or has strong usable signal
+    beyond its approved expected footprint.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_alias_corroboration
+  unit: flag
+  definition: Reconciliation with independently resolved identities changes the apparent
+    footprint or neighbor attribution.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_alias_discriminator
+  unit: flag
+  definition: Recomputed spatial/quality result uses stable identity and separates
+    unresolved records rather than guessing.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_alias_observation
+  unit: flag
+  definition: Data join or lookup uses PCI without sufficient carrier/global identity
+    context and demonstrably matches multiple cells.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_collision_corroboration
+  unit: flag
+  definition: Independent evidence shows their relevant observable footprints overlap
+    in the affected area/time.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_collision_discriminator
+  unit: flag
+  definition: Measurement/access/identity ambiguity or quality impact is independently
+    observed in that overlap; equality alone is insufficient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_collision_observation
+  unit: flag
+  definition: Independent authoritative inventory or resolved global identities establishes
+    two distinct cells with equal PCI on the relevant NR frequency.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_confusion_corroboration
+  unit: flag
+  definition: Measurement or target-resolution records show ambiguity or inconsistent
+    intended versus resolved identity.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_confusion_discriminator
+  unit: flag
+  definition: Mobility/access evidence supports a relationship to the ambiguity rather
+    than independent radio failure.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_pci_confusion_observation
+  unit: flag
+  definition: Source-specific applicable neighbor/target context contains independently
+    resolved distinct candidate cells sharing PCI and relevant frequency.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_power_residual_corroboration
+  unit: flag
+  definition: Independent matched measurements reproduce the residual in the affected
+    geometry or cohort.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_power_residual_discriminator
+  unit: flag
+  definition: Model inputs, measurement definitions and timing are verified, separating
+    known mismatch from unexplained residual.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_power_residual_observation
+  unit: flag
+  definition: Comparable predicted and measured reference signal quantities show coherent
+    signed residual beyond locally validated uncertainty.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_quality_residual_corroboration
+  unit: flag
+  definition: Wanted-power and independently available activity/interference context
+    isolate quality residual not accounted for by power mismatch.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_quality_residual_discriminator
+  unit: flag
+  definition: Model resource/activity assumptions and timing are validated; missing
+    actual beam/resource evidence stays unknown.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_prediction_quality_residual_observation
+  unit: flag
+  definition: Comparable measured quality shows systematic residual against documented
+    model/uncertainty under matched scope.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_blocking_corroboration
+  unit: flag
+  definition: Wanted signal recovery deteriorates during off-channel energy presence
+    despite comparable wanted power and accounted in-band interference.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_blocking_discriminator
+  unit: flag
+  definition: Receiver context and frequency separation support possible blocking
+    rather than direct overlap; no device behavior inferred from nominal specs alone.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_blocking_observation
+  unit: flag
+  definition: Strong off-channel energy is independently observed at relevant receiver
+    locations/time.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_branch_corroboration
+  unit: flag
+  definition: Reception loss aligns with the affected path over multiple comparable
+    UEs or intervals.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_branch_discriminator
+  unit: flag
+  definition: Expected branch/beam weighting, calibration and known interference are
+    evaluated so normal behavior is not mistaken for failure.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_receiver_branch_observation
+  unit: flag
+  definition: Independent receiver-path health or calibrated signal observation is
+    abnormal relative to its expected matched performance.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_attempt_failure_corroboration
+  unit: flag
+  definition: Paired trace establishes a specific unsuccessful or missing completion
+    milestone under applicable procedure.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_attempt_failure_discriminator
+  unit: flag
+  definition: Relevant UL/control/resource and timing evidence distinguish attempt
+    failure from absent candidate or incomplete capture.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_attempt_failure_observation
+  unit: flag
+  definition: Verified usable configured candidate and actual applicable recovery
+    attempt are observed.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_no_candidate_corroboration
+  unit: flag
+  definition: Matched measurements of relevant candidate resources corroborate inadequate
+    candidate availability or quality.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_no_candidate_discriminator
+  unit: flag
+  definition: Actual monitored candidate set and applicable eligibility are verified;
+    candidate absence is not inferred from lack of logs.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_recovery_no_candidate_observation
+  unit: flag
+  definition: Verified recovery event includes candidate evaluation evidence showing
+    no usable configured eligible candidate.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_redundancy_gap_corroboration
+  unit: flag
+  definition: Historical approved replay or calibrated counterfactual identifies a
+    corresponding backup-service deficit.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_redundancy_gap_discriminator
+  unit: flag
+  definition: Alternate measurement opportunity/eligibility and sample representativeness
+    are established.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_redundancy_gap_observation
+  unit: flag
+  definition: One eligible serving source meets the defined service criterion while
+    observed viable alternatives are absent.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_pollution_corroboration
+  unit: flag
+  definition: Relevant quality degrades when competing reference/source presence is
+    high versus matched clearer dominance.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_pollution_discriminator
+  unit: flag
+  definition: Resource timing and identity information establish potentially interfering
+    overlap or dominance ambiguity; mere strong neighbor count is insufficient.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_pollution_observation
+  unit: flag
+  definition: Multiple independently resolved eligible cell/reference signals have
+    comparable measured powers in the same spatial/time context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_power_shift_corroboration
+  unit: flag
+  definition: Matched reference-signal measurements shift in the expected time and
+    affected source while unaffected controls remain stable.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_power_shift_discriminator
+  unit: flag
+  definition: Independent data/control service evidence distinguishes reference measurement
+    shift from actual service degradation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_reference_power_shift_observation
+  unit: flag
+  definition: Approved configuration history shows a change to applicable reference
+    signal power/context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sampling_gap_corroboration
+  unit: flag
+  definition: Independent survey or comparable sample availability demonstrates uncertainty
+    not encoded in the original coverage classification.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sampling_gap_discriminator
+  unit: flag
+  definition: Sampling/censoring mechanism is documented so observations of no service
+    are distinguished from no observations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sampling_gap_observation
+  unit: flag
+  definition: Affected map area lacks sufficient representative eligible measurements
+    under locally defined sampling requirement.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sector_identity_mismatch_corroboration
+  unit: flag
+  definition: Independent spatial signatures of multiple identified cells are consistent
+    with the verified alternative association.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sector_identity_mismatch_discriminator
+  unit: flag
+  definition: Full cell identity and carrier are independently resolved, avoiding
+    PCI-only joins.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sector_identity_mismatch_observation
+  unit: flag
+  definition: Authorized asset/commissioning mapping contradicts expected cell-to-panel
+    association or observation join.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_spatial_deterioration_corroboration
+  unit: flag
+  definition: Independent quality/service evidence corroborates the decline within
+    matched eligible cohorts.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_spatial_deterioration_discriminator
+  unit: flag
+  definition: Source/measurement changes, site state and known environment/configuration
+    changes are compared rather than presumed causal.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_spatial_deterioration_observation
+  unit: flag
+  definition: Matched spatial cells or route segments show sustained degradation in
+    same-context radio observations across periods.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_srs_beam_quality_corroboration
+  unit: flag
+  definition: Paired PUSCH actual receive/beam context demonstrates a consistent sounding-to-data
+    discrepancy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_srs_beam_quality_discriminator
+  unit: flag
+  definition: Time/resource and UE power context distinguish sounding-specific issue
+    from general UL weakness.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_srs_beam_quality_observation
+  unit: flag
+  definition: Verified applicable SRS resources show missing/degraded or nonrepresentative
+    receive observations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sudden_blockage_corroboration
+  unit: flag
+  definition: Independent geometry/obstruction or alternate-path evidence supports
+    a transient path blockage candidate.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sudden_blockage_discriminator
+  unit: flag
+  definition: Receive interference and measurement-context checks distinguish blockage
+    from stable desired signal with rising interference.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_sudden_blockage_observation
+  unit: flag
+  definition: Time-resolved relevant desired beam/reference power drops abruptly in
+    the affected path and later recovers or changes.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_synchronization_mismatch_corroboration
+  unit: flag
+  definition: Observed unwanted overlap or receiver interference aligns with the measured
+    discrepancy.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_synchronization_mismatch_discriminator
+  unit: flag
+  definition: Actual intended direction pattern and measurement clock lineage distinguish
+    synchronization error from valid different scheduling.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_synchronization_mismatch_observation
+  unit: flag
+  definition: Independent timing/phase-state observations demonstrate relative timing
+    discrepancy with known uncertainty.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_terrain_shadow_corroboration
+  unit: flag
+  definition: Matched measured power deficit follows the predicted obstructed/unobstructed
+    transition.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_terrain_shadow_discriminator
+  unit: flag
+  definition: Alternative eligible sources and measured quality support an actual
+    coverage impact independent of the prediction.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_terrain_shadow_observation
+  unit: flag
+  definition: A validated terrain/line-of-sight analysis identifies an intervening
+    topographic obstruction on relevant paths.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_tx_path_loss_corroboration
+  unit: flag
+  definition: Matched footprint power observations decline consistently across otherwise
+    comparable paths for the affected source.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_tx_path_loss_discriminator
+  unit: flag
+  definition: Configurable/reference signal changes, outages and common environmental
+    shifts have been accounted for.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_tx_path_loss_observation
+  unit: flag
+  definition: Independent calibrated radio/asset telemetry or approved inspection
+    shows a transmit-path abnormality in the affected context.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_ul_interference_corroboration
+  unit: flag
+  definition: Desired UL receive signal is comparable in matched power/allocation
+    context while quality worsens.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_ul_interference_discriminator
+  unit: flag
+  definition: Resource overlap, UE power/PHR and independent receiver context are
+    assessed to separate undesired energy from weak signal.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_ul_interference_observation
+  unit: flag
+  definition: Relevant gNB UL time-frequency observations show increased interference/noise
+    relative to calibrated matched baseline.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_unavailable_layer_corroboration
+  unit: flag
+  definition: Previously observed useful signal/service path disappears or moves to
+    alternatives in matched affected locations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_unavailable_layer_discriminator
+  unit: flag
+  definition: The outage/layer timing and service path contribution align, rather
+    than a coincident sample or inventory change.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_unavailable_layer_observation
+  unit: flag
+  definition: Independent approved availability/state evidence establishes the cell
+    or relevant carrier was unavailable during impact.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_undershoot_corroboration
+  unit: flag
+  definition: Affected intended locations have reduced viable service after considering
+    eligible alternatives.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_undershoot_discriminator
+  unit: flag
+  definition: Direction and spatial extent of the defect persist after controlling
+    measurement eligibility and carrier operational state.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_undershoot_observation
+  unit: flag
+  definition: Matched measurements show intended sector signal/useful footprint ends
+    systematically earlier than approved reference.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_uplink_coverage_corroboration
+  unit: flag
+  definition: UL receive quality or verified UL service failure deteriorates in the
+    same locations under active offered or access demand.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_uplink_coverage_discriminator
+  unit: flag
+  definition: Valid UE power and receiver interference evidence distinguish constrained
+    desired UL signal from interference or missing grants.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_uplink_coverage_observation
+  unit: flag
+  definition: Comparable DL reference-signal and service observations are viable in
+    affected locations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_vertical_coverage_corroboration
+  unit: flag
+  definition: Antenna elevation geometry or visibility of eligible contributors is
+    materially different at affected levels.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_vertical_coverage_discriminator
+  unit: flag
+  definition: Compare service/quality outcomes by floor while controlling indoor/outdoor
+    conditions and measurement definition.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_vertical_coverage_observation
+  unit: flag
+  definition: Verified floor-specific observations show repeatable signal or dominance
+    changes across elevations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_indoor_corroboration
+  unit: flag
+  definition: Outdoor eligible signal is viable while indoor same-band eligible alternatives
+    remain inadequate.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_indoor_discriminator
+  unit: flag
+  definition: Indoor service evidence corroborates the decrement and controls for
+    observation modality and indoor system coverage.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_indoor_observation
+  unit: flag
+  definition: Matched building entry measurements show a systematic received-signal
+    decrement from outside to inside.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_outdoor_corroboration
+  unit: flag
+  definition: Eligible alternate cell measurements show no stronger usable path in
+    the same outdoor locations.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_outdoor_discriminator
+  unit: flag
+  definition: Independent quality/service evidence shows the weak-power region has
+    material adverse radio availability rather than merely lower RSRP.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+- id: rf_weak_outdoor_observation
+  unit: flag
+  definition: Outdoor same-signal-type measurements consistently show weak serving
+    power relative to locally validated comparison.
+  derivation: Supply 1 only when the defined proposition is supported with authorized
+    independent and matched evidence; 0 when explicitly refuted; omit when absent,
+    stale, ambiguous, unsupported or inapplicable. Underlying observation windows,
+    sample representativeness, thresholds and proxies need local validation. Case-scoped
+    composite evidence requests are not raw KPIs or validated classifiers.
+  kind: operator_derived
+units:
+- units/dead-zone.yaml
+- units/weak-outdoor.yaml
+- units/weak-indoor.yaml
+- units/deep-indoor.yaml
+- units/basement-coverage.yaml
+- units/vertical-coverage.yaml
+- units/indoor-system-gap.yaml
+- units/terrain-shadow.yaml
+- units/clutter-shadow.yaml
+- units/coverage-gap.yaml
+- units/low-band-only.yaml
+- units/high-band-eligibility.yaml
+- units/uplink-coverage.yaml
+- units/redundancy-gap.yaml
+- units/corridor-gap.yaml
+- units/overshoot.yaml
+- units/undershoot.yaml
+- units/azimuth-mismatch.yaml
+- units/downtilt-mismatch.yaml
+- units/height-mismatch.yaml
+- units/sector-identity-mismatch.yaml
+- units/tx-path-loss.yaml
+- units/branch-imbalance.yaml
+- units/reference-power-shift.yaml
+- units/unavailable-layer.yaml
+- units/cochannel-interference.yaml
+- units/reference-pollution.yaml
+- units/adjacent-interference.yaml
+- units/ul-interference.yaml
+- units/crosslink-interference.yaml
+- units/synchronization-mismatch.yaml
+- units/external-interference.yaml
+- units/receiver-blocking.yaml
+- units/intermodulation.yaml
+- units/noise-floor-shift.yaml
+- units/receiver-branch.yaml
+- units/intermittent-interference.yaml
+- units/pci-collision.yaml
+- units/pci-confusion.yaml
+- units/pci-alias.yaml
+- units/dominance-tie.yaml
+- units/excess-overlap.yaml
+- units/insufficient-overlap.yaml
+- units/better-neighbor.yaml
+- units/data-beam-mismatch.yaml
+- units/beam-coverage-hole.yaml
+- units/beam-selection.yaml
+- units/beam-switch-instability.yaml
+- units/sudden-blockage.yaml
+- units/beam-failure.yaml
+- units/recovery-no-candidate.yaml
+- units/recovery-attempt-failure.yaml
+- units/csi-aging.yaml
+- units/srs-beam-quality.yaml
+- units/measurement-scope.yaml
+- units/sampling-gap.yaml
+- units/cohort-selection.yaml
+- units/location-error.yaml
+- units/spatial-deterioration.yaml
+- units/prediction-power-residual.yaml
+- units/prediction-quality-residual.yaml
+- units/model-miscalibration.yaml

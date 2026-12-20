@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.rf.pci-collision
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Same-frequency PCI collision within observable overlapping cells
+hypothesis: Distinct cells can reuse physical cell identities, and overlapping same-frequency
+  use may cause ambiguity or reception problems in specific circumstances. PCI equality
+  elsewhere is not collision.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH
+    block and CSI-RS resources. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio and beam management, mobility and serving cell
+    operation. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Distinct cells can reuse physical cell identities, and overlapping same-frequency
+    use may cause ambiguity or reception problems in specific circumstances. PCI equality
+    elsewhere is not collision.
+  decision_question: Are two independently identified distinct cells using the same
+    PCI on the same relevant frequency and overlapping in space/time?
+  applicability: Resolve full cell identity and carrier, actual measurement resources
+    and verified footprint overlap.
+  confounders:
+  - Inventory duplication
+  - different frequencies
+  - allowed distant reuse
+  - identity decoding artifact
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_pci_collision_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_pci_collision_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.pci-confusion
+- nr.rf.pci-alias
+- nr.rf.reference-pollution
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent authoritative inventory or resolved global identities establishes
+    two distinct cells with equal PCI on the relevant NR frequency.
+  required: true
+  condition:
+    metric: rf_pci_collision_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent evidence shows their relevant observable footprints overlap
+    in the affected area/time.
+  required: true
+  condition:
+    metric: rf_pci_collision_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Measurement/access/identity ambiguity or quality impact is independently
+    observed in that overlap; equality alone is insufficient.
+  required: true
+  condition:
+    metric: rf_pci_collision_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile carrier and full cell identities, co-visibility, relevant synchronization/resource
+    context and affected observations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish overlapping identity ambiguity with verified evidence; no PCI assignments
+    or changes suggested.

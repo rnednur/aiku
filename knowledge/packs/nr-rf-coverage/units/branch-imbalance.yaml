@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.rf.branch-imbalance
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Applicable RF branch imbalance degrades spatial performance
+hypothesis: Abnormal branch condition may reduce effective spatial diversity or transmit/receive
+  performance; intended beam weights and architecture can also produce asymmetric
+  observations.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Abnormal branch condition may reduce effective spatial diversity or transmit/receive
+    performance; intended beam weights and architecture can also produce asymmetric
+    observations.
+  decision_question: Is branch-specific health or performance abnormal for the actual
+    radio architecture?
+  applicability: Authorized branch/array telemetry with valid calibration and intended
+    beam/path configuration.
+  confounders:
+  - Normal beam weighting
+  - UE geometry
+  - calibration
+  - receiver noise
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_branch_imbalance_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_branch_imbalance_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.receiver-branch
+- nr.rf.tx-path-loss
+- nr.rf.data-beam-mismatch
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched branch-level health or power evidence shows persistent unexpected
+    asymmetry against approved context.
+  required: true
+  condition:
+    metric: rf_branch_imbalance_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Spatial/link quality degradation aligns with the affected branch configuration
+    across matched samples.
+  required: true
+  condition:
+    metric: rf_branch_imbalance_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Intended branch weighting, calibration and direction are verified;
+    whole-cell averages alone are insufficient.
+  required: true
+  condition:
+    metric: rf_branch_imbalance_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare calibrated branch health, beam/path state and spatial performance;
+    escalate qualified review.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require branch-specific evidence and avoid component-level attribution without
+    inspection.

@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.rf.prediction-power-residual
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Measured reference-power footprint diverges from calibrated prediction
+hypothesis: A predicted versus measured reference-power residual can indicate model,
+  geometry, measurement or actual radio state mismatch. A prediction is not ground
+  truth.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A predicted versus measured reference-power residual can indicate model,
+    geometry, measurement or actual radio state mismatch. A prediction is not ground
+    truth.
+  decision_question: Is a residual meaningful for the same source, resource context
+    and location uncertainty?
+  applicability: Comparable modeled quantity, frequency, antenna/config snapshot,
+    model version and valid measured identities.
+  confounders:
+  - Wrong antenna inventory
+  - model assumptions
+  - indoor class
+  - sample bias
+  - true fault
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_prediction_power_residual_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_prediction_power_residual_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.model-miscalibration
+- nr.rf.location-error
+- nr.rf.spatial-deterioration
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable predicted and measured reference signal quantities show
+    coherent signed residual beyond locally validated uncertainty.
+  required: true
+  condition:
+    metric: rf_prediction_power_residual_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent matched measurements reproduce the residual in the affected
+    geometry or cohort.
+  required: true
+  condition:
+    metric: rf_prediction_power_residual_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Model inputs, measurement definitions and timing are verified, separating
+    known mismatch from unexplained residual.
+  required: true
+  condition:
+    metric: rf_prediction_power_residual_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare aligned predictions and measurements, map robust residuals and inspect
+    model/source inputs.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report uncertainty and alternatives; do not label a residual as a network fault
+    or derive exact parameter change.

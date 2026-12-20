@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.rf.synchronization-mismatch
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Time synchronization discrepancy creates unexpected TDD overlap
+hypothesis: A relative timing error can create unintended overlap of direction or
+  guard intervals in applicable overlapping TDD networks.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PUSCH power control, SS/PBCH block and control monitoring, link recovery
+    and TDD slot-format procedures in applicable configurations. Public technical
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A relative timing error can create unintended overlap of direction or
+    guard intervals in applicable overlapping TDD networks.
+  decision_question: Is a measured timing discrepancy implicated rather than planned
+    different direction usage?
+  applicability: Independent clock/time alignment evidence, actual resource activity
+    and relevant deployment; no assumed universal timing threshold.
+  confounders:
+  - Capture skew
+  - intended pattern mismatch
+  - clock source alarms without actual timing error
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_synchronization_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_synchronization_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.crosslink-interference
+- nr.rf.ul-interference
+- nr.rf.external-interference
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent timing/phase-state observations demonstrate relative timing
+    discrepancy with known uncertainty.
+  required: true
+  condition:
+    metric: rf_synchronization_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Observed unwanted overlap or receiver interference aligns with the
+    measured discrepancy.
+  required: true
+  condition:
+    metric: rf_synchronization_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Actual intended direction pattern and measurement clock lineage distinguish
+    synchronization error from valid different scheduling.
+  required: true
+  condition:
+    metric: rf_synchronization_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review authorized synchronization health and aligned actual radio timing
+    with owner.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish independently measured timing error and impact; no clock changes or
+    field experiments.

@@ -43,11 +43,13 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.4)
+## Public research packs (v0.3–v0.5)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
-The [NR uplink throughput research collection](knowledge/packs/nr-ul-throughput/README.md) adds 48 draft hypotheses, 108 normalized evidence flags and 12 public standards editions without changing the v0.3 schema or eligibility rules. It distinguishes UE power and path loss, uplink-specific interference, PUSCH scheduling and HARQ, UE buffer and grant behavior, capability, mobility, protocol overhead and post-radio service paths. The two research collections now contain 82 distinct draft AIKUs. These are proposed diagnostic mechanisms, not field-validated troubleshooting actions.
+The [NR uplink throughput research collection](knowledge/packs/nr-ul-throughput/README.md) adds 48 draft hypotheses, 108 normalized evidence flags and 12 public standards editions without changing the v0.3 schema or eligibility rules. It distinguishes UE power and path loss, uplink-specific interference, PUSCH scheduling and HARQ, UE buffer and grant behavior, capability, mobility, protocol overhead and post-radio service paths. The two throughput collections contain 82 distinct draft AIKUs. These are proposed diagnostic mechanisms, not field-validated troubleshooting actions.
+
+The [NR RF coverage, interference and beam management collection](knowledge/packs/nr-rf-coverage/README.md) adds 62 draft hypotheses, 190 composite evidence-request flags and 15 public technical references. It covers propagation and indoor/outdoor coverage, antenna footprint, receiver/interference mechanisms, identity and dominance, beam recovery, and measurement/prediction discrepancies. Across three research packs there are **144 draft AIKUs**. No field validation or operational execution is claimed.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -56,9 +58,14 @@ aiku assess knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl
 aiku validate knowledge/packs/nr-ul-throughput
 aiku search knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul-throughput/example-observation.yaml --top-k 10
 aiku assess knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul-throughput/example-observation.yaml --unit nr.ul.power-limited
+aiku validate knowledge/packs/nr-rf-coverage
+aiku search knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --top-k 10
+aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --unit nr.rf.overshoot
 ```
 
 ## Current maturity
+
+v0.5 expands the corpus with RF coverage, interference, beam and spatial-evidence hypotheses, including non-fault alternatives such as censored sampling and model mismatch. The public-research v0.3 schema and conservative assessment engine remain unchanged. Case-scoped composite evidence still requires a capable authorized human or future connector; search is not a raw RF measurement classifier.
 
 v0.4 expands the corpus with the directional NR uplink pack, keeping the v0.3 contract and all prior units unchanged.
 

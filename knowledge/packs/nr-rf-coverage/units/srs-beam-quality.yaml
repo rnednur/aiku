@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.rf.srs-beam-quality
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Unrepresentative uplink sounding limits spatial reception context
+hypothesis: SRS can provide information about UL channel conditions, but useful sounding
+  depends on actual resources, timing and UE transmission context.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: SRS can provide information about UL channel conditions, but useful sounding
+    depends on actual resources, timing and UE transmission context.
+  decision_question: Is useful sounding absent or unrepresentative of the actual scheduled
+    uplink path?
+  applicability: Actual SRS configurations, observations and matching PUSCH context;
+    no inference from DL reference quality.
+  confounders:
+  - Poor UL coverage
+  - power limits
+  - SRS/PUSCH resource difference
+  - interference
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_srs_beam_quality_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_srs_beam_quality_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.receiver-branch
+- nr.rf.uplink-coverage
+- nr.rf.csi-aging
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified applicable SRS resources show missing/degraded or nonrepresentative
+    receive observations.
+  required: true
+  condition:
+    metric: rf_srs_beam_quality_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Paired PUSCH actual receive/beam context demonstrates a consistent
+    sounding-to-data discrepancy.
+  required: true
+  condition:
+    metric: rf_srs_beam_quality_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Time/resource and UE power context distinguish sounding-specific issue
+    from general UL weakness.
+  required: true
+  condition:
+    metric: rf_srs_beam_quality_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare existing SRS and actual PUSCH observations and radio state; abstain
+    when not available.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require independent sounding and actual link context; no tuning recommendation.

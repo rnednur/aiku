@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.rf.data-beam-mismatch
+revision: 0.5.0
+status: draft
+domain: RAN
+title: SSB coverage does not represent scheduled data-beam quality
+hypothesis: SSB reference measurements and configured CSI-RS/actual data-beam observations
+  describe different resources and potentially different spatial states. Good SSB
+  does not guarantee good PDSCH quality.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: SSB reference measurements and configured CSI-RS/actual data-beam observations
+    describe different resources and potentially different spatial states. Good SSB
+    does not guarantee good PDSCH quality.
+  decision_question: Is poor data-beam performance present despite usable synchronization/reference
+    coverage?
+  applicability: Paired SSB and relevant CSI-RS/data observations with verified resource/beam/time
+    association; not equating indices across contexts.
+  confounders:
+  - Different power allocation
+  - interference
+  - CSI aging
+  - device capability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_data_beam_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_data_beam_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.beam-selection
+- nr.rf.beam-coverage-hole
+- nr.rf.measurement-scope
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed SSB quality is viable while actual associated data-beam quality
+    or delivery is degraded in the same context.
+  required: true
+  condition:
+    metric: rf_data_beam_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent resource/beam association shows the two measurements represent
+    different spatial/resource contexts relevant to the impaired service.
+  required: true
+  condition:
+    metric: rf_data_beam_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Matched interference, load and measurement definitions distinguish
+    data-beam discrepancy from unrelated scheduling or demand.
+  required: true
+  condition:
+    metric: rf_data_beam_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align SSB, CSI-RS/configured beam context where available and actual PDSCH
+    outcomes.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require evidence of the data-beam context; if unavailable abstain rather than
+    infer CSI-RS from SSB.

@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.rf.crosslink-interference
+revision: 0.5.0
+status: draft
+domain: RAN
+title: TDD direction overlap creates DL-to-UL cross-link candidate
+hypothesis: A victim UL receiver may be exposed to DL transmissions during overlapping
+  TDD intervals under applicable deployment geometry.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PUSCH power control, SS/PBCH block and control monitoring, link recovery
+    and TDD slot-format procedures in applicable configurations. Public technical
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio and beam management, mobility and serving cell
+    operation. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A victim UL receiver may be exposed to DL transmissions during overlapping
+    TDD intervals under applicable deployment geometry.
+  decision_question: Does the victim UL impairment align with verified aggressor DL
+    activity and direction timing?
+  applicability: Overlapping TDD deployment, actual symbol directions, timing alignment
+    and frequency overlap; not nominal slot format alone.
+  confounders:
+  - Ordinary UL interference
+  - clock error
+  - external source
+  - flexible symbols
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_crosslink_interference_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_crosslink_interference_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.ul-interference
+- nr.rf.adjacent-interference
+- nr.rf.synchronization-mismatch
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Victim UL resource timing overlaps independently observed plausible
+    DL transmission resources.
+  required: true
+  condition:
+    metric: rf_crosslink_interference_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Receiver interference is concentrated in confirmed overlap intervals
+    versus matched non-overlap intervals.
+  required: true
+  condition:
+    metric: rf_crosslink_interference_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Clock alignment and actual configuration/observations verify the overlap
+    rather than a timestamp artifact.
+  required: true
+  condition:
+    metric: rf_crosslink_interference_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare actual directions, synchronization context, spectrum and UL receiver
+    impact using authorized data.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require repeatable direction-specific evidence; no recommendation to change TDD
+    pattern without coordination review.

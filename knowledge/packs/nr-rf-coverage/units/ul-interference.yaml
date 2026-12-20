@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.ul-interference
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Uplink receiver interference rise degrades PUSCH quality
+hypothesis: UL receiver interference/noise can increase while comparable desired uplink
+  signal remains stable, reducing decoding quality.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: UL receiver interference/noise can increase while comparable desired
+    uplink signal remains stable, reducing decoding quality.
+  decision_question: Is the receiver-side interference rise independently observed
+    and directional?
+  applicability: gNB-side UL resources and calibrated receive measurements; DL RSRP/SINR
+    alone cannot establish UL interference.
+  confounders:
+  - UE power ceiling
+  - load
+  - branch failure
+  - DTX
+  - noise floor
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_ul_interference_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_ul_interference_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.uplink-coverage
+- nr.rf.crosslink-interference
+- nr.rf.receiver-branch
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Relevant gNB UL time-frequency observations show increased interference/noise
+    relative to calibrated matched baseline.
+  required: true
+  condition:
+    metric: rf_ul_interference_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Desired UL receive signal is comparable in matched power/allocation
+    context while quality worsens.
+  required: true
+  condition:
+    metric: rf_ul_interference_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Resource overlap, UE power/PHR and independent receiver context are
+    assessed to separate undesired energy from weak signal.
+  required: true
+  condition:
+    metric: rf_ul_interference_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align gNB receiver, actual PUSCH allocations, UE power evidence and likely
+    overlapping activity.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm directional interference with receiver evidence and isolate uncertainty
+    on source identification.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.weak-outdoor
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Weak outdoor serving coverage
+hypothesis: Weak serving reference signal outdoors may reflect link budget or geometry;
+  serving-only power does not establish the best available eligible cell.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Weak serving reference signal outdoors may reflect link budget or geometry;
+    serving-only power does not establish the best available eligible cell.
+  decision_question: Does matched outdoor evidence show insufficient usable signal
+    from both serving and plausible alternatives?
+  applicability: Match SS/CSI measurement type, carrier, antenna context and verified
+    outdoor location.
+  confounders:
+  - Serving selection
+  - interference
+  - UE measurement bias
+  - geolocation error
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_weak_outdoor_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_weak_outdoor_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.terrain-shadow
+- nr.rf.undershoot
+- nr.rf.weak-indoor
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Outdoor same-signal-type measurements consistently show weak serving
+    power relative to locally validated comparison.
+  required: true
+  condition:
+    metric: rf_weak_outdoor_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Eligible alternate cell measurements show no stronger usable path in
+    the same outdoor locations.
+  required: true
+  condition:
+    metric: rf_weak_outdoor_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent quality/service evidence shows the weak-power region has
+    material adverse radio availability rather than merely lower RSRP.
+  required: true
+  condition:
+    metric: rf_weak_outdoor_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare serving and detectable eligible cells, service outcomes, location
+    uncertainty and predicted path geometry.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish repeatable weak-power footprint and service relationship; differentiate
+    weak desired power from interference.

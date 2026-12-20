@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.rf.receiver-branch
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Receive-path-specific abnormality reduces coverage
+hypothesis: A branch or receive path may show abnormal sensitivity or combining relative
+  to intended architecture. Apparent imbalance alone can reflect normal array operation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A branch or receive path may show abnormal sensitivity or combining relative
+    to intended architecture. Apparent imbalance alone can reflect normal array operation.
+  decision_question: Is degraded reception localized to an independently observed
+    receive-path abnormality?
+  applicability: Approved calibrated receive path and architecture/beam context, comparable
+    UE conditions.
+  confounders:
+  - Intended weighting
+  - UE orientation
+  - obstruction
+  - receiver gain state
+  - interference
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_receiver_branch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_receiver_branch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.branch-imbalance
+- nr.rf.noise-floor-shift
+- nr.rf.ul-interference
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent receiver-path health or calibrated signal observation is
+    abnormal relative to its expected matched performance.
+  required: true
+  condition:
+    metric: rf_receiver_branch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reception loss aligns with the affected path over multiple comparable
+    UEs or intervals.
+  required: true
+  condition:
+    metric: rf_receiver_branch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Expected branch/beam weighting, calibration and known interference
+    are evaluated so normal behavior is not mistaken for failure.
+  required: true
+  condition:
+    metric: rf_receiver_branch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare receiver health evidence across matched conditions and escalate
+    qualified inspection.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require independent path-level evidence and corroborating service impact.

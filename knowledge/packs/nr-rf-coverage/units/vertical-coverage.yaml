@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.rf.vertical-coverage
+revision: 0.5.0
+status: draft
+domain: RAN
+title: High-rise coverage varies across elevation
+hypothesis: Different floors can have different line of sight, antenna elevation gain,
+  shadowing and overlapping sources. A ground-level footprint does not describe all
+  floors.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Different floors can have different line of sight, antenna elevation
+    gain, shadowing and overlapping sources. A ground-level footprint does not describe
+    all floors.
+  decision_question: Does radio coverage or dominance vary systematically with verified
+    elevation?
+  applicability: Floor/height-tagged matched measurements with antenna geometry and
+    band.
+  confounders:
+  - Indoor entry loss
+  - floor misclassification
+  - indoor system
+  - changing UE mix
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_vertical_coverage_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_vertical_coverage_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.downtilt-mismatch
+- nr.rf.weak-indoor
+- nr.rf.excess-overlap
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified floor-specific observations show repeatable signal or dominance
+    changes across elevations.
+  required: true
+  condition:
+    metric: rf_vertical_coverage_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Antenna elevation geometry or visibility of eligible contributors is
+    materially different at affected levels.
+  required: true
+  condition:
+    metric: rf_vertical_coverage_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Compare service/quality outcomes by floor while controlling indoor/outdoor
+    conditions and measurement definition.
+  required: true
+  condition:
+    metric: rf_vertical_coverage_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Plot floor-resolved serving/neighbor observations against antenna geometry
+    and known indoor sources.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require 3D evidence; do not use a horizontal map to infer building-wide service.

@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.4 adds a second [public research collection](../knowledge/packs/nr-ul-throughput/README.md) with 48 draft uplink-throughput hypotheses. Across both packs there are now 82 draft hypotheses (not reviewed or production validated). RF, coverage and mobility investigations are the next proposed knowledge areas.
+v0.5 adds the [RF coverage, interference and beam management collection](../knowledge/packs/nr-rf-coverage/README.md): 62 new draft hypotheses, bringing three public research packs to 144 drafts. All remain unreviewed and unvalidated. NR mobility and handover investigations are the next proposed expansion.
+
+v0.4 adds a second [public research collection](../knowledge/packs/nr-ul-throughput/README.md) with 48 draft uplink-throughput hypotheses. The two throughput packs contain 82 draft hypotheses (not reviewed or production validated). RF coverage has since been addressed by v0.5.
 
 The first [public research collection](../knowledge/packs/nr-dl-throughput/README.md) implements 34 draft downlink-throughput hypotheses. This remains the proposed backlog for building 50–100 reviewed AIKUs. It is not a claim that these hypotheses or parameters have been validated. Start by asking a RAN engineer what evidence would change the decision, then acquire authorized sources and build a knowledge unit around that gap. Do not encode general textbook knowledge merely to increase the count.
 

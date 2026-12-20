@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.cochannel-interference
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Co-channel activity reduces receive quality
+hypothesis: Overlapping time-frequency transmissions may increase interference at
+  the receiver while desired reference signal remains adequate. Load correlation alone
+  is insufficient.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Overlapping time-frequency transmissions may increase interference at
+    the receiver while desired reference signal remains adequate. Load correlation
+    alone is insufficient.
+  decision_question: Is the degradation attributable to co-channel overlap rather
+    than reduced desired power?
+  applicability: Identify direction, receiver, carrier/resource/time context and plausible
+    overlapping sources; distinguish SS/CSI quality from PUSCH quality.
+  confounders:
+  - Desired-power loss
+  - external emitters
+  - measurement definition
+  - load correlation
+  - receiver noise
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_cochannel_interference_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_cochannel_interference_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.reference-pollution
+- nr.rf.adjacent-interference
+- nr.rf.dominance-tie
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent relevant co-channel interference or quality evidence rises
+    while desired signal is comparable in matched samples.
+  required: true
+  condition:
+    metric: rf_cochannel_interference_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Plausible contributing co-channel transmissions are verified to overlap
+    victim resources and time.
+  required: true
+  condition:
+    metric: rf_cochannel_interference_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Matched comparisons or passive spectrum/evidence distinguish the candidate
+    overlap from weak desired signal or adjacent-channel impairment.
+  required: true
+  condition:
+    metric: rf_cochannel_interference_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align time-frequency resource observations with serving/neighbor activity
+    and matched controls.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish plausible interference mechanism, not aggressor identity from correlation
+    alone; protect all impacted cells.

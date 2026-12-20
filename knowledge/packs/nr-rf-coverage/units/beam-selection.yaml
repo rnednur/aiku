@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.beam-selection
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Serving beam is less suitable than a verified available candidate
+hypothesis: A selected beam can differ from a measured candidate for legitimate reasons;
+  a mismatch becomes a hypothesis when accessible alternative quality and actual delivery
+  support it.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: A selected beam can differ from a measured candidate for legitimate reasons;
+    a mismatch becomes a hypothesis when accessible alternative quality and actual
+    delivery support it.
+  decision_question: Does a verified suitable candidate exist while the serving beam
+    underperforms?
+  applicability: Actual serving/candidate resource association and timing, applicable
+    configuration and accessible candidates; no proprietary selection rule assumed.
+  confounders:
+  - Different reference types
+  - eligibility
+  - interference
+  - stale reports
+  - scheduling intent
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_beam_selection_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_beam_selection_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.data-beam-mismatch
+- nr.rf.csi-aging
+- nr.rf.beam-coverage-hole
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Relevant serving beam or data resource remains underperforming while
+    a comparable eligible candidate has materially better observed quality.
+  required: true
+  condition:
+    metric: rf_beam_selection_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual beam-state/selection evidence confirms the candidate was available
+    and serving choice persisted during impairment.
+  required: true
+  condition:
+    metric: rf_beam_selection_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Matched outcome and timing establish the alternative was relevant to
+    actual service, not just a higher unrelated SSB measurement.
+  required: true
+  condition:
+    metric: rf_beam_selection_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review live-recorded beam/resource states, measurements and packet outcomes
+    using authorized traces.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require comparable, accessible candidate and impact evidence; no beam lock or
+    forced switch.

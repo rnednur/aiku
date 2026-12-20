@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.basement-coverage
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Underground or basement shielding limits coverage
+hypothesis: Below-grade areas may have poor outdoor-to-indoor propagation and different
+  indoor-system availability; an above-ground position is not proof of below-grade
+  coverage.
+compatibility:
+- technology: NR
+provenance:
+- source_id: P.2109
+  evidence_class: public_standard
+  scope: Statistical building entry loss prediction; not a measured loss or a model
+    of every building. Public technical context only; authored inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Below-grade areas may have poor outdoor-to-indoor propagation and different
+    indoor-system availability; an above-ground position is not proof of below-grade
+    coverage.
+  decision_question: Is the impairment confined to verified below-grade space?
+  applicability: Confirmed floor/elevation and appropriate measurement path, not inferred
+    from horizontal coordinates alone.
+  confounders:
+  - GNSS bias
+  - indoor system fault
+  - floor mismatch
+  - temporal outage
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_basement_coverage_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_basement_coverage_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.deep-indoor
+- nr.rf.indoor-system-gap
+- nr.rf.location-error
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified basement/underground measurements show poor eligible radio
+    availability.
+  required: true
+  condition:
+    metric: rf_basement_coverage_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched above-grade or entrance observations demonstrate a substantial
+    difference in same-band eligible service.
+  required: true
+  condition:
+    metric: rf_basement_coverage_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Available indoor coverage infrastructure/status is known and evaluated
+    as an alternative explanation.
+  required: true
+  condition:
+    metric: rf_basement_coverage_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review authorized level-specific surveys, entrance transitions and indoor
+    infrastructure status.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require floor-level evidence and distinguish structural attenuation from unavailable
+    indoor service.

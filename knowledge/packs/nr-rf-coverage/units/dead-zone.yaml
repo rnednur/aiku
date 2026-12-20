@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.dead-zone
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Verified service-unavailable coverage zone
+hypothesis: A coverage hole requires evidence of failure to find a usable eligible
+  serving path, not absence of reported sessions. Weak reference signals alone do
+  not establish service unavailability.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: Applicable measurement accuracy, measurement timing, radio link monitoring
+    and beam failure detection/recovery requirements. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A coverage hole requires evidence of failure to find a usable eligible
+    serving path, not absence of reported sessions. Weak reference signals alone do
+    not establish service unavailability.
+  decision_question: Is coverage actually unavailable for a representative eligible
+    UE and service?
+  applicability: Use authorized survey/failed-access observations with location uncertainty,
+    RAT/band and service eligibility; a connected-only dataset cannot prove a dead
+    zone.
+  confounders:
+  - Sampling censoring
+  - site outage
+  - device compatibility
+  - authentication or service failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_dead_zone_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_dead_zone_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.sampling-gap
+- nr.rf.terrain-shadow
+- nr.rf.coverage-gap
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent survey or failed-access observations repeatedly establish
+    no usable eligible NR path in the defined area and time.
+  required: true
+  condition:
+    metric: rf_dead_zone_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Neighbor/alternate carrier checks show no viable eligible service path
+    under the same conditions.
+  required: true
+  condition:
+    metric: rf_dead_zone_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Failure stage and survey trace distinguish RF availability from registration,
+    policy or core failure.
+  required: true
+  condition:
+    metric: rf_dead_zone_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review anonymized survey evidence, neighbor measurements, failure stage
+    and operational state.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require independent positive observation of failure, bounded spatial uncertainty
+    and matched alternatives; never classify unobserved bins as dead.

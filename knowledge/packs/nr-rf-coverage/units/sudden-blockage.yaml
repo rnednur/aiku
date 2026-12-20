@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.sudden-blockage
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Abrupt path blockage degrades directional link
+hypothesis: Directional path blockage can cause rapid desired-signal loss and recovery
+  or alternate-beam use. This differs from rising interference at stable wanted signal.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: Applicable measurement accuracy, measurement timing, radio link monitoring
+    and beam failure detection/recovery requirements. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Directional path blockage can cause rapid desired-signal loss and recovery
+    or alternate-beam use. This differs from rising interference at stable wanted
+    signal.
+  decision_question: Does a desired-path loss align with independently supported obstruction
+    or alternate path behavior?
+  applicability: Applicable directional link with time-resolved signal, position or
+    obstruction evidence and matched receiver context.
+  confounders:
+  - Interference bursts
+  - beam state change
+  - movement
+  - reporting gap
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_sudden_blockage_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_sudden_blockage_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.beam-failure
+- nr.rf.intermittent-interference
+- nr.rf.clutter-shadow
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Time-resolved relevant desired beam/reference power drops abruptly
+    in the affected path and later recovers or changes.
+  required: true
+  condition:
+    metric: rf_sudden_blockage_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent geometry/obstruction or alternate-path evidence supports
+    a transient path blockage candidate.
+  required: true
+  condition:
+    metric: rf_sudden_blockage_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Receive interference and measurement-context checks distinguish blockage
+    from stable desired signal with rising interference.
+  required: true
+  condition:
+    metric: rf_sudden_blockage_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review synchronized signal/quality, actual beam state, path evidence and
+    matched controls.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify blockage only with corroborating context; avoid claiming a particular
+    obstacle from RF time series alone.

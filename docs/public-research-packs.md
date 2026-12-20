@@ -47,3 +47,17 @@ aiku assess knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul
 ```
 
 The power-limited fixture and five additional synthetic fixtures test fingerprint retrieval, required evidence and draft intervention blocking across several competing domains. They are not field accuracy benchmarks. Directed alternatives refer to units within each pack; cross-pack graph resolution and global normalized metric migration are future work.
+
+## v0.5 RF expansion
+
+The [RF collection](../knowledge/packs/nr-rf-coverage/README.md) continues to use the v0.3 schema. It includes propagation, interference, antenna/asset, identity, beam and spatial/measurement hypotheses. TR 38.901 is a non-normative channel-model study and ITU-R P.2109 is a statistical building-entry-loss recommendation: neither is a site-calibrated propagation model. Laboratory RF requirements are not deployed fault diagnostics. The existing public-standard provenance field covers public technical references, with their limitations explicit in each source scope.
+
+Each RF fingerprint includes a generic observed discrepancy and two case-specific composite evidence requests. A separate required discriminator tests competing explanations. A map or model residual alone does not establish a network fault, missing observations never prove a dead zone, PCI is not a global identity, SSB and CSI-RS resources are not interchangeable, and DL reference measurements do not establish UL receiver conditions. A positive composite flag must be justified by appropriately matched, independently corroborated observations. The engine does not derive those flags from raw observations or assess free-text applicability. Shared cross-pack raw metric normalization, spatial computations and independent field evaluation remain future work.
+
+```sh
+aiku validate knowledge/packs/nr-rf-coverage
+aiku search knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --top-k 10
+aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --unit nr.rf.overshoot
+```
+
+Seven synthetic fixtures test conformance only. All investigated actions are read-only and draft status blocks even fully supported synthetic assessments.

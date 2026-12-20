@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.rf.recovery-no-candidate
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Beam recovery lacks a usable applicable candidate
+hypothesis: Beam failure recovery depends on applicable candidate resources and procedures;
+  failure may occur if suitable candidates are not available under configured conditions.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: Applicable measurement accuracy, measurement timing, radio link monitoring
+    and beam failure detection/recovery requirements. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: MAC procedures including beam failure recovery, random access, serving cell
+    activation and power headroom reporting. Public technical context only; authored
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Beam failure recovery depends on applicable candidate resources and procedures;
+    failure may occur if suitable candidates are not available under configured conditions.
+  decision_question: Were applicable candidate resources evaluated and found unusable
+    during the recovery event?
+  applicability: Actual event and candidate measurement context, resource configuration
+    and UE capability; do not assume all beams are candidates.
+  confounders:
+  - Missing observations
+  - candidate filtering
+  - beam blockage
+  - resource access issue
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_recovery_no_candidate_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_recovery_no_candidate_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.beam-failure
+- nr.rf.beam-coverage-hole
+- nr.rf.recovery-attempt-failure
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified recovery event includes candidate evaluation evidence showing
+    no usable configured eligible candidate.
+  required: true
+  condition:
+    metric: rf_recovery_no_candidate_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched measurements of relevant candidate resources corroborate inadequate
+    candidate availability or quality.
+  required: true
+  condition:
+    metric: rf_recovery_no_candidate_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Actual monitored candidate set and applicable eligibility are verified;
+    candidate absence is not inferred from lack of logs.
+  required: true
+  condition:
+    metric: rf_recovery_no_candidate_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review BFR procedure evidence and candidate measurements/configuration against
+    service interruption.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish no usable candidate from failed request or response after a valid
+    candidate exists.

@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.csi-aging
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Channel-state evidence loses representativeness before use
+hypothesis: CSI and other applicable channel estimates may age relative to changing
+  link conditions. Aging is a candidate when mismatch increases with measurement-to-use
+  age.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR PDSCH/PUSCH data and CSI/SRS procedures; applicable reporting, allocation
+    and spatial transmission context. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: CSI and other applicable channel estimates may age relative to changing
+    link conditions. Aging is a candidate when mismatch increases with measurement-to-use
+    age.
+  decision_question: Is deterioration dependent on actual observation age rather than
+    a change in measurement semantics?
+  applicability: Actual CSI measurement/report/applicable use timing and radio state,
+    or validated proxy; unobservable estimates remain unknown.
+  confounders:
+  - Mobility
+  - interference
+  - filtering
+  - scheduling decisions
+  - clock error
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_csi_aging_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_csi_aging_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.beam-selection
+- nr.rf.data-beam-mismatch
+- nr.rf.sudden-blockage
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified measurement/report-to-use interval or applicable evidence
+    age increases in affected intervals.
+  required: true
+  condition:
+    metric: rf_csi_aging_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Prediction/selection error or receive-quality discrepancy increases
+    with age under comparable channel variability.
+  required: true
+  condition:
+    metric: rf_csi_aging_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Time alignment and independent motion/interference evidence distinguish
+    aging from unrelated link degradation.
+  required: true
+  condition:
+    metric: rf_csi_aging_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare recorded CSI resource/timing and actual data/beam outcomes stratified
+    by age and channel context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require age-dependent residual; do not recommend a report periodicity without
+    field review.

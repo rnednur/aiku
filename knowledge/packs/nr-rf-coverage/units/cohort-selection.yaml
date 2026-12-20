@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.cohort-selection
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Sampling/device mix shifts apparent radio footprint
+hypothesis: The measured geographic distribution can change with device types, service
+  activity, collection eligibility and routes even if radio behavior stays stable
+  within matched groups.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio
+    combinations. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+research_notes:
+  mechanism: The measured geographic distribution can change with device types, service
+    activity, collection eligibility and routes even if radio behavior stays stable
+    within matched groups.
+  decision_question: Does fixed-composition matched comparison explain the apparent
+    change?
+  applicability: Sufficient anonymized data and unchanged cohort/quantity definitions;
+    no assumptions about subscriber characteristics.
+  confounders:
+  - True degradation
+  - new infrastructure
+  - location shift
+  - measurement change
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_cohort_selection_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_cohort_selection_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.sampling-gap
+- nr.rf.measurement-scope
+- nr.rf.spatial-deterioration
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Eligible measurement population, route or device/band composition materially
+    differs between periods.
+  required: true
+  condition:
+    metric: rf_cohort_selection_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched within-cohort signal/quality retains baseline while fixed-composition
+    reweighting explains the aggregate shift.
+  required: true
+  condition:
+    metric: rf_cohort_selection_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent controls and consistent methodology quantify residual degradation
+    rather than hiding sparse groups.
+  required: true
+  condition:
+    metric: rf_cohort_selection_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare sampling strata and reweight only eligible comparable groups; report
+    uncertainty and residual.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish composition effect from within-cohort deterioration.

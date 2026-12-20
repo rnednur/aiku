@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.tx-path-loss
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Unexpected transmit-path loss reduces radiated coverage
+hypothesis: Unexpected loss in an applicable transmit path or reduction in emitted
+  power can contract coverage, but RSRP is not direct evidence of feeder or amplifier
+  fault.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.104'
+  evidence_class: public_standard
+  scope: BS RF transmitter/receiver requirements, applicable ACLR, receiver sensitivity,
+    adjacent channel selectivity, blocking and intermodulation tests. Laboratory requirements
+    do not diagnose deployed hardware. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Unexpected loss in an applicable transmit path or reduction in emitted
+    power can contract coverage, but RSRP is not direct evidence of feeder or amplifier
+    fault.
+  decision_question: Is there independently observed transmit-path power or health
+    abnormality aligned with footprint loss?
+  applicability: Applicable antenna/radio architecture, calibrated authorized health
+    observations and matched reference type; integrated arrays may lack external feeders.
+  confounders:
+  - Configured reference power
+  - propagation
+  - antenna change
+  - receiver bias
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_tx_path_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_tx_path_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.weak-outdoor
+- nr.rf.branch-imbalance
+- nr.rf.unavailable-layer
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent calibrated radio/asset telemetry or approved inspection
+    shows a transmit-path abnormality in the affected context.
+  required: true
+  condition:
+    metric: rf_tx_path_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched footprint power observations decline consistently across otherwise
+    comparable paths for the affected source.
+  required: true
+  condition:
+    metric: rf_tx_path_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Configurable/reference signal changes, outages and common environmental
+    shifts have been accounted for.
+  required: true
+  condition:
+    metric: rf_tx_path_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review synchronized health, reference signal context and historical matched
+    footprint; escalate hardware inspection.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require independent path abnormality and measured impact; do not diagnose a specific
+    component from RSRP alone.

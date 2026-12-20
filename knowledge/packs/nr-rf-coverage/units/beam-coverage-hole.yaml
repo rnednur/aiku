@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.beam-coverage-hole
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Configured beam footprint leaves spatially coherent weak region
+hypothesis: Directional beam coverage can vary spatially, creating localized weak
+  regions even while other directions are served.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Directional beam coverage can vary spatially, creating localized weak
+    regions even while other directions are served.
+  decision_question: Do independently observed usable beam measurements establish
+    a repeatable spatial gap?
+  applicability: Applicable beam/reference identity with stable resource context,
+    location/height and sampling; beam index alone is not physical angle.
+  confounders:
+  - Blocked path
+  - inaccurate location
+  - missing measurement
+  - dynamic beam scheduling
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_beam_coverage_hole_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_beam_coverage_hole_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.data-beam-mismatch
+- nr.rf.beam-selection
+- nr.rf.vertical-coverage
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Multiple matched observations show weak or unusable relevant beam coverage
+    in a spatially coherent area.
+  required: true
+  condition:
+    metric: rf_beam_coverage_hole_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Comparable nearby regions exhibit viable beams and alternate measured
+    beams in the affected area are insufficient.
+  required: true
+  condition:
+    metric: rf_beam_coverage_hole_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Measurement opportunity, beam association and deployment/antenna geometry
+    support a real gap rather than unobserved beams.
+  required: true
+  condition:
+    metric: rf_beam_coverage_hole_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare verified beam-specific observations across location/elevation and
+    actual service.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require representative spatial and beam-context evidence; no claim of a beam pattern
+    from ID alone.

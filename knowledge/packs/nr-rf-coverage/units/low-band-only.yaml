@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.rf.low-band-only
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Higher-band coverage absent where low band remains usable
+hypothesis: Different bands can have different propagation and eligible service footprints;
+  low-band service does not imply higher-band availability.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio
+    combinations. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Different bands can have different propagation and eligible service footprints;
+    low-band service does not imply higher-band availability.
+  decision_question: Is higher-band absence due to RF availability or eligibility/configuration?
+  applicability: Confirm deployment, UE-supported bands, actual measurement objects
+    and direction; compare like reference-signal type within each band.
+  confounders:
+  - UE capability
+  - absent carrier
+  - measurement configuration
+  - band priority
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_low_band_only_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_low_band_only_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.coverage-gap
+- nr.rf.high-band-eligibility
+- nr.rf.weak-indoor
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Eligible low-band measurements support usable service while matched
+    higher-band observations are inadequate.
+  required: true
+  condition:
+    metric: rf_low_band_only_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Deployment and capability evidence confirms the intended higher-band
+    layer is configured and eligible in the evaluated area.
+  required: true
+  condition:
+    metric: rf_low_band_only_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Observed higher-band deficit persists after checking relevant measurement
+    opportunity and operational state.
+  required: true
+  condition:
+    metric: rf_low_band_only_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare per-band best usable signals, eligibility, terrain and actual deployment.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish a directional band-layer deficit rather than interpreting serving band
+    share alone.

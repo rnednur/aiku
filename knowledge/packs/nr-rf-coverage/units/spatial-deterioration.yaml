@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.spatial-deterioration
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Time-aligned RF footprint deterioration is real within matched cohorts
+hypothesis: A footprint can shift over time due to real network or environmental changes,
+  but changes in sample coverage, reference power or semantics can mimic deterioration.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: '5G performance measurements: scope, timing, defined radio performance measurements
+    and aggregation. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: A footprint can shift over time due to real network or environmental
+    changes, but changes in sample coverage, reference power or semantics can mimic
+    deterioration.
+  decision_question: Does a spatial decline persist after matched historical comparisons?
+  applicability: Same eligible bands, reference type, time-of-week, geography and
+    sample eligibility; account for config/history.
+  confounders:
+  - Cohort drift
+  - seasonality
+  - outage
+  - reference configuration
+  - measurement artifact
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_spatial_deterioration_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_spatial_deterioration_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.cohort-selection
+- nr.rf.reference-power-shift
+- nr.rf.unavailable-layer
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched spatial cells or route segments show sustained degradation
+    in same-context radio observations across periods.
+  required: true
+  condition:
+    metric: rf_spatial_deterioration_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent quality/service evidence corroborates the decline within
+    matched eligible cohorts.
+  required: true
+  condition:
+    metric: rf_spatial_deterioration_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Source/measurement changes, site state and known environment/configuration
+    changes are compared rather than presumed causal.
+  required: true
+  condition:
+    metric: rf_spatial_deterioration_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare fixed-geometry matched history, control areas and verified change/state
+    records.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish repeatable real change with uncertainty; causal attribution requires
+    additional evidence.

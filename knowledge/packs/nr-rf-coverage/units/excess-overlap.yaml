@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.excess-overlap
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Excessive usable co-channel overlap accompanies quality loss
+hypothesis: A region with multiple viable co-channel serving candidates may suffer
+  interference or unstable dominance, but overlap is also necessary for mobility and
+  redundancy.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation,
+    antenna modeling, large-scale loss, outdoor-to-indoor loss and blockage study
+    models; not a calibrated site-specific prediction. Public technical context only;
+    authored inference is not a standardized troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A region with multiple viable co-channel serving candidates may suffer
+    interference or unstable dominance, but overlap is also necessary for mobility
+    and redundancy.
+  decision_question: Is the overlap beyond intended design and accompanied by harm?
+  applicability: Use intended overlap objectives, same-frequency independently identified
+    eligible sources, quality and mobility context.
+  confounders:
+  - Intentional overlap
+  - spatial diversity
+  - good redundancy
+  - reference-resource separation
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_excess_overlap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_excess_overlap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.dominance-tie
+- nr.rf.overshoot
+- nr.rf.cochannel-interference
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Multiple viable co-channel source footprints overlap beyond the approved
+    comparative design context.
+  required: true
+  condition:
+    metric: rf_excess_overlap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Quality loss or undesirable serving instability is associated with
+    overlap rather than weak best-source signal.
+  required: true
+  condition:
+    metric: rf_excess_overlap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Mobility/redundancy requirements and relevant resource overlap are
+    assessed independently before labeling excess.
+  required: true
+  condition:
+    metric: rf_excess_overlap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare observed overlap versus approved design, serving quality, mobility
+    and alternative availability.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish adverse impact and trade-offs with coverage/redundancy before any proposal.

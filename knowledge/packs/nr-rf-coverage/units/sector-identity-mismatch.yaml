@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.rf.sector-identity-mismatch
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Observed sector identity inconsistent with physical panel mapping
+hypothesis: Incorrect cell-to-panel or data mapping may make multiple sector footprints
+  appear swapped or displaced.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH
+    block and CSI-RS resources. Public technical context only; authored inference
+    is not a standardized troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable
+    NR cell/beam radio measurements; observations can be incomplete or selection-biased.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Incorrect cell-to-panel or data mapping may make multiple sector footprints
+    appear swapped or displaced.
+  decision_question: Does independent mapping evidence establish the discrepancy rather
+    than a real propagation anomaly?
+  applicability: Verify full cell identity, carrier, asset-to-panel relationship and
+    as-built plan; PCI alone is not unique.
+  confounders:
+  - PCI reuse
+  - reused inventory ID
+  - coordinate error
+  - actual azimuth change
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_sector_identity_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_sector_identity_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.azimuth-mismatch
+- nr.rf.pci-alias
+- nr.rf.location-error
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized asset/commissioning mapping contradicts expected cell-to-panel
+    association or observation join.
+  required: true
+  condition:
+    metric: rf_sector_identity_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent spatial signatures of multiple identified cells are consistent
+    with the verified alternative association.
+  required: true
+  condition:
+    metric: rf_sector_identity_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Full cell identity and carrier are independently resolved, avoiding
+    PCI-only joins.
+  required: true
+  condition:
+    metric: rf_sector_identity_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Audit source lineage, logical-to-physical mapping and spatial signatures;
+    escalate discrepancies.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish mapping error from physical connection/configuration issue; require
+    authorized inspection before any repair.

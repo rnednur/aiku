@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.rf.better-neighbor
+revision: 0.5.0
+status: draft
+domain: RAN
+title: Serving choice differs from independently viable RF alternative
+hypothesis: An apparently preferable alternative signal may reflect serving policy,
+  filtering or mobility configuration. Persistent serving deficit requires eligibility
+  and service comparison.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC measurement identities and objects, SSB/CSI-RS resources, mobility and
+    radio link monitoring/failure, beam failure recovery, BWP and serving cell configuration.
+    Public technical context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable
+    measurement contexts. Public technical context only; authored inference is not
+    a standardized troubleshooting rule.'
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio and beam management, mobility and serving cell
+    operation. Public technical context only; authored inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: An apparently preferable alternative signal may reflect serving policy,
+    filtering or mobility configuration. Persistent serving deficit requires eligibility
+    and service comparison.
+  decision_question: Is a stronger observed alternative actually an eligible and preferable
+    path for the service?
+  applicability: Actual measurement configuration, eligibility, carrier priorities/service
+    constraints and UE state.
+  confounders:
+  - Handover policy
+  - offsets
+  - load
+  - unsupported layer
+  - measurement artifacts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: rf_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rf_better_neighbor_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: rf_better_neighbor_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rf.dominance-tie
+- nr.rf.pci-confusion
+- nr.rf.insufficient-overlap
+evidence:
+- id: symptom
+  description: An independently identified RF, coverage, spatial, beam or measurement
+    discrepancy exists against a defined scope and matched comparison. This is not
+    a declaration of network fault.
+  required: true
+  condition:
+    metric: rf_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched measurements show a persistently better viable alternate RF
+    path than serving path under comparable reference context.
+  required: true
+  condition:
+    metric: rf_better_neighbor_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Affected serving service or quality remains poor during these verified
+    alternate opportunities.
+  required: true
+  condition:
+    metric: rf_better_neighbor_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Configuration/eligibility and observed event context support a plausible
+    serving-selection discrepancy rather than intended policy.
+  required: true
+  condition:
+    metric: rf_better_neighbor_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare UE measurement reports, applicable selection/event criteria and
+    actual serving outcomes without tuning.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify a candidate for mobility investigation; do not assume strongest signal
+    is the correct serving cell.
