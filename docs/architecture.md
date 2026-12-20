@@ -22,7 +22,7 @@ AIKU is the portable, structured engineering knowledge contract. OKF is an opera
 ## Milestones
 
 1. **v0.1 foundation**: draft pack/observation/unit schemas, synthetic competing RAN hypotheses, deterministic retrieval, conservative evidence evaluation, tests.
-2. **v0.2 interoperability**: canonical parameter and KPI registries, graph traversal over dependencies and hypotheses, vendor/release translation, evidence provenance and signing, conformance fixtures and spec revision protocol.
+2. **v0.2 foundation** (implemented): optional canonical parameter and metric catalog, typed graph traversal over dependencies and hypotheses, release-compatible identity mappings, documented taxonomy and conformance fixtures. Full vendor translation, provenance verification/signing, federation and spec revision protocol remain future work.
 3. **v0.3 agent integration**: full-text and semantic retrieval alongside fingerprint matching, evidence request interface, OKF bundle adapter, MCP discovery, audit records keyed to pack and unit revisions. Benchmark on 50–100 reviewed units vs full-context and retrieval-based approaches.
 4. **v0.4 governance and learning**: versioned operator-policy integration, impact estimates and simulation hooks, validation feedback, engineer-reviewed revisions, uncertainty calibration. No automated network changes until independently governed and validated.
 

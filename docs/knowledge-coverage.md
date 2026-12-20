@@ -1,0 +1,30 @@
+# Decision-driven AIKU coverage plan
+
+This is the proposed backlog for building 50–100 reviewed AIKUs. It is not a claim that these hypotheses or parameters have been validated. Start by asking a RAN engineer what evidence would change the decision, then acquire authorized sources and build a knowledge unit around that gap. Do not encode general textbook knowledge merely to increase the count.
+
+| Scenario | Knowledge gap to capture | Pressure test of the model |
+|---|---|---|
+| Downlink throughput | Discriminate resource contention, radio quality and other limiting factors | Competing hypotheses and evidence coverage |
+| Uplink throughput | Distinguish power limitation, interference and scheduler behavior | Multi-metric prerequisites and context |
+| Handover failure | Release-specific control semantics and discriminating mobility failure evidence | Canonical mappings, neighbor-relation scope |
+| Handover ping-pong | Context-dependent mobility trade-offs and competing objectives | Contraindications and cross-KPI effects |
+| Coverage hole | Distinguish weak coverage, interference, load, and measurement sparsity | Spatial scope, measurement trust and unknowns |
+| Overshooting cell | Neighbor and coverage impacts of potential controls | Multi-cell impact and spatial guardrails |
+| Sector-band imbalance | Band steering, capability and capacity dependencies | Cross-carrier dependencies and traffic redistribution |
+| Silent degradation | Baseline and intervention-history relationships | Temporal evidence, competing explanations |
+| Intermittent accessibility | Transient and context-dependent failure behavior | Freshness and discriminating evidence |
+| Cell-edge experience | Trade-offs across coverage, throughput and reliability | Multi-objective impact; operator policy remains external |
+
+## Admission criteria for a reviewed unit
+
+1. A concrete engineering decision, scoped to technology and release where applicable.
+2. Traceable, authorized source(s) for each vendor-specific behavior or parameter mapping.
+3. Canonical IDs and normalized observation definitions; label unknown or unsupported mappings.
+4. Alternative explanations, evidence predicates and the conditions that reject a candidate intervention.
+5. Predicted effects with uncertainty and applicability, not unsupported numerical claims.
+6. Guardrails, contraindications, rollback and post-intervention validation; no live commands.
+7. Independent engineering review and regression test cases for both applicable and inapplicable contexts.
+
+## Benchmark design (next milestone)
+
+Use identical observations, policies, tool access and candidate tasks for LLM-only, LLM+conventional documentation retrieval, and LLM+AIKU. Split by network scenario and release to avoid leakage. Hold out expert-labeled decision/evidence cases, compare hypothesis recall, evidence sufficiency, intervention suitability, unsafe recommendation rate, reproducibility, tokens and latency. A synthetic conformance fixture is not proof of field accuracy. Record uncertainty and abstention, and separate diagnostic retrieval quality from end-to-end decision quality.

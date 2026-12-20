@@ -1,0 +1,164 @@
+{
+  "version": "0.2",
+  "purpose": "Decision-relevant engineering knowledge, not a general RAN encyclopedia.",
+  "knowledge_types": [
+    {
+      "id": "parameter",
+      "description": "Canonical semantics, scope, allowed values, vendor/release identity and explicit dependencies."
+    },
+    {
+      "id": "diagnostic",
+      "description": "Candidate hypotheses, symptom fingerprints and discriminating evidence."
+    },
+    {
+      "id": "behavioral",
+      "description": "Context-dependent equipment behavior and relationships, distinguished from causal proof."
+    },
+    {
+      "id": "intervention",
+      "description": "Candidate intents and prerequisites; no executed actions."
+    },
+    {
+      "id": "impact",
+      "description": "Expected effects with context, direction and uncertainty."
+    },
+    {
+      "id": "safety",
+      "description": "Contraindications, guardrails, rollback and external authorization boundaries."
+    },
+    {
+      "id": "validation",
+      "description": "Evidence and post-change validation plans with provenance."
+    }
+  ],
+  "node_types": {
+    "parameter": "Canonical parameter ID",
+    "metric": "Canonical observation or measurement ID",
+    "hypothesis": "Pack unit ID",
+    "evidence": "Pack unit ID / evidence ID",
+    "intervention": "Pack unit ID / intervention ID"
+  },
+  "relationship_types": {
+    "requires": {
+      "source": [
+        "parameter"
+      ],
+      "target": [
+        "parameter"
+      ],
+      "origin": "declared",
+      "description": "Source has a dependency on target; does not assert a permissible value."
+    },
+    "conflicts_with": {
+      "source": [
+        "parameter"
+      ],
+      "target": [
+        "parameter"
+      ],
+      "origin": "declared",
+      "description": "Potential incompatibility in the stated context; not inferred symmetry."
+    },
+    "constrains": {
+      "source": [
+        "parameter"
+      ],
+      "target": [
+        "parameter"
+      ],
+      "origin": "declared",
+      "description": "Source constrains target."
+    },
+    "influences": {
+      "source": [
+        "parameter"
+      ],
+      "target": [
+        "parameter",
+        "metric"
+      ],
+      "origin": "declared",
+      "description": "Potential or evidenced effect in stated context; not necessarily causal."
+    },
+    "fingerprint_uses": {
+      "source": [
+        "hypothesis"
+      ],
+      "target": [
+        "metric"
+      ],
+      "origin": "structural",
+      "description": "Metric participates in symptom fingerprint."
+    },
+    "competes_with": {
+      "source": [
+        "hypothesis"
+      ],
+      "target": [
+        "hypothesis"
+      ],
+      "origin": "structural",
+      "description": "Declared competing hypothesis, not exclusion or proof."
+    },
+    "tested_by": {
+      "source": [
+        "hypothesis"
+      ],
+      "target": [
+        "evidence"
+      ],
+      "origin": "structural",
+      "description": "Evidence predicate tests the hypothesis; no observed truth implied."
+    },
+    "measures": {
+      "source": [
+        "evidence"
+      ],
+      "target": [
+        "metric"
+      ],
+      "origin": "structural",
+      "description": "Evidence predicate reads metric."
+    },
+    "motivates": {
+      "source": [
+        "hypothesis"
+      ],
+      "target": [
+        "intervention"
+      ],
+      "origin": "structural",
+      "description": "Intervention associated with a hypothesis, not automatically eligible."
+    },
+    "targets": {
+      "source": [
+        "intervention"
+      ],
+      "target": [
+        "parameter"
+      ],
+      "origin": "structural",
+      "description": "Intervention identifies canonical parameter intent."
+    },
+    "predicts_effect_on": {
+      "source": [
+        "intervention"
+      ],
+      "target": [
+        "metric"
+      ],
+      "origin": "structural",
+      "description": "Publisher prediction only; direction and uncertainty retained."
+    },
+    "gated_by_metric": {
+      "source": [
+        "intervention"
+      ],
+      "target": [
+        "metric"
+      ],
+      "origin": "structural",
+      "description": "Prerequisite, contraindication or guardrail references this metric; gate not evaluated."
+    }
+  }
+}

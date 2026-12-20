@@ -1,5 +1,7 @@
 # AIKU knowledge pack specification — draft 0.1
 
+The optional [catalog overlay (draft 0.2)](ontology.md) adds canonical identities and typed relationships without modifying this pack contract.
+
 ## Scope and normative terms
 
 The key interoperability artifact is the pack: a release-compatible, versioned collection of identifiable knowledge units. A knowledge unit captures a testable hypothesis and its engineering implications; it is not a claim of certainty or authorization to act. MUST and MUST NOT indicate constraints of this draft, not an approved external standard.

@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiku:0.2:catalog",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "pack": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "domain": {
+            "enum": [
+              "RAN",
+              "TRANSPORT",
+              "CORE",
+              "CROSS_DOMAIN"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "node",
+              "cell",
+              "sector",
+              "carrier",
+              "neighbor_relation",
+              "beam",
+              "network",
+              "service"
+            ]
+          },
+          "value_contract": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "enum"
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "values"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "number",
+                      "integer"
+                    ]
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minimum": {
+                    "type": "number"
+                  },
+                  "maximum": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "unit",
+                  "minimum",
+                  "maximum"
+                ]
+              }
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_class": {
+                  "enum": [
+                    "synthetic",
+                    "engineering_review",
+                    "vendor_documentation",
+                    "validated_experiment"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "source",
+                "evidence_class",
+                "confidence"
+              ]
+            },
+            "minItems": 1
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                },
+                "selector": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "vendor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "product": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "software": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "technology": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "hardware": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "vendor",
+                    "product",
+                    "software"
+                  ]
+                },
+                "managed_object": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "native_identifier": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "native_value_contract": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "boolean"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "const": "enum"
+                        },
+                        "values": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "values"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "number",
+                            "integer"
+                          ]
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "minimum": {
+                          "type": "number"
+                        },
+                        "maximum": {
+                          "type": "number"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "type",
+                        "unit",
+                        "minimum",
+                        "maximum"
+                      ]
+                    }
+                  ]
+                },
+                "mapping_kind": {
+                  "enum": [
+                    "exact_identity",
+                    "reference_only"
+                  ]
+                },
+                "notes": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "provenance": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "evidence_class": {
+                        "enum": [
+                          "synthetic",
+                          "engineering_review",
+                          "vendor_documentation",
+                          "validated_experiment"
+                        ]
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "evidence_class",
+                      "confidence"
+                    ]
+                  },
+                  "minItems": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "selector",
+                "managed_object",
+                "native_identifier",
+                "native_value_contract",
+                "mapping_kind",
+                "notes",
+                "provenance"
+              ]
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "domain",
+          "scope",
+          "value_contract",
+          "provenance",
+          "mappings"
+        ]
+      },
+      "minItems": 0
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "measurement",
+              "derived",
+              "operator_evidence"
+            ]
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_class": {
+                  "enum": [
+                    "synthetic",
+                    "engineering_review",
+                    "vendor_documentation",
+                    "validated_experiment"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "source",
+                "evidence_class",
+                "confidence"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "description",
+          "unit",
+          "scope",
+          "kind",
+          "provenance"
+        ]
+      },
+      "minItems": 1
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "local_parameter_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "canonical_parameter_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "local_parameter_id",
+          "canonical_parameter_id"
+        ]
+      },
+      "minItems": 0
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(parameter|metric|hypothesis|evidence|intervention):[a-zA-Z0-9][a-zA-Z0-9_.-]*(/[a-zA-Z0-9][a-zA-Z0-9_.-]*)?$"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(parameter|metric|hypothesis|evidence|intervention):[a-zA-Z0-9][a-zA-Z0-9_.-]*(/[a-zA-Z0-9][a-zA-Z0-9_.-]*)?$"
+          },
+          "type": {
+            "enum": [
+              "requires",
+              "conflicts_with",
+              "constrains",
+              "influences"
+            ]
+          },
+          "assertion_kind": {
+            "enum": [
+              "declared_dependency",
+              "hypothesized_effect",
+              "observed_association",
+              "validated_causal_effect"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "increase",
+              "decrease",
+              "context_dependent",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1
+          },
+          "compatibility": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "vendor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "product": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "software": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "technology": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "hardware": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "vendor",
+                "product",
+                "software"
+              ]
+            },
+            "minItems": 1
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_class": {
+                  "enum": [
+                    "synthetic",
+                    "engineering_review",
+                    "vendor_documentation",
+                    "validated_experiment"
+                  ]
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "source",
+                "evidence_class",
+                "confidence"
+              ]
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "target",
+          "type",
+          "assertion_kind",
+          "direction",
+          "context",
+          "compatibility",
+          "provenance"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "catalog_id",
+    "version",
+    "pack",
+    "parameters",
+    "metrics",
+    "bindings",
+    "relationships"
+  ]
+}

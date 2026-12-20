@@ -15,3 +15,6 @@ jobs:
       - run: aiku validate examples/packs/demo-ran
       - run: aiku search examples/packs/demo-ran --observation examples/observation.yaml
       - run: aiku assess examples/packs/demo-ran --observation examples/observation.yaml --unit ran.interference.001
+      - run: aiku validate-catalog examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml
+      - run: aiku resolve-parameter examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml --observation examples/observation.yaml --parameter ran.interference.coordination
+      - run: aiku graph examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml --observation examples/observation.yaml --start parameter:ran.interference.coordination --depth 2

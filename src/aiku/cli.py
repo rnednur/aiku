@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 from .core import PackError, load_pack, load_observation, search, assess
+from .catalog import load_catalog, resolve_parameter, traverse, ontology
 
 
 def main(argv=None):
@@ -18,10 +19,39 @@ def main(argv=None):
     check.add_argument('pack')
     check.add_argument('--observation', required=True)
     check.add_argument('--unit', required=True)
+    commands.add_parser('ontology', help='Show machine-readable knowledge taxonomy and edge vocabulary')
+    catalog_check = commands.add_parser('validate-catalog', help='Validate canonical registry and relationships against a pack')
+    catalog_check.add_argument('pack')
+    catalog_check.add_argument('--catalog', required=True)
+    resolve = commands.add_parser('resolve-parameter', help='Resolve canonical parameter identity for an equipment context')
+    resolve.add_argument('pack')
+    resolve.add_argument('--catalog', required=True)
+    resolve.add_argument('--observation', required=True)
+    resolve.add_argument('--parameter', required=True)
+    graph = commands.add_parser('graph', help='Traverse compatible declared relationships')
+    graph.add_argument('pack')
+    graph.add_argument('--catalog', required=True)
+    graph.add_argument('--observation', required=True)
+    graph.add_argument('--start', required=True)
+    graph.add_argument('--depth', type=int, default=2)
+    graph.add_argument('--direction', choices=['in','out','both'], default='both')
     args = parser.parse_args(argv)
     try:
+        if args.command == 'ontology':
+            print(json.dumps(ontology(), indent=2))
+            return 0
         pack = load_pack(args.pack)
-        if args.command == 'validate':
+        if args.command in ('validate-catalog','resolve-parameter','graph'):
+            catalog = load_catalog(args.catalog, pack)
+            if args.command == 'validate-catalog':
+                output = {'valid':True,'catalog_id':catalog.data['catalog_id'],'version':catalog.data['version'],
+                          'parameters':len(catalog.data['parameters']),'metrics':len(catalog.data['metrics']),
+                          'nodes':len(catalog.nodes),'relationships':len(catalog.edges)}
+            else:
+                context = load_observation(args.observation)['context']
+                output = (resolve_parameter(catalog,args.parameter,context) if args.command=='resolve-parameter'
+                          else traverse(catalog,args.start,context,args.depth,args.direction))
+        elif args.command == 'validate':
             output = {'valid': True, 'pack_id': pack.manifest['pack_id'], 'version': pack.manifest['version'], 'units': len(pack.units)}
         else:
             obs = load_observation(args.observation)

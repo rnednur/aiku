@@ -1,0 +1,159 @@
+schema_version: '0.2'
+catalog_id: demo.ran.catalog
+version: 0.2.0
+pack:
+  id: demo.ran.knowledge
+  version: 0.1.0
+parameters:
+- id: ran.interference.coordination
+  description: Synthetic coordination control concept; not a production parameter.
+  domain: RAN
+  scope: cell
+  value_contract: &id001
+    type: enum
+    values:
+    - disabled
+    - enabled
+  provenance: &id002
+  - source: AIKU synthetic catalog fixture; no real equipment or field measurements
+    evidence_class: synthetic
+    confidence: 0.4
+  mappings:
+  - id: demo.ran.interference.coordination
+    selector: &id003
+      vendor: demo-vendor
+      product: demo-gnb
+      software: '>=1.2,<2.0'
+      technology: NR
+    managed_object: DemoCell
+    native_identifier: demoCoordinationMode
+    native_value_contract: *id001
+    mapping_kind: exact_identity
+    notes: Fictional identity mapping for conformance tests, not a vendor command.
+    provenance: *id002
+- id: ran.neighbor.policy
+  description: Synthetic coordination relationship policy; not a production parameter.
+  domain: RAN
+  scope: neighbor_relation
+  value_contract: &id004
+    type: enum
+    values:
+    - disabled
+    - enabled
+  provenance: *id002
+  mappings:
+  - id: demo.ran.neighbor.policy
+    selector: *id003
+    managed_object: DemoCellRelation
+    native_identifier: demoNeighborPolicy
+    native_value_contract: *id004
+    mapping_kind: exact_identity
+    notes: Fictional identity mapping for conformance tests, not a vendor command.
+    provenance: *id002
+- id: ran.capacity.allocation
+  description: Synthetic resource allocation policy concept; not a production parameter.
+  domain: RAN
+  scope: cell
+  value_contract: &id005
+    type: number
+    unit: ratio
+    minimum: 0
+    maximum: 1
+  provenance: *id002
+  mappings:
+  - id: demo.ran.capacity.allocation
+    selector: *id003
+    managed_object: DemoCell
+    native_identifier: demoCapacityRatio
+    native_value_contract: *id005
+    mapping_kind: exact_identity
+    notes: Fictional identity mapping for conformance tests, not a vendor command.
+    provenance: *id002
+metrics:
+- id: dl_throughput_ratio
+  description: Synthetic DL throughput normalized against baseline
+  unit: ratio
+  scope: cell
+  kind: derived
+  provenance: *id002
+- id: dl_sinr
+  description: Synthetic downlink link-quality measurement
+  unit: dB
+  scope: cell
+  kind: measurement
+  provenance: *id002
+- id: interference_delta
+  description: Synthetic interference change proxy
+  unit: dB
+  scope: cell
+  kind: derived
+  provenance: *id002
+- id: dl_prb_utilization
+  description: Synthetic fraction of used downlink resource blocks
+  unit: ratio
+  scope: cell
+  kind: measurement
+  provenance: *id002
+- id: scheduler_queue_ratio
+  description: Synthetic queue pressure ratio
+  unit: ratio
+  scope: cell
+  kind: derived
+  provenance: *id002
+- id: baseline_reviewed
+  description: Synthetic baseline review flag
+  unit: flag
+  scope: assessment
+  kind: operator_evidence
+  provenance: *id002
+- id: critical_event
+  description: Synthetic critical event flag
+  unit: flag
+  scope: assessment
+  kind: operator_evidence
+  provenance: *id002
+- id: simulation_ready
+  description: Synthetic simulation availability flag
+  unit: flag
+  scope: assessment
+  kind: operator_evidence
+  provenance: *id002
+- id: rollback_reviewed
+  description: Synthetic rollback readiness flag
+  unit: flag
+  scope: assessment
+  kind: operator_evidence
+  provenance: *id002
+bindings:
+- unit_id: ran.interference.001
+  local_parameter_id: demo.interference.coordination
+  canonical_parameter_id: ran.interference.coordination
+- unit_id: ran.interference.001
+  local_parameter_id: demo.neighbor.policy
+  canonical_parameter_id: ran.neighbor.policy
+- unit_id: ran.congestion.001
+  local_parameter_id: demo.capacity.policy
+  canonical_parameter_id: ran.capacity.allocation
+relationships:
+- id: coordination-sinr
+  source: parameter:ran.interference.coordination
+  target: metric:dl_sinr
+  type: influences
+  assertion_kind: hypothesized_effect
+  direction: context_dependent
+  context: Changing the abstract coordination mode in the synthetic simulator may
+    alter SINR; both beneficial and adverse effects are possible.
+  compatibility:
+  - *id003
+  provenance: *id002
+- id: capacity-throughput
+  source: parameter:ran.capacity.allocation
+  target: metric:dl_throughput_ratio
+  type: influences
+  assertion_kind: hypothesized_effect
+  direction: context_dependent
+  context: Changing synthetic resource allocation may alter throughput depending on
+    demand and cell interactions. No impact magnitude is established.
+  compatibility:
+  - *id003
+  provenance: *id002
