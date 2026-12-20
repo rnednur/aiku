@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.ul.pdcp-discard
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Uplink sender PDCP discard reduces delivered volume
+hypothesis: Applicable sender discard behavior can remove aged queued UL SDUs; the
+  discard may be a symptom of queue delay rather than a root defect.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: PDCP TX/RX, discard, duplication and reordering. Mechanism or measurement
+    context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable sender discard behavior can remove aged queued UL SDUs; the
+    discard may be a symptom of queue delay rather than a root defect.
+  decision_question: Are affected UL PDCP SDUs discarded due to observed age and applicable
+    configured procedure?
+  applicability: UE-side PDCP discard reason and bearer context required; do not infer
+    discard reason from receiver byte gap.
+  confounders:
+  - Bearer release
+  - queue overflow
+  - application abandonment
+  - RLC delay
+  - policy
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_pdcp_age_discard
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_pdcp_queue_age_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.rlc-retransmission
+- nr.ul.grant-underallocation
+- nr.ul.qos-ambr
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Sender-side UL PDCP trace identifies increased discard associated with
+    applicable queue-age behavior.
+  required: true
+  condition:
+    metric: ul_pdcp_age_discard
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UL SDU queue age grows before those discards under the relevant bearer
+    configuration.
+  required: true
+  condition:
+    metric: ul_pdcp_queue_age_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pdcp.discard_timer
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare SDU arrival, queue age, discard reasons and delivery progress.
+  parameters:
+  - std.nr.pdcp.discard_timer
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm discard cause and upstream queueing mechanism before reviewing timer policy.

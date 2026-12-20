@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.ul.mobility-interruption
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Mobility-related uplink interruption reduces goodput
+hypothesis: Applicable handover or mobility processes can interrupt uplink data opportunities
+  or remap the serving radio path.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: Applicable handover or mobility processes can interrupt uplink data opportunities
+    or remap the serving radio path.
+  decision_question: Do payload gaps align with actual mobility procedure milestones?
+  applicability: Time-aligned serving cell/UE events, data and applicable mobility
+    feature; not handover count alone.
+  confounders:
+  - RF deterioration preceding handover
+  - timing
+  - bearer path switch
+  - application burst
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_mobility_gap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_interruption_cost
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.timing-alignment
+- nr.ul.measurement-gap
+- nr.ul.secondary-leg-loss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified mobility procedure intervals coincide with missing UL delivery
+    or transmission opportunities.
+  required: true
+  condition:
+    metric: ul_mobility_gap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched active demand shows measurable cumulative payload loss/delay
+    during mobility interruption windows.
+  required: true
+  condition:
+    metric: ul_interruption_cost
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align mobility milestones, serving UL path, timing and payload before/during/after.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate interruption cost from preceding RF degradation and subsequent path recovery.

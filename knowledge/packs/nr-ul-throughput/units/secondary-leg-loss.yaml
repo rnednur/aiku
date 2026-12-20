@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.ul.secondary-leg-loss
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Secondary connectivity leg loss removes uplink data path
+hypothesis: Where UL bearer routing uses multiple connectivity legs, loss of a contributing
+  leg can reduce delivery or cause rerouting gaps.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: PDCP TX/RX, discard, duplication and reordering. Mechanism or measurement
+    context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Where UL bearer routing uses multiple connectivity legs, loss of a contributing
+    leg can reduce delivery or cause rerouting gaps.
+  decision_question: Was the lost secondary leg actually carrying useful UL payload
+    for the relevant bearer?
+  applicability: Applicable dual connectivity with actual UL bearer/path mapping;
+    DL secondary-leg activity is insufficient.
+  confounders:
+  - Normal release
+  - UL bearer routed only to master
+  - rerouting
+  - CA/DC confusion
+  - power sharing
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_secondary_leg_event
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_secondary_leg_prior_payload
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.mobility-interruption
+- nr.ul.ul-ca-inactive
+- nr.ul.pdcp-reordering
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified secondary leg failure/release or loss of applicable UL data
+    routing aligns with impairment.
+  required: true
+  condition:
+    metric: ul_secondary_leg_event
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Leg-specific observations show a material UL payload contribution before
+    loss not immediately compensated by surviving path.
+  required: true
+  condition:
+    metric: ul_secondary_leg_prior_payload
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Inspect actual UL bearer mapping, leg-specific bytes and recovery/rerouting
+    events.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify contribution and uncompensated impact; if UL was never routed through that
+    leg, reject this hypothesis.

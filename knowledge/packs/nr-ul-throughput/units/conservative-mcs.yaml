@@ -1,0 +1,160 @@
+schema_version: '0.3'
+id: nr.ul.conservative-mcs
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Conservative UL MCS limits new payload per resource
+hypothesis: For a given resource and layer allocation, modulation and coding affect
+  transport block size. Conservative choices can reduce new payload even when delivery
+  is reliable.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: For a given resource and layer allocation, modulation and coding affect
+    transport block size. Conservative choices can reduce new payload even when delivery
+    is reliable.
+  decision_question: Is selected MCS/TBS materially conservative after controlling
+    receiver quality, waveform and UE capability?
+  applicability: Match MCS table, rank, allocation, waveform, UE capability and PUSCH
+    quality; no DL CQI proxy.
+  confounders:
+  - Power limit
+  - interference variability
+  - low rank
+  - target reliability
+  - scheduler policy
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_mcs_low_for_context
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_payload_per_resource_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.ul-rank-low
+- nr.ul.power-limited
+- nr.ul.aggressive-mcs
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Selected UL MCS/TBS per eligible allocation is low relative to comparable
+    supported contexts.
+  required: true
+  condition:
+    metric: ul_mcs_low_for_context
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: New useful UL payload per allocated resource is low after matching
+    layer count, overhead and retransmission context.
+  required: true
+  condition:
+    metric: ul_payload_per_resource_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: gNB PUSCH receive quality is comparable to matched baseline for the
+    affected resources and UE cohort.
+  required: true
+  condition:
+    metric: ul_rx_quality_stable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: First-transmission UL PUSCH decoding failure rate remains normal for
+    matched samples.
+  required: true
+  condition:
+    metric: ul_first_tx_bler_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e5
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare MCS/TBS selection, PUSCH quality, first-transmission outcomes and
+    new bits per resource.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require matched high-reliability evidence and account for legitimate scheduling
+    targets; no MCS override.

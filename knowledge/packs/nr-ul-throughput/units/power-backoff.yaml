@@ -1,0 +1,154 @@
+schema_version: '0.3'
+id: nr.ul.power-backoff
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Applicable UE power reduction constrains uplink output
+hypothesis: Applicable output-power reductions can lower the effective ceiling for
+  particular FR1 transmit configurations; a nominal power class alone is insufficient.
+compatibility:
+- technology: NR
+provenance:
+- source_id: 38.101-1
+  evidence_class: public_standard
+  scope: 'Clause 6.2: maximum output power, applicable MPR/A-MPR and configured maximum
+    power; FR1 standalone and specified configurations only. Mechanism or measurement
+    context only, not proof of the hypothesis.'
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable output-power reductions can lower the effective ceiling for
+    particular FR1 transmit configurations; a nominal power class alone is insufficient.
+  decision_question: Does the applicable output-power limit change with the actual
+    supported transmission configuration?
+  applicability: FR1 standalone and relevant standard edition/band/configuration only;
+    do not extrapolate to FR2 or other combinations.
+  confounders:
+  - Power sharing
+  - UE thermal behavior
+  - regulatory constraints
+  - bandwidth and modulation changes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_configured_max_reduced
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_backoff_config_match
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.power-limited
+- nr.ul.power-sharing
+- nr.ul.device-capability
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized per-occasion effective maximum-output-power evidence is
+    below the nominal comparison value.
+  required: true
+  condition:
+    metric: ul_configured_max_reduced
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: The observed reduction is consistent with the applicable documented
+    configuration/power-reduction regime; independent evidence differentiates it from
+    other limits.
+  required: true
+  condition:
+    metric: ul_backoff_config_match
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Applicable time-aligned PUSCH power headroom report and associated
+    configured maximum power support a transmit-power constraint; not merely a virtual
+    or stale report.
+  required: true
+  condition:
+    metric: ul_phr_limited
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare effective configured maximum, band, modulation, allocation and permitted
+    power-reduction conditions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish observed effective ceiling and supported applicability; never suggest
+    bypassing emissions or safety limits.

@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.ul.device-capability
+revision: 0.4.0
+status: draft
+domain: RAN
+title: UE UL capability constrains achievable comparison rate
+hypothesis: UE capabilities bound supported UL bandwidth, modulation, layers and applicable
+  features. Higher reference performance may require features the UE cannot use.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: UE capabilities bound supported UL bandwidth, modulation, layers and
+    applicable features. Higher reference performance may require features the UE
+    cannot use.
+  decision_question: Is expected performance conditioned on the actual supported directional
+    feature set?
+  applicability: Use actual capability exchange and applicable configured feature
+    set; do not treat advertised peak as achieved throughput.
+  confounders:
+  - Power ceiling
+  - RF quality
+  - software policy
+  - supported combinations
+  - different demand
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_capability_mismatch
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_supported_cohort_gap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.ul-ca-unsupported
+- nr.ul.ul-rank-low
+- nr.ul.narrow-ul-bwp
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reference UL throughput assumes bandwidth/layers/modulation or feature
+    set absent in observed UE capability.
+  required: true
+  condition:
+    metric: ul_capability_mismatch
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched supported feature cohorts explain a material portion of the
+    rate difference under comparable radio/demand.
+  required: true
+  condition:
+    metric: ul_supported_cohort_gap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare directional supported options, actual negotiated/configured context
+    and matched observations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate structural feature limitation from avoidable within-cohort degradation.

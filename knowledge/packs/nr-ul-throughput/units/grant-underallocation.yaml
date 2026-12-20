@@ -1,0 +1,154 @@
+schema_version: '0.3'
+id: nr.ul.grant-underallocation
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Backlogged UE receives insufficient useful UL grants
+hypothesis: Even where usable UL resources remain, a backlogged UE may receive fewer
+  useful new-data grants because of scheduling constraints, priority or information
+  mismatch.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Even where usable UL resources remain, a backlogged UE may receive fewer
+    useful new-data grants because of scheduling constraints, priority or information
+    mismatch.
+  decision_question: Is new-data scheduling insufficient despite proven demand and
+    usable resources?
+  applicability: Distinguish allocated grant size from UE actual transmission and
+    retransmission; compare same QoS and capability.
+  confounders:
+  - Power limit
+  - stale BSR
+  - policy priority
+  - control delivery failure
+  - coexistence
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_new_grant_shortfall
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_queue_growth_with_headroom
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.ul-prb-congestion
+- nr.ul.pdcch-pressure
+- nr.ul.bsr-stale
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Size/frequency of grants usable for new UL payload is low relative
+    to confirmed backlog and matched cohorts.
+  required: true
+  condition:
+    metric: ul_new_grant_shortfall
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE data queue grows during opportunities when independent resource
+    evidence shows UL headroom.
+  required: true
+  condition:
+    metric: ul_queue_growth_with_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Usable UL time-frequency resources show headroom in the affected interval
+    after excluding unavailable symbols and overhead.
+  required: true
+  condition:
+    metric: ul_prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare UE queue state, new-data grant sizes, HARQ status and comparable
+    users.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show a persistent grant-versus-backlog imbalance with resource and QoS context,
+    not merely low utilization.

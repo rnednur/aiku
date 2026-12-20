@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.ul.rlc-reassembly
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: UL RLC receive reassembly delays upper-layer delivery
+hypothesis: Missing segments or sequence gaps can delay applicable RLC receiver reassembly
+  and delivery.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: RLC modes, segmentation, AM retransmission and receiver reassembly. Mechanism
+    or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Missing segments or sequence gaps can delay applicable RLC receiver reassembly
+    and delivery.
+  decision_question: Do receiver-side incomplete segments precede delayed delivery
+    in the relevant UL RLC mode?
+  applicability: gNB-side receiver evidence and applicable AM/UM behavior; not sender-only
+    counters.
+  confounders:
+  - HARQ loss
+  - segmentation
+  - resets
+  - timing skew
+  - reordered logging
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_rlc_rx_segment_gap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_rlc_reassembly_delay
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.rlc-retransmission
+- nr.ul.pdcp-reordering
+- nr.ul.harq-retransmission
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UL receiving RLC entity has verified missing/incomplete segments affecting
+    reassembly.
+  required: true
+  condition:
+    metric: ul_rlc_rx_segment_gap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Upper-layer delivery delay or reassembly expiry aligns with those gaps
+    in the applicable mode.
+  required: true
+  condition:
+    metric: ul_rlc_reassembly_delay
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.rlc.t_reassembly
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct receive segment chronology, reassembly state and upper-layer
+    arrivals.
+  parameters:
+  - std.nr.rlc.t_reassembly
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate delayed completion from permanently lost data and root lower-layer impairment.

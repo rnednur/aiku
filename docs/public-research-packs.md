@@ -35,3 +35,15 @@ aiku assess knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl
 The example observation is synthetic and intentionally favors the interference hypothesis. Even if all evidence and gates are true, assessment returns blocked because the unit is draft. Actual measurements may be absent and the hypothesis may be wrong. These fixtures test contract behavior, not network diagnosis accuracy.
 
 See the [collection index](../knowledge/packs/nr-dl-throughput/README.md). Documentation and examples are paraphrased; linked standards remain copyrighted by their respective holders. No source files or proprietary counter definitions are redistributed. Project licensing remains undecided.
+
+## v0.4 uplink expansion
+
+The [uplink collection](../knowledge/packs/nr-ul-throughput/README.md) uses the same schema version 0.3 with pack revision 0.4.0. Its 48 hypotheses use a separate directional metric registry, with shared research controls. A PHR is not automatically proof of UE power saturation, DL CQI or RSRP is not a measurement of gNB PUSCH receive quality, and UL HARQ retransmissions are distinct from configured PUSCH repetitions. PDCCH, SR, BSR, actual grants and UE queues require matched directional evidence. Source editions are mechanism references, not release compatibility guarantees.
+
+```sh
+aiku validate knowledge/packs/nr-ul-throughput
+aiku search knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul-throughput/example-observation.yaml --top-k 10
+aiku assess knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul-throughput/example-observation.yaml --unit nr.ul.power-limited
+```
+
+The power-limited fixture and five additional synthetic fixtures test fingerprint retrieval, required evidence and draft intervention blocking across several competing domains. They are not field accuracy benchmarks. Directed alternatives refer to units within each pack; cross-pack graph resolution and global normalized metric migration are future work.

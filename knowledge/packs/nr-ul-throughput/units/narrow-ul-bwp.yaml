@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.ul.narrow-ul-bwp
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Active UL BWP restricts usable bandwidth
+hypothesis: An active uplink BWP may bound resource allocation below the supported
+  intended bandwidth.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: An active uplink BWP may bound resource allocation below the supported
+    intended bandwidth.
+  decision_question: Does actual active UL BWP restrict useful scheduling in backlogged
+    conditions?
+  applicability: Match serving cell, active UL BWP, numerology, supported UE bandwidth
+    and actual allocation.
+  confounders:
+  - Narrow nominal carrier
+  - power limit
+  - UL slot scarcity
+  - intended policy
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_active_bwp_narrow
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_bwp_allocation_ceiling
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.grant-underallocation
+- nr.ul.device-capability
+- nr.ul.ul-ca-inactive
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Active UL BWP provides fewer usable frequency resources than the verified
+    intended supported comparison.
+  required: true
+  condition:
+    metric: ul_active_bwp_narrow
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual UL grants reach the available bandwidth restriction with backlog
+    while quality and power permit the comparison.
+  required: true
+  condition:
+    metric: ul_bwp_allocation_ceiling
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.bwp.uplink
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Review active BWP state and resource use against supported bandwidth and
+    demand.
+  parameters:
+  - std.nr.bwp.uplink
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm BWP restriction is binding rather than an unused configuration difference.

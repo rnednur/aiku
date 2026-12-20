@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.ul.downstream-bottleneck
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Post-radio uplink path or destination constrains goodput
+hypothesis: UL goodput spans radio, transport, core and receiving application. Queueing,
+  pacing or destination limits after radio reception can constrain end-to-end throughput
+  and feed back into sender demand.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: UL goodput spans radio, transport, core and receiving application. Queueing,
+    pacing or destination limits after radio reception can constrain end-to-end throughput
+    and feed back into sender demand.
+  decision_question: Does synchronized evidence show a limiting segment after the
+    radio boundary?
+  applicability: Observe actual relevant flow direction and path boundaries; do not
+    presume specific UPF or TCP behavior for all traffic.
+  confounders:
+  - Application pacing
+  - QoS policing
+  - return-path loss
+  - radio bottleneck
+  - capture mismatch
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_post_radio_queue
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_downstream_rate_disparity
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.transport-loss
+- nr.ul.qos-ambr
+- nr.ul.application-limited
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified downstream segment exhibits queueing, rate limitation or pacing
+    consistent with the observed UL deficit.
+  required: true
+  condition:
+    metric: ul_post_radio_queue
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched payload accounting or controlled evidence localizes the throughput
+    limitation beyond the radio boundary.
+  required: true
+  condition:
+    metric: ul_downstream_rate_disparity
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare offered bytes, radio delivery, segment arrival/delivery, queueing
+    and destination receive rate.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate boundary-specific limitation; assess sender feedback only when the
+    actual transport uses it.

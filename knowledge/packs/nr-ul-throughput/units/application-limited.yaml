@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.ul.application-limited
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Limited UL offered load masquerades as capacity loss
+hypothesis: Observed UL payload rate depends on available data and active-time semantics;
+  a quiet or paced application is not equivalent to a saturated UL test.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Observed UL payload rate depends on available data and active-time semantics;
+    a quiet or paced application is not equivalent to a saturated UL test.
+  decision_question: Can an authorized matched transfer reproduce the alleged network
+    limitation?
+  applicability: Match service boundary, device, RF, application/transport and active
+    time; avoid generating unapproved network traffic.
+  confounders:
+  - Server pacing
+  - post-radio bottleneck
+  - policy
+  - short bursts
+  - measurement definition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_offered_load_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_controlled_transfer_normal
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.downstream-bottleneck
+- nr.ul.measurement-artifact
+- nr.ul.qos-ambr
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Independent application/UE queue evidence shows insufficient new payload
+    demand to exercise the compared capacity.
+  required: true
+  condition:
+    metric: ul_offered_load_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Existing authorized comparable active transfer evidence achieves the
+    expected useful UL rate.
+  required: true
+  condition:
+    metric: ul_controlled_transfer_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Usable UL time-frequency resources show headroom in the affected interval
+    after excluding unavailable symbols and overhead.
+  required: true
+  condition:
+    metric: ul_prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare application demand, backlog and available approved transfer outcomes
+    without initiating traffic.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reject network capacity diagnosis if comparable demand exercises normal capacity;
+    retain unresolved service-path issues.

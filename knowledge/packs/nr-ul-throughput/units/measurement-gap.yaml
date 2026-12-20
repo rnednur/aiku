@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.ul.measurement-gap
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Applicable measurement gaps interrupt uplink opportunities
+hypothesis: Applicable measurement gaps can constrain serving transmissions for the
+  affected UE depending on radio capability and measurement configuration.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: Applicable measurement-gap timing requirements; verify serving radio and
+    feature applicability. Mechanism or measurement context only, not proof of the
+    hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable measurement gaps can constrain serving transmissions for the
+    affected UE depending on radio capability and measurement configuration.
+  decision_question: Do actual serving UL gaps align with applicable measurement occasions?
+  applicability: Verify specific measurement-gap applicability and UE capability;
+    not every configured measurement interrupts UL.
+  confounders:
+  - DRX
+  - TDD allocation
+  - mobility
+  - no offered load
+  - configured grant timing
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_meas_gap_overlap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_meas_gap_cost
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.mobility-interruption
+- nr.ul.ul-slot-scarcity
+- nr.ul.drx-monitoring
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Applicable configured and actual measurement gap overlaps otherwise
+    usable serving UL opportunities.
+  required: true
+  condition:
+    metric: ul_meas_gap_overlap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Backlogged UE delivery gaps concentrate in applicable gap intervals
+    versus matched non-gap intervals.
+  required: true
+  condition:
+    metric: ul_meas_gap_cost
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.meas.gap_config
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare measurement-gap time windows, serving PUSCH opportunities and payload
+    outcomes.
+  parameters:
+  - std.nr.meas.gap_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate actual affected opportunities and incremental cost; no gap changes
+    without mobility impact review.

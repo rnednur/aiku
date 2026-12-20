@@ -1,0 +1,124 @@
+schema_version: '0.3'
+id: nr.ul.measurement-artifact
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Uplink KPI semantics change creates apparent rate degradation
+hypothesis: Different payload counters, active duration, directions, aggregation and
+  sampling can alter reported UL rate without a change in service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Different payload counters, active duration, directions, aggregation
+    and sampling can alter reported UL rate without a change in service.
+  decision_question: Does the rate difference persist with identical direction, byte,
+    duration and cohort definitions?
+  applicability: Require source lineage, definitions and independent matched observations;
+    distinguish physical layer rate and application goodput.
+  confounders:
+  - True simultaneous degradation
+  - resets
+  - different granularity
+  - small samples
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_kpi_semantics_shift
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_recomputed_rate_normal
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.application-limited
+- nr.ul.cohort-mix
+- nr.ul.transport-loss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Documented measurement lineage reveals changed UL byte, duration, aggregation,
+    direction or filter semantics.
+  required: true
+  condition:
+    metric: ul_kpi_semantics_shift
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Recalculation using consistent validated definitions and matched scope
+    removes the alleged degradation, with independent observations supporting the
+    result.
+  required: true
+  condition:
+    metric: ul_recomputed_rate_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review counter lineage and recompute comparable rate and duration under
+    same definitions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report remaining independently reproduced impairment separately; do not discard
+    evidence solely because the KPI definition changed.

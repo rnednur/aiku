@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.ul.power-headroom-stale
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Stale power-headroom evidence misrepresents current limit
+hypothesis: Power headroom reporting is event/timer driven and may describe a particular
+  transmission context. Old or inapplicable reports can mislead a diagnosis.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: Power headroom reporting is event/timer driven and may describe a particular
+    transmission context. Old or inapplicable reports can mislead a diagnosis.
+  decision_question: Is the scheduler-visible or analyst-used PHR valid for the current
+    serving carrier and occasion?
+  applicability: Require report timing, actual/virtual context and UE/carrier association.
+  confounders:
+  - Real power limitation
+  - delayed trace delivery
+  - allocation differences
+  - unsupported reporting
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_phr_stale
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_phr_disagreement
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.power-limited
+- nr.ul.grant-underallocation
+- nr.ul.bsr-stale
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: PHR used in the diagnosis predates relevant allocation/pathloss changes
+    or has an inapplicable reporting context.
+  required: true
+  condition:
+    metric: ul_phr_stale
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: New valid report or independent power evidence contradicts the stale
+    report in the impaired interval.
+  required: true
+  condition:
+    metric: ul_phr_disagreement
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.mac.phr_config
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Check PHR age, trigger context, per-cell type and independent transmit-power
+    evidence.
+  parameters:
+  - std.nr.mac.phr_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Do not classify a power constraint until a valid current report or independent
+    observation supports it.

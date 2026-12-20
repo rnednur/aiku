@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.ul.harq-process-stall
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Outstanding UL HARQ processes limit new transmissions
+hypothesis: New data delivery can be constrained when applicable HARQ resources are
+  occupied by outstanding processes and new-data opportunities are delayed.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: New data delivery can be constrained when applicable HARQ resources are
+    occupied by outstanding processes and new-data opportunities are delayed.
+  decision_question: Are process occupancy and actual blocked new-data opportunities
+    visible despite backlog?
+  applicability: Use applicable dynamic/configured grant process rules and real per-process
+    state; avoid assuming fixed process count across configurations.
+  confounders:
+  - Receiver loss
+  - delayed scheduling
+  - invalid process trace
+  - configured grant collision
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_harq_process_occupancy
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_new_data_process_block
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.harq-retransmission
+- nr.ul.missed-ul-grant
+- nr.ul.grant-underallocation
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Applicable HARQ process resources remain occupied by outstanding work
+    during verified new-data demand.
+  required: true
+  condition:
+    metric: ul_harq_process_occupancy
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Observed new-data scheduling opportunity is deferred due to lack of
+    usable HARQ process in the applicable context.
+  required: true
+  condition:
+    metric: ul_new_data_process_block
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Inspect HARQ process lifecycle, NDI and scheduling decisions against queue
+    state.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require direct process-availability evidence, not simply high retransmission or
+    low scheduling rate.

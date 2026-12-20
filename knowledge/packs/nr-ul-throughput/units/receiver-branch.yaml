@@ -1,0 +1,136 @@
+schema_version: '0.3'
+id: nr.ul.receiver-branch
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Receive branch asymmetry reduces uplink combining benefit
+hypothesis: Receiver-side loss or imbalance can reduce effective spatial diversity
+  or combining; a single averaged signal measure may miss the impairment.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Receiver-side loss or imbalance can reduce effective spatial diversity
+    or combining; a single averaged signal measure may miss the impairment.
+  decision_question: Does branch-specific receive evidence show a repeatable abnormality
+    independent of UE geometry?
+  applicability: Authorized base-station branch/beam health telemetry, stable calibration
+    and matched UE paths; receiver implementation is not standardized here.
+  confounders:
+  - UE directionality
+  - intended beamforming
+  - calibration
+  - external interference
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_branch_asymmetry
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_combining_loss_align
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.interference
+- nr.ul.high-pathloss
+- nr.ul.ul-rank-low
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable receive branches exhibit repeatable abnormal relative quality
+    or health under the same calibration/beam context.
+  required: true
+  condition:
+    metric: ul_branch_asymmetry
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Uplink combining or spatial performance degradation aligns with affected
+    branch context across matched samples.
+  required: true
+  condition:
+    metric: ul_combining_loss_align
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare branch health and combining outcomes across authorized matched cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify persistent branch-specific anomaly against intended receiver behavior;
+    escalate hardware diagnosis rather than assert a faulty component.

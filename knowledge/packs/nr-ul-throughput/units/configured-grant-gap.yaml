@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.ul.configured-grant-gap
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Configured grant opportunities do not match uplink demand
+hypothesis: Applicable configured grants provide UL transmission opportunities under
+  configured conditions. Activation, periodicity or resource mismatch may leave traffic
+  waiting.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable configured grants provide UL transmission opportunities under
+    configured conditions. Activation, periodicity or resource mismatch may leave
+    traffic waiting.
+  decision_question: Do verified configured-grant availability and demand timing explain
+    the missing payload?
+  applicability: Configured grant is actually configured and applicable, with activation
+    semantics appropriate to type; inspect fallback dynamic grants.
+  confounders:
+  - No demand at occasion
+  - collision
+  - HARQ restrictions
+  - unsupported feature
+  - power ceiling
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_cg_opportunity_gap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_cg_demand_alignment
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.grant-underallocation
+- nr.ul.sr-delay
+- nr.ul.timing-alignment
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual usable configured grant occasions or activation state leave
+    expected active demand without appropriate transmission opportunity.
+  required: true
+  condition:
+    metric: ul_cg_opportunity_gap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Backlog or delivery gaps align with unavailable/mismatched configured-grant
+    occasions, after accounting for fallback grants.
+  required: true
+  condition:
+    metric: ul_cg_demand_alignment
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pusch.configured_grant
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Review actual configured-grant type/activation, opportunities, backlog and
+    used HARQ resources.
+  parameters:
+  - std.nr.pusch.configured_grant
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm gap in usable opportunities and isolate fallback behavior before considering
+    configuration changes.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.ul.ul-rank-low
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Reduced scheduled UL spatial layers constrain rate
+hypothesis: Where supported and usable, fewer scheduled UL spatial layers can reduce
+  potential new payload per resource.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Where supported and usable, fewer scheduled UL spatial layers can reduce
+    potential new payload per resource.
+  decision_question: Does the observed layer deficit exist for a supported and viable
+    uplink spatial channel?
+  applicability: Actual PUSCH layer count, supported UL layers and channel/sounding
+    evidence; DL RI is not UL rank evidence.
+  confounders:
+  - Power sharing across layers
+  - device capability
+  - RF correlation
+  - waveform mode
+  - scheduler policy
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_layers_below_viable
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_spatial_channel_viable
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.srs-quality
+- nr.ul.device-capability
+- nr.ul.conservative-mcs
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Scheduled PUSCH layers are persistently below the verified supported/viable
+    matched comparison.
+  required: true
+  condition:
+    metric: ul_layers_below_viable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Authorized UL spatial channel evidence indicates usable additional
+    layers in the relevant context, not just advertised capability.
+  required: true
+  condition:
+    metric: ul_spatial_channel_viable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pusch.tx_config
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare actual scheduled layers, sounding context, power and useful bits
+    per resource.
+  parameters:
+  - std.nr.pusch.tx_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm layer contribution and account for power/quality trade-off; do not equate
+    advertised max rank with optimal rank.

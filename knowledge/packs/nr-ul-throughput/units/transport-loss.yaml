@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.ul.transport-loss
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Post-radio uplink transport loss reduces end-to-end delivery
+hypothesis: Successfully received UL radio payload may not reach the destination if
+  loss occurs on a subsequent transport or user-plane segment.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Successfully received UL radio payload may not reach the destination
+    if loss occurs on a subsequent transport or user-plane segment.
+  decision_question: Can the missing goodput be localized after verified successful
+    radio delivery?
+  applicability: Authorized comparable payload accounting at two path boundaries,
+    direction and bearer/flow match; account for encapsulation and retransmission.
+  confounders:
+  - Capture loss
+  - measurement definitions
+  - routing change
+  - radio losses
+  - duplicate accounting
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_radio_delivery_normal
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_post_radio_loss
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.downstream-bottleneck
+- nr.ul.rlc-retransmission
+- nr.ul.application-limited
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Successful UL radio-side distinct payload delivery is normal for the
+    matched offered data despite end-to-end rate loss.
+  required: true
+  condition:
+    metric: ul_radio_delivery_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Paired boundary observations show payload loss or attributable discard
+    on an identified post-radio path segment.
+  required: true
+  condition:
+    metric: ul_post_radio_loss
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare distinct payload at radio and downstream segment boundaries with
+    packet loss/queue evidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize discrepancy to a verified segment; do not infer transport fault solely
+    from end-to-end throughput.

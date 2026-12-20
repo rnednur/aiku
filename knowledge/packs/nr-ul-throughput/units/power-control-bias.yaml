@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.ul.power-control-bias
+revision: 0.4.0
+status: draft
+domain: RAN
+title: PUSCH power-control operating point mismatches link conditions
+hypothesis: PUSCH power depends on applicable open-loop inputs and closed-loop adjustment.
+  A mismatched effective operating point may cause underpower or excess interference.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: PUSCH power depends on applicable open-loop inputs and closed-loop adjustment.
+    A mismatched effective operating point may cause underpower or excess interference.
+  decision_question: With headroom available, does the actual power-control trajectory
+    differ from the expected configured procedure?
+  applicability: Require actual power-control context, active configuration, applicable
+    pathloss estimate and TPC evidence.
+  confounders:
+  - Interference
+  - incorrect configuration snapshot
+  - ceiling
+  - SRS estimation
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_power_residual
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_power_control_alignment
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.power-limited
+- nr.ul.high-pathloss
+- nr.ul.pathloss-reference
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual or reconstructed PUSCH power differs materially from approved
+    expectation under matching allocation and pathloss context.
+  required: true
+  condition:
+    metric: ul_power_residual
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: The power residual and receive-quality deviation co-vary after matching
+    resource allocation and interference.
+  required: true
+  condition:
+    metric: ul_power_control_alignment
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pusch.p0_alpha
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+- id: std.nr.pusch.power_control
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct applicable power-control terms using authorized traces; distinguish
+    open-loop offsets from closed-loop accumulation and saturation.
+  parameters:
+  - std.nr.pusch.p0_alpha
+  - std.nr.pusch.power_control
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show a persistent explained residual, not simply poor SINR; no recommended parameter
+    value without review.

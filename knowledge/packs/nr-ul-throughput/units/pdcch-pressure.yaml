@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.ul.pdcch-pressure
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Control-channel pressure limits dynamic uplink grants
+hypothesis: Dynamic UL grants rely on applicable downlink control resources; saturation
+  can constrain grant delivery even with UL data resources available.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: Dynamic UL grants rely on applicable downlink control resources; saturation
+    can constrain grant delivery even with UL data resources available.
+  decision_question: Is control opportunity scarcity constraining dynamic UL grants?
+  applicability: Dynamic scheduling; PDCCH/CORESET/search-space context and scheduler
+    control evidence; do not apply to all configured-grant traffic.
+  confounders:
+  - Missed DCI at UE
+  - high aggregation needs
+  - SR/BSR latency
+  - DL control competition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_control_pressure
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_grant_control_deferral
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.grant-underallocation
+- nr.ul.missed-ul-grant
+- nr.ul.ul-prb-congestion
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized control resource observations show limited relevant PDCCH
+    scheduling capacity during affected UL demand.
+  required: true
+  condition:
+    metric: ul_control_pressure
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Grant deferrals or missed scheduling opportunities correlate with control
+    resource scarcity rather than absence of demand.
+  required: true
+  condition:
+    metric: ul_grant_control_deferral
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Usable UL time-frequency resources show headroom in the affected interval
+    after excluding unavailable symbols and overhead.
+  required: true
+  condition:
+    metric: ul_prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare relevant control usage, dynamic grant decisions and usable UL data
+    resource headroom.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify control scarcity precedes allocation deficit; do not infer congestion from
+    PDCCH utilization alone.

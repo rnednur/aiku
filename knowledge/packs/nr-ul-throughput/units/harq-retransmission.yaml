@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.ul.harq-retransmission
+revision: 0.4.0
+status: draft
+domain: RAN
+title: UL HARQ retransmission overhead consumes PUSCH opportunities
+hypothesis: Repeated UL HARQ attempts can consume grants otherwise available for new
+  payload, reducing useful throughput.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: Repeated UL HARQ attempts can consume grants otherwise available for
+    new payload, reducing useful throughput.
+  decision_question: How much usable allocation serves retransmissions rather than
+    first transmission of new payload?
+  applicability: Use UL HARQ process, new-data indication and transmission/decode
+    history; do not use DL PUCCH ACK rate.
+  confounders:
+  - Actual RF loss
+  - DTX
+  - trace duplication
+  - configured repetition
+  - RLC retransmissions
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_harq_retx_share_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_new_payload_share_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.aggressive-mcs
+- nr.ul.interference
+- nr.ul.rlc-retransmission
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UL HARQ retransmission resource share exceeds matched normal, excluding
+    configured repetition and trace duplication.
+  required: true
+  condition:
+    metric: ul_harq_retx_share_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Successfully delivered new UL payload per total allocated PUSCH resource
+    falls during high retransmission share.
+  required: true
+  condition:
+    metric: ul_new_payload_share_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: First-transmission UL PUSCH decoding failures are elevated in the affected
+    samples; distinguish HARQ retransmissions and DTX.
+  required: true
+  condition:
+    metric: ul_first_tx_bler_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Account for new versus repeat HARQ transmissions and delivered unique payload
+    by process.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify overhead without double counting; localize the first-transmission loss
+    before proposing remediation.

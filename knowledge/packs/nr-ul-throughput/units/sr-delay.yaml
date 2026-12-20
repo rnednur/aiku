@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.ul.sr-delay
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Scheduling-request delay postpones uplink service
+hypothesis: A UE that needs a grant may use the applicable scheduling-request procedure.
+  Delayed usable requests or responses can postpone service for newly queued data.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: A UE that needs a grant may use the applicable scheduling-request procedure.
+    Delayed usable requests or responses can postpone service for newly queued data.
+  decision_question: Is request-to-grant latency large relative to matched burst demand?
+  applicability: Applicable SR-based dynamic scheduling; account for existing grants
+    and alternative procedures.
+  confounders:
+  - No new data
+  - BSR state
+  - coverage
+  - control scheduling
+  - DRX
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_sr_pending_long
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_sr_grant_latency
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.bsr-stale
+- nr.ul.missed-ul-grant
+- nr.ul.drx-monitoring
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized traces show pending or repeated scheduling-request activity
+    longer than matched normal for new backlog.
+  required: true
+  condition:
+    metric: ul_sr_pending_long
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Queue-to-first-useful-grant delay is elevated and aligns with SR procedure
+    delay.
+  required: true
+  condition:
+    metric: ul_sr_grant_latency
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Authorized UE-side queue or trustworthy equivalent confirms new UL
+    bytes available during the relevant scheduling opportunities.
+  required: true
+  condition:
+    metric: ul_actual_ue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.mac.sr_config
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare queue arrival, SR opportunities, reception, subsequent grant and
+    payload start.
+  parameters:
+  - std.nr.mac.sr_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate waiting for SR opportunity, SR reception and grant scheduling; no timer
+    adjustment without review.

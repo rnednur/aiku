@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.ul.ul-prb-congestion
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Uplink resource saturation under active demand
+hypothesis: When usable UL resources are substantially occupied by active demand,
+  competing queues may receive fewer transmission opportunities.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: When usable UL resources are substantially occupied by active demand,
+    competing queues may receive fewer transmission opportunities.
+  decision_question: Are usable UL resources saturated and UE queues backlogged at
+    the same time?
+  applicability: Use actual available UL resources and active slots; distinguish percentage
+    of nominal frame resources from usable PUSCH capacity.
+  confounders:
+  - TDD UL scarcity
+  - retransmissions
+  - control overhead
+  - power-limited users
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_prb_saturation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_multiue_backlog
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.ul-slot-scarcity
+- nr.ul.grant-underallocation
+- nr.ul.interference
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Usable UL resource allocation is near a locally established saturation
+    envelope during impaired intervals.
+  required: true
+  condition:
+    metric: ul_prb_saturation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Multiple matched UEs or relevant queues remain backlogged while UL
+    resources are occupied.
+  required: true
+  condition:
+    metric: ul_multiue_backlog
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare usable UL resources, allocated RB-symbols, new payload, retransmissions
+    and UE backlog distributions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish load-driven saturation from reduced usable capacity and retransmission
+    load; quantify residual demand.

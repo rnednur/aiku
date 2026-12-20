@@ -1,0 +1,1210 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.ul-throughput
+version: 0.4.0
+publisher: AIKU public research draft
+description: Vendor-neutral public-standard-anchored engineering hypotheses for NR
+  UL throughput. Draft, unvalidated and read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: ul_throughput_below_baseline
+sources:
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.'
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures.'
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation.'
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: RLC modes, segmentation, AM retransmission and receiver reassembly.
+- id: '38.323'
+  title: 3GPP TS 38.323 — NR PDCP protocol specification
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/17.05.00_60/ts_138323v170500p.pdf
+  scope: PDCP TX/RX, discard, duplication and reordering.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+- id: '38.133'
+  title: 3GPP TS 38.133 — NR requirements for support of radio resource management
+  version: 15.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/15.10.00_60/ts_138133v151000p.pdf
+  scope: Applicable measurement-gap timing requirements; verify serving radio and
+    feature applicability.
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 16.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/16.17.00_60/ts_123501v161700p.pdf
+  scope: 5GS QoS flows and directional UE/session AMBR and GBR MFBR; clause 5.7.
+- id: 38.101-1
+  title: 3GPP TS 38.101-1 — NR UE radio transmission and reception, FR1 standalone
+  version: 15.19.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/15.19.00_60/ts_13810101v151900p.pdf
+  scope: 'Clause 6.2: maximum output power, applicable MPR/A-MPR and configured maximum
+    power; FR1 standalone and specified configurations only.'
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within the approved scope and read-only methodology.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only data collection and review are explicitly authorized.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: research_control
+- id: ul_active_bwp_narrow
+  unit: flag
+  definition: Active UL BWP provides fewer usable frequency resources than the verified
+    intended supported comparison.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_actual_ue_backlog
+  unit: flag
+  definition: Authorized UE-side queue or trustworthy equivalent confirms new UL bytes
+    available during the relevant scheduling opportunities.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_allocation_psd_tradeoff
+  unit: flag
+  definition: Matched allocations show poorer received power density or useful rate
+    as resource demand grows while total TX power remains constrained.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_ambr_enforcement
+  unit: flag
+  definition: Authorized policy and enforcement observations establish an active applicable
+    directional aggregate UL rate limit.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_ambr_plateau
+  unit: flag
+  definition: Observed matched aggregate traffic reaches the enforced UL limit under
+    sufficient offered demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_arrival_timing_anomaly
+  unit: flag
+  definition: Receiver timing error or verified applicable time-alignment state is
+    abnormal during affected occasions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_backoff_config_match
+  unit: flag
+  definition: The observed reduction is consistent with the applicable documented
+    configuration/power-reduction regime; independent evidence differentiates it from
+    other limits.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_branch_asymmetry
+  unit: flag
+  definition: Comparable receive branches exhibit repeatable abnormal relative quality
+    or health under the same calibration/beam context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_bsr_context_stale
+  unit: flag
+  definition: A BSR used for comparison has an age or LCG context inconsistent with
+    the current queue state.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_bsr_queue_mismatch
+  unit: flag
+  definition: Independent UE queue observations establish a persistent meaningful
+    discrepancy beyond valid BSR quantization and timing.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_burst_resume_monitoring
+  unit: flag
+  definition: Useful dynamic grant/payload resumes with monitoring opportunity in
+    matched bursts, independent of queue arrival differences.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_bwp_allocation_ceiling
+  unit: flag
+  definition: Actual UL grants reach the available bandwidth restriction with backlog
+    while quality and power permit the comparison.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_ca_capability_missing
+  unit: flag
+  definition: Actual UE capability evidence does not support the proposed UL carrier
+    combination or necessary UL feature.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_ca_reference_supported
+  unit: flag
+  definition: The reference throughput expectation depends on that capability and
+    is supported by a different matched eligible configuration/cohort.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_capability_mismatch
+  unit: flag
+  definition: Reference UL throughput assumes bandwidth/layers/modulation or feature
+    set absent in observed UE capability.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_cg_demand_alignment
+  unit: flag
+  definition: Backlog or delivery gaps align with unavailable/mismatched configured-grant
+    occasions, after accounting for fallback grants.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_cg_opportunity_gap
+  unit: flag
+  definition: Actual usable configured grant occasions or activation state leave expected
+    active demand without appropriate transmission opportunity.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_channel_variation_high
+  unit: flag
+  definition: Time-aligned UL channel observations demonstrate unusually rapid variation
+    relative to a matched baseline.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_cohort_mix_changed
+  unit: flag
+  definition: Matched source data shows changes in device/features, RF or traffic
+    cohort proportions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_combining_loss_align
+  unit: flag
+  definition: Uplink combining or spatial performance degradation aligns with affected
+    branch context across matched samples.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_concurrent_tx
+  unit: flag
+  definition: Actual overlapping UL transmissions across relevant carriers/channels
+    are observed for the affected UE.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_configured_max_reduced
+  unit: flag
+  definition: Authorized per-occasion effective maximum-output-power evidence is below
+    the nominal comparison value.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_control_pressure
+  unit: flag
+  definition: Authorized control resource observations show limited relevant PDCCH
+    scheduling capacity during affected UL demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_controlled_transfer_normal
+  unit: flag
+  definition: Existing authorized comparable active transfer evidence achieves the
+    expected useful UL rate.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_crosslink_overlap
+  unit: flag
+  definition: Verified victim UL resources overlap plausible aggressor DL transmissions
+    in time and frequency.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_crosslink_pattern
+  unit: flag
+  definition: Receiver interference is concentrated in those overlapping symbol intervals
+    relative to matched non-overlap intervals.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_dci_reception_missing
+  unit: flag
+  definition: Authorized paired trace shows a network-issued relevant UL grant not
+    decoded/received by the UE.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_demand_present
+  unit: flag
+  definition: Independent UE application or queue evidence establishes sustained new
+    UL payload demand in the measurement interval.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_desired_signal_stable
+  unit: flag
+  definition: Desired received UL signal is comparable under matched allocation and
+    transmit power while interference increases.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_downstream_rate_disparity
+  unit: flag
+  definition: Matched payload accounting or controlled evidence localizes the throughput
+    limitation beyond the radio boundary.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_estimate_age_error
+  unit: flag
+  definition: Receive-quality prediction error or decoding loss increases with relevant
+    estimate-to-PUSCH delay under matched resources.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_expected_carrier_unavailable
+  unit: flag
+  definition: Expected supported/configured additional UL carrier lacks applicable
+    active/usable UL state or resource opportunities.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_first_tx_bler_high
+  unit: flag
+  definition: First-transmission UL PUSCH decoding failures are elevated in the affected
+    samples; distinguish HARQ retransmissions and DTX.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_first_tx_bler_normal
+  unit: flag
+  definition: First-transmission UL PUSCH decoding failure rate remains normal for
+    matched samples.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_format_loss_alignment
+  unit: flag
+  definition: Unsuccessful first transmissions increase for those transport formats
+    versus matched alternatives.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_grant_control_deferral
+  unit: flag
+  definition: Grant deferrals or missed scheduling opportunities correlate with control
+    resource scarcity rather than absence of demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_grant_no_tx
+  unit: flag
+  definition: No corresponding UE PUSCH transmission is observed for the verified
+    failed grant occasion.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_harq_process_occupancy
+  unit: flag
+  definition: Applicable HARQ process resources remain occupied by outstanding work
+    during verified new-data demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_harq_retx_share_high
+  unit: flag
+  definition: UL HARQ retransmission resource share exceeds matched normal, excluding
+    configured repetition and trace duplication.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_interference_rise
+  unit: flag
+  definition: Relevant gNB time-frequency resources show increased received interference
+    or noise-plus-interference against a calibrated baseline.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_interruption_cost
+  unit: flag
+  definition: Matched active demand shows measurable cumulative payload loss/delay
+    during mobility interruption windows.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_kpi_semantics_shift
+  unit: flag
+  definition: Documented measurement lineage reveals changed UL byte, duration, aggregation,
+    direction or filter semantics.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_layers_below_viable
+  unit: flag
+  definition: Scheduled PUSCH layers are persistently below the verified supported/viable
+    matched comparison.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_lch_backlog_disparity
+  unit: flag
+  definition: An affected logical channel remains backlogged while other channels
+    consume substantial eligible grant payload.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_lch_policy_match
+  unit: flag
+  definition: Observed allocation disparity aligns with applicable logical-channel
+    prioritization/restriction configuration and traffic state.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_mcs_high_for_context
+  unit: flag
+  definition: Selected UL MCS/TBS is unusually high for matched observed receive quality
+    and allocation context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_mcs_low_for_context
+  unit: flag
+  definition: Selected UL MCS/TBS per eligible allocation is low relative to comparable
+    supported contexts.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_meas_gap_cost
+  unit: flag
+  definition: Backlogged UE delivery gaps concentrate in applicable gap intervals
+    versus matched non-gap intervals.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_meas_gap_overlap
+  unit: flag
+  definition: Applicable configured and actual measurement gap overlaps otherwise
+    usable serving UL opportunities.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_mfbr_enforcement
+  unit: flag
+  definition: Authorized evidence establishes applicable active UL maximum rate enforcement
+    for the identified GBR flow.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_mfbr_plateau
+  unit: flag
+  definition: Identified flow reaches the enforced UL maximum under matched sufficiently
+    offered demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_missing_carrier_contribution
+  unit: flag
+  definition: Matched demand persists while expected UL carrier new-payload contribution
+    is absent, with independent evidence of intended configuration.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_mobility_gap
+  unit: flag
+  definition: Verified mobility procedure intervals coincide with missing UL delivery
+    or transmission opportunities.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_monitoring_gap_align
+  unit: flag
+  definition: Actual relevant PDCCH monitoring unavailability aligns with pending
+    dynamic UL scheduling demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_multiue_backlog
+  unit: flag
+  definition: Multiple matched UEs or relevant queues remain backlogged while UL resources
+    are occupied.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_new_data_process_block
+  unit: flag
+  definition: Observed new-data scheduling opportunity is deferred due to lack of
+    usable HARQ process in the applicable context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_new_grant_shortfall
+  unit: flag
+  definition: Size/frequency of grants usable for new UL payload is low relative to
+    confirmed backlog and matched cohorts.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_new_payload_share_low
+  unit: flag
+  definition: Successfully delivered new UL payload per total allocated PUSCH resource
+    falls during high retransmission share.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_offered_load_low
+  unit: flag
+  definition: Independent application/UE queue evidence shows insufficient new payload
+    demand to exercise the compared capacity.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pathloss_elevated
+  unit: flag
+  definition: Time-aligned UL link-budget evidence or validated propagation proxy
+    shows larger propagation loss for the affected cohort.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pathloss_rs_mismatch
+  unit: flag
+  definition: Authorized evidence shows a selected pathloss reference whose measured
+    changes do not represent the relevant serving link.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_payload_per_resource_low
+  unit: flag
+  definition: New useful UL payload per allocated resource is low after matching layer
+    count, overhead and retransmission context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pdcp_age_discard
+  unit: flag
+  definition: Sender-side UL PDCP trace identifies increased discard associated with
+    applicable queue-age behavior.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pdcp_delivery_wait
+  unit: flag
+  definition: Delivery delay or timer behavior aligns with the missing earlier sequence
+    positions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pdcp_queue_age_high
+  unit: flag
+  definition: UL SDU queue age grows before those discards under the relevant bearer
+    configuration.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_pdcp_sequence_gap
+  unit: flag
+  definition: UL receiving PDCP entity observes verified earlier sequence gaps while
+    later data arrives.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_per_leg_power_drop
+  unit: flag
+  definition: Per-leg TX power or received useful rate falls during the overlap compared
+    with matched non-overlap intervals.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_phr_disagreement
+  unit: flag
+  definition: New valid report or independent power evidence contradicts the stale
+    report in the impaired interval.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_phr_limited
+  unit: flag
+  definition: Applicable time-aligned PUSCH power headroom report and associated configured
+    maximum power support a transmit-power constraint; not merely a virtual or stale
+    report.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_phr_stale
+  unit: flag
+  definition: PHR used in the diagnosis predates relevant allocation/pathloss changes
+    or has an inapplicable reporting context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_post_radio_loss
+  unit: flag
+  definition: Paired boundary observations show payload loss or attributable discard
+    on an identified post-radio path segment.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_post_radio_queue
+  unit: flag
+  definition: Verified downstream segment exhibits queueing, rate limitation or pacing
+    consistent with the observed UL deficit.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_power_control_alignment
+  unit: flag
+  definition: The power residual and receive-quality deviation co-vary after matching
+    resource allocation and interference.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_power_residual
+  unit: flag
+  definition: Actual or reconstructed PUSCH power differs materially from approved
+    expectation under matching allocation and pathloss context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_prb_headroom
+  unit: flag
+  definition: Usable UL time-frequency resources show headroom in the affected interval
+    after excluding unavailable symbols and overhead.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_prb_saturation
+  unit: flag
+  definition: Usable UL resource allocation is near a locally established saturation
+    envelope during impaired intervals.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_queue_growth_with_headroom
+  unit: flag
+  definition: UE data queue grows during opportunities when independent resource evidence
+    shows UL headroom.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_radio_delivery_normal
+  unit: flag
+  definition: Successful UL radio-side distinct payload delivery is normal for the
+    matched offered data despite end-to-end rate loss.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_recomputed_rate_normal
+  unit: flag
+  definition: Recalculation using consistent validated definitions and matched scope
+    removes the alleged degradation, with independent observations supporting the
+    result.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_reference_switch_align
+  unit: flag
+  definition: Power or receive-quality anomalies align with reference selection/change,
+    rather than independent interference or demand changes.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_repetition_resource_cost
+  unit: flag
+  definition: Repeated transmission resource accounting explains a material reduction
+    in distinct new payload per total resource.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_repetition_used
+  unit: flag
+  definition: Actual applicable PUSCH repetition occasions for the same payload are
+    verified in trace.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rlc_am_retx_high
+  unit: flag
+  definition: UE-side or paired trace establishes elevated UL RLC AM retransmitted
+    bytes/segments using consistent definitions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rlc_new_payload_loss
+  unit: flag
+  definition: New distinct RLC/upper-layer delivered bytes per resource decrease with
+    RLC retransmission overhead.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rlc_reassembly_delay
+  unit: flag
+  definition: Upper-layer delivery delay or reassembly expiry aligns with those gaps
+    in the applicable mode.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rlc_rx_segment_gap
+  unit: flag
+  definition: UL receiving RLC entity has verified missing/incomplete segments affecting
+    reassembly.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rx_quality_low
+  unit: flag
+  definition: gNB PUSCH receive quality is worse than matched baseline for the same
+    resource, beam and UE cohort; not a DL RSRP proxy.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_rx_quality_stable
+  unit: flag
+  definition: gNB PUSCH receive quality is comparable to matched baseline for the
+    affected resources and UE cohort.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_secondary_leg_event
+  unit: flag
+  definition: Verified secondary leg failure/release or loss of applicable UL data
+    routing aligns with impairment.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_secondary_leg_prior_payload
+  unit: flag
+  definition: Leg-specific observations show a material UL payload contribution before
+    loss not immediately compensated by surviving path.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_spatial_channel_viable
+  unit: flag
+  definition: Authorized UL spatial channel evidence indicates usable additional layers
+    in the relevant context, not just advertised capability.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_spatial_loss_reproducible
+  unit: flag
+  definition: Matched location/beam comparisons reproduce weak received UL signal
+    under similar interference and resource conditions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_sr_grant_latency
+  unit: flag
+  definition: Queue-to-first-useful-grant delay is elevated and aligns with SR procedure
+    delay.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_sr_pending_long
+  unit: flag
+  definition: Authorized traces show pending or repeated scheduling-request activity
+    longer than matched normal for new backlog.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_srs_observation_poor
+  unit: flag
+  definition: Configured and expected SRS occasions show missing or degraded useful
+    sounding under the applicable receive context.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_srs_pusch_disparity
+  unit: flag
+  definition: Sounding observations are not representative of actual PUSCH quality
+    or selection across matched resources.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_sul_expected_unused
+  unit: flag
+  definition: Authorized capability/configuration and selection evidence shows expected
+    SUL use does not occur in relevant impaired conditions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_sul_link_comparison
+  unit: flag
+  definition: Matched applicable link evidence supports a different useful path outcome
+    if SUL is available, without extrapolating from DL measurements alone.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_supported_cohort_gap
+  unit: flag
+  definition: Matched supported feature cohorts explain a material portion of the
+    rate difference under comparable radio/demand.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_symbol_opportunities_low
+  unit: flag
+  definition: Actual usable UL symbols per comparison interval are fewer than expected
+    for the approved operating scenario.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_throughput_below_baseline
+  unit: flag
+  definition: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_time_scarcity_align
+  unit: flag
+  definition: Throughput/backlog impairment tracks limited UL transmission opportunities
+    after matching frequency resources and radio quality.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_timing_failure_alignment
+  unit: flag
+  definition: PUSCH missing/decoding events align with abnormal arrival timing or
+    relevant alignment expiry rather than independent grant absence.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_tx_near_ceiling
+  unit: flag
+  definition: Actual or authorized reconstructed PUSCH transmit power approaches the
+    applicable configured maximum during the impaired occasions.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+- id: ul_within_cohort_stable
+  unit: flag
+  definition: Comparable within-cohort UL rate remains stable and reweighting explains
+    material aggregate change.
+  derivation: Supply 1 only when the proposition is supported by time-aligned, authorized
+    evidence and matched measurement context; 0 when explicitly refuted; omit when
+    not available, stale, ambiguous or not applicable. Local baselines and evidence
+    proxies require validation. No standard/vendor raw KPI or universal threshold
+    is implied.
+  kind: operator_derived
+units:
+- units/power-limited.yaml
+- units/high-pathloss.yaml
+- units/power-control-bias.yaml
+- units/pathloss-reference.yaml
+- units/power-backoff.yaml
+- units/power-sharing.yaml
+- units/power-headroom-stale.yaml
+- units/interference.yaml
+- units/crosslink.yaml
+- units/receiver-branch.yaml
+- units/srs-quality.yaml
+- units/channel-aging.yaml
+- units/ul-prb-congestion.yaml
+- units/ul-slot-scarcity.yaml
+- units/grant-underallocation.yaml
+- units/pdcch-pressure.yaml
+- units/missed-ul-grant.yaml
+- units/sr-delay.yaml
+- units/bsr-stale.yaml
+- units/logical-channel-priority.yaml
+- units/configured-grant-gap.yaml
+- units/drx-monitoring.yaml
+- units/conservative-mcs.yaml
+- units/aggressive-mcs.yaml
+- units/ul-rank-low.yaml
+- units/harq-retransmission.yaml
+- units/harq-process-stall.yaml
+- units/pusch-repetition.yaml
+- units/timing-alignment.yaml
+- units/narrow-ul-bwp.yaml
+- units/ul-ca-inactive.yaml
+- units/ul-ca-unsupported.yaml
+- units/device-capability.yaml
+- units/supplementary-uplink.yaml
+- units/mobility-interruption.yaml
+- units/measurement-gap.yaml
+- units/secondary-leg-loss.yaml
+- units/rlc-retransmission.yaml
+- units/rlc-reassembly.yaml
+- units/pdcp-reordering.yaml
+- units/pdcp-discard.yaml
+- units/transport-loss.yaml
+- units/downstream-bottleneck.yaml
+- units/qos-ambr.yaml
+- units/qos-mfbr.yaml
+- units/application-limited.yaml
+- units/measurement-artifact.yaml
+- units/cohort-mix.yaml

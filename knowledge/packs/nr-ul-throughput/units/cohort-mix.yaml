@@ -1,0 +1,124 @@
+schema_version: '0.3'
+id: nr.ul.cohort-mix
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: UL aggregate shifts with user or traffic composition
+hypothesis: Aggregate UL throughput can shift with device feature, propagation, traffic
+  or service mix, even if within-cohort rate stays stable.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements; UL throughput and radio resource use with defined
+    measurement scope. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Aggregate UL throughput can shift with device feature, propagation, traffic
+    or service mix, even if within-cohort rate stays stable.
+  decision_question: Does fixed-composition comparison explain the aggregate decline?
+  applicability: Sufficient anonymized samples and invariant cohort/throughput definitions;
+    no inference of subscriber attributes.
+  confounders:
+  - True within-cohort degradation
+  - sampling bias
+  - different offered load
+  - new capabilities
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_cohort_mix_changed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_within_cohort_stable
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.measurement-artifact
+- nr.ul.device-capability
+- nr.ul.high-pathloss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched source data shows changes in device/features, RF or traffic
+    cohort proportions.
+  required: true
+  condition:
+    metric: ul_cohort_mix_changed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Comparable within-cohort UL rate remains stable and reweighting explains
+    material aggregate change.
+  required: true
+  condition:
+    metric: ul_within_cohort_stable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Stratify and reweight using stable cohort definitions and comparable samples.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate composition from within-cohort effect and report residual deterioration.

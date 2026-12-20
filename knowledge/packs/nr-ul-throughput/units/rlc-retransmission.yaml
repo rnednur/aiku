@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.ul.rlc-retransmission
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: UL RLC AM retransmission load reduces new payload
+hypothesis: RLC acknowledged mode may retransmit unacknowledged data segments, using
+  resources that could deliver new bytes.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: RLC modes, segmentation, AM retransmission and receiver reassembly. Mechanism
+    or measurement context only, not proof of the hypothesis.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: RLC acknowledged mode may retransmit unacknowledged data segments, using
+    resources that could deliver new bytes.
+  decision_question: Is UL RLC retransmission overhead significant beyond MAC HARQ
+    and normal segmentation?
+  applicability: RLC AM and sender/receiver evidence; distinguish RLC retransmission
+    from HARQ and duplication.
+  confounders:
+  - Lower-layer loss
+  - missing status
+  - resegmentation
+  - counter mismatch
+  - transport
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_rlc_am_retx_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_rlc_new_payload_loss
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.harq-retransmission
+- nr.ul.rlc-reassembly
+- nr.ul.transport-loss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE-side or paired trace establishes elevated UL RLC AM retransmitted
+    bytes/segments using consistent definitions.
+  required: true
+  condition:
+    metric: ul_rlc_am_retx_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: New distinct RLC/upper-layer delivered bytes per resource decrease
+    with RLC retransmission overhead.
+  required: true
+  condition:
+    metric: ul_rlc_new_payload_loss
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Account for new vs retransmitted RLC data and correlate MAC HARQ and receiving
+    status.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize underlying loss/status mechanism; do not assume RLC parameter defect.

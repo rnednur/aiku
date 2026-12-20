@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.ul.qos-ambr
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Directional aggregate rate policy constrains uplink
+hypothesis: Applicable directional aggregate maximum bit-rate policy can constrain
+  non-GBR UL traffic within its actual aggregation scope.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS flows and directional UE/session AMBR and GBR MFBR; clause 5.7. Mechanism
+    or measurement context only, not proof of the hypothesis.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable directional aggregate maximum bit-rate policy can constrain
+    non-GBR UL traffic within its actual aggregation scope.
+  decision_question: Does an actually enforced UL AMBR account for the observed plateau?
+  applicability: Applicable 5GS non-GBR traffic and actual enforcement scope (UE/session
+    as relevant); distinguish UL from DL and policy from scheduler limit.
+  confounders:
+  - Shared flows
+  - application pacing
+  - transport rate limit
+  - radio congestion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_ambr_enforcement
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_ambr_plateau
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.qos-mfbr
+- nr.ul.downstream-bottleneck
+- nr.ul.grant-underallocation
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized policy and enforcement observations establish an active
+    applicable directional aggregate UL rate limit.
+  required: true
+  condition:
+    metric: ul_ambr_enforcement
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Observed matched aggregate traffic reaches the enforced UL limit under
+    sufficient offered demand.
+  required: true
+  condition:
+    metric: ul_ambr_plateau
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.5gs.session_ambr
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Review actual policy direction, scope and enforcement evidence along with
+    radio capacity context.
+  parameters:
+  - std.5gs.session_ambr
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish intentional policy compliance from anomaly; never propose bypassing
+    a rate policy.

@@ -1,0 +1,164 @@
+schema_version: '0.3'
+id: nr.ul.power-limited
+revision: 0.4.0
+status: draft
+domain: RAN
+title: UE transmit-power ceiling constrains useful PUSCH rate
+hypothesis: A UE can reach its applicable transmit-power ceiling as the requested
+  PUSCH transmission demands more power. Increasing allocation does not guarantee
+  more goodput when received power per resource falls.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: A UE can reach its applicable transmit-power ceiling as the requested
+    PUSCH transmission demands more power. Increasing allocation does not guarantee
+    more goodput when received power per resource falls.
+  decision_question: Is requested PUSCH power constrained rather than simply low received
+    quality?
+  applicability: Match UE, carrier, active UL BWP, PHR type and actual transmission
+    occasion; verify power uncertainty.
+  confounders:
+  - Interference
+  - virtual PHR
+  - power sharing
+  - device power limits
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_tx_near_ceiling
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_allocation_psd_tradeoff
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.high-pathloss
+- nr.ul.interference
+- nr.ul.power-sharing
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual or authorized reconstructed PUSCH transmit power approaches
+    the applicable configured maximum during the impaired occasions.
+  required: true
+  condition:
+    metric: ul_tx_near_ceiling
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched allocations show poorer received power density or useful rate
+    as resource demand grows while total TX power remains constrained.
+  required: true
+  condition:
+    metric: ul_allocation_psd_tradeoff
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Applicable time-aligned PUSCH power headroom report and associated
+    configured maximum power support a transmit-power constraint; not merely a virtual
+    or stale report.
+  required: true
+  condition:
+    metric: ul_phr_limited
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pusch.p0_alpha
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+- id: std.nr.ue.p_max
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare PHR, UE TX power, allocated RBs, gNB PUSCH quality and delivered
+    new bytes in aligned occasions.
+  parameters:
+  - std.nr.pusch.p0_alpha
+  - std.nr.ue.p_max
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require power-ceiling and allocation-dependent evidence; reject if adequate verified
+    headroom persists. Do not infer a power setting from PHR alone.

@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.ul.logical-channel-priority
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Logical-channel prioritization redistributes granted uplink capacity
+hypothesis: UE MAC multiplexes logical channels into available grants using applicable
+  prioritization procedures; a lower-priority channel can receive less service while
+  aggregate throughput is healthy.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: 'Clause 5: UL HARQ, scheduling request, BSR, PHR, logical channel prioritization,
+    DRX and activation. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS flows and directional UE/session AMBR and GBR MFBR; clause 5.7. Mechanism
+    or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: UE MAC multiplexes logical channels into available grants using applicable
+    prioritization procedures; a lower-priority channel can receive less service while
+    aggregate throughput is healthy.
+  decision_question: Is a specific backlogged logical channel underserved relative
+    to the actual granted capacity and policy?
+  applicability: Per-LCH/LCG queue and allocation data, applicable priority and restrictions;
+    do not conflate 5QI with logical-channel priority.
+  confounders:
+  - Different traffic demand
+  - per-flow policing
+  - grant constraints
+  - packet sizes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_lch_backlog_disparity
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_lch_policy_match
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.grant-underallocation
+- nr.ul.qos-mfbr
+- nr.ul.qos-ambr
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An affected logical channel remains backlogged while other channels
+    consume substantial eligible grant payload.
+  required: true
+  condition:
+    metric: ul_lch_backlog_disparity
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Observed allocation disparity aligns with applicable logical-channel
+    prioritization/restriction configuration and traffic state.
+  required: true
+  condition:
+    metric: ul_lch_policy_match
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.mac.logical_channel_config
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare per-channel queues, actual MAC multiplexing and configured priority
+    context.
+  parameters:
+  - std.nr.mac.logical_channel_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish intended policy from abnormal allocation; no priority changes without
+    operator and service owner review.

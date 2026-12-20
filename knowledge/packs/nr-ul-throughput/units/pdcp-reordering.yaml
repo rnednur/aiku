@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.ul.pdcp-reordering
+revision: 0.4.0
+status: draft
+domain: CROSS_DOMAIN
+title: Uplink PDCP arrival imbalance delays delivery
+hypothesis: PDCP sequence handling can delay delivery when earlier sequence positions
+  are missing while later data arrives; unequal paths may contribute where configured.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: PDCP TX/RX, discard, duplication and reordering. Mechanism or measurement
+    context only, not proof of the hypothesis.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: PDCP sequence handling can delay delivery when earlier sequence positions
+    are missing while later data arrives; unequal paths may contribute where configured.
+  decision_question: Is receiving PDCP delivery delayed by observed out-of-order arrivals
+    or missing sequence positions?
+  applicability: Use actual UL receiver PDCP sequence and arrival context; split path
+    only if configured.
+  confounders:
+  - Loss
+  - duplication
+  - bearer reset
+  - capture skew
+  - path mapping
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_pdcp_sequence_gap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_pdcp_delivery_wait
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.secondary-leg-loss
+- nr.ul.rlc-reassembly
+- nr.ul.transport-loss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UL receiving PDCP entity observes verified earlier sequence gaps while
+    later data arrives.
+  required: true
+  condition:
+    metric: ul_pdcp_sequence_gap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Delivery delay or timer behavior aligns with the missing earlier sequence
+    positions.
+  required: true
+  condition:
+    metric: ul_pdcp_delivery_wait
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pdcp.t_reordering
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Align UL PDCP sequence arrival, reordering/delivery and actual leg context.
+  parameters:
+  - std.nr.pdcp.t_reordering
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish path delay imbalance, true loss and capture artifacts; avoid timer
+    changes without reliability/latency review.

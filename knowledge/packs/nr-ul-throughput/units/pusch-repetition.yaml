@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.ul.pusch-repetition
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Configured PUSCH repetition trades capacity for reliability
+hypothesis: Applicable configured PUSCH repetitions use additional transmission resources
+  for a payload delivery objective. This may reduce useful payload rate relative to
+  non-repeated operation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Applicable configured PUSCH repetitions use additional transmission resources
+    for a payload delivery objective. This may reduce useful payload rate relative
+    to non-repeated operation.
+  decision_question: Does configured and actual repetition account for the resource
+    overhead, apart from failed retransmissions?
+  applicability: Applicable PUSCH repetition configuration/edition and UE support;
+    distinguish repetition from HARQ retransmission.
+  confounders:
+  - Genuine link improvement
+  - high BLER
+  - low demand
+  - unsupported configuration
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_repetition_used
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_repetition_resource_cost
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.harq-retransmission
+- nr.ul.power-limited
+- nr.ul.high-pathloss
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual applicable PUSCH repetition occasions for the same payload are
+    verified in trace.
+  required: true
+  condition:
+    metric: ul_repetition_used
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Repeated transmission resource accounting explains a material reduction
+    in distinct new payload per total resource.
+  required: true
+  condition:
+    metric: ul_repetition_resource_cost
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.pusch.repetition
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Account for actual repetitions, successful delivery, resource use and reliability
+    by matched cohort.
+  parameters:
+  - std.nr.pusch.repetition
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Evaluate goodput and reliability jointly; never recommend reducing repetition
+    solely to increase rate.

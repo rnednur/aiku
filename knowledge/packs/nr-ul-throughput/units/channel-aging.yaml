@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.ul.channel-aging
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Rapid channel variation makes uplink estimates stale
+hypothesis: As radio channel conditions evolve, earlier sounding or other usable estimates
+  may no longer predict the scheduled UL channel.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: As radio channel conditions evolve, earlier sounding or other usable
+    estimates may no longer predict the scheduled UL channel.
+  decision_question: Does error depend on estimate-to-transmission age under high
+    channel variability?
+  applicability: Actual estimate/transmission timing or independently validated proxy;
+    no assumption about proprietary scheduler algorithm.
+  confounders:
+  - Mobility interruptions
+  - beam changes
+  - interference bursts
+  - timestamp skew
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_channel_variation_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_estimate_age_error
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.srs-quality
+- nr.ul.aggressive-mcs
+- nr.ul.mobility-interruption
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Time-aligned UL channel observations demonstrate unusually rapid variation
+    relative to a matched baseline.
+  required: true
+  condition:
+    metric: ul_channel_variation_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Receive-quality prediction error or decoding loss increases with relevant
+    estimate-to-PUSCH delay under matched resources.
+  required: true
+  condition:
+    metric: ul_estimate_age_error
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: First-transmission UL PUSCH decoding failures are elevated in the affected
+    samples; distinguish HARQ retransmissions and DTX.
+  required: true
+  condition:
+    metric: ul_first_tx_bler_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare error by estimate age, mobility and interference context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm age-dependent residual under matched settings; do not prescribe sounding
+    periodicity without field validation.

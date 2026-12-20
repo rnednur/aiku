@@ -1,0 +1,152 @@
+schema_version: '0.3'
+id: nr.ul.high-pathloss
+revision: 0.4.0
+status: draft
+domain: RAN
+title: High uplink path loss constrains received signal
+hypothesis: High path loss can require more UE transmit power to sustain received
+  PUSCH quality. Uplink impairment need not mirror downlink quality.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: High path loss can require more UE transmit power to sustain received
+    PUSCH quality. Uplink impairment need not mirror downlink quality.
+  decision_question: Does the measured UL signal budget deteriorate with propagation
+    rather than receiver noise or resource contention?
+  applicability: Use authorized UL path-loss inference or comparable link measurements;
+    distinguish DL-based pathloss estimates from actual UL conditions.
+  confounders:
+  - UE orientation
+  - antenna pattern
+  - indoor loss
+  - interference
+  - PHR uncertainty
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_pathloss_elevated
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_spatial_loss_reproducible
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.power-limited
+- nr.ul.interference
+- nr.ul.receiver-branch
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Time-aligned UL link-budget evidence or validated propagation proxy
+    shows larger propagation loss for the affected cohort.
+  required: true
+  condition:
+    metric: ul_pathloss_elevated
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched location/beam comparisons reproduce weak received UL signal
+    under similar interference and resource conditions.
+  required: true
+  condition:
+    metric: ul_spatial_loss_reproducible
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: gNB PUSCH receive quality is worse than matched baseline for the same
+    resource, beam and UE cohort; not a DL RSRP proxy.
+  required: true
+  condition:
+    metric: ul_rx_quality_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare UE transmit-power and gNB signal-quality observations across matched
+    locations, bands and devices.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require repeatable propagation-linked degradation with noise/interference context;
+    retain uncertainty if only DL reference measurements exist.

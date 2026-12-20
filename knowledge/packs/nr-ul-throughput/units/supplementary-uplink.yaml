@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.ul.supplementary-uplink
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Expected supplementary uplink path does not contribute
+hypothesis: Supplementary uplink can offer a different UL path when supported and
+  configured. An expected coverage benefit may not materialize if the relevant path
+  is not selected or usable.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architecture, radio bearers, carrier aggregation, supplementary
+    uplink and mobility. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers.
+    Mechanism or measurement context only, not proof of the hypothesis.
+research_notes:
+  mechanism: Supplementary uplink can offer a different UL path when supported and
+    configured. An expected coverage benefit may not materialize if the relevant path
+    is not selected or usable.
+  decision_question: Is an expected supported SUL path actually available and used
+    under its applicable selection conditions?
+  applicability: SUL-enabled deployment and supported UE; distinguish SUL from UL
+    CA, NUL and arbitrary fallback; no assumption of simultaneous use.
+  confounders:
+  - Normal path selection
+  - unsupported SUL
+  - coverage
+  - missing configuration
+  - measurement timing
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_sul_expected_unused
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_sul_link_comparison
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.high-pathloss
+- nr.ul.ul-ca-unsupported
+- nr.ul.ul-ca-inactive
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Authorized capability/configuration and selection evidence shows expected
+    SUL use does not occur in relevant impaired conditions.
+  required: true
+  condition:
+    metric: ul_sul_expected_unused
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched applicable link evidence supports a different useful path outcome
+    if SUL is available, without extrapolating from DL measurements alone.
+  required: true
+  condition:
+    metric: ul_sul_link_comparison
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.sul.configuration
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Review UE SUL support, configured serving path and actual UL selection/transmission
+    evidence.
+  parameters:
+  - std.nr.sul.configuration
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify expectation against actual selection rules and path quality; no change
+    to SUL selection boundaries.

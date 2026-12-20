@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.ul.ul-slot-scarcity
+revision: 0.4.0
+status: draft
+domain: RAN
+title: Limited usable UL symbol opportunities constrain rate
+hypothesis: Actual UL-compatible symbols and usable resources govern time-domain transmission
+  opportunities; a DL-heavy TDD pattern can limit UL capacity for active demand.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Mechanism or measurement context only, not proof of the hypothesis.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC IEs for uplink BWP, PUSCH, PUCCH, SRS, configured grant, power and mobility
+    configuration. Mechanism or measurement context only, not proof of the hypothesis.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.
+    Mechanism or measurement context only, not proof of the hypothesis.'
+research_notes:
+  mechanism: Actual UL-compatible symbols and usable resources govern time-domain
+    transmission opportunities; a DL-heavy TDD pattern can limit UL capacity for active
+    demand.
+  decision_question: Is effective UL symbol availability below the appropriate comparison?
+  applicability: Applicable TDD or resource restriction; account for flexible/special
+    slots and control/guard symbols.
+  confounders:
+  - Load growth
+  - cross-link interference
+  - BWP restrictions
+  - grants not used
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: ul_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ul_symbol_opportunities_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ul_time_scarcity_align
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.ul.ul-prb-congestion
+- nr.ul.crosslink
+- nr.ul.grant-underallocation
+evidence:
+- id: symptom
+  description: Matched useful uplink throughput is below an approved baseline at a
+    consistent observation boundary and active-time definition.
+  required: true
+  condition:
+    metric: ul_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual usable UL symbols per comparison interval are fewer than expected
+    for the approved operating scenario.
+  required: true
+  condition:
+    metric: ul_symbol_opportunities_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Throughput/backlog impairment tracks limited UL transmission opportunities
+    after matching frequency resources and radio quality.
+  required: true
+  condition:
+    metric: ul_time_scarcity_align
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Independent UE application or queue evidence establishes sustained
+    new UL payload demand in the measurement interval.
+  required: true
+  condition:
+    metric: ul_demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.tdd.ul_dl_configuration
+  description: Public protocol configuration concept only; not a vendor name, default,
+    safe range, preferred value or write mapping.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Account for actual UL symbols, slot format, allocated PUSCH and queue demand.
+  parameters:
+  - std.nr.tdd.ul_dl_configuration
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Calculate the observed resource opportunity deficit and distinguish it from frequency-domain
+    congestion; no direction-pattern recommendation.
