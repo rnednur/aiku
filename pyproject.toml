@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiku-knowledge"
+version = "0.1.0"
+description = "Reference implementation for AIKU autonomous network knowledge packs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.18,<5", "packaging>=23,<27"]
+
+[project.scripts]
+aiku = "aiku.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aiku = ["schemas/*.json"]

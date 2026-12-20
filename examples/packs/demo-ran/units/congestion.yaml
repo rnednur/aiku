@@ -1,0 +1,108 @@
+schema_version: '0.1'
+revision: 0.1.0
+status: reviewed
+domain: RAN
+compatibility:
+- vendor: demo-vendor
+  product: demo-gnb
+  software: '>=1.2,<2.0'
+  technology: NR
+provenance:
+- source: AIKU synthetic demonstration; no vendor documentation or field validation
+  evidence_class: synthetic
+  confidence: 0.4
+id: ran.congestion.001
+title: Possible congestion-driven throughput degradation
+hypothesis: In the synthetic scenario, demand may be exceeding available scheduled
+  resources.
+fingerprint:
+- metric: dl_throughput_ratio
+  unit: ratio
+  op: lt
+  value: 0.7
+  max_age_seconds: 900
+  weight: 3
+- metric: dl_prb_utilization
+  unit: ratio
+  op: gte
+  value: 0.85
+  max_age_seconds: 900
+  weight: 4
+competing_hypotheses:
+- ran.interference.001
+evidence:
+- id: saturated
+  description: Resource utilization is elevated
+  condition:
+    metric: dl_prb_utilization
+    unit: ratio
+    op: gte
+    value: 0.85
+    max_age_seconds: 900
+  required: true
+- id: queue
+  description: Synthetic scheduler queue pressure is elevated
+  condition:
+    metric: scheduler_queue_ratio
+    unit: ratio
+    op: gte
+    value: 0.7
+    max_age_seconds: 900
+  required: true
+parameters:
+- id: demo.capacity.policy
+  description: Abstract simulation-only capacity policy.
+  dependencies: []
+interventions:
+- id: review-capacity
+  intent: Evaluate synthetic capacity-allocation alternatives in a simulator.
+  parameters:
+  - demo.capacity.policy
+  prerequisites:
+  - id: baseline
+    description: Baseline review completed
+    condition:
+      metric: baseline_reviewed
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  contraindications:
+  - id: critical-event
+    description: Synthetic critical event in progress
+    condition:
+      metric: critical_event
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  guardrails:
+  - id: simulation
+    description: Synthetic simulation available
+    condition:
+      metric: simulation_ready
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  - id: rollback
+    description: Synthetic rollback plan reviewed
+    condition:
+      metric: rollback_reviewed
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  predicted_effects:
+  - metric: dl_throughput_ratio
+    direction: increase
+    uncertainty: high
+    rationale: Hypothetical benefit when resource contention is the cause; unvalidated.
+  rollback:
+    plan: In the synthetic sandbox, restore the prior configuration snapshot. No live
+      operation is defined.
+    trigger: Any deterioration in agreed synthetic baseline metrics or failed validation.
+  validation:
+  - Compare synthetic throughput and relevant competing KPIs against the pre-intervention
+    baseline.
+  - Check synthetic adjacent-cell metrics and stop on adverse outcomes.

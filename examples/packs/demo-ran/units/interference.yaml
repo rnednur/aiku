@@ -1,0 +1,129 @@
+schema_version: '0.1'
+revision: 0.1.0
+status: reviewed
+domain: RAN
+compatibility:
+- vendor: demo-vendor
+  product: demo-gnb
+  software: '>=1.2,<2.0'
+  technology: NR
+provenance:
+- source: AIKU synthetic demonstration; no vendor documentation or field validation
+  evidence_class: synthetic
+  confidence: 0.4
+id: ran.interference.001
+title: Possible interference-driven throughput degradation
+hypothesis: In the synthetic scenario, a change in interference may be reducing radio
+  link quality.
+fingerprint:
+- metric: dl_throughput_ratio
+  unit: ratio
+  op: lt
+  value: 0.7
+  max_age_seconds: 900
+  weight: 3
+- metric: dl_sinr
+  unit: dB
+  op: lt
+  value: 4
+  max_age_seconds: 900
+  weight: 3
+- metric: interference_delta
+  unit: dB
+  op: gte
+  value: 6
+  max_age_seconds: 900
+  weight: 2
+competing_hypotheses:
+- ran.congestion.001
+evidence:
+- id: interference-rise
+  description: Interference proxy is elevated
+  condition:
+    metric: interference_delta
+    unit: dB
+    op: gte
+    value: 6
+    max_age_seconds: 900
+  required: true
+- id: low-quality
+  description: Link quality is low
+  condition:
+    metric: dl_sinr
+    unit: dB
+    op: lt
+    value: 4
+    max_age_seconds: 900
+  required: true
+- id: not-saturated
+  description: Load is below the synthetic saturation marker
+  condition:
+    metric: dl_prb_utilization
+    unit: ratio
+    op: lt
+    value: 0.85
+    max_age_seconds: 900
+  required: true
+parameters:
+- id: demo.interference.coordination
+  description: Abstract demonstration of coordination controls; not a real vendor
+    parameter.
+  dependencies:
+  - target: demo.neighbor.policy
+    relation: requires
+- id: demo.neighbor.policy
+  description: Abstract synthetic neighbor constraint.
+  dependencies: []
+interventions:
+- id: review-coordination
+  intent: Review interference coordination in an isolated synthetic simulator.
+  parameters:
+  - demo.interference.coordination
+  prerequisites:
+  - id: baseline
+    description: Baseline review completed
+    condition:
+      metric: baseline_reviewed
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  contraindications:
+  - id: critical-event
+    description: Synthetic critical event in progress
+    condition:
+      metric: critical_event
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  guardrails:
+  - id: simulation
+    description: Synthetic simulation available
+    condition:
+      metric: simulation_ready
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  - id: rollback
+    description: Synthetic rollback plan reviewed
+    condition:
+      metric: rollback_reviewed
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 900
+  predicted_effects:
+  - metric: dl_sinr
+    direction: increase
+    uncertainty: high
+    rationale: Hypothetical benefit if interference is the cause; unvalidated.
+  rollback:
+    plan: In the synthetic sandbox, restore the prior configuration snapshot. No live
+      operation is defined.
+    trigger: Any deterioration in agreed synthetic baseline metrics or failed validation.
+  validation:
+  - Compare synthetic throughput and relevant competing KPIs against the pre-intervention
+    baseline.
+  - Check synthetic adjacent-cell metrics and stop on adverse outcomes.
