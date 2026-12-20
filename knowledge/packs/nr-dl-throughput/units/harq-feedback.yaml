@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.dl.harq-feedback
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Missing DL HARQ feedback drives repeated delivery attempts
+hypothesis: DL HARQ depends on feedback, so loss of feedback can consume delivery
+  opportunities even when PDSCH decoding is not the primary impairment.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Applies
+    to mechanism/context, not proof of the engineering hypothesis.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: MAC DL HARQ, DRX and serving cell management procedures. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: DL HARQ depends on feedback, so loss of feedback can consume delivery
+    opportunities even when PDSCH decoding is not the primary impairment.
+  decision_question: Are missing/invalid acknowledgments associated with UL feedback
+    control rather than PDSCH decoding alone?
+  applicability: Per-assignment feedback timing and direction-specific control observations
+    required.
+  confounders:
+  - PDSCH DTX vs UE feedback DTX
+  - timing
+  - mobility
+  - UE monitoring
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_feedback_dtx
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_retx_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.aggressive-mcs
+- nr.dl.interference
+- nr.dl.pdcch-pressure
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected HARQ-ACK feedback is missing/DTX or invalid more frequently
+    than baseline on affected DL assignments.
+  required: true
+  condition:
+    metric: harq_feedback_dtx
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: DL HARQ retransmission-resource fraction or retransmission count rises
+    over a matched baseline.
+  required: true
+  condition:
+    metric: harq_retx_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: UL control feedback-channel quality or decoding success is degraded
+    in comparable feedback opportunities.
+  required: true
+  condition:
+    metric: ul_control_quality_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review PDSCH assignments, expected feedback occasions, received ACK/NACK/DTX
+    and UL control quality.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify time-aligned feedback loss; distinguish decoding failure and missing feedback
+    before attributing root cause.

@@ -1,6 +1,6 @@
 # AIKU knowledge pack specification — draft 0.1
 
-The optional [catalog overlay (draft 0.2)](ontology.md) adds canonical identities and typed relationships without modifying this pack contract.
+The optional [catalog overlay (draft 0.2)](ontology.md) adds canonical identities and typed relationships without modifying this pack contract. The separate [public research profile (draft 0.3)](public-research-packs.md) captures unvalidated public-standard-anchored hypotheses.
 
 ## Scope and normative terms
 

@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.dl.drx-latency
+revision: 0.3.0
+status: draft
+domain: RAN
+title: DRX monitoring periods delay burst delivery
+hypothesis: Configured discontinuous monitoring changes control-channel availability;
+  transient/bursty traffic is especially relevant, not an automatic sustained-throughput
+  defect.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: MAC DL HARQ, DRX and serving cell management procedures. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Configured discontinuous monitoring changes control-channel availability;
+    transient/bursty traffic is especially relevant, not an automatic sustained-throughput
+    defect.
+  decision_question: Are queued bursts delayed by actual monitoring inactivity?
+  applicability: DRX configuration and actual active-time trace; distinguish sustained
+    transfer from burst latency.
+  confounders:
+  - Control pressure
+  - absent demand
+  - measurement gaps
+  - inactivity timer behavior
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: drx_monitoring_gaps
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: drx_config_changed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.measurement-gap
+- nr.dl.pdcch-pressure
+- nr.dl.application-limited
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: DL scheduling opportunities missed or delayed coincide with configured
+    DRX inactive periods for backlogged UEs; verify actual monitoring state.
+  required: true
+  condition:
+    metric: drx_monitoring_gaps
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged UE wait from data availability to a valid DL scheduling
+    grant rises for the affected cohort.
+  required: true
+  condition:
+    metric: grant_wait_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.drx.on_duration_timer
+  description: Reference to public standardized configuration concept only; no vendor
+    identity, range, recommended value or causal calibration asserted.
+  dependencies: []
+- id: std.nr.drx.inactivity_timer
+  description: Reference to public standardized configuration concept only; no vendor
+    identity, range, recommended value or causal calibration asserted.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate pending DL data with UE monitoring state and grant timing; compare
+    burst versus sustained traffic.
+  parameters:
+  - std.nr.drx.on_duration_timer
+  - std.nr.drx.inactivity_timer
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate delays specifically during applicable inactive periods; evaluate battery
+    trade-off before any future intervention.

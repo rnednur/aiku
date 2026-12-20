@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.dl.conservative-mcs
+revision: 0.3.0
+status: draft
+domain: RAN
+title: MCS selection unusually conservative
+hypothesis: The scheduled modulation and coding determine payload efficiency; unusually
+  low MCS despite normal link quality may indicate conservative selection, not automatically
+  a faulty algorithm.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5). Applies to mechanism/context, not proof of the engineering
+    hypothesis.
+research_notes:
+  mechanism: The scheduled modulation and coding determine payload efficiency; unusually
+    low MCS despite normal link quality may indicate conservative selection, not automatically
+    a faulty algorithm.
+  decision_question: Is low spectral efficiency unexplained by measured CSI, link
+    reliability targets or traffic mix?
+  applicability: Compare same MCS table, CQI table, rank, BWP and reliability objective.
+  confounders:
+  - Service reliability target
+  - rank
+  - historical adaptation
+  - delayed CQI
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mcs_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: cqi_good
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.stale-csi
+- nr.dl.scheduler-share
+- nr.dl.low-rank
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Scheduled PDSCH MCS or spectral efficiency is lower than a matched
+    baseline using the actual MCS table.
+  required: true
+  condition:
+    metric: mcs_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reported CQI remains in the approved normal distribution for the matched
+    cohort.
+  required: true
+  condition:
+    metric: cqi_good
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: First-transmission PDSCH decoding failure rate remains within matched
+    normal envelope, with sufficient samples.
+  required: true
+  condition:
+    metric: bler_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review MCS/CQI/BLER joint distributions and matched scheduling trace; request
+    vendor guidance rather than changing offsets.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show efficiency difference at comparable CQI/rank and error performance; document
+    scheduler intent if unavailable.

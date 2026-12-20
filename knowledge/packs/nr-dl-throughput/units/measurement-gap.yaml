@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.dl.measurement-gap
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Measurement gaps interrupt serving scheduling opportunities
+hypothesis: Some applicable measurement gaps interrupt serving reception/transmission;
+  the actual UE capability and configured pattern determine relevance.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: Measurement gap applicability and timing; clause 9.1.2. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Some applicable measurement gaps interrupt serving reception/transmission;
+    the actual UE capability and configured pattern determine relevance.
+  decision_question: Are observed delivery gaps aligned with real measurement gaps
+    and not simply mobility interruptions?
+  applicability: Only UEs with applicable measurement-gap restrictions; supported
+    concurrent measurements vary.
+  confounders:
+  - DRX
+  - handover
+  - scheduler backlog
+  - device capability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: measurement_gaps_align
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: measurement_gap_configured
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.drx-latency
+- nr.dl.handover-interruption
+- nr.dl.pdcch-pressure
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Throughput/grant gaps align with actual UE measurement-gap timing;
+    distinguish RF capability and gap applicability.
+  required: true
+  condition:
+    metric: measurement_gaps_align
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: RRC gap configuration and UE capability show applicable concurrent
+    measurement interruption.
+  required: true
+  condition:
+    metric: measurement_gap_configured
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.measurement.gap_config
+  description: Reference to public standardized configuration concept only; no vendor
+    identity, range, recommended value or causal calibration asserted.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Align configured gap pattern with scheduler/UE trace; compare similarly
+    capable UEs and actual serving data opportunities.
+  parameters:
+  - std.nr.measurement.gap_config
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require consistent alignment with the gap pattern, avoiding generic attribution
+    from configuration alone.

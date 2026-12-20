@@ -1,0 +1,126 @@
+schema_version: '0.3'
+id: nr.dl.cohort-mix
+revision: 0.3.0
+status: draft
+domain: CROSS_DOMAIN
+title: Changing user/service composition depresses aggregate KPI
+hypothesis: A cell-level aggregate can change when the mixture of device capability,
+  applications or RF conditions changes, even when matched cohorts remain stable.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: Performance measurement definitions for throughput, radio resource use and
+    related network performance observations. Applies to mechanism/context, not proof
+    of the engineering hypothesis.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: Supported maximum data rate, carrier combinations, bandwidth and layers;
+    clause 4.1. Applies to mechanism/context, not proof of the engineering hypothesis.
+research_notes:
+  mechanism: A cell-level aggregate can change when the mixture of device capability,
+    applications or RF conditions changes, even when matched cohorts remain stable.
+  decision_question: Does reweighting stable cohorts explain the aggregate shift?
+  applicability: Sufficient samples and invariant cohort definitions; avoid attributing
+    subscriber characteristics without evidence.
+  confounders:
+  - True within-cohort degradation
+  - missing cohorts
+  - sampling changes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: cohort_mix_changed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: within_cohort_stable
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.measurement-artifact
+- nr.dl.device-capability
+- nr.dl.prb-congestion
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Device, service, radio-quality or traffic cohort proportions shift
+    across comparison periods.
+  required: true
+  condition:
+    metric: cohort_mix_changed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Throughput within sufficiently sampled, consistently defined cohorts
+    remains stable after controlling for composition.
+  required: true
+  condition:
+    metric: within_cohort_stable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Stratify throughput by supported feature set and RF/service cohort; compare
+    weighted and fixed-composition estimates.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report within-cohort effects and composition effect separately; classify residual
+    impairment rather than dismissing it.

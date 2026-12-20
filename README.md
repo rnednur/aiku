@@ -43,6 +43,16 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
+## Public research pack (v0.3)
+
+The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
+
+```sh
+aiku validate knowledge/packs/nr-dl-throughput
+aiku search knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --top-k 10
+aiku assess knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --unit nr.dl.interference
+```
+
 ## Current maturity
 
-v0.2: adds an optional versioned catalog overlay with canonical parameter and metric registration, vendor/release identity mapping, typed relationship validation and deterministic graph traversal. The v0.1 pack, retrieval and conservative assessment remain unchanged. Examples still contain only two synthetic knowledge units; the catalog has three synthetic canonical parameters, nine metric entries, and 34 declared/projected relationships. Real vendor packs, semantic search, richer causal modeling, vendor signing, full conformance suites, OKF/MCP integrations and learning are future work. No production data or vendor intellectual property is included. Licensing is not yet specified.
+v0.3 adds an explicitly draft public-research profile and first substantive research knowledge collection. v0.2 adds an optional versioned catalog overlay with canonical parameter and metric registration, vendor/release identity mapping, typed relationship validation and deterministic graph traversal. The v0.1 pack, retrieval and conservative assessment remain unchanged. The original examples still contain two synthetic knowledge units; the catalog has three synthetic canonical parameters, nine metric entries, and 34 declared/projected relationships. Real vendor packs, semantic search, richer causal modeling, vendor signing, full conformance suites, OKF/MCP integrations and learning are future work. No production data or vendor intellectual property is included. Licensing is not yet specified.

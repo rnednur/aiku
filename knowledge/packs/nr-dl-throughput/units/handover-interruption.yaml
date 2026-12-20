@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.dl.handover-interruption
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Handover-associated interruption reduces effective goodput
+hypothesis: User-plane delivery may be interrupted around serving-cell transitions;
+  timing and procedure outcome determine actual impact.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: Overall radio architecture, mobility, serving cells, bandwidth adaptation
+    and carrier aggregation; see clause 7.7 for CA. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: User-plane delivery may be interrupted around serving-cell transitions;
+    timing and procedure outcome determine actual impact.
+  decision_question: How much of the measured throughput reduction occurs within verified
+    mobility interruption intervals?
+  applicability: Time-synchronized bearer data and mobility events, not aggregate
+    handover counts alone.
+  confounders:
+  - RF degradation triggering handover
+  - path switch
+  - device state
+  - denominator
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: ho_interruption_align
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ho_rate_elevated
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.pingpong
+- nr.dl.secondary-leg-loss
+- nr.dl.measurement-gap
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Packet-delivery interruptions align with measured handover interval
+    and serving-cell change.
+  required: true
+  condition:
+    metric: ho_interruption_align
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Handover event frequency or interruptions are elevated for a matched
+    mobility cohort.
+  required: true
+  condition:
+    metric: ho_rate_elevated
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align packet arrival gaps and mobility milestones; compare unaffected intervals
+    and comparable successful mobility events.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Measure throughput with and without interruption windows and document residual
+    degradation; do not equate correlation with cause.

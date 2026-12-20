@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.dl.application-limited
+revision: 0.3.0
+status: draft
+domain: CROSS_DOMAIN
+title: Low application offered load masquerades as radio degradation
+hypothesis: Observed delivered rate depends on offered demand and measurement definition;
+  an application-limited flow is not a valid capacity test.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: Performance measurement definitions for throughput, radio resource use and
+    related network performance observations. Applies to mechanism/context, not proof
+    of the engineering hypothesis.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: Overall radio architecture, mobility, serving cells, bandwidth adaptation
+    and carrier aggregation; see clause 7.7 for CA. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Observed delivered rate depends on offered demand and measurement definition;
+    an application-limited flow is not a valid capacity test.
+  decision_question: Can a controlled authorized transfer reproduce the alleged degradation
+    under comparable conditions?
+  applicability: Same device, RF, service path and traffic semantics; avoid treating
+    quiet traffic as performance failure.
+  confounders:
+  - Server pacing
+  - app behavior
+  - QoS rate limit
+  - measurement time definition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: offered_load_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: prb_headroom
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.upstream-bottleneck
+- nr.dl.qos-ambr
+- nr.dl.measurement-artifact
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Application/sender offered rate is low and radio bearer has little
+    or no queued demand in the comparable period.
+  required: true
+  condition:
+    metric: offered_load_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: An authorized controlled transfer using the same radio conditions and
+    comparable path produces normal throughput.
+  required: true
+  condition:
+    metric: controlled_transfer_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Available DL PRBs remain unscheduled during a backlogged interval,
+    using the same resource definition.
+  required: true
+  condition:
+    metric: prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare demand, buffer backlog and matched controlled transfer outcomes.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reject network capacity diagnosis when representative controlled demand achieves
+    expected throughput.

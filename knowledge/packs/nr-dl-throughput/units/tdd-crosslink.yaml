@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.dl.tdd-crosslink
+revision: 0.3.0
+status: draft
+domain: RAN
+title: TDD direction-pattern mismatch is a cross-link interference candidate
+hypothesis: TDD cells allocate symbols to transmission directions; opposite direction
+  overlap with relevant coupling can cause cross-link interference. DL impact must
+  be shown in victim DL observations, not inferred from UL-only impairment.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Applies
+    to mechanism/context, not proof of the engineering hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: TDD cells allocate symbols to transmission directions; opposite direction
+    overlap with relevant coupling can cause cross-link interference. DL impact must
+    be shown in victim DL observations, not inferred from UL-only impairment.
+  decision_question: Is direction-specific overlap coincident with the victim DL quality
+    loss?
+  applicability: Applicable only to relevant TDD neighbors with verified frequency/time
+    overlap.
+  confounders:
+  - Unsynchronized clocks
+  - ordinary same-direction interference
+  - UL-only effects
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: tdd_pattern_mismatch
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: opposite_direction_overlap
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.interference
+- nr.dl.dl-slot-scarcity
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Effective DL/UL slot or symbol patterns differ between interfering
+    TDD neighbors in an overlapping frequency and timing context; verify synchronization.
+  required: true
+  condition:
+    metric: tdd_pattern_mismatch
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Victim UL/DL direction-specific interference events align with overlapping
+    opposite-direction transmissions from plausible TDD neighbors; use direction-appropriate
+    observations.
+  required: true
+  condition:
+    metric: opposite_direction_overlap
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Same serving reference-signal type and measurement context shows lower
+    signal quality than the matched baseline.
+  required: true
+  condition:
+    metric: sinr_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Overlay effective slot patterns, synchronization records and victim direction-specific
+    interference or decode traces.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require victim DL impairment specifically tied to relevant overlap; otherwise
+    retain as unresolved or UL-only hypothesis.

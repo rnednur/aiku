@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.dl.low-rank
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Reduced scheduled spatial layers constrain goodput
+hypothesis: Spatial multiplexing opportunity depends on capability and channel conditions;
+  fewer scheduled layers may lower data rate even with ample PRBs.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5). Applies to mechanism/context, not proof of the engineering
+    hypothesis.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: Supported maximum data rate, carrier combinations, bandwidth and layers;
+    clause 4.1. Applies to mechanism/context, not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Spatial multiplexing opportunity depends on capability and channel conditions;
+    fewer scheduled layers may lower data rate even with ample PRBs.
+  decision_question: Is the layer reduction related to channel rank, not a negotiated
+    device limit?
+  applicability: Only compare compatible MIMO feature sets and propagation conditions.
+  confounders:
+  - Capability
+  - rank-report availability
+  - beam configuration
+  - scheduler choice
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rank_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: ri_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.device-capability
+- nr.dl.weak-coverage
+- nr.dl.beam-quality
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Scheduled PDSCH spatial layers fall below the matched capability and
+    channel-quality cohort.
+  required: true
+  condition:
+    metric: rank_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reported rank indication distribution shifts downward in comparable
+    channel/antenna configuration.
+  required: true
+  condition:
+    metric: ri_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: UE capability and serving configuration support the expected number
+    of downlink layers.
+  required: true
+  condition:
+    metric: ue_layers_supported
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Inspect scheduled layers, RI where available and capability exchange alongside
+    per-layer quality.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Document layer loss in matched capability cohort and check that alternative causes
+    (load/MCS) do not fully explain rate loss.

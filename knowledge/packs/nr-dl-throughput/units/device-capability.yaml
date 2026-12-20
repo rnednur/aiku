@@ -1,0 +1,134 @@
+schema_version: '0.3'
+id: nr.dl.device-capability
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Negotiated UE capability limits comparison rate
+hypothesis: Feature sets constrain achievable aggregate bandwidth, layers and modulation;
+  theoretical capability is not an actual throughput guarantee.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: Supported maximum data rate, carrier combinations, bandwidth and layers;
+    clause 4.1. Applies to mechanism/context, not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Feature sets constrain achievable aggregate bandwidth, layers and modulation;
+    theoretical capability is not an actual throughput guarantee.
+  decision_question: Is an apparent performance gap due to different supported features
+    rather than network degradation?
+  applicability: Exact device software/capability, band combination and comparable
+    RF conditions.
+  confounders:
+  - Thermal/power state
+  - policy
+  - device implementation
+  - service mix
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: device_cap_ceiling_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: device_cohort_specific
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.low-rank
+- nr.dl.ca-unsupported
+- nr.dl.cohort-mix
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: The negotiated UE feature set and configured carriers/layers imply
+    a lower achievable radio-rate ceiling than the matched comparison device; not
+    an observed throughput guarantee.
+  required: true
+  condition:
+    metric: device_cap_ceiling_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Degradation concentrates in a capability or device cohort while matched
+    peers on the same cell do not exhibit it.
+  required: true
+  condition:
+    metric: device_cohort_specific
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Calculate a capability-aware comparison ceiling from documented capability
+    fields; stratify matched users by feature set.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Check that within-capability cohorts are stable before attributing observed difference
+    to the network.

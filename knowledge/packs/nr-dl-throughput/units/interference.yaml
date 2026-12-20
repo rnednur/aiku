@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.dl.interference
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Co-channel interference reduces link quality
+hypothesis: Poor quality with relatively steady received power can arise from interfering
+  transmissions; correlation with neighbor traffic is only a candidate explanation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5). Applies to mechanism/context, not proof of the engineering
+    hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Poor quality with relatively steady received power can arise from interfering
+    transmissions; correlation with neighbor traffic is only a candidate explanation.
+  decision_question: Does neighbor activity explain the timing and location beyond
+    serving load and power?
+  applicability: Use matched signal quality definitions and frequency overlap; actual
+    interference measurements may be unavailable.
+  confounders:
+  - Own-cell scheduling/load
+  - changed serving beam
+  - noise
+  - device mix
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: sinr_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: neighbor_load_correlation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.weak-coverage
+- nr.dl.tdd-crosslink
+- nr.dl.aggressive-mcs
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Same serving reference-signal type and measurement context shows lower
+    signal quality than the matched baseline.
+  required: true
+  condition:
+    metric: sinr_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Serving reference signal received power is materially unchanged against
+    the matched baseline.
+  required: true
+  condition:
+    metric: rsrp_stable
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Time-aligned degradation in serving signal quality co-varies with activity
+    of plausible co-channel neighbors, after matching demand and location.
+  required: true
+  condition:
+    metric: neighbor_load_correlation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align neighbor utilization and serving quality time series; compare affected
+    areas versus matched controls without changing RF configuration.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Verify plausible frequency/spatial overlap and reproducible conditional correlation;
+    do not assert causality absent controlled evidence.

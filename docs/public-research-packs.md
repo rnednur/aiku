@@ -1,0 +1,37 @@
+# Public research knowledge packs — draft 0.3
+
+## Why this profile exists
+
+An independent AIKU project cannot assume access to proprietary radio software parameters, field experiments, or private operations manuals. A public research pack captures **structured engineering hypotheses anchored to public protocol mechanisms**. It addresses what evidence an agent should obtain and how to discriminate explanations rather than copying general textbook descriptions. It is useful for investigation and benchmarking, but cannot confer operational authority or establish a tested vendor intervention. A standard defining a procedure is not proof that a particular network is impaired by it.
+
+This release adds a separate v0.3 `public_research` manifest and unit schema. Original v0.1 equipment-specific packs and the v0.2 synthetic catalog stay supported. Public units are necessarily `draft` and cannot be promoted to reviewed in this profile. Standard version citations are reference editions, not a claim of feature support on all releases. Compatibility uses the explicitly named technology; further vendor/product/software selectors may constrain a pack if documented. Absence of a vendor selector is not validation for every vendor or software release. Each unit includes free-text applicability conditions that are NOT automatically evaluated. The v0.2 catalog overlay does not yet consume this profile; the new manifest embeds a normalized metric and source registry.
+
+## Evidence contract
+
+A research observation flag is not a vendor-provided counter or automatically calculated KPI. It is a normalized predicate requested of an authorized evidence connector or human reviewer:
+
+- `1`: the documented proposition is supported by appropriate telemetry, matched comparison, and source trace.
+- `0`: the proposition is explicitly refuted by appropriate telemetry.
+- Omitted: evidence unavailable, stale, untrusted, ambiguous, unsupported, or not applicable. It evaluates as unknown, never false.
+
+Each flag has a definition in the manifest. The operator must establish baseline, scope, timestamps, consistent denominators, and acceptable threshold/aggregation window before deriving it. For traceability the observation carries a source and observation time. The one-hour `max_age_seconds` used in this draft is a provisional demonstration freshness budget for derived evidence, **not a standard-prescribed monitoring interval** and not a validated production policy. Underlying observation windows and recency must be evaluated locally. Many cases require detailed UE or protocol observability (e.g., CSI aging, HARQ feedback, PDCP sequence gaps). If the operator cannot access those measurements, AIKU must abstain or look for an independently validated evidence proxy; it must not invent measurements or infer them from a superficially related cell KPI.
+
+The generic symptom metric is designated in the pack. Retrieval ranks candidates using the weighted fingerprint and requires at least one matched non-generic predicate in this profile. A symptom-only observation returns no candidates rather than a large list of tied generic matches. Matches are not probabilities or causal proof; assessment still evaluates required evidence. A failed predicate can weaken a hypothesis; unknown means more evidence is required.
+
+## Provenance and safety
+
+Each unit references one or more exact public standards editions in the manifest. The public-standard source supports a mechanism or measurement concept. The **engineering inference, evidence conjunction, and diagnostic suggestion are authored hypotheses and not standardized troubleshooting rules**. No confidence probability is fabricated. All predicted intervention effects are empty. Parameter references, where present, denote public protocol configuration concepts, not vendor CLI names, safe ranges, mappings, defaults or write values.
+
+All interventions describe read-only investigations for synthetic or authorized evidence, with explicit prerequisites, contraindication and guardrail. They cannot become review-eligible because the unit must remain draft. The read-only assessment engine remains synthetic-observation mode only. No live network connectivity, execution or automated tuning is implemented. Real vendor-specific intervention packs will require independently verified sources, engineering review and a separate approval lifecycle.
+
+## Quick start
+
+```sh
+aiku validate knowledge/packs/nr-dl-throughput
+aiku search knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --top-k 10
+aiku assess knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --unit nr.dl.interference
+```
+
+The example observation is synthetic and intentionally favors the interference hypothesis. Even if all evidence and gates are true, assessment returns blocked because the unit is draft. Actual measurements may be absent and the hypothesis may be wrong. These fixtures test contract behavior, not network diagnosis accuracy.
+
+See the [collection index](../knowledge/packs/nr-dl-throughput/README.md). Documentation and examples are paraphrased; linked standards remain copyrighted by their respective holders. No source files or proprietary counter definitions are redistributed. Project licensing remains undecided.

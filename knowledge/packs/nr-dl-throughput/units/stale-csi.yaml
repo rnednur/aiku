@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.dl.stale-csi
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Delayed CSI loses representativeness for scheduling
+hypothesis: CSI represents a measured channel state; scheduling later on a changing
+  channel can weaken its usefulness.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5). Applies to mechanism/context, not proof of the engineering
+    hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: CSI represents a measured channel state; scheduling later on a changing
+    channel can weaken its usefulness.
+  decision_question: Is report-to-scheduling aging aligned with error bursts beyond
+    expected mobility effects?
+  applicability: CSI timestamps and measurement/report configuration are required;
+    aggregate RSRP alone is insufficient.
+  confounders:
+  - Feedback omissions
+  - beam transitions
+  - scheduling delay
+  - mobility
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: csi_report_stale
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: channel_fast_change
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.aggressive-mcs
+- nr.dl.beam-quality
+- nr.dl.interference
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Time from applicable CSI measurement or report to scheduling increases
+    above the locally validated freshness envelope.
+  required: true
+  condition:
+    metric: csi_report_stale
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Time-aligned channel observations show materially faster variation
+    than matched baseline.
+  required: true
+  condition:
+    metric: channel_fast_change
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: First-transmission PDSCH decoding failure rate or approved equivalent
+    increases above its matched operating baseline.
+  required: true
+  condition:
+    metric: bler_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare report age, inferred channel variation and subsequent decoding outcomes
+    in matched cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm temporal ordering and association; do not prescribe report periodicity
+    without control-overhead and UE capability assessment.

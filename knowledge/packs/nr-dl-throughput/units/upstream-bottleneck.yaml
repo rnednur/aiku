@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.dl.upstream-bottleneck
+revision: 0.3.0
+status: draft
+domain: CROSS_DOMAIN
+title: Upstream path constrains RAN ingress despite radio headroom
+hypothesis: Application goodput spans upstream network and RAN segments. If offered
+  demand fails to reach RAN, radio idle resources may be a symptom rather than cause.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: Overall radio architecture, mobility, serving cells, bandwidth adaptation
+    and carrier aggregation; see clause 7.7 for CA. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: Performance measurement definitions for throughput, radio resource use and
+    related network performance observations. Applies to mechanism/context, not proof
+    of the engineering hypothesis.
+research_notes:
+  mechanism: Application goodput spans upstream network and RAN segments. If offered
+    demand fails to reach RAN, radio idle resources may be a symptom rather than cause.
+  decision_question: Can the missing rate be localized before the RAN ingress using
+    matched sender and ingress observations?
+  applicability: Authorized end-to-end or segment telemetry; no assumption about transport
+    vendor or UPF internals.
+  confounders:
+  - Sender pacing
+  - QoS enforcement
+  - capture mismatch
+  - interface overhead
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: upstream_arrivals_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: upstream_path_impairment
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.transport-flow-control
+- nr.dl.transport-loss
+- nr.dl.application-limited
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Data arrival at the RAN user-plane ingress is below demand from the
+    controlled sender, measured at aligned points.
+  required: true
+  condition:
+    metric: upstream_arrivals_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Sender-to-RAN path latency, loss, queue drops or bottleneck indicators
+    degrade independently of the radio hop.
+  required: true
+  condition:
+    metric: upstream_path_impairment
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Available DL PRBs remain unscheduled during a backlogged interval,
+    using the same resource definition.
+  required: true
+  condition:
+    metric: prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare sender offered bytes, ingress arrivals and segment loss/latency/queues
+    with radio utilization.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require independently observed upstream impairment and adequate radio headroom;
+    isolate the narrowest supported segment.

@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.dl.transport-flow-control
+revision: 0.3.0
+status: draft
+domain: CROSS_DOMAIN
+title: Backlogged upstream data fails to feed lower-layer scheduler
+hypothesis: Downlink delivery feedback carries buffer/rate information for flow control;
+  underfeeding with radio headroom may make upstream delivery constraints relevant.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.425'
+  evidence_class: public_standard
+  scope: Downlink delivery feedback, desired buffer size/data rate and NR-U sequence
+    information; clauses 5.4 and 5.5. Applies to mechanism/context, not proof of the
+    engineering hypothesis.
+research_notes:
+  mechanism: Downlink delivery feedback carries buffer/rate information for flow control;
+    underfeeding with radio headroom may make upstream delivery constraints relevant.
+  decision_question: Is available radio capacity unused because data arrival to the
+    scheduling node is constrained?
+  applicability: Applicable inter-node delivery feedback and independent upstream
+    demand observations.
+  confounders:
+  - No demand
+  - QoS cap
+  - transport queueing
+  - legitimate receiver backpressure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: nru_feedback_rate_low
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: du_buffer_underfed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.transport-loss
+- nr.dl.upstream-bottleneck
+- nr.dl.scheduler-share
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: DL delivery feedback requests materially less data than expected for
+    a demonstrably backlogged bearer; inspect desired rate and buffer feedback in
+    context.
+  required: true
+  condition:
+    metric: nru_feedback_rate_low
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Lower-layer DU/bearer buffers are repeatedly empty or underfed despite
+    upstream backlog and available air resources.
+  required: true
+  condition:
+    metric: du_buffer_underfed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Available DL PRBs remain unscheduled during a backlogged interval,
+    using the same resource definition.
+  required: true
+  condition:
+    metric: prb_headroom
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e4
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Inspect requested buffer/data rate feedback, upstream queue, actual arrival
+    rate and DU scheduling opportunities.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate temporal upstream backlog and DU underfeed; distinguish feedback consequence
+    from root bottleneck.

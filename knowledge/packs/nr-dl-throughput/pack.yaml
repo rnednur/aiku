@@ -1,0 +1,820 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.dl-throughput
+version: 0.3.0
+publisher: AIKU public research draft
+description: Vendor-neutral public-standard-anchored engineering hypotheses for NR
+  DL throughput investigations. Not vendor validated; all units draft and read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+sources:
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5).
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11.
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: Overall radio architecture, mobility, serving cells, bandwidth adaptation
+    and carrier aggregation; see clause 7.7 for CA.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: MAC DL HARQ, DRX and serving cell management procedures.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: RLC modes, AM retransmissions and reassembly; clauses 5 and 7.3.
+- id: '38.323'
+  title: 3GPP TS 38.323 — NR PDCP protocol specification
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/17.05.00_60/ts_138323v170500p.pdf
+  scope: PDCP transmit/receive procedures, discard and reordering; clauses 5 and 7.3.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: Performance measurement definitions for throughput, radio resource use and
+    related network performance observations.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: Supported maximum data rate, carrier combinations, bandwidth and layers;
+    clause 4.1.
+- id: '38.133'
+  title: 3GPP TS 38.133 — NR requirements for support of radio resource management
+  version: 15.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/15.10.00_60/ts_138133v151000p.pdf
+  scope: Measurement gap applicability and timing; clause 9.1.2.
+- id: '38.425'
+  title: 3GPP TS 38.425 — NR user plane protocol
+  version: 17.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138425/17.03.00_60/ts_138425v170300p.pdf
+  scope: Downlink delivery feedback, desired buffer size/data rate and NR-U sequence
+    information; clauses 5.4 and 5.5.
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 16.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/16.17.00_60/ts_123501v161700p.pdf
+  scope: 5GS QoS and AMBR/MFBR enforcement; clauses 5.7.1.8 and 5.7.2.
+metric_registry:
+- id: active_bwp_narrow
+  unit: flag
+  definition: Active DL BWP has a smaller effective resource bandwidth than the approved
+    expected configuration for a supported UE.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: beam_quality_disparity
+  unit: flag
+  definition: Data-beam quality is degraded while comparable alternate beam or reference-signal
+    observations show better quality, under the same UE/location conditions.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: beam_switch_cluster
+  unit: flag
+  definition: Beam-switch/recovery events coincide with the impaired UE intervals;
+    distinguish beam index reporting from data-beam state.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: bler_high
+  unit: flag
+  definition: First-transmission PDSCH decoding failure rate or approved equivalent
+    increases above its matched operating baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: bler_normal
+  unit: flag
+  definition: First-transmission PDSCH decoding failure rate remains within matched
+    normal envelope, with sufficient samples.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: bwp_switch_events
+  unit: flag
+  definition: Actual BWP switching or inactivity-timer events align with throughput
+    loss.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: ca_combo_unsupported
+  unit: flag
+  definition: UE capability exchange shows the desired band combination or feature
+    set is not supported.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: channel_fast_change
+  unit: flag
+  definition: Time-aligned channel observations show materially faster variation than
+    matched baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: cohort_mix_changed
+  unit: flag
+  definition: Device, service, radio-quality or traffic cohort proportions shift across
+    comparison periods.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: control_headroom
+  unit: flag
+  definition: PDCCH/control resources show available scheduling capacity during the
+    affected intervals.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: controlled_transfer_normal
+  unit: flag
+  definition: An authorized controlled transfer using the same radio conditions and
+    comparable path produces normal throughput.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: counter_definition_changed
+  unit: flag
+  definition: Measurement metadata shows throughput denominator, granularity, filter,
+    reset or aggregation definition changed across the compared periods.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: cqi_good
+  unit: flag
+  definition: Reported CQI remains in the approved normal distribution for the matched
+    cohort.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: cqi_low
+  unit: flag
+  definition: Reported CQI distribution falls relative to a matched UE/BWP/configuration
+    cohort.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: csi_report_stale
+  unit: flag
+  definition: Time from applicable CSI measurement or report to scheduling increases
+    above the locally validated freshness envelope.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: demand_present
+  unit: flag
+  definition: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: device_cap_ceiling_low
+  unit: flag
+  definition: The negotiated UE feature set and configured carriers/layers imply a
+    lower achievable radio-rate ceiling than the matched comparison device; not an
+    observed throughput guarantee.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: device_cohort_specific
+  unit: flag
+  definition: Degradation concentrates in a capability or device cohort while matched
+    peers on the same cell do not exhibit it.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: dl_symbol_fraction_low
+  unit: flag
+  definition: Effective usable DL symbol opportunities fall below the comparable configured
+    pattern or pre-change baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: dl_throughput_below_baseline
+  unit: flag
+  definition: DL throughput for a matched service/device/cell cohort is below an approved
+    comparable baseline using the same counter definition and observation window.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: drx_config_changed
+  unit: flag
+  definition: RRC DRX configuration or timer behavior changed before the affected
+    intervals.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: drx_monitoring_gaps
+  unit: flag
+  definition: DL scheduling opportunities missed or delayed coincide with configured
+    DRX inactive periods for backlogged UEs; verify actual monitoring state.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: du_buffer_underfed
+  unit: flag
+  definition: Lower-layer DU/bearer buffers are repeatedly empty or underfed despite
+    upstream backlog and available air resources.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: dual_connectivity_configured
+  unit: flag
+  definition: UE and network had a compatible dual-connectivity configuration with
+    an active secondary data path before impairment.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: gbr_flow
+  unit: flag
+  definition: Affected flow is a confirmed GBR QoS flow with a provisioned applicable
+    rate policy.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: gbr_mfbr_active
+  unit: flag
+  definition: Policy and enforcement evidence indicate the affected GBR flow is limited
+    by its applicable MFBR; reject mere similarity of rates.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: grant_wait_high
+  unit: flag
+  definition: Backlogged UE wait from data availability to a valid DL scheduling grant
+    rises for the affected cohort.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: harq_feedback_dtx
+  unit: flag
+  definition: Expected HARQ-ACK feedback is missing/DTX or invalid more frequently
+    than baseline on affected DL assignments.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: harq_retx_high
+  unit: flag
+  definition: DL HARQ retransmission-resource fraction or retransmission count rises
+    over a matched baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: ho_interruption_align
+  unit: flag
+  definition: Packet-delivery interruptions align with measured handover interval
+    and serving-cell change.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: ho_rate_elevated
+  unit: flag
+  definition: Handover event frequency or interruptions are elevated for a matched
+    mobility cohort.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: independent_kpi_normal
+  unit: flag
+  definition: Independent matched throughput observation using unchanged semantics
+    does not reproduce the reported degradation.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: mcs_high_relative_csi
+  unit: flag
+  definition: Selected PDSCH MCS or code rate is unusually high relative to comparable
+    CSI and observed decoding outcomes; compare using actual MCS and CQI tables.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: mcs_low
+  unit: flag
+  definition: Scheduled PDSCH MCS or spectral efficiency is lower than a matched baseline
+    using the actual MCS table.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: measurement_gap_configured
+  unit: flag
+  definition: RRC gap configuration and UE capability show applicable concurrent measurement
+    interruption.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: measurement_gaps_align
+  unit: flag
+  definition: Throughput/grant gaps align with actual UE measurement-gap timing; distinguish
+    RF capability and gap applicability.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: mobility_low
+  unit: flag
+  definition: Independent location/speed observations indicate limited physical movement
+    relative to the mobility change pattern.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: neighbor_load_correlation
+  unit: flag
+  definition: Time-aligned degradation in serving signal quality co-varies with activity
+    of plausible co-channel neighbors, after matching demand and location.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: non_gbr_flow
+  unit: flag
+  definition: Affected traffic belongs to the non-GBR session/UE aggregation scope
+    to which AMBR applies.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: nru_feedback_rate_low
+  unit: flag
+  definition: DL delivery feedback requests materially less data than expected for
+    a demonstrably backlogged bearer; inspect desired rate and buffer feedback in
+    context.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: nru_sequence_loss
+  unit: flag
+  definition: NR user-plane sequence feedback or paired endpoint capture indicates
+    packet loss before delivery to the lower-layer node.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: offered_load_low
+  unit: flag
+  definition: Application/sender offered rate is low and radio bearer has little or
+    no queued demand in the comparable period.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: path_delay_imbalance
+  unit: flag
+  definition: Simultaneous observations of separate delivery paths show increased
+    differential arrival delays or out-of-order arrival for the same PDCP bearer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: pdcch_pressure
+  unit: flag
+  definition: Control-resource occupancy or failed scheduling due to unavailable control
+    resources rises, using an implementation-defined diagnostic trace.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: pdcp_discard_high
+  unit: flag
+  definition: PDCP SDU discards at transmitter rise, with reasons/timestamps where
+    observable.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: pdcp_queue_age_high
+  unit: flag
+  definition: Age of queued PDCP SDUs rises relative to configured discard timing
+    and matched comparable bearers.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: pdcp_reorder_delay
+  unit: flag
+  definition: PDCP sequence gaps/reordering wait or timer-expiry observations increase
+    at the receiving endpoint on the affected bearer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: pingpong_elevated
+  unit: flag
+  definition: Repeated return to the previous serving cell within an operator-defined
+    short interval increases for comparable mobility traces.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: prb_headroom
+  unit: flag
+  definition: Available DL PRBs remain unscheduled during a backlogged interval, using
+    the same resource definition.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: prb_saturated
+  unit: flag
+  definition: DL resource-use distribution indicates sustained saturation relative
+    to available DL resources and a configured capacity criterion.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: qos_rate_cap_active
+  unit: flag
+  definition: Observed plateau is consistent with an authorized, active QoS enforcement
+    rate; confirm rule scope and direction from policy and enforcement telemetry.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rank_low
+  unit: flag
+  definition: Scheduled PDSCH spatial layers fall below the matched capability and
+    channel-quality cohort.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: research_critical_operation
+  unit: flag
+  definition: Investigation would interfere with a critical operation or disallowed
+    data collection.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation scope and safe read-only methodology are approved by the
+    operator/reviewer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: The data collection/review is explicitly authorized and uses approved
+    read-only or synthetic sources.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: research_control
+- id: ri_low
+  unit: flag
+  definition: Reported rank indication distribution shifts downward in comparable
+    channel/antenna configuration.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rlc_am_configured
+  unit: flag
+  definition: Affected bearer uses RLC acknowledged mode.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rlc_am_retx_high
+  unit: flag
+  definition: RLC acknowledged-mode retransmitted SDU/segment volume or count rises
+    relative to initial delivery in the affected bearer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rlc_reassembly_expiry_high
+  unit: flag
+  definition: RLC reassembly timer expiry or distinct sequence-gap evidence rises
+    at the receiving endpoint for the affected bearer.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rlc_sequence_gaps
+  unit: flag
+  definition: Bearer trace shows missing RLC sequence positions or incomplete segments
+    awaiting delivery; distinguish sender retransmissions from receiver observations.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rsrp_low
+  unit: flag
+  definition: Serving reference-signal received power is below a location/band/device
+    matched baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: rsrp_stable
+  unit: flag
+  definition: Serving reference signal received power is materially unchanged against
+    the matched baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: scell_configured
+  unit: flag
+  definition: UE serving-cell configuration includes an eligible secondary carrier
+    for the intended CA combination.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: scell_coverage_good
+  unit: flag
+  definition: Candidate SCell has adequate matched quality and coverage for the affected
+    UE; verify actual per-carrier data.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: scell_inactive
+  unit: flag
+  definition: Eligible configured secondary cell is deactivated, dormant or otherwise
+    not scheduling data during sustained demand; distinguish state from idle traffic.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: scg_failure_align
+  unit: flag
+  definition: SCG failure/release or change event aligns with an abrupt loss of the
+    secondary leg and reduced throughput.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: scheduler_share_low
+  unit: flag
+  definition: PRB/grant allocation share to a backlogged, comparable UE or QoS flow
+    falls relative to peers after accounting for channel quality, QoS and traffic
+    demand.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: sinr_low
+  unit: flag
+  definition: Same serving reference-signal type and measurement context shows lower
+    signal quality than the matched baseline.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: tdd_pattern_mismatch
+  unit: flag
+  definition: Effective DL/UL slot or symbol patterns differ between interfering TDD
+    neighbors in an overlapping frequency and timing context; verify synchronization.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: transport_loss_high
+  unit: flag
+  definition: Independent transport telemetry or paired endpoint observation shows
+    material packet loss/discards on the affected path.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: transport_queue_high
+  unit: flag
+  definition: Transport queue/delay or congestion rises on the affected shared path
+    with aligned timestamps.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: ue_layers_supported
+  unit: flag
+  definition: UE capability and serving configuration support the expected number
+    of downlink layers.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: ul_control_quality_low
+  unit: flag
+  definition: UL control feedback-channel quality or decoding success is degraded
+    in comparable feedback opportunities.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: opposite_direction_overlap
+  unit: flag
+  definition: Victim UL/DL direction-specific interference events align with overlapping
+    opposite-direction transmissions from plausible TDD neighbors; use direction-appropriate
+    observations.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: upstream_arrivals_low
+  unit: flag
+  definition: Data arrival at the RAN user-plane ingress is below demand from the
+    controlled sender, measured at aligned points.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: upstream_path_impairment
+  unit: flag
+  definition: Sender-to-RAN path latency, loss, queue drops or bottleneck indicators
+    degrade independently of the radio hop.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: wide_bwp_configured
+  unit: flag
+  definition: RRC configuration includes an eligible wider DL BWP for the UE and carrier;
+    compatibility independently verified.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+- id: within_cohort_stable
+  unit: flag
+  definition: Throughput within sufficiently sampled, consistently defined cohorts
+    remains stable after controlling for composition.
+  derivation: Operator must supply 1 when the defined proposition is supported by
+    time-aligned source evidence, 0 when it is explicitly refuted, or omit when evidence
+    is absent/stale/ambiguous. Baseline thresholds and observation-window suitability
+    require local validation. No raw counter or universal threshold is implied.
+  kind: operator_derived
+units:
+- units/weak-coverage.yaml
+- units/interference.yaml
+- units/beam-quality.yaml
+- units/conservative-mcs.yaml
+- units/aggressive-mcs.yaml
+- units/low-rank.yaml
+- units/stale-csi.yaml
+- units/tdd-crosslink.yaml
+- units/prb-congestion.yaml
+- units/pdcch-pressure.yaml
+- units/scheduler-share.yaml
+- units/dl-slot-scarcity.yaml
+- units/narrow-bwp.yaml
+- units/scell-inactive.yaml
+- units/ca-unsupported.yaml
+- units/device-capability.yaml
+- units/drx-latency.yaml
+- units/measurement-gap.yaml
+- units/harq-feedback.yaml
+- units/handover-interruption.yaml
+- units/pingpong.yaml
+- units/secondary-leg-loss.yaml
+- units/rlc-retransmission.yaml
+- units/rlc-reassembly.yaml
+- units/pdcp-reordering.yaml
+- units/pdcp-discard.yaml
+- units/transport-loss.yaml
+- units/transport-flow-control.yaml
+- units/qos-ambr.yaml
+- units/qos-mfbr.yaml
+- units/upstream-bottleneck.yaml
+- units/application-limited.yaml
+- units/measurement-artifact.yaml
+- units/cohort-mix.yaml
+generic_symptom_metric: dl_throughput_below_baseline

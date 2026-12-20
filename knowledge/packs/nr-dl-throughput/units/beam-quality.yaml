@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.dl.beam-quality
+revision: 0.3.0
+status: draft
+domain: RAN
+title: Data beam or beam recovery associated with degradation
+hypothesis: Changing or recovering the serving beam may coincide with lost data opportunities;
+  reference beam measurements may not represent PDSCH beam quality.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH
+    procedures (clause 5). Applies to mechanism/context, not proof of the engineering
+    hypothesis.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: RRC configuration of radio resources and measurement reports, including BWP
+    and associated dedicated configuration information elements. Applies to mechanism/context,
+    not proof of the engineering hypothesis.
+research_notes:
+  mechanism: Changing or recovering the serving beam may coincide with lost data opportunities;
+    reference beam measurements may not represent PDSCH beam quality.
+  decision_question: Does the data-beam state explain throughput dips better than
+    coverage and load?
+  applicability: Only if UE/beam-level trace and actual data-beam associations are
+    available.
+  confounders:
+  - Mobility
+  - blockage
+  - interference
+  - CSI freshness
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: beam_switch_cluster
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: beam_quality_disparity
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.weak-coverage
+- nr.dl.interference
+- nr.dl.stale-csi
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Beam-switch/recovery events coincide with the impaired UE intervals;
+    distinguish beam index reporting from data-beam state.
+  required: true
+  condition:
+    metric: beam_switch_cluster
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Data-beam quality is degraded while comparable alternate beam or reference-signal
+    observations show better quality, under the same UE/location conditions.
+  required: true
+  condition:
+    metric: beam_quality_disparity
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align data-beam or TCI state events with actual scheduled data and per-beam
+    quality; examine alternate viable beam observations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconstruct dips in comparable beam transitions; stop if beam IDs or time alignment
+    are not trustworthy.

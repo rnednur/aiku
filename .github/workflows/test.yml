@@ -18,3 +18,6 @@ jobs:
       - run: aiku validate-catalog examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml
       - run: aiku resolve-parameter examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml --observation examples/observation.yaml --parameter ran.interference.coordination
       - run: aiku graph examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml --observation examples/observation.yaml --start parameter:ran.interference.coordination --depth 2
+      - run: aiku validate knowledge/packs/nr-dl-throughput
+      - run: aiku search knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --top-k 10
+      - run: aiku assess knowledge/packs/nr-dl-throughput --observation knowledge/packs/nr-dl-throughput/example-observation.yaml --unit nr.dl.interference

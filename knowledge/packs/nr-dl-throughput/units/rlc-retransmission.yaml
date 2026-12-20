@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.dl.rlc-retransmission
+revision: 0.3.0
+status: draft
+domain: RAN
+title: RLC AM retransmissions consume delivery capacity
+hypothesis: In acknowledged mode, unsuccessful delivery can trigger retransmission
+  of data segments, reducing useful payload efficiency.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: RLC modes, AM retransmissions and reassembly; clauses 5 and 7.3. Applies
+    to mechanism/context, not proof of the engineering hypothesis.
+research_notes:
+  mechanism: In acknowledged mode, unsuccessful delivery can trigger retransmission
+    of data segments, reducing useful payload efficiency.
+  decision_question: Is incremental RLC retransmission load significant relative to
+    new data and does it track lower-layer loss?
+  applicability: RLC AM; distinguish RLC retransmission from MAC HARQ and from receiver-side
+    gap.
+  confounders:
+  - Transport losses
+  - segmentation
+  - polling behavior
+  - incomplete counters
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: rlc_am_retx_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: bler_high
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.aggressive-mcs
+- nr.dl.rlc-reassembly
+- nr.dl.transport-loss
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: RLC acknowledged-mode retransmitted SDU/segment volume or count rises
+    relative to initial delivery in the affected bearer.
+  required: true
+  condition:
+    metric: rlc_am_retx_high
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Affected bearer uses RLC acknowledged mode.
+  required: true
+  condition:
+    metric: rlc_am_configured
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Backlogged offered traffic or a controlled data transfer independently
+    demonstrates sustained demand at the affected bearer.
+  required: true
+  condition:
+    metric: demand_present
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters:
+- id: std.nr.rlc.am.max_retx_threshold
+  description: Reference to public standardized configuration concept only; no vendor
+    identity, range, recommended value or causal calibration asserted.
+  dependencies: []
+interventions:
+- id: read-only-investigation
+  intent: Compare original and retransmitted RLC bytes/segments, HARQ outcomes and
+    receiver status evidence per bearer.
+  parameters:
+  - std.nr.rlc.am.max_retx_threshold
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish retransmission overhead above matched baseline; investigate underlying
+    loss before suggesting timer changes.

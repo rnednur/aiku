@@ -53,6 +53,8 @@ def load_catalog(path: str | Path, pack: Pack) -> Catalog:
 
 def build_catalog(data: dict, pack: Pack) -> Catalog:
     validate_data(data, 'catalog')
+    if pack.manifest.get('profile') == 'public_research':
+        raise PackError('The v0.2 catalog overlay does not yet support public-research packs; use their embedded research metric registry')
     if data['pack'] != {'id': pack.manifest['pack_id'], 'version': pack.manifest['version']}:
         raise PackError('Catalog pack identity/version mismatch')
     vocabulary = ontology()['relationship_types']

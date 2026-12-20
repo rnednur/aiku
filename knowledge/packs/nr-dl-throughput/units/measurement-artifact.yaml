@@ -1,0 +1,126 @@
+schema_version: '0.3'
+id: nr.dl.measurement-artifact
+revision: 0.3.0
+status: draft
+domain: CROSS_DOMAIN
+title: Counter or denominator change causes apparent degradation
+hypothesis: Throughput measurements depend on counted bytes, active time, filters,
+  granularity and aggregation; changing these can alter reported values without changed
+  service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: Performance measurement definitions for throughput, radio resource use and
+    related network performance observations. Applies to mechanism/context, not proof
+    of the engineering hypothesis.
+research_notes:
+  mechanism: Throughput measurements depend on counted bytes, active time, filters,
+    granularity and aggregation; changing these can alter reported values without
+    changed service.
+  decision_question: Are both periods calculated using the same documented KPI semantics
+    and comparable traffic populations?
+  applicability: Counter lineage, definitions and independent matched observations
+    required.
+  confounders:
+  - True simultaneous degradation
+  - resets
+  - aggregation skew
+  - small samples
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: dl_throughput_below_baseline
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: counter_definition_changed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: independent_kpi_normal
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.dl.application-limited
+- nr.dl.cohort-mix
+- nr.dl.prb-congestion
+evidence:
+- id: symptom
+  description: Verify that the reported DL throughput decrement is real in the matched
+    cohort before pursuing this hypothesis.
+  required: true
+  condition:
+    metric: dl_throughput_below_baseline
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Measurement metadata shows throughput denominator, granularity, filter,
+    reset or aggregation definition changed across the compared periods.
+  required: true
+  condition:
+    metric: counter_definition_changed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent matched throughput observation using unchanged semantics
+    does not reproduce the reported degradation.
+  required: true
+  condition:
+    metric: independent_kpi_normal
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Recompute the comparison with consistent definitions; compare independent
+    KPI/controlled observations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and
+      discard unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show apparent loss disappears with consistent calculation; retain any independently
+    reproduced residual loss.

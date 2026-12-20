@@ -84,6 +84,8 @@ def _unique(records: list[dict], kind: str) -> set[str]:
 
 def _check_selectors(selectors: list[dict]) -> None:
     for selector in selectors:
+        if 'software' not in selector:
+            continue
         try:
             if not selector['software'].strip():
                 raise InvalidSpecifier('empty release specifier')
@@ -101,7 +103,10 @@ class Pack:
 def load_pack(root: str | Path) -> Pack:
     root = Path(root).resolve()
     manifest = read_yaml(root / 'pack.yaml')
-    validate_data(manifest, 'pack')
+    version = manifest.get('schema_version') if isinstance(manifest, dict) else None
+    if version not in ('0.1', '0.3'):
+        raise PackError('Unsupported pack schema version')
+    validate_data(manifest, 'pack' if version=='0.1' else 'pack.v0.3')
     _check_selectors(manifest['compatibility'])
     units = {}
     seen_paths = set()
@@ -114,7 +119,7 @@ def load_pack(root: str | Path) -> Pack:
             raise PackError(f'Duplicate unit path: {file}')
         seen_paths.add(candidate)
         unit = read_yaml(candidate)
-        validate_data(unit, 'unit')
+        validate_data(unit, 'unit' if version=='0.1' else 'unit.v0.3')
         _check_selectors(unit['compatibility'])
         if unit['id'] in units:
             raise PackError(f'Duplicate unit ID: {unit["id"]}')
@@ -135,7 +140,30 @@ def load_pack(root: str | Path) -> Pack:
     for uid, unit in units.items():
         if uid in unit['competing_hypotheses'] or not set(unit['competing_hypotheses']) <= units.keys():
             raise PackError(f'{uid}: invalid competing hypothesis reference')
+    if version == '0.3':
+        _validate_research_pack(manifest, units)
     return Pack(manifest, units)
+
+
+def _validate_research_pack(manifest, units):
+    source_ids = _unique(manifest['sources'], 'public source')
+    _unique(manifest['metric_registry'], 'research metric')
+    metric_units = {m['id']:m['unit'] for m in manifest['metric_registry']}
+    if manifest['generic_symptom_metric'] not in metric_units:
+        raise PackError('Unregistered generic symptom metric')
+    for uid, unit in units.items():
+        fingerprint_metrics = {p['metric'] for p in unit['fingerprint']}
+        if manifest['generic_symptom_metric'] not in fingerprint_metrics or len(fingerprint_metrics) < 2:
+            raise PackError(f'{uid}: research fingerprint needs generic symptom and distinctive evidence')
+        if any(p['source_id'] not in source_ids for p in unit['provenance']):
+            raise PackError(f'{uid}: unknown research source ID')
+        predicates = [*unit['fingerprint'], *(e['condition'] for e in unit['evidence'])]
+        for intervention in unit['interventions']:
+            for kind in ('prerequisites','contraindications','guardrails'):
+                predicates.extend(g['condition'] for g in intervention[kind])
+        for pred in predicates:
+            if metric_units.get(pred['metric']) != pred['unit'] or pred['op'] not in ('eq','ne') or pred['value'] not in (0,1):
+                raise PackError(f'{uid}: invalid or unregistered research flag {pred["metric"]}')
 
 
 def _stamp(value: str) -> datetime:
@@ -168,7 +196,7 @@ def compatible(selectors: list[dict], context: dict) -> bool:
     except (KeyError, InvalidVersion):
         return False
     return any(all(context.get(key) == value for key, value in s.items() if key != 'software')
-               and SpecifierSet(s['software']).contains(release) for s in selectors)
+               and ('software' not in s or SpecifierSet(s['software']).contains(release)) for s in selectors)
 
 
 OPS = {'eq': operator.eq, 'ne': operator.ne, 'gt': operator.gt, 'gte': operator.ge, 'lt': operator.lt, 'lte': operator.le}
@@ -182,6 +210,8 @@ def evaluate(predicate: dict, observation: dict) -> dict:
     result['observation'] = metric.copy()
     if metric['unit'] != predicate['unit']:
         return {**result, 'reason': 'unit mismatch'}
+    if predicate['unit'] == 'flag' and metric['value'] not in (0, 1):
+        return {**result, 'reason': 'invalid normalized flag'}
     age = (_stamp(observation['as_of']) - _stamp(metric['observed_at'])).total_seconds()
     if age < 0 or age > predicate['max_age_seconds']:
         return {**result, 'reason': 'future observation' if age < 0 else 'stale observation'}
@@ -206,6 +236,14 @@ def _fingerprint(unit: dict, obs: dict) -> dict:
             'fingerprint_results': results}
 
 
+def _research_context(pack: Pack, unit: dict) -> dict:
+    if pack.manifest.get('profile') != 'public_research':
+        return {}
+    refs = {p['source_id'] for p in unit['provenance']}
+    return {'research_notes':unit['research_notes'], 'research_sources':[s for s in pack.manifest['sources'] if s['id'] in refs],
+            'knowledge_status':'unvalidated_public_research'}
+
+
 def search(pack: Pack, obs: dict, top_k: int = 20) -> list[dict]:
     validate_observation(obs)
     if top_k < 1:
@@ -215,8 +253,10 @@ def search(pack: Pack, obs: dict, top_k: int = 20) -> list[dict]:
         if unit['status'] == 'deprecated' or not _applies(pack, unit, obs):
             continue
         score = _fingerprint(unit, obs)
+        if pack.manifest.get('profile') == 'public_research' and not any(r['state']=='true' and r['metric']!=pack.manifest['generic_symptom_metric'] for r in score['fingerprint_results']):
+            continue
         if score['score'] > 0:
-            results.append({**_identity(pack, unit, obs), 'title': unit['title'], 'hypothesis': unit['hypothesis'], 'status': unit['status'], 'competing_hypotheses': unit['competing_hypotheses'], **score})
+            results.append({**_identity(pack, unit, obs), 'title': unit['title'], 'hypothesis': unit['hypothesis'], 'status': unit['status'], 'competing_hypotheses': unit['competing_hypotheses'], **_research_context(pack,unit), **score})
     return sorted(results, key=lambda x: (-x['score'], -x['coverage'], x['unit_id']))[:top_k]
 
 
@@ -244,4 +284,4 @@ def assess(pack: Pack, obs: dict, unit_id: str) -> dict:
                 gates.append({'kind': kind, 'id': gate['id'], 'expected': desired, **result})
                 if result['state'] != desired: blocks.append(f'{kind}/{gate["id"]}: {result["state"]} (expected {desired})')
         interventions.append({'id': i['id'], 'intent': i['intent'], 'status': 'blocked' if blocks else 'eligible_for_synthetic_review', 'block_reasons': blocks, 'gates': gates, 'predicted_effects': i['predicted_effects'], 'rollback': i['rollback'], 'validation': i['validation']})
-    return {**_identity(pack, unit, obs), 'title': unit['title'], 'hypothesis': unit['hypothesis'], 'applicable': applies, 'provenance': unit['provenance'], **fingerprint, 'evidence': evidence, 'interventions': interventions, 'execution_authorized': False}
+    return {**_identity(pack, unit, obs), 'title': unit['title'], 'hypothesis': unit['hypothesis'], 'applicable': applies, 'provenance': unit['provenance'], **_research_context(pack,unit), **fingerprint, 'evidence': evidence, 'interventions': interventions, 'execution_authorized': False}
