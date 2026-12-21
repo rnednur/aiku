@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.voice-policy-profile
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applied media resource policy differs from the expected eligible voice service profile
+hypothesis: Actual policy and QoS parameters may differ by release, network and service context.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Actual policy and QoS parameters may differ by release, network and service context.
+  decision_question: 'Does matched evidence support this candidate: Applied media resource policy
+    differs from the expected eligible voice service profile?'
+  applicability: Approved policy semantic mapping and actual EPS/5GS flow configuration, no internal
+    policy values.
+  confounders:
+  - Voice media traffic is not confirmed on the intended bearer or QoS flow
+  - Requested voice resources are explicitly refused in an applicable admission context
+  - Voice radio service misses timely eligible scheduling opportunities under active demand
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_policy_profile_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_policy_profile_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-qos-mapping
+- ims.voice.voice-admission-limit
+- ims.voice.voice-scheduler-delay
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An eligible media flow has a verified mismatch against independently approved intended
+    profile.
+  required: true
+  condition:
+    metric: voice_voice_policy_profile_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Policy decision, applied bearer/flow and service observations establish mismatch
+    or valid exception.
+  required: true
+  condition:
+    metric: voice_voice_policy_profile_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude correct roaming/profile variation, mistaken QoS label, missing release scope
+    and unsupported default values.
+  required: true
+  condition:
+    metric: voice_voice_policy_profile_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report verified policy-to-applied mismatch and service association with approved
+    mappings only.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report verified policy-to-applied mismatch and service association with approved mappings only.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

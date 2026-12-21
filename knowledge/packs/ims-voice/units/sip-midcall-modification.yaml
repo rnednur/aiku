@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.sip-midcall-modification
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Mid-call SIP/SDP session modification coincides with media disruption
+hypothesis: Negotiated media changes can alter codec, direction or resource context independently
+  of radio mobility.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: RFC3264
+  evidence_class: public_standard
+  scope: SDP offer/answer and negotiated media directions, applicable extensions/profile must be
+    verified. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Negotiated media changes can alter codec, direction or resource context independently
+    of radio mobility.
+  decision_question: 'Does matched evidence support this candidate: Mid-call SIP/SDP session modification
+    coincides with media disruption?'
+  applicability: Actual in-dialog modification transaction and matching audio/media timeline.
+  confounders:
+  - Negotiated media direction or hold state explains apparent missing audio
+  - Negotiated or actual voice codec mode is less favorable than qualified baseline
+  - Voice media interruption is associated with a verified connected mobility event
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_sip_midcall_modification_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_sip_midcall_modification_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.media-direction-mismatch
+- ims.voice.codec-downgrade
+- ims.voice.voice-ho-interruption
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified modification aligns with unexpected audio interruption or negotiated state
+    mismatch.
+  required: true
+  condition:
+    metric: voice_sip_midcall_modification_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Offer/answer, resource and actual media direction outcomes corroborate affected state.
+  required: true
+  condition:
+    metric: voice_sip_midcall_modification_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended hold/resume, normal codec change, unrelated handover and incomplete
+    signaling visibility.
+  required: true
+  condition:
+    metric: voice_sip_midcall_modification_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report modification result and expected-versus-observed media state.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report modification result and expected-versus-observed media state. Preserve qualifying exposure,
+    known and unresolved outcomes and corroborating evidence.

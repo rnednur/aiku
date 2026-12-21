@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.media-no-flow
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Answered call has no confirmed usable audio media flow
+hypothesis: SIP answer can coexist with absent or unusable media on both or one direction.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3550
+  evidence_class: public_standard
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC3264
+  evidence_class: public_standard
+  scope: SDP offer/answer and negotiated media directions, applicable extensions/profile must be
+    verified. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: SIP answer can coexist with absent or unusable media on both or one direction.
+  decision_question: 'Does matched evidence support this candidate: Answered call has no confirmed
+    usable audio media flow?'
+  applicability: Verified answered audio session, negotiated direction and time-aligned authorized
+    media metadata.
+  confounders:
+  - One expected audio direction is not delivered while the opposite direction works
+  - Negotiated media direction or hold state explains apparent missing audio
+  - Successful INVITE response is not followed by corroborated applicable ACK/dialog progression
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_media_no_flow_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_media_no_flow_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.media-one-way
+- ims.voice.media-direction-mismatch
+- ims.voice.dialog-ack-gap
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected active audio transmission or reception is absent despite eligible media
+    interval.
+  required: true
+  condition:
+    metric: voice_media_no_flow_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched endpoint or approved boundary counts corroborate missing generation, transfer
+    or reception.
+  required: true
+  condition:
+    metric: voice_media_no_flow_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional hold/mute/DTX, early media, zero observed interval and collection
+    gaps.
+  required: true
+  condition:
+    metric: voice_media_no_flow_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Classify answered, expected active media, known flow and unknown outcome separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify answered, expected active media, known flow and unknown outcome separately. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

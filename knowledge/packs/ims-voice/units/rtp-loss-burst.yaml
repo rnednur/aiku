@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: ims.voice.rtp-loss-burst
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Burst RTP loss affects voice continuity more than headline mean loss suggests
+hypothesis: Repeated missing sequence ranges may create concentrated playout impairment; receiver
+  loss accounting requires context.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC3550
+  evidence_class: public_standard
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC3611
+  evidence_class: public_standard
+  scope: RTCP extended reports including loss/discard, burst and gap measures where implemented.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Repeated missing sequence ranges may create concentrated playout impairment; receiver
+    loss accounting requires context.
+  decision_question: 'Does matched evidence support this candidate: Burst RTP loss affects voice
+    continuity more than headline mean loss suggests?'
+  applicability: Actual RTP synchronization-source/sequence context and qualified receiver reports,
+    no payload.
+  confounders:
+  - Qualified voice media loss is localized to a verified nonradio path boundary
+  - Voice packets arrive but miss playout or are discarded by jitter-buffer behavior
+  - RTP loss or packet count appears abnormal due to stream/accounting differences
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_rtp_loss_burst_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_rtp_loss_burst_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.media-path-loss
+- ims.voice.jitter-buffer-discard
+- ims.voice.rtp-counter-artifact
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Elevated contiguous loss/discard episodes occur in eligible active audio interval.
+  required: true
+  condition:
+    metric: voice_rtp_loss_burst_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched media metadata or RTCP XR supports burst pattern, excluding duplicate/out-of-order
+    effects.
+  required: true
+  condition:
+    metric: voice_rtp_loss_burst_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate network loss, late discard, intentional packet-generation changes and collector
+    gaps.
+  required: true
+  condition:
+    metric: voice_rtp_loss_burst_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report burst and gap distribution, known exposure and independent playout
+    evidence.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report burst and gap distribution, known exposure and independent playout evidence. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

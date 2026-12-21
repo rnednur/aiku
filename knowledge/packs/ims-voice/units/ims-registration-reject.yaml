@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: ims.voice.ims-registration-reject
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Explicit final IMS registration rejection affects eligible service
+hypothesis: A final unsuccessful SIP registration result is different from a challenge or timeout.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A final unsuccessful SIP registration result is different from a challenge or timeout.
+  decision_question: 'Does matched evidence support this candidate: Explicit final IMS registration
+    rejection affects eligible service?'
+  applicability: Actual REGISTER transaction, final response semantics and approved eligibility
+    context.
+  confounders:
+  - IMS authentication or security procedure does not complete
+  - IMS voice service is not eligible in the actual subscription or access context
+  - Initial SIP REGISTER transaction lacks confirmed completion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_ims_registration_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_ims_registration_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.ims-auth-incomplete
+- ims.voice.ims-entitlement
+- ims.voice.ims-registration-gap
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified registration receives an explicit final unsuccessful outcome.
+  required: true
+  condition:
+    metric: voice_ims_registration_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched final response and service/security outcome metadata identify the relevant
+    failure category.
+  required: true
+  condition:
+    metric: voice_ims_registration_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude authentication challenge followed by success, expected maintenance policy
+    and unrelated transaction.
+  required: true
+  condition:
+    metric: voice_ims_registration_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Classify actual final outcome without inferring root cause from response code
+    alone.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify actual final outcome without inferring root cause from response code alone. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

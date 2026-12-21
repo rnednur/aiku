@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: ims.voice.provisional-progress-delay
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Voice setup latency is concentrated before provisional progress
+hypothesis: Delay to an actual applicable progress response differs from user answer time and overall
+  setup.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Delay to an actual applicable progress response differs from user answer time and overall
+    setup.
+  decision_question: 'Does matched evidence support this candidate: Voice setup latency is concentrated
+    before provisional progress?'
+  applicability: Matched originating and terminating transaction stages and actual progress definition.
+  confounders:
+  - Terminating IMS contact or access reachability constrains incoming call
+  - Voice setup transaction does not reach a known final outcome
+  - Aggregate call setup delay shifts because procedure or outcome mix changes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_provisional_progress_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_provisional_progress_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.terminating-reachability
+- ims.voice.invite-transaction-timeout
+- ims.voice.setup-delay-mix
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Time to defined provisional progress deteriorates among comparable eligible outcomes.
+  required: true
+  condition:
+    metric: voice_provisional_progress_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Synchronized boundaries identify signaling, access restoration or routing contribution.
+  required: true
+  condition:
+    metric: voice_provisional_progress_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude different early-media behavior, expected policy, no-answer dwell and clock
+    error.
+  required: true
+  condition:
+    metric: voice_provisional_progress_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report stage-specific delay distributions and censored attempts rather than
+    universal SIP timer limits.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report stage-specific delay distributions and censored attempts rather than universal SIP timer
+    limits. Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

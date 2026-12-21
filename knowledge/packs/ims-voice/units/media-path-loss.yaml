@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: ims.voice.media-path-loss
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified voice media loss is localized to a verified nonradio path boundary
+hypothesis: A packet delivery gap may lie between actual media-path boundaries independently of
+  radio conditions.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC3550
+  evidence_class: public_standard
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A packet delivery gap may lie between actual media-path boundaries independently of
+    radio conditions.
+  decision_question: 'Does matched evidence support this candidate: Qualified voice media loss is
+    localized to a verified nonradio path boundary?'
+  applicability: Authorized per-boundary directional media sequence/count metadata, actual path
+    and matched radio context.
+  confounders:
+  - Voice media degradation aligns with verified direction-specific radio impairment
+  - Burst RTP loss affects voice continuity more than headline mean loss suggests
+  - One expected audio direction is not delivered while the opposite direction works
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_media_path_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_media_path_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-radio-rf
+- ims.voice.rtp-loss-burst
+- ims.voice.media-one-way
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Loss appears between two independently verified boundaries with compatible observation
+    scope.
+  required: true
+  condition:
+    metric: voice_media_path_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Clock, stream identity, coverage and delivery comparison support gap in the scoped
+    segment.
+  required: true
+  condition:
+    metric: voice_media_path_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude radio delivery loss, receiver discard, packet duplication, transcoding stream
+    changes and missing capture.
+  required: true
+  condition:
+    metric: voice_media_path_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Localize confirmed or unresolved loss without recording call payload or exposing
+    routes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize confirmed or unresolved loss without recording call payload or exposing routes. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

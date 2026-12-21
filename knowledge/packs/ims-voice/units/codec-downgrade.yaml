@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: ims.voice.codec-downgrade
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Negotiated or actual voice codec mode is less favorable than qualified baseline
+hypothesis: Codec selection and mode changes may affect quality, bit rate, and resilience; lower
+  rate alone is not a fault.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3264
+  evidence_class: public_standard
+  scope: SDP offer/answer and negotiated media directions, applicable extensions/profile must be
+    verified. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Codec selection and mode changes may affect quality, bit rate, and resilience; lower
+    rate alone is not a fault.
+  decision_question: 'Does matched evidence support this candidate: Negotiated or actual voice codec
+    mode is less favorable than qualified baseline?'
+  applicability: Actual negotiated and used codec/mode, capability, release and media quality evidence.
+  confounders:
+  - Voice call offer/answer fails to establish compatible media parameters
+  - Verified media interworking or transcoding contributes to observed quality/latency difference
+  - Estimated voice quality score changes with model inputs or applicability rather than verified
+    listening experience
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_codec_downgrade_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_codec_downgrade_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.codec-negotiation-gap
+- ims.voice.transcoding-impact
+- ims.voice.mos-model-bias
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A comparable cohort shifts to a different codec or mode with qualified quality degradation.
+  required: true
+  condition:
+    metric: voice_codec_downgrade_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Negotiation, codec state and matched RF/path conditions corroborate relevant change.
+  required: true
+  condition:
+    metric: voice_codec_downgrade_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended adaptation, interworking, device support and MOS-model differences.
+  required: true
+  condition:
+    metric: voice_codec_downgrade_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report actual codec/mode and observed quality association without prescribing
+    codec rate.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report actual codec/mode and observed quality association without prescribing codec rate. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

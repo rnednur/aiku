@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.setup-delay-mix
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Aggregate call setup delay shifts because procedure or outcome mix changes
+hypothesis: Answered-only, progress-time and all-attempt latency differ; fallback and user answer
+  dwell confound averages.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Answered-only, progress-time and all-attempt latency differ; fallback and user answer
+    dwell confound averages.
+  decision_question: 'Does matched evidence support this candidate: Aggregate call setup delay shifts
+    because procedure or outcome mix changes?'
+  applicability: Actual timing definition, outcome eligibility and comparable procedure/access cohorts.
+  confounders:
+  - Voice setup latency is concentrated before provisional progress
+  - Caller cancellation or declined/no-answer outcome is mistaken for a network setup failure
+  - Qualified EPS fallback attempt does not establish expected eligible LTE voice service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_setup_delay_mix_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_setup_delay_mix_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.provisional-progress-delay
+- ims.voice.caller-cancel
+- ims.voice.eps-fallback-failure
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Raw setup delay changes alongside altered fallback, busy/no-answer or other attempt
+    mix.
+  required: true
+  condition:
+    metric: voice_setup_delay_mix_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched stage-specific delay and common-support strata isolate mix from stage degradation.
+  required: true
+  condition:
+    metric: voice_setup_delay_mix_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude censored attempts, clock mismatch, changed metric definition and expected
+    human answer dwell.
+  required: true
+  condition:
+    metric: voice_setup_delay_mix_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report raw and matched stage distributions, explicit eligibility and unresolved
+    attempts.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report raw and matched stage distributions, explicit eligibility and unresolved attempts. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

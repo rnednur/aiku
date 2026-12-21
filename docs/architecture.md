@@ -23,6 +23,10 @@ AIKU is the portable, structured engineering knowledge contract. OKF is an opera
 
 See the [evidence plan and OKF integration design](evidence-bindings.md). The synthetic MVP resolves exact-version evidence-to-recipe bindings and reports missing evidence without collector execution, data access, or any authorization. A real harness would independently resolve and authorize capabilities, bind query semantics and collection scope, preserve provenance, and submit new normalized observations for assessment.
 
+## Reusable data capability metadata (v0.11)
+
+The [catalog design](data-capabilities.md) separates primitive logical reads and composite evidence contracts. Exact version references, dependencies and scope/metric declarations are verified in synthetic evidence planning, not executed. The operator harness provides actual source mappings, typed results, authorization, query lineage and reviewed evidence transforms.
+
 ## Milestones
 
 1. **v0.1 foundation**: draft pack/observation/unit schemas, synthetic competing RAN hypotheses, deterministic retrieval, conservative evidence evaluation, tests.

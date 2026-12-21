@@ -103,3 +103,12 @@ capability registry, result provenance schema, access/tenant policy, semantic
 metric resolution, actual adapter to OKF, trace integrity, and held-out
 diagnostic evaluation. An evidence plan is neither an execution plan nor a
 validated diagnosis.
+
+## Optional exact capability catalog pin (v0.11)
+
+See [data-capabilities.md](data-capabilities.md). A synthetic overlay may pin
+capability catalog ID/version plus capability versions; a pinned plan requires
+the corresponding catalog and verifies source, scope, output and dependency
+references. Unpinned v0.10 overlays preserve their earlier symbolic-only behavior.
+No actual acquisition, scope authorization or evidence derivation follows from
+reference validation.

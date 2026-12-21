@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.10 adds the [SA/NSA, multi-connectivity and CA collection](../knowledge/packs/nr-multiconnectivity/README.md): 54 draft units, bringing eight research packs to 424 draft AIKUs. Distinguish architecture, actual capability, SCG and SCell lifecycle, resource use and bearer delivery. The experimental [evidence recipe overlay](evidence-bindings.md) supports inert missing-evidence planning. Next: VoLTE/VoNR and QoS, then transport/core.
+v0.11 adds the [IMS voice collection](../knowledge/packs/ims-voice/README.md): 54 draft units, nine packs totaling 478 draft AIKUs. Distinguish IMS registration and dialog, actual media resources, voice continuity and RTP/quality measurement. The [data capability metadata catalog](data-capabilities.md) introduces reusable primitive and composite contracts. Next: broader QoS and latency, followed by transport/core.
+
+v0.10 adds the [SA/NSA, multi-connectivity and CA collection](../knowledge/packs/nr-multiconnectivity/README.md): 54 draft units, bringing eight research packs to 424 draft AIKUs. Distinguish architecture, actual capability, SCG and SCell lifecycle, resource use and bearer delivery. The experimental [evidence recipe overlay](evidence-bindings.md) supports inert missing-evidence planning. VoLTE/VoNR was subsequently addressed in v0.11.
 
 v0.9 adds the [NR HARQ, BLER and radio reliability collection](../knowledge/packs/nr-harq-reliability/README.md): 56 drafts, bringing seven public research packs to 370 draft AIKUs. The investigations distinguish first and final block outcomes, feedback loss, timing, retransmission resources, higher-layer delivery, radio-link events and cohort/model confounding. Multi-connectivity/CA was subsequently addressed by v0.10.
 

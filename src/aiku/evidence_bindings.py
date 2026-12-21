@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from .core import Pack, PackError, assess, read_yaml, validate_data
+from .data_capabilities import load_capabilities, validate_capability_bindings, describe_dependencies
 
 
 def load_bindings(path: str | Path, pack: Pack) -> dict:
@@ -40,13 +41,21 @@ def load_bindings(path: str | Path, pack: Pack) -> dict:
     return data
 
 
-def evidence_plan(pack: Pack, observation: dict, unit_id: str, *, binding_path: str | Path) -> dict:
+def evidence_plan(pack: Pack, observation: dict, unit_id: str, *, binding_path: str | Path, capability_path: str | Path | None = None) -> dict:
     """Return an inert list of missing evidence and optional symbolic bindings.
 
     Explicitly false evidence is kept as refutation, not a request to find a
     favorable result. Unknown evidence remains unknown even when a binding exists.
     """
     data = load_bindings(binding_path, pack)
+    catalog = None
+    if 'capability_catalog' in data:
+        if capability_path is None:
+            raise PackError('Pinned evidence binding requires capability catalog')
+        catalog = load_capabilities(capability_path)
+        validate_capability_bindings(data, catalog)
+    elif capability_path is not None:
+        raise PackError('Unpinned overlay cannot resolve a capability catalog')
     result = assess(pack, observation, unit_id)
     unit = pack.units[unit_id]
     available = result['applicable'] and unit['status'] != 'deprecated'
@@ -76,11 +85,13 @@ def evidence_plan(pack: Pack, observation: dict, unit_id: str, *, binding_path: 
             'reason': item.get('reason'),
             'disposition': disposition,
             'recipe_binding': dict(route) if route is not None else None,
+            **({'capability_dependencies': describe_dependencies(catalog, route['capability_id'])} if catalog is not None and route is not None else {}),
         })
     return {
         **{key: result[key] for key in ('pack_id','pack_version','unit_id','unit_revision','observation_id','as_of','applicable')},
         'binding_id': data['binding_id'],
         'binding_version': data['version'],
+        **({'capability_catalog': data['capability_catalog'], 'catalog_references_validated': True} if catalog is not None else {}),
         'mode': 'synthetic_planning_only',
         'knowledge_status': unit['status'],
         'evidence': items,

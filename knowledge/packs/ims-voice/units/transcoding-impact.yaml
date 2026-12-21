@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: ims.voice.transcoding-impact
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified media interworking or transcoding contributes to observed quality/latency difference
+hypothesis: Media gateways may translate formats; intended transcoding is not independently an impairment.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Media gateways may translate formats; intended transcoding is not independently an
+    impairment.
+  decision_question: 'Does matched evidence support this candidate: Verified media interworking
+    or transcoding contributes to observed quality/latency difference?'
+  applicability: Authorized actual media path/codec boundary and independent quality/delay context.
+  confounders:
+  - Negotiated or actual voice codec mode is less favorable than qualified baseline
+  - End-to-end voice media delay increases along verified path stages
+  - Qualified voice media loss is localized to a verified nonradio path boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_transcoding_impact_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_transcoding_impact_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.codec-downgrade
+- ims.voice.voice-path-delay
+- ims.voice.media-path-loss
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Quality or delay degradation concentrates in sessions with a verified relevant conversion
+    boundary.
+  required: true
+  condition:
+    metric: voice_transcoding_impact_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched source/destination codec and boundary timing/quality evidence isolate association.
+  required: true
+  condition:
+    metric: voice_transcoding_impact_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude end-radio loss, different device/codec cohorts, assumed gateways and unrelated
+    signaling delay.
+  required: true
+  condition:
+    metric: voice_transcoding_impact_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report verified conversion context and measured quality contribution or uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report verified conversion context and measured quality contribution or uncertainty. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: ims.voice.ims-registration-gap
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Initial SIP REGISTER transaction lacks confirmed completion
+hypothesis: An initiated IMS registration can end with no confirmed successful final outcome.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: An initiated IMS registration can end with no confirmed successful final outcome.
+  decision_question: 'Does matched evidence support this candidate: Initial SIP REGISTER transaction
+    lacks confirmed completion?'
+  applicability: Actual registration transaction metadata and known initial/refresh context.
+  confounders:
+  - Explicit final IMS registration rejection affects eligible service
+  - IMS authentication or security procedure does not complete
+  - IMS signaling exchange is impaired at a verified connectivity boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_ims_registration_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_ims_registration_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.ims-registration-reject
+- ims.voice.ims-auth-incomplete
+- ims.voice.ims-signaling-transport
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: REGISTER is initiated but successful outcome is absent in qualified follow-up.
+  required: true
+  condition:
+    metric: voice_ims_registration_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched UE and IMS signaling boundary evidence identifies the last confirmed stage.
+  required: true
+  condition:
+    metric: voice_ims_registration_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate successful challenge-response, explicit reject, re-registration and incomplete
+    traces.
+  required: true
+  condition:
+    metric: voice_ims_registration_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report successful, rejected, timed out and unresolved registration attempts
+    separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report successful, rejected, timed out and unresolved registration attempts separately. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

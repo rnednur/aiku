@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.10)
+## Public research packs (v0.3–v0.11)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -59,7 +59,9 @@ The [NR/5GS accessibility, retainability and chronic fault collection](knowledge
 
 The [NR HARQ, BLER and radio reliability collection](knowledge/packs/nr-harq-reliability/README.md) adds 56 draft hypotheses, 172 composite evidence/control flags and 15 public standards references. It separates initial and unresolved DL/UL block outcomes, feedback and timing, format and RF context, MAC/RLC/PDCP recovery, mobility and measurement confounding. The first seven public research packs contain 370 draft AIKUs. The flags are evidence requests, not raw counters, automated classifiers, or recommendations to alter timers, MCS or retry limits.
 
-The [NR SA/NSA, multi-connectivity and carrier aggregation collection](knowledge/packs/nr-multiconnectivity/README.md) adds 54 draft hypotheses, 166 composite flags and 22 public mechanism references. It separates architecture and capability, secondary-node preparation, SCG failure/recovery, SCell configuration and activation, cross-carrier scheduling, bearer routing and unique delivery. Eight public research packs contain **424 draft AIKUs**. Actual MR-DC variant, role, release and configuration must be established; NR technology matching alone is insufficient.
+The [NR SA/NSA, multi-connectivity and carrier aggregation collection](knowledge/packs/nr-multiconnectivity/README.md) adds 54 draft hypotheses, 166 composite flags and 22 public mechanism references. It separates architecture and capability, secondary-node preparation, SCG failure/recovery, SCell configuration and activation, cross-carrier scheduling, bearer routing and unique delivery. The first eight public research packs contain 424 draft AIKUs. Actual MR-DC variant, role, release and configuration must be established; NR technology matching alone is insufficient.
+
+The [IMS voice, VoLTE/VoNR and audio quality collection](knowledge/packs/ims-voice/README.md) adds 54 draft hypotheses, 166 composite flags and 27 public technical references for registration, call setup, EPS bearers and 5GS flows, RTP delivery/quality, mobility and retainability. Nine public research packs contain **478 draft AIKUs**. No audio, payload, subscriber identifiers or real traces are included. Standards document mechanisms, not authored diagnostic accuracy.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -86,6 +88,9 @@ aiku assess knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr
 aiku validate knowledge/packs/nr-multiconnectivity
 aiku search knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --unit nr.mc.scg-active-no-data
+aiku validate knowledge/packs/ims-voice
+aiku search knowledge/packs/ims-voice --observation knowledge/packs/ims-voice/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/ims-voice --observation knowledge/packs/ims-voice/example-observation.yaml --unit ims.voice.media-one-way
 ```
 
 ## Experimental evidence-to-recipe planning
@@ -96,7 +101,18 @@ The [optional evidence-binding overlay](docs/evidence-bindings.md) connects an e
 aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity.yaml
 ```
 
+## Reusable data capability metadata (experimental)
+
+The [synthetic capability catalog](docs/data-capabilities.md) adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. No real connector or production result contract is implemented.
+
+```sh
+aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
+aiku evidence-plan knowledge/packs/ims-voice --observation examples/evidence-bindings/voice-incomplete-observation.yaml --unit ims.voice.media-one-way --bindings examples/evidence-bindings/ims-voice-catalog.yaml --capabilities examples/capabilities/telecom.yaml
+```
+
 ## Current maturity
+
+v0.11 adds LTE/EPS VoLTE, NR/5GS VoNR and shared IMS/media research, with 19 synthetic examples. The capability catalog is a separate metadata-only overlay. No deployed feature support, diagnosis accuracy, connector execution or network action is claimed.
 
 v0.10 adds NR SA/NSA and multi-connectivity/CA with the existing v0.3 public knowledge contract, plus an independent experimental synthetic evidence-binding overlay. The 19 synthetic pack fixtures do not establish real diagnostic accuracy or validate real data connectors. No change execution is implemented.
 

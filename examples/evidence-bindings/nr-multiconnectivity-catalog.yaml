@@ -1,0 +1,50 @@
+schema_version: '0.1'
+binding_id: synthetic.mc.evidence
+version: 0.2.0
+mode: synthetic
+pack_id: public.nr.multiconnectivity
+pack_version: 0.10.0
+bindings:
+- unit_id: nr.mc.scg-active-no-data
+  unit_revision: 0.10.0
+  evidence_id: e2
+  metric: mc_scg_active_no_data_corroboration
+  unit: flag
+  recipe_id: synthetic.scg_service_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.correlate_leg_service
+  source_refs:
+  - synthetic.bearer_inventory
+  - synthetic.demand
+  - synthetic.scheduler_events
+  - synthetic.delivery_outcomes
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction
+  - cell_group_id
+  capability_version: 0.1.0
+- unit_id: nr.mc.scg-active-no-data
+  unit_revision: 0.10.0
+  evidence_id: e3
+  metric: mc_scg_active_no_data_discriminator
+  unit: flag
+  recipe_id: synthetic.scg_service_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_leg_service
+  source_refs:
+  - synthetic.bearer_inventory
+  - synthetic.demand
+  - synthetic.scheduler_events
+  - synthetic.delivery_outcomes
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction
+  - cell_group_id
+  capability_version: 0.1.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.1.0

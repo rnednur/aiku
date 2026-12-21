@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.ims-access-bearer-gap
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: IMS signaling connectivity is not usable after access registration
+hypothesis: EPS PDN or 5GS PDU connectivity for IMS and usable IP reachability are distinct from
+  access registration.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: EPS PDN or 5GS PDU connectivity for IMS and usable IP reachability are distinct from
+    access registration.
+  decision_question: 'Does matched evidence support this candidate: IMS signaling connectivity is
+    not usable after access registration?'
+  applicability: Verified IMS access connectivity request, actual APN/DNN and eligible core/RAN
+    resources without secret values.
+  confounders:
+  - IMS voice service is not eligible in the actual subscription or access context
+  - Applicable P-CSCF discovery or reachability is incomplete
+  - Initial SIP REGISTER transaction lacks confirmed completion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_ims_access_bearer_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_ims_access_bearer_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.ims-entitlement
+- ims.voice.pcscf-discovery-gap
+- ims.voice.ims-registration-gap
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Access attaches or registers but applicable IMS connectivity is unavailable.
+  required: true
+  condition:
+    metric: voice_ims_access_bearer_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Session/bearer setup outcomes and authorized reachability evidence locate failed
+    boundary.
+  required: true
+  condition:
+    metric: voice_ims_access_bearer_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude ineligible service, intentional no request, already usable connectivity and
+    ordinary idle state.
+  required: true
+  condition:
+    metric: voice_ims_access_bearer_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Distinguish access success from underlying IMS signaling connectivity and
+    reachability.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish access success from underlying IMS signaling connectivity and reachability. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: ims.voice.voice-mode-mismatch
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Displayed voice capability differs from verified voice access and IMS state
+hypothesis: A device or network indicator does not prove an established IMS voice service on the
+  current access.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A device or network indicator does not prove an established IMS voice service on the
+    current access.
+  decision_question: 'Does matched evidence support this candidate: Displayed voice capability differs
+    from verified voice access and IMS state?'
+  applicability: Actual LTE/EPC or NR/5GS voice access, feature entitlement and IMS registration
+    context.
+  confounders:
+  - IMS voice service is not eligible in the actual subscription or access context
+  - Initial SIP REGISTER transaction lacks confirmed completion
+  - Voice attempt requires applicable EPS fallback rather than direct VoNR
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_mode_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_mode_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.ims-entitlement
+- ims.voice.ims-registration-gap
+- ims.voice.eps-fallback-required
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Voice capability is indicated yet eligible access/registration or actual voice path
+    differs.
+  required: true
+  condition:
+    metric: voice_voice_mode_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Authorized access, IMS state and actual call path identify voice availability separately.
+  required: true
+  condition:
+    metric: voice_voice_mode_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish VoLTE, VoNR, EPS fallback, Wi-Fi calling, legacy voice and unknown state.
+  required: true
+  condition:
+    metric: voice_voice_mode_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report verified access and IMS registration and voice path as separate states.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report verified access and IMS registration and voice path as separate states. Preserve qualifying
+    exposure, known and unresolved outcomes and corroborating evidence.

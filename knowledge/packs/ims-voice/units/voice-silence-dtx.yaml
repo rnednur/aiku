@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: ims.voice.voice-silence-dtx
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Intentional silence suppression or muted media is mistaken for packet loss or dead air
+hypothesis: Audio source activity can vary; missing periodic packets are not necessarily network
+  loss.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3550
+  evidence_class: public_standard
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC3264
+  evidence_class: public_standard
+  scope: SDP offer/answer and negotiated media directions, applicable extensions/profile must be
+    verified. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Audio source activity can vary; missing periodic packets are not necessarily network
+    loss.
+  decision_question: 'Does matched evidence support this candidate: Intentional silence suppression
+    or muted media is mistaken for packet loss or dead air?'
+  applicability: Actual codec/DTX and permitted non-content activity or negotiated direction context.
+  confounders:
+  - Answered call has no confirmed usable audio media flow
+  - Negotiated media direction or hold state explains apparent missing audio
+  - RTP loss or packet count appears abnormal due to stream/accounting differences
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_silence_dtx_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_silence_dtx_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.media-no-flow
+- ims.voice.media-direction-mismatch
+- ims.voice.rtp-counter-artifact
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Apparent missing media aligns with confirmed intentional suppression or mute/hold
+    state.
+  required: true
+  condition:
+    metric: voice_voice_silence_dtx_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Receiver report/sequence and endpoint state distinguish generation from network transfer.
+  required: true
+  condition:
+    metric: voice_voice_silence_dtx_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Do not infer speaking content; exclude unexpected media absence, unknown source activity
+    and collector gaps.
+  required: true
+  condition:
+    metric: voice_voice_silence_dtx_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate expected quiet periods from qualified missing active media.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate expected quiet periods from qualified missing active media. Preserve qualifying exposure,
+    known and unresolved outcomes and corroborating evidence.

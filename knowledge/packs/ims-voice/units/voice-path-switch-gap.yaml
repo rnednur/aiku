@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: ims.voice.voice-path-switch-gap
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Successful handover is not followed by verified usable voice user-plane path
+hypothesis: Resource or signaling completion can coexist with stalled forwarding or bearer path
+  restoration.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.413'
+  evidence_class: public_standard
+  scope: S1AP including applicable EPS E-RAB and context management. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP applicable PDU session resource and context procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Resource or signaling completion can coexist with stalled forwarding or bearer path
+    restoration.
+  decision_question: 'Does matched evidence support this candidate: Successful handover is not followed
+    by verified usable voice user-plane path?'
+  applicability: Actual inter-node/core user-plane path and accepted voice bearer/flow after mobility.
+  confounders:
+  - Voice media interruption is associated with a verified connected mobility event
+  - One expected audio direction is not delivered while the opposite direction works
+  - Qualified voice media loss is localized to a verified nonradio path boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_path_switch_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_path_switch_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-ho-interruption
+- ims.voice.media-one-way
+- ims.voice.media-path-loss
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Handover succeeds yet expected media service remains interrupted or asymmetric.
+  required: true
+  condition:
+    metric: voice_voice_path_switch_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched path/resource change and approved boundary metadata establish gap or unresolved
+    path.
+  required: true
+  condition:
+    metric: voice_voice_path_switch_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude endpoint hold, normal forwarding/duplicate elimination, radio recovery still
+    pending and no expected media.
+  required: true
+  condition:
+    metric: voice_voice_path_switch_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Identify actual post-handover path readiness and unique delivery independently
+    of control success.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify actual post-handover path readiness and unique delivery independently of control success.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

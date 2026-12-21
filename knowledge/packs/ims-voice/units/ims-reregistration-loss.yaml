@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: ims.voice.ims-reregistration-loss
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Established IMS registration is later lost or refresh remains incomplete
+hypothesis: A previously registered context can lapse or lose reachability, affecting subsequent
+  voice availability.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A previously registered context can lapse or lose reachability, affecting subsequent
+    voice availability.
+  decision_question: 'Does matched evidence support this candidate: Established IMS registration
+    is later lost or refresh remains incomplete?'
+  applicability: Actual registered state, applicable registration lifetime and refresh/notification
+    context.
+  confounders:
+  - IMS signaling exchange is impaired at a verified connectivity boundary
+  - Initial SIP REGISTER transaction lacks confirmed completion
+  - Displayed voice capability differs from verified voice access and IMS state
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_ims_reregistration_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_ims_reregistration_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.ims-signaling-transport
+- ims.voice.ims-registration-gap
+- ims.voice.voice-mode-mismatch
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Prior verified registration is followed by unqualified or failed refresh/loss around
+    service impairment.
+  required: true
+  condition:
+    metric: voice_ims_reregistration_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched IMS registration timeline and access/connectivity state corroborate loss.
+  required: true
+  condition:
+    metric: voice_ims_reregistration_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional deregistration, normal refresh, valid alternate contact and collector
+    gaps.
+  required: true
+  condition:
+    metric: voice_ims_reregistration_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report distinct registration episodes, refresh outcomes and service consequence.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report distinct registration episodes, refresh outcomes and service consequence. Preserve qualifying
+    exposure, known and unresolved outcomes and corroborating evidence.

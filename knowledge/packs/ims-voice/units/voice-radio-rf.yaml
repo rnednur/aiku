@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.voice-radio-rf
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Voice media degradation aligns with verified direction-specific radio impairment
+hypothesis: Weak desired signal, interference or unfavorable radio conditions can affect timely
+  voice delivery.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR reference-signal physical-layer measurements, not direct evidence of voice delivery
+    or LTE measurements. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Weak desired signal, interference or unfavorable radio conditions can affect timely
+    voice delivery.
+  decision_question: 'Does matched evidence support this candidate: Voice media degradation aligns
+    with verified direction-specific radio impairment?'
+  applicability: Actual access technology, serving role, voice bearer, direction and synchronized
+    media/RF context.
+  confounders:
+  - Radio recovery or repeated delivery attempts coincide with late voice packet delivery
+  - Voice radio service misses timely eligible scheduling opportunities under active demand
+  - Qualified voice media loss is localized to a verified nonradio path boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_radio_rf_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_radio_rf_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-repeat-delay
+- ims.voice.voice-scheduler-delay
+- ims.voice.media-path-loss
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Voice loss/late arrival clusters with independently corroborated radio-quality deterioration.
+  required: true
+  condition:
+    metric: voice_voice_radio_rf_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched actual scheduling/retry outcomes and eligible RF comparisons support radio
+    contribution.
+  required: true
+  condition:
+    metric: voice_voice_radio_rf_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude nonradio delay/loss, different reference and data context, device or codec
+    composition.
+  required: true
+  condition:
+    metric: voice_voice_radio_rf_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate directional RF and timely delivery association from end-to-end causal
+    claim.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate directional RF and timely delivery association from end-to-end causal claim. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

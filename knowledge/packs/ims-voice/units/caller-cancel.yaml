@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: ims.voice.caller-cancel
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Caller cancellation or declined/no-answer outcome is mistaken for a network setup failure
+hypothesis: User or service termination before answer differs from an unsuccessful network procedure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.228'
+  evidence_class: public_standard
+  scope: IMS architecture, registration, multimedia session establishment and service control. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: User or service termination before answer differs from an unsuccessful network procedure.
+  decision_question: 'Does matched evidence support this candidate: Caller cancellation or declined/no-answer
+    outcome is mistaken for a network setup failure?'
+  applicability: Actual INVITE transaction and cancellation/final outcome timing with permitted
+    outcome metadata.
+  confounders:
+  - Explicit unsuccessful SIP final response ends an eligible voice setup attempt
+  - Voice setup transaction does not reach a known final outcome
+  - Aggregate call setup delay shifts because procedure or outcome mix changes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_caller_cancel_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_caller_cancel_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.invite-final-reject
+- ims.voice.invite-transaction-timeout
+- ims.voice.setup-delay-mix
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Call ends before answer with corroborated cancellation or expected user/service outcome.
+  required: true
+  condition:
+    metric: voice_caller_cancel_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched transaction/dialog history confirms relevant outcome and whether any branch
+    succeeded.
+  required: true
+  condition:
+    metric: voice_caller_cancel_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cancellation in response to preceding network impairment, race with 2xx and
+    unknown intent.
+  required: true
+  condition:
+    metric: voice_caller_cancel_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Classify cancellation and network failure independently; preserve unknown
+    prior impairment.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify cancellation and network failure independently; preserve unknown prior impairment.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

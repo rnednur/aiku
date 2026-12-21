@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: ims.voice.mos-model-bias
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Estimated voice quality score changes with model inputs or applicability rather than verified
+  listening experience
+hypothesis: A computed score is model-dependent and differs from subjective speech quality measurement.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: G.107
+  evidence_class: public_standard
+  scope: E-model transmission planning rating and scope; modeled score is not subjective MOS or
+    universally calibrated to all codecs. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3611
+  evidence_class: public_standard
+  scope: RTCP extended reports including loss/discard, burst and gap measures where implemented.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A computed score is model-dependent and differs from subjective speech quality measurement.
+  decision_question: 'Does matched evidence support this candidate: Estimated voice quality score
+    changes with model inputs or applicability rather than verified listening experience?'
+  applicability: Actual quality model/version, supported codec/bandwidth and delay/loss/discard
+    inputs.
+  confounders:
+  - Negotiated or actual voice codec mode is less favorable than qualified baseline
+  - Reported poor-voice fraction or drop rate is biased by inconsistent exposure definitions
+  - Voice quality or accessibility disparity persists within a matched device/software cohort
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_mos_model_bias_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_mos_model_bias_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.codec-downgrade
+- ims.voice.voice-quality-denominator
+- ims.voice.voice-device-cohort
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported estimated score changes with model version, input coverage or codec mix.
+  required: true
+  condition:
+    metric: voice_mos_model_bias_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent standardized calculation or matched measurement verifies model/input
+    contribution.
+  required: true
+  condition:
+    metric: voice_mos_model_bias_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude real audio impairment, unsupported model scope, aggregate input artifacts
+    and assumed MOS threshold.
+  required: true
+  condition:
+    metric: voice_mos_model_bias_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report modeled score, applicable inputs and uncertainty separately from subjective
+    observation.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report modeled score, applicable inputs and uncertainty separately from subjective observation.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

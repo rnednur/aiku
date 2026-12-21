@@ -1,0 +1,135 @@
+schema_version: '0.3'
+id: ims.voice.dialog-ack-gap
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Successful INVITE response is not followed by corroborated applicable ACK/dialog progression
+hypothesis: A 2xx answer and resulting dialog/media use are different stages; ACK path may be incomplete.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3261
+  evidence_class: public_standard
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A 2xx answer and resulting dialog/media use are different stages; ACK path may be incomplete.
+  decision_question: 'Does matched evidence support this candidate: Successful INVITE response is
+    not followed by corroborated applicable ACK/dialog progression?'
+  applicability: Actual matched successful response, dialog branch and expected ACK observation.
+  confounders:
+  - Voice setup transaction does not reach a known final outcome
+  - Answered call has no confirmed usable audio media flow
+  - Caller cancellation or declined/no-answer outcome is mistaken for a network setup failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_dialog_ack_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_dialog_ack_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.invite-transaction-timeout
+- ims.voice.media-no-flow
+- ims.voice.caller-cancel
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Successful response is verified but applicable ACK receipt or subsequent dialog progression
+    is unconfirmed.
+  required: true
+  condition:
+    metric: voice_dialog_ack_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Both signaling boundaries or independent dialog status corroborate missing stage.
+  required: true
+  condition:
+    metric: voice_dialog_ack_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude duplicate 2xx, forked branch, different ACK semantics for non-2xx and missing
+    trace.
+  required: true
+  condition:
+    metric: voice_dialog_ack_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report answer, ACK and usable media outcomes as distinct states.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report answer, ACK and usable media outcomes as distinct states. Preserve qualifying exposure,
+    known and unresolved outcomes and corroborating evidence.

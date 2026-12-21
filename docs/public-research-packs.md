@@ -127,3 +127,18 @@ applicability. Source editions are mechanism references only. Nineteen synthetic
 fixtures exercise conformance, not field accuracy. The separate
 [evidence-binding overlay](evidence-bindings.md) is planning-only; no data
 source or recipe is invoked.
+
+## v0.11 IMS voice expansion
+
+Scope actual LTE/EPS VoLTE, NR/5GS VoNR and shared IMS/media procedures.
+Distinguish access/IMS registration, initial and final SIP outcomes, expected
+media direction, dedicated EPS bearer versus 5GS QoS flow/radio mapping,
+unique voice delivery, late discard, codec state, mobility and independently
+measured service continuity. EPS fallback for establishment and SRVCC for an
+established call are different and require verified feature applicability.
+Estimated quality is model-dependent and not listening evidence. Metadata only:
+no audio, payload, subscriber identifiers, raw signaling or credentials. The
+19 synthetic examples establish conformance only. Existing technology selectors
+do not infer IMS deployment or validate free-text conditions. The separate
+[data capability metadata catalog](data-capabilities.md) only adds planning-time
+referential checks.

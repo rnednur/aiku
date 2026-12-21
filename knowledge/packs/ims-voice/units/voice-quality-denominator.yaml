@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.voice-quality-denominator
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Reported poor-voice fraction or drop rate is biased by inconsistent exposure definitions
+hypothesis: Calls, established calls, media segments, packets and user reports have different populations.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: RFC3550
+  evidence_class: public_standard
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC3611
+  evidence_class: public_standard
+  scope: RTCP extended reports including loss/discard, burst and gap measures where implemented.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Calls, established calls, media segments, packets and user reports have different populations.
+  decision_question: 'Does matched evidence support this candidate: Reported poor-voice fraction
+    or drop rate is biased by inconsistent exposure definitions?'
+  applicability: Actual metric definitions, eligibility, known/unknown outcome, access/mode and
+    comparable intervals.
+  confounders:
+  - RTP loss or packet count appears abnormal due to stream/accounting differences
+  - Voice quality or accessibility disparity persists within a matched device/software cohort
+  - Aggregate call setup delay shifts because procedure or outcome mix changes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_quality_denominator_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_quality_denominator_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.rtp-counter-artifact
+- ims.voice.voice-device-cohort
+- ims.voice.setup-delay-mix
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Headline quality or retainability rate changes with denominator or sample population.
+  required: true
+  condition:
+    metric: voice_voice_quality_denominator_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent reconstruction using matched definitions identifies discrepancy or real
+    within-stratum change.
+  required: true
+  condition:
+    metric: voice_voice_quality_denominator_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude known failures from unknowns only under explicit definition; do not treat
+    absent scores as good quality.
+  required: true
+  condition:
+    metric: voice_voice_quality_denominator_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report numerator, denominator, coverage, interval and uncertainty, without
+    universal target.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report numerator, denominator, coverage, interval and uncertainty, without universal target.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

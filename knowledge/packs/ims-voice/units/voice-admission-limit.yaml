@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: ims.voice.voice-admission-limit
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Requested voice resources are explicitly refused in an applicable admission context
+hypothesis: Resource or policy admission may fail even when IMS signaling progresses.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '36.413'
+  evidence_class: public_standard
+  scope: S1AP including applicable EPS E-RAB and context management. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP applicable PDU session resource and context procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Resource or policy admission may fail even when IMS signaling progresses.
+  decision_question: 'Does matched evidence support this candidate: Requested voice resources are
+    explicitly refused in an applicable admission context?'
+  applicability: Qualified voice bearer/flow request with actual admission response and resource
+    context.
+  confounders:
+  - VoLTE media bearer setup does not complete in the applicable EPS context
+  - VoNR media QoS flow or associated radio bearer establishment is incomplete
+  - Applicable media resource preconditions remain unresolved during setup
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_admission_limit_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_admission_limit_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.volte-bearer-setup-gap
+- ims.voice.vonr-flow-setup-gap
+- ims.voice.precondition-stall
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Explicit resource rejection affects relevant eligible voice request.
+  required: true
+  condition:
+    metric: voice_voice_admission_limit_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched cause category and independently verified resource or policy state narrow
+    admission outcome.
+  required: true
+  condition:
+    metric: voice_voice_admission_limit_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no request, ineligible subscription, generic congestion inference and unrelated
+    failures.
+  required: true
+  condition:
+    metric: voice_voice_admission_limit_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report explicit admission outcomes, eligible requests and independently corroborated
+    constraints.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report explicit admission outcomes, eligible requests and independently corroborated constraints.
+    Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

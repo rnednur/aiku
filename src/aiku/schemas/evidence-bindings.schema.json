@@ -4,38 +4,160 @@
   "title": "Experimental read-only evidence recipe bindings",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "binding_id", "version", "mode", "pack_id", "pack_version", "bindings"],
+  "required": [
+    "schema_version",
+    "binding_id",
+    "version",
+    "mode",
+    "pack_id",
+    "pack_version",
+    "bindings"
+  ],
   "properties": {
-    "schema_version": {"const": "0.1"},
-    "binding_id": {"$ref": "#/$defs/id"},
-    "version": {"$ref": "#/$defs/version"},
-    "mode": {"const": "synthetic"},
-    "pack_id": {"$ref": "#/$defs/id"},
-    "pack_version": {"$ref": "#/$defs/version"},
+    "schema_version": {
+      "const": "0.1"
+    },
+    "binding_id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "mode": {
+      "const": "synthetic"
+    },
+    "pack_id": {
+      "$ref": "#/$defs/id"
+    },
+    "pack_version": {
+      "$ref": "#/$defs/version"
+    },
     "bindings": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["unit_id", "unit_revision", "evidence_id", "metric", "unit", "recipe_id", "recipe_version", "capability_id", "source_refs", "scope_fields"],
+        "required": [
+          "unit_id",
+          "unit_revision",
+          "evidence_id",
+          "metric",
+          "unit",
+          "recipe_id",
+          "recipe_version",
+          "capability_id",
+          "source_refs",
+          "scope_fields"
+        ],
         "properties": {
-          "unit_id": {"$ref": "#/$defs/id"},
-          "unit_revision": {"$ref": "#/$defs/version"},
-          "evidence_id": {"$ref": "#/$defs/id"},
-          "metric": {"$ref": "#/$defs/id"},
-          "unit": {"type": "string", "minLength": 1, "maxLength": 64},
-          "recipe_id": {"$ref": "#/$defs/id"},
-          "recipe_version": {"$ref": "#/$defs/version"},
-          "capability_id": {"$ref": "#/$defs/id"},
-          "source_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
-          "scope_fields": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+          "unit_id": {
+            "$ref": "#/$defs/id"
+          },
+          "unit_revision": {
+            "$ref": "#/$defs/version"
+          },
+          "evidence_id": {
+            "$ref": "#/$defs/id"
+          },
+          "metric": {
+            "$ref": "#/$defs/id"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "recipe_id": {
+            "$ref": "#/$defs/id"
+          },
+          "recipe_version": {
+            "$ref": "#/$defs/version"
+          },
+          "capability_id": {
+            "$ref": "#/$defs/id"
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "scope_fields": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "capability_version": {
+            "$ref": "#/$defs/version"
+          }
+        }
+      }
+    },
+    "capability_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
         }
       }
     }
   },
   "$defs": {
-    "id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$", "maxLength": 200},
-    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"}
-  }
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+      "maxLength": 200
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "capability_catalog"
+        ]
+      },
+      "then": {
+        "properties": {
+          "bindings": {
+            "items": {
+              "required": [
+                "capability_version"
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "bindings": {
+            "items": {
+              "not": {
+                "required": [
+                  "capability_version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

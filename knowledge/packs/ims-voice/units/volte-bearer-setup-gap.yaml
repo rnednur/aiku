@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: ims.voice.volte-bearer-setup-gap
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: VoLTE media bearer setup does not complete in the applicable EPS context
+hypothesis: IMS signaling success or SDP progress does not establish a requested dedicated voice
+  bearer.
+compatibility:
+- technology: LTE
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.413'
+  evidence_class: public_standard
+  scope: S1AP including applicable EPS E-RAB and context management. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: IMS signaling success or SDP progress does not establish a requested dedicated voice
+    bearer.
+  decision_question: 'Does matched evidence support this candidate: VoLTE media bearer setup does
+    not complete in the applicable EPS context?'
+  applicability: Actual LTE/EPC VoLTE call and eligible dedicated EPS bearer/E-RAB procedure.
+  confounders:
+  - Applicable media resource preconditions remain unresolved during setup
+  - Established VoLTE media bearer is unexpectedly released
+  - Voice media traffic is not confirmed on the intended bearer or QoS flow
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_volte_bearer_setup_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_volte_bearer_setup_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.precondition-stall
+- ims.voice.volte-bearer-release
+- ims.voice.voice-qos-mapping
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Requested voice media bearer setup is rejected or not confirmed.
+  required: true
+  condition:
+    metric: voice_volte_bearer_setup_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched NAS, S1AP and RRC bearer outcomes identify failed stage or partial resource
+    outcome.
+  required: true
+  condition:
+    metric: voice_volte_bearer_setup_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude pre-existing valid bearer, call cancellation, no eligible request and incomplete
+    trace.
+  required: true
+  condition:
+    metric: voice_volte_bearer_setup_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Distinguish initiated bearer request, resource success and actual media delivery.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish initiated bearer request, resource success and actual media delivery. Preserve qualifying
+    exposure, known and unresolved outcomes and corroborating evidence.

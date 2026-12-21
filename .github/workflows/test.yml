@@ -43,3 +43,9 @@ jobs:
       - run: aiku search knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --top-k 5
       - run: aiku assess knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --unit nr.mc.scg-active-no-data
       - run: aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity.yaml
+      - run: aiku validate knowledge/packs/ims-voice
+      - run: aiku search knowledge/packs/ims-voice --observation knowledge/packs/ims-voice/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/ims-voice --observation knowledge/packs/ims-voice/example-observation.yaml --unit ims.voice.media-one-way
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
+      - run: aiku evidence-plan knowledge/packs/ims-voice --observation examples/evidence-bindings/voice-incomplete-observation.yaml --unit ims.voice.media-one-way --bindings examples/evidence-bindings/ims-voice-catalog.yaml --capabilities examples/capabilities/telecom.yaml
+      - run: aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity-catalog.yaml --capabilities examples/capabilities/telecom.yaml

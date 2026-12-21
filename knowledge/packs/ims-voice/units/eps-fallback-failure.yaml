@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: ims.voice.eps-fallback-failure
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified EPS fallback attempt does not establish expected eligible LTE voice service
+hypothesis: Transition toward EPS does not establish LTE access, IMS usability or VoLTE call success.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and session management, authorized outcome metadata only. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.229'
+  evidence_class: public_standard
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Transition toward EPS does not establish LTE access, IMS usability or VoLTE call success.
+  decision_question: 'Does matched evidence support this candidate: Qualified EPS fallback attempt
+    does not establish expected eligible LTE voice service?'
+  applicability: Actual initiated EPS fallback for call setup with source/target context and sufficient
+    follow-up.
+  confounders:
+  - Voice attempt requires applicable EPS fallback rather than direct VoNR
+  - VoLTE media bearer setup does not complete in the applicable EPS context
+  - Initial SIP REGISTER transaction lacks confirmed completion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_eps_fallback_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_eps_fallback_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.eps-fallback-required
+- ims.voice.volte-bearer-setup-gap
+- ims.voice.ims-registration-gap
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified fallback attempt fails or lacks confirmed required LTE and voice setup
+    outcome.
+  required: true
+  condition:
+    metric: voice_eps_fallback_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: 5GS transition, EPS access, IMS registration/session and call stages locate latest
+    confirmed boundary.
+  required: true
+  condition:
+    metric: voice_eps_fallback_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude canceled call, successful late fallback, direct VoNR and incomplete cross-system
+    traces.
+  required: true
+  condition:
+    metric: voice_eps_fallback_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report fallback stage outcomes and eventual setup result rather than treating
+    every transition as failure.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report fallback stage outcomes and eventual setup result rather than treating every transition
+    as failure. Preserve qualifying exposure, known and unresolved outcomes and corroborating evidence.

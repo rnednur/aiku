@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: ims.voice.voice-rlf-drop
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified radio link failure precedes interrupted active voice service
+hypothesis: A radio failure may interrupt voice, but call termination and recovery require independent
+  evidence.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A radio failure may interrupt voice, but call termination and recovery require independent
+    evidence.
+  decision_question: 'Does matched evidence support this candidate: Verified radio link failure
+    precedes interrupted active voice service?'
+  applicability: Actual LTE or NR serving-cell failure handling and established active IMS voice
+    session.
+  confounders:
+  - Voice media interruption is associated with a verified connected mobility event
+  - Established voice call ends unexpectedly with independently qualified service impact
+  - Established VoLTE media bearer is unexpectedly released
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_rlf_drop_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_rlf_drop_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-ho-interruption
+- ims.voice.dialog-abnormal-end
+- ims.voice.volte-bearer-release
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified radio link failure occurs before or during independently observed voice
+    interruption.
+  required: true
+  condition:
+    metric: voice_voice_rlf_drop_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Applicable RRC recovery and dialog/media outcome identify service consequence.
+  required: true
+  condition:
+    metric: voice_voice_rlf_drop_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude recovered transient indications, normal release, nonradio disconnect and
+    unrelated group failure.
+  required: true
+  condition:
+    metric: voice_voice_rlf_drop_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Record actual radio failure and verified call continuation or abnormal end
+    separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record actual radio failure and verified call continuation or abnormal end separately. Preserve
+    qualifying exposure, known and unresolved outcomes and corroborating evidence.

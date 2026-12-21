@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiku:experimental:data-capabilities:0.1",
+  "title": "Synthetic reusable data capability metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","catalog_id","version","mode","sources","capabilities"],
+  "properties": {
+    "schema_version": {"const":"0.1"},
+    "catalog_id":{"$ref":"#/$defs/id"},
+    "version":{"$ref":"#/$defs/version"},
+    "mode":{"const":"synthetic"},
+    "sources":{
+      "type":"array","minItems":1,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["id","version","description"],
+        "properties":{"id":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/version"},"description":{"type":"string","minLength":1}}
+      }
+    },
+    "capabilities":{
+      "type":"array","minItems":1,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["id","version","kind","description","scope","grain","sources","outputs","depends_on"],
+        "properties":{
+          "id":{"$ref":"#/$defs/id"},
+          "version":{"$ref":"#/$defs/version"},
+          "kind":{"enum":["primitive","composite"]},
+          "description":{"type":"string","minLength":1},
+          "scope":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/field"}},
+          "grain":{"type":"string","minLength":1},
+          "sources":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/ref"}},
+          "outputs":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/output"}},
+          "depends_on":{"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/ref"}}
+        }
+      }
+    }
+  },
+  "$defs":{
+    "id":{"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$","maxLength":200},
+    "version":{"type":"string","pattern":"^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "ref":{
+      "type":"object","additionalProperties":false,"required":["id","version"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"version":{"$ref":"#/$defs/version"}}
+    },
+    "field":{
+      "type":"object","additionalProperties":false,"required":["id","type"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"type":{"enum":["opaque_token","timestamp","direction","integer","number","enum","text"]}}
+    },
+    "output":{
+      "type":"object","additionalProperties":false,"required":["id","unit","type","semantics"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"unit":{"type":"string","minLength":1,"maxLength":64},"type":{"enum":["records","flag"]},"semantics":{"type":"string","minLength":1}}
+    }
+  }
+}

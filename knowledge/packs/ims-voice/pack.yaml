@@ -1,0 +1,1967 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.ims.voice
+version: 0.11.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft LTE/EPS VoLTE, NR/5GS VoNR, applicable IMS signaling, voice resource,
+  media, continuity and quality investigations; unvalidated, metadata-only, read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: LTE
+- technology: NR
+generic_symptom_metric: voice_anomaly_observed
+sources:
+- id: '23.203'
+  title: 3GPP TS 23.203 — Policy and charging control architecture
+  version: 16.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/123200_123299/123203/16.02.00_60/ts_123203v160200p.pdf
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+- id: '23.216'
+  title: 3GPP TS 23.216 — Single Radio Voice Call Continuity (SRVCC)
+  version: 17.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/123200_123299/123216/17.01.00_60/ts_123216v170100p.pdf
+  scope: Applicable SRVCC architecture and procedures; no claim of deployment support.
+- id: '23.228'
+  title: 3GPP TS 23.228 — IP Multimedia Subsystem (IMS) stage 2
+  version: 17.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/123200_123299/123228/17.03.00_60/ts_123228v170300p.pdf
+  scope: IMS architecture, registration, multimedia session establishment and service control.
+- id: '23.401'
+  title: 3GPP TS 23.401 — EPS / E-UTRAN access architecture and procedures
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/17.11.00_60/ts_123401v171100p.pdf
+  scope: EPS access/session/bearer architecture and LTE mobility procedures.
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 16.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/16.17.00_60/ts_123501v161700p.pdf
+  scope: 5GS architecture and QoS flows, service characteristics and interworking context.
+- id: '23.502'
+  title: 3GPP TS 23.502 — Procedures for the 5G System
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/17.13.00_60/ts_123502v171300p.pdf
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable.
+- id: '24.229'
+  title: 3GPP TS 24.229 — IMS SIP and SDP call control
+  version: 17.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/124200_124299/124229/17.17.00_60/ts_124229v171700p.pdf
+  scope: IMS SIP/SDP registration, session/dialog and resource signaling semantics, authorized non-secret
+    outcome only.
+- id: '24.301'
+  title: 3GPP TS 24.301 — EPS NAS protocol
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/17.11.00_60/ts_124301v171100p.pdf
+  scope: EPS NAS mobility and session/bearer management.
+- id: '24.501'
+  title: 3GPP TS 24.501 — NAS protocol for 5GS
+  version: 18.6.0
+  url: https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.06.00_60/ts_124501v180600p.pdf
+  scope: 5GS NAS registration and session management, authorized outcome metadata only.
+- id: '26.114'
+  title: 3GPP TS 26.114 — IMS multimedia telephony media handling
+  version: 17.8.0
+  url: https://www.etsi.org/deliver/etsi_ts/126100_126199/126114/17.08.00_60/ts_126114v170800p.pdf
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established.
+- id: '32.425'
+  title: 3GPP TS 32.425 — Performance measurements E-UTRAN
+  version: 15.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/132400_132499/132425/15.03.00_60/ts_132425v150300p.pdf
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+- id: '36.321'
+  title: 3GPP TS 36.321 — E-UTRA MAC protocol
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136321/17.04.00_60/ts_136321v170400p.pdf
+  scope: LTE MAC including HARQ and resource/queue context.
+- id: '36.322'
+  title: 3GPP TS 36.322 — E-UTRA RLC protocol
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136322/17.00.00_60/ts_136322v170000p.pdf
+  scope: LTE RLC transfer modes and applicable recovery/reassembly context.
+- id: '36.331'
+  title: 3GPP TS 36.331 — E-UTRA RRC protocol
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136331/17.05.00_60/ts_136331v170500p.pdf
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures.
+- id: '36.413'
+  title: 3GPP TS 36.413 — S1AP
+  version: 17.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/17.03.00_60/ts_136413v170300p.pdf
+  scope: S1AP including applicable EPS E-RAB and context management.
+- id: '38.215'
+  title: 3GPP TS 38.215 — NR physical layer measurements
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.05.00_60/ts_138215v170500p.pdf
+  scope: NR reference-signal physical-layer measurements, not direct evidence of voice delivery
+    or LTE measurements.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: NR UE access capability and feature applicability, not device fault diagnosis.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: NR MAC delivery, HARQ and resource context.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: NR RLC modes, segment and recovery context.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: NR RRC including DRB, mobility, radio failure and recovery context.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: NGAP applicable PDU session resource and context procedures.
+- id: G.107
+  title: ITU-T G.107 — E-model (transmission planning)
+  version: 2015-06
+  url: https://www.itu.int/rec/T-REC-G.107-201506-I/en
+  scope: E-model transmission planning rating and scope; modeled score is not subjective MOS or
+    universally calibrated to all codecs.
+- id: RFC3261
+  title: 'RFC3261 — SIP: Session Initiation Protocol'
+  version: 2002-06
+  url: https://www.rfc-editor.org/rfc/rfc3261.html
+  scope: SIP transaction and dialog semantics, subject to applicable extensions and IMS profile.
+- id: RFC3264
+  title: RFC3264 — An Offer/Answer Model with SDP
+  version: 2002-06
+  url: https://www.rfc-editor.org/rfc/rfc3264.html
+  scope: SDP offer/answer and negotiated media directions, applicable extensions/profile must be
+    verified.
+- id: RFC3550
+  title: 'RFC3550 — RTP: A Transport Protocol for Real-Time Applications'
+  version: 2003-07
+  url: https://www.rfc-editor.org/rfc/rfc3550.html
+  scope: RTP/RTCP stream identity, sequence, receiver loss and jitter measurement; not a packet
+    classifier or one-way latency measure.
+- id: RFC3611
+  title: RFC3611 — RTCP Extended Reports
+  version: 2003-11
+  url: https://www.rfc-editor.org/rfc/rfc3611.html
+  scope: RTCP extended reports including loss/discard, burst and gap measures where implemented.
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: voice_anomaly_observed
+  unit: flag
+  definition: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_caller_cancel_corroboration
+  unit: flag
+  definition: Matched transaction/dialog history confirms relevant outcome and whether any branch
+    succeeded.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_caller_cancel_discriminator
+  unit: flag
+  definition: Exclude cancellation in response to preceding network impairment, race with 2xx and
+    unknown intent.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_caller_cancel_observation
+  unit: flag
+  definition: Call ends before answer with corroborated cancellation or expected user/service outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_downgrade_corroboration
+  unit: flag
+  definition: Negotiation, codec state and matched RF/path conditions corroborate relevant change.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_downgrade_discriminator
+  unit: flag
+  definition: Exclude intended adaptation, interworking, device support and MOS-model differences.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_downgrade_observation
+  unit: flag
+  definition: A comparable cohort shifts to a different codec or mode with qualified quality degradation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_negotiation_gap_corroboration
+  unit: flag
+  definition: Matched accepted formats, direction and negotiation outcome corroborate incompatibility.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_negotiation_gap_discriminator
+  unit: flag
+  definition: Exclude intended hold, transcoding support, unsupported interpretation and transport
+    failure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_codec_negotiation_gap_observation
+  unit: flag
+  definition: A qualified audio offer lacks compatible accepted configuration or is explicitly rejected.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_abnormal_end_corroboration
+  unit: flag
+  definition: Matched dialog, relevant bearer, radio and service outcome corroborate abnormal termination
+    or boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_abnormal_end_discriminator
+  unit: flag
+  definition: Exclude ordinary hang-up, expected service termination, duplicate notification and
+    censored sessions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_abnormal_end_observation
+  unit: flag
+  definition: Verified unexpected ending precedes intended completion or unresolved media interruption.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_ack_gap_corroboration
+  unit: flag
+  definition: Both signaling boundaries or independent dialog status corroborate missing stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_ack_gap_discriminator
+  unit: flag
+  definition: Exclude duplicate 2xx, forked branch, different ACK semantics for non-2xx and missing
+    trace.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_dialog_ack_gap_observation
+  unit: flag
+  definition: Successful response is verified but applicable ACK receipt or subsequent dialog progression
+    is unconfirmed.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_failure_corroboration
+  unit: flag
+  definition: 5GS transition, EPS access, IMS registration/session and call stages locate latest
+    confirmed boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_failure_discriminator
+  unit: flag
+  definition: Exclude canceled call, successful late fallback, direct VoNR and incomplete cross-system
+    traces.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_failure_observation
+  unit: flag
+  definition: Qualified fallback attempt fails or lacks confirmed required LTE and voice setup outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_required_corroboration
+  unit: flag
+  definition: Applicable signaling, LTE/EPS transition and actual voice bearer/call outcome corroborate
+    mode.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_required_discriminator
+  unit: flag
+  definition: Exclude ongoing voice continuity transfer, NSA initiated on LTE, display change alone
+    and unrelated reselection.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_eps_fallback_required_observation
+  unit: flag
+  definition: Call proceeds through verified fallback initiation rather than native NR media.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_access_bearer_gap_corroboration
+  unit: flag
+  definition: Session/bearer setup outcomes and authorized reachability evidence locate failed boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_access_bearer_gap_discriminator
+  unit: flag
+  definition: Exclude ineligible service, intentional no request, already usable connectivity and
+    ordinary idle state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_access_bearer_gap_observation
+  unit: flag
+  definition: Access attaches or registers but applicable IMS connectivity is unavailable.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_auth_incomplete_corroboration
+  unit: flag
+  definition: Procedure result or independently matched security-status metadata corroborates stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_auth_incomplete_discriminator
+  unit: flag
+  definition: Do not count every challenge as reject; exclude procedure variants, transport gap
+    and trace censoring.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_auth_incomplete_observation
+  unit: flag
+  definition: Applicable authentication/security follow-up fails or is unconfirmed after challenge.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_entitlement_corroboration
+  unit: flag
+  definition: Approved service entitlement, network support or policy decision confirms the restriction
+    or uncertainty.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_entitlement_discriminator
+  unit: flag
+  definition: Exclude lack of device support, RAN access failure, transient IMS transport failure
+    and missing entitlement evidence.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_entitlement_observation
+  unit: flag
+  definition: Qualified users or test identities cannot obtain IMS voice service despite compatible
+    access.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_gap_corroboration
+  unit: flag
+  definition: Matched UE and IMS signaling boundary evidence identifies the last confirmed stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_gap_discriminator
+  unit: flag
+  definition: Separate successful challenge-response, explicit reject, re-registration and incomplete
+    traces.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_gap_observation
+  unit: flag
+  definition: REGISTER is initiated but successful outcome is absent in qualified follow-up.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_reject_corroboration
+  unit: flag
+  definition: Matched final response and service/security outcome metadata identify the relevant
+    failure category.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_reject_discriminator
+  unit: flag
+  definition: Exclude authentication challenge followed by success, expected maintenance policy
+    and unrelated transaction.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_registration_reject_observation
+  unit: flag
+  definition: Qualified registration receives an explicit final unsuccessful outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_reregistration_loss_corroboration
+  unit: flag
+  definition: Matched IMS registration timeline and access/connectivity state corroborate loss.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_reregistration_loss_discriminator
+  unit: flag
+  definition: Exclude intentional deregistration, normal refresh, valid alternate contact and collector
+    gaps.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_reregistration_loss_observation
+  unit: flag
+  definition: Prior verified registration is followed by unqualified or failed refresh/loss around
+    service impairment.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_signaling_transport_corroboration
+  unit: flag
+  definition: Independent bearer, transport or endpoint status distinguishes path from service-side
+    response delay.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_signaling_transport_discriminator
+  unit: flag
+  definition: Exclude expected signaling wait, duplicate retransmissions, wrong direction and incomplete
+    capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_ims_signaling_transport_observation
+  unit: flag
+  definition: Matched signaling transactions stall or are delayed at a verified boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_final_reject_corroboration
+  unit: flag
+  definition: Matched transaction/dialog and relevant reason category identify actual outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_final_reject_discriminator
+  unit: flag
+  definition: Separate busy, decline, invalid request, cancellation, fork branches and normal service
+    treatment.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_final_reject_observation
+  unit: flag
+  definition: Initial call attempt receives a final non-success response not superseded by successful
+    branch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_not_delivered_corroboration
+  unit: flag
+  definition: Matched transaction identity, transport outcome and endpoint observation corroborate
+    a gap.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_not_delivered_discriminator
+  unit: flag
+  definition: Exclude no INVITE, duplicate messages, retransmission, topology assumptions and missing
+    trace.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_not_delivered_observation
+  unit: flag
+  definition: INVITE confirmed at origin but not at relevant downstream boundary with coverage verified.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_transaction_timeout_corroboration
+  unit: flag
+  definition: Matched boundary trace and known timeout or missing progression localize last confirmed
+    stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_transaction_timeout_discriminator
+  unit: flag
+  definition: Exclude explicit reject, user cancellation, forked success and censored traces.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_invite_transaction_timeout_observation
+  unit: flag
+  definition: A verified initiated attempt lacks confirmed applicable successful or unsuccessful
+    final outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_jitter_buffer_discard_corroboration
+  unit: flag
+  definition: Matched arrival timing and receiver discard/concealment data support buffer contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_jitter_buffer_discard_discriminator
+  unit: flag
+  definition: Exclude network non-arrival, duplicate or invalid frame, deliberate silence and unverified
+    buffer model.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_jitter_buffer_discard_observation
+  unit: flag
+  definition: Received voice packets are corroborated as late or discarded for applicable playout.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_direction_mismatch_corroboration
+  unit: flag
+  definition: Matched dialog updates and actual media expectation confirm intended direction or
+    unintended mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_direction_mismatch_discriminator
+  unit: flag
+  definition: Exclude stale SDP, forked branch, DTX and independently verified unexpected media
+    path loss.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_direction_mismatch_observation
+  unit: flag
+  definition: Apparent audio absence aligns with corroborated send/receive/hold state inconsistent
+    with assumed two-way media.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_no_flow_corroboration
+  unit: flag
+  definition: Matched endpoint or approved boundary counts corroborate missing generation, transfer
+    or reception.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_no_flow_discriminator
+  unit: flag
+  definition: Exclude intentional hold/mute/DTX, early media, zero observed interval and collection
+    gaps.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_no_flow_observation
+  unit: flag
+  definition: Expected active audio transmission or reception is absent despite eligible media interval.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_one_way_corroboration
+  unit: flag
+  definition: Direction-specific generation and boundary/delivery metadata establish where asymmetry
+    arises.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_one_way_discriminator
+  unit: flag
+  definition: Exclude negotiated unidirectional media, mute, DTX, early-media branch and unknown
+    capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_one_way_observation
+  unit: flag
+  definition: Verified media arrives in one expected direction but not the other during matched
+    active intervals.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_path_loss_corroboration
+  unit: flag
+  definition: Clock, stream identity, coverage and delivery comparison support gap in the scoped
+    segment.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_path_loss_discriminator
+  unit: flag
+  definition: Exclude radio delivery loss, receiver discard, packet duplication, transcoding stream
+    changes and missing capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_media_path_loss_observation
+  unit: flag
+  definition: Loss appears between two independently verified boundaries with compatible observation
+    scope.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_mos_model_bias_corroboration
+  unit: flag
+  definition: Independent standardized calculation or matched measurement verifies model/input contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_mos_model_bias_discriminator
+  unit: flag
+  definition: Exclude real audio impairment, unsupported model scope, aggregate input artifacts
+    and assumed MOS threshold.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_mos_model_bias_observation
+  unit: flag
+  definition: Reported estimated score changes with model version, input coverage or codec mix.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_pcscf_discovery_gap_corroboration
+  unit: flag
+  definition: Discovery outcome and scoped transport status identify missing configuration or path
+    reachability.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_pcscf_discovery_gap_discriminator
+  unit: flag
+  definition: Exclude alternate valid P-CSCF, registration not attempted and sanitized logging gaps;
+    no live probes.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_pcscf_discovery_gap_observation
+  unit: flag
+  definition: A qualified registration attempt lacks confirmed applicable P-CSCF discovery or reachability.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_precondition_stall_corroboration
+  unit: flag
+  definition: SIP/SDP state and dedicated bearer or QoS flow establishment corroborate resource
+    stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_precondition_stall_discriminator
+  unit: flag
+  definition: Exclude sessions not using preconditions, valid progress, endpoint negotiation delay
+    or missing metadata.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_precondition_stall_observation
+  unit: flag
+  definition: A qualified session remains pending with unmet relevant negotiated precondition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_provisional_progress_delay_corroboration
+  unit: flag
+  definition: Synchronized boundaries identify signaling, access restoration or routing contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_provisional_progress_delay_discriminator
+  unit: flag
+  definition: Exclude different early-media behavior, expected policy, no-answer dwell and clock
+    error.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_provisional_progress_delay_observation
+  unit: flag
+  definition: Time to defined provisional progress deteriorates among comparable eligible outcomes.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_counter_artifact_corroboration
+  unit: flag
+  definition: Receiver report definitions and reconciled sequence/arrival coverage establish discrepancy.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_counter_artifact_discriminator
+  unit: flag
+  definition: Exclude genuine network loss, late discard, stream restart and unobserved sequence
+    history.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_counter_artifact_observation
+  unit: flag
+  definition: Reported packet outcome is incompatible with independently reconstructed stream population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_jitter_rise_corroboration
+  unit: flag
+  definition: Timestamp/arrival metadata or independent receiver report corroborates spacing variation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_jitter_rise_discriminator
+  unit: flag
+  definition: Exclude clock-rate conversion errors, stream change, DTX and mistaking jitter for
+    delay or packet loss.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_jitter_rise_observation
+  unit: flag
+  definition: Comparable receiver interarrival jitter increases in relevant active media intervals.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_loss_burst_corroboration
+  unit: flag
+  definition: Matched media metadata or RTCP XR supports burst pattern, excluding duplicate/out-of-order
+    effects.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_loss_burst_discriminator
+  unit: flag
+  definition: Separate network loss, late discard, intentional packet-generation changes and collector
+    gaps.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_rtp_loss_burst_observation
+  unit: flag
+  definition: Elevated contiguous loss/discard episodes occur in eligible active audio interval.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_setup_delay_mix_corroboration
+  unit: flag
+  definition: Matched stage-specific delay and common-support strata isolate mix from stage degradation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_setup_delay_mix_discriminator
+  unit: flag
+  definition: Exclude censored attempts, clock mismatch, changed metric definition and expected
+    human answer dwell.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_setup_delay_mix_observation
+  unit: flag
+  definition: Raw setup delay changes alongside altered fallback, busy/no-answer or other attempt
+    mix.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_sip_midcall_modification_corroboration
+  unit: flag
+  definition: Offer/answer, resource and actual media direction outcomes corroborate affected state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_sip_midcall_modification_discriminator
+  unit: flag
+  definition: Exclude intended hold/resume, normal codec change, unrelated handover and incomplete
+    signaling visibility.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_sip_midcall_modification_observation
+  unit: flag
+  definition: Verified modification aligns with unexpected audio interruption or negotiated state
+    mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_srvcc_continuity_gap_corroboration
+  unit: flag
+  definition: Matched source/target transfer stage and actual call continuity evidence corroborate
+    disruption.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_srvcc_continuity_gap_discriminator
+  unit: flag
+  definition: Exclude unsupported deployment, ordinary LTE handover, EPS fallback and intended termination;
+    no live test.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_srvcc_continuity_gap_observation
+  unit: flag
+  definition: Verified transfer attempt is unsuccessful or media continuity is not restored.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_terminating_reachability_corroboration
+  unit: flag
+  definition: Approved endpoint/registration and access procedure metadata corroborate relevant
+    stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_terminating_reachability_discriminator
+  unit: flag
+  definition: Exclude busy, no-answer, diverted call, alternate contact and missing terminating-side
+    telemetry.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_terminating_reachability_observation
+  unit: flag
+  definition: Terminating delivery or service restoration is incomplete for a qualified incoming
+    attempt.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_transcoding_impact_corroboration
+  unit: flag
+  definition: Matched source/destination codec and boundary timing/quality evidence isolate association.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_transcoding_impact_discriminator
+  unit: flag
+  definition: Exclude end-radio loss, different device/codec cohorts, assumed gateways and unrelated
+    signaling delay.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_transcoding_impact_observation
+  unit: flag
+  definition: Quality or delay degradation concentrates in sessions with a verified relevant conversion
+    boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_admission_limit_corroboration
+  unit: flag
+  definition: Matched cause category and independently verified resource or policy state narrow
+    admission outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_admission_limit_discriminator
+  unit: flag
+  definition: Exclude no request, ineligible subscription, generic congestion inference and unrelated
+    failures.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_admission_limit_observation
+  unit: flag
+  definition: Explicit resource rejection affects relevant eligible voice request.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_cross_domain_ambiguity_corroboration
+  unit: flag
+  definition: Coverage and join diagnostics identify explicit missing or ambiguous evidence.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_cross_domain_ambiguity_discriminator
+  unit: flag
+  definition: Do not treat unobserved transactions as failure, use content or subscriber identifiers,
+    or infer causality from correlation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_cross_domain_ambiguity_observation
+  unit: flag
+  definition: Radio, IMS or media data cannot be reconciled for the same qualified interval/outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_device_cohort_corroboration
+  unit: flag
+  definition: Matched geography, access, feature, load, codec and path context preserves disparity.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_device_cohort_discriminator
+  unit: flag
+  definition: Exclude sampling bias, subscription mix, capability proxy, measurement model and sparse
+    support.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_device_cohort_observation
+  unit: flag
+  definition: A verified cohort shows unusual setup, delivery or termination outcomes.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_ho_interruption_corroboration
+  unit: flag
+  definition: Stage, bearer path and first/last packet timing with matched controls corroborate
+    interruption.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_ho_interruption_discriminator
+  unit: flag
+  definition: Exclude ordinary silence periods, codec renegotiation, unrelated path delay, clock
+    mismatch and trace censoring.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_ho_interruption_observation
+  unit: flag
+  definition: Known voice packet loss or late delivery clusters around an initiated or completed
+    handover.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_mode_mismatch_corroboration
+  unit: flag
+  definition: Authorized access, IMS state and actual call path identify voice availability separately.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_mode_mismatch_discriminator
+  unit: flag
+  definition: Distinguish VoLTE, VoNR, EPS fallback, Wi-Fi calling, legacy voice and unknown state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_mode_mismatch_observation
+  unit: flag
+  definition: Voice capability is indicated yet eligible access/registration or actual voice path
+    differs.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_delay_corroboration
+  unit: flag
+  definition: Boundary timings and actual media processing/receiver metadata localize contribution
+    or unknown segment.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_delay_discriminator
+  unit: flag
+  definition: Do not substitute RTCP round-trip or jitter for one-way delay; exclude clock errors
+    and codec mix.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_delay_observation
+  unit: flag
+  definition: Independently measured voice-delay distribution worsens for matched active sessions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_switch_gap_corroboration
+  unit: flag
+  definition: Matched path/resource change and approved boundary metadata establish gap or unresolved
+    path.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_switch_gap_discriminator
+  unit: flag
+  definition: Exclude endpoint hold, normal forwarding/duplicate elimination, radio recovery still
+    pending and no expected media.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_path_switch_gap_observation
+  unit: flag
+  definition: Handover succeeds yet expected media service remains interrupted or asymmetric.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_policy_profile_corroboration
+  unit: flag
+  definition: Policy decision, applied bearer/flow and service observations establish mismatch or
+    valid exception.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_policy_profile_discriminator
+  unit: flag
+  definition: Exclude correct roaming/profile variation, mistaken QoS label, missing release scope
+    and unsupported default values.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_policy_profile_observation
+  unit: flag
+  definition: An eligible media flow has a verified mismatch against independently approved intended
+    profile.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_qos_mapping_corroboration
+  unit: flag
+  definition: Matched traffic filter or QoS rule and radio/core path evidence corroborate actual
+    mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_qos_mapping_discriminator
+  unit: flag
+  definition: Distinguish signaling versus media, QCI versus 5QI, valid policy variations, and unknown
+    mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_qos_mapping_observation
+  unit: flag
+  definition: Actual media delivery is attributed to a different or unverified bearer/flow than
+    intended.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_quality_denominator_corroboration
+  unit: flag
+  definition: Independent reconstruction using matched definitions identifies discrepancy or real
+    within-stratum change.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_quality_denominator_discriminator
+  unit: flag
+  definition: Exclude known failures from unknowns only under explicit definition; do not treat
+    absent scores as good quality.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_quality_denominator_observation
+  unit: flag
+  definition: Headline quality or retainability rate changes with denominator or sample population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_radio_rf_corroboration
+  unit: flag
+  definition: Matched actual scheduling/retry outcomes and eligible RF comparisons support radio
+    contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_radio_rf_discriminator
+  unit: flag
+  definition: Exclude nonradio delay/loss, different reference and data context, device or codec
+    composition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_radio_rf_observation
+  unit: flag
+  definition: Voice loss/late arrival clusters with independently corroborated radio-quality deterioration.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_repeat_delay_corroboration
+  unit: flag
+  definition: Matched same-data path and receiver timing support radio contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_repeat_delay_discriminator
+  unit: flag
+  definition: Exclude unrelated TBs, RLC mode mismatch, nonradio buffering and duplicated packet
+    accounting.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_repeat_delay_observation
+  unit: flag
+  definition: Higher radio retry/recovery delay aligns with late media delivery.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_rlf_drop_corroboration
+  unit: flag
+  definition: Applicable RRC recovery and dialog/media outcome identify service consequence.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_rlf_drop_discriminator
+  unit: flag
+  definition: Exclude recovered transient indications, normal release, nonradio disconnect and unrelated
+    group failure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_rlf_drop_observation
+  unit: flag
+  definition: Verified radio link failure occurs before or during independently observed voice interruption.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_scheduler_delay_corroboration
+  unit: flag
+  definition: Per-bearer queue, actual grants and matched RF/control opportunity localize service
+    wait.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_scheduler_delay_discriminator
+  unit: flag
+  definition: Exclude intentional silence, DRX, unrelated bearer, nonradio delay and unsupported
+    priority assumptions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_scheduler_delay_observation
+  unit: flag
+  definition: Qualified media demand experiences recurrent radio service delay despite active resources.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_silence_dtx_corroboration
+  unit: flag
+  definition: Receiver report/sequence and endpoint state distinguish generation from network transfer.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_silence_dtx_discriminator
+  unit: flag
+  definition: Do not infer speaking content; exclude unexpected media absence, unknown source activity
+    and collector gaps.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_silence_dtx_observation
+  unit: flag
+  definition: Apparent missing media aligns with confirmed intentional suppression or mute/hold
+    state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_temporal_cluster_corroboration
+  unit: flag
+  definition: Independent radio, IMS path or boundary evidence confirms persistence or identifies
+    confounders.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_temporal_cluster_discriminator
+  unit: flag
+  definition: Exclude altered device/codec/mode mix, sampling changes, calendar effects and incomplete
+    collection.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_voice_temporal_cluster_observation
+  unit: flag
+  definition: Qualified poor-quality outcome recurs in comparable windows or topology scope.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_release_corroboration
+  unit: flag
+  definition: S1AP/NAS/RRC release and media continuation or interruption corroborate affected boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_release_discriminator
+  unit: flag
+  definition: Exclude normal call release, bearer modification, supported mobility transfer and
+    missing follow-up.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_release_observation
+  unit: flag
+  definition: Relevant established media bearer is released before intended call completion.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_setup_gap_corroboration
+  unit: flag
+  definition: Matched NAS, S1AP and RRC bearer outcomes identify failed stage or partial resource
+    outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_setup_gap_discriminator
+  unit: flag
+  definition: Exclude pre-existing valid bearer, call cancellation, no eligible request and incomplete
+    trace.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_volte_bearer_setup_gap_observation
+  unit: flag
+  definition: Requested voice media bearer setup is rejected or not confirmed.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_release_corroboration
+  unit: flag
+  definition: Matched NGAP/NAS/RRC resource change and media outcome corroborate disruption or transfer.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_release_discriminator
+  unit: flag
+  definition: Exclude valid reconfiguration, planned transfer and normal session release or missing
+    trace.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_release_observation
+  unit: flag
+  definition: Applicable voice flow/DRB delivery becomes unavailable before intended completion.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_setup_gap_corroboration
+  unit: flag
+  definition: NAS/NGAP and actual RRC SDAP/DRB context identify affected flow and failed boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_setup_gap_discriminator
+  unit: flag
+  definition: Exclude valid existing flow, EPS fallback, partial unrelated flow and incomplete capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+- id: voice_vonr_flow_setup_gap_observation
+  unit: flag
+  definition: Requested voice flow or associated resource fails or is not confirmed.
+  derivation: Supply 1 only when authorized, independently corroborated, matched and synchronized
+    non-content metadata supports the proposition in the actual access/IMS architecture, direction,
+    eligible session/stream, procedure state and release; 0 only when explicitly refuted; omit when
+    stale, unavailable, ambiguous or inapplicable. Establish source semantics, exposure and completeness.
+    Never collect audio, raw SIP/SDP bodies, credentials, identifiers or actual packet payload.
+    These composite evidence requests do not implement a classifier.
+  kind: operator_derived
+units:
+- units/voice-mode-mismatch.yaml
+- units/ims-entitlement.yaml
+- units/ims-access-bearer-gap.yaml
+- units/pcscf-discovery-gap.yaml
+- units/ims-registration-gap.yaml
+- units/ims-auth-incomplete.yaml
+- units/ims-registration-reject.yaml
+- units/ims-reregistration-loss.yaml
+- units/ims-signaling-transport.yaml
+- units/invite-not-delivered.yaml
+- units/invite-final-reject.yaml
+- units/invite-transaction-timeout.yaml
+- units/terminating-reachability.yaml
+- units/provisional-progress-delay.yaml
+- units/precondition-stall.yaml
+- units/dialog-ack-gap.yaml
+- units/caller-cancel.yaml
+- units/codec-negotiation-gap.yaml
+- units/volte-bearer-setup-gap.yaml
+- units/vonr-flow-setup-gap.yaml
+- units/voice-qos-mapping.yaml
+- units/voice-admission-limit.yaml
+- units/voice-scheduler-delay.yaml
+- units/voice-repeat-delay.yaml
+- units/volte-bearer-release.yaml
+- units/vonr-flow-release.yaml
+- units/voice-policy-profile.yaml
+- units/media-no-flow.yaml
+- units/media-one-way.yaml
+- units/media-direction-mismatch.yaml
+- units/rtp-loss-burst.yaml
+- units/rtp-jitter-rise.yaml
+- units/jitter-buffer-discard.yaml
+- units/codec-downgrade.yaml
+- units/transcoding-impact.yaml
+- units/rtp-counter-artifact.yaml
+- units/voice-radio-rf.yaml
+- units/voice-rlf-drop.yaml
+- units/voice-ho-interruption.yaml
+- units/voice-path-switch-gap.yaml
+- units/eps-fallback-required.yaml
+- units/eps-fallback-failure.yaml
+- units/srvcc-continuity-gap.yaml
+- units/sip-midcall-modification.yaml
+- units/dialog-abnormal-end.yaml
+- units/media-path-loss.yaml
+- units/voice-path-delay.yaml
+- units/mos-model-bias.yaml
+- units/voice-quality-denominator.yaml
+- units/setup-delay-mix.yaml
+- units/voice-device-cohort.yaml
+- units/voice-temporal-cluster.yaml
+- units/voice-silence-dtx.yaml
+- units/voice-cross-domain-ambiguity.yaml

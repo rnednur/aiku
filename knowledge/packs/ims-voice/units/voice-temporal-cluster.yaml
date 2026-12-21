@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: ims.voice.voice-temporal-cluster
+revision: 0.11.0
+status: draft
+domain: CROSS_DOMAIN
+title: Recurring poor voice quality or drop episodes persist across qualified matched observation
+  windows
+hypothesis: Recurring episodes may arise from repeated radio or shared-path conditions, but load
+  and composition can mimic chronic fault.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3611
+  evidence_class: public_standard
+  scope: RTCP extended reports including loss/discard, burst and gap measures where implemented.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Recurring episodes may arise from repeated radio or shared-path conditions, but load
+    and composition can mimic chronic fault.
+  decision_question: 'Does matched evidence support this candidate: Recurring poor voice quality
+    or drop episodes persist across qualified matched observation windows?'
+  applicability: Authorized scoped time/cell/group and call/segment exposure with sufficient baseline
+    windows.
+  confounders:
+  - Voice quality or accessibility disparity persists within a matched device/software cohort
+  - Qualified voice media loss is localized to a verified nonradio path boundary
+  - Voice media degradation aligns with verified direction-specific radio impairment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: voice_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: voice_voice_temporal_cluster_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: voice_voice_temporal_cluster_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- ims.voice.voice-device-cohort
+- ims.voice.media-path-loss
+- ims.voice.voice-radio-rf
+evidence:
+- id: symptom
+  description: Independently established IMS voice accessibility, setup, retainability, timely media,
+    quality or outcome-measurement discrepancy in a qualified comparable context; does not alone
+    establish network failure.
+  required: true
+  condition:
+    metric: voice_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified poor-quality outcome recurs in comparable windows or topology scope.
+  required: true
+  condition:
+    metric: voice_voice_temporal_cluster_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent radio, IMS path or boundary evidence confirms persistence or identifies
+    confounders.
+  required: true
+  condition:
+    metric: voice_voice_temporal_cluster_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude altered device/codec/mode mix, sampling changes, calendar effects and incomplete
+    collection.
+  required: true
+  condition:
+    metric: voice_voice_temporal_cluster_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report episode frequency, eligible exposure and independent corroboration
+    rather than causal classification.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report episode frequency, eligible exposure and independent corroboration rather than causal
+    classification. Preserve qualifying exposure, known and unresolved outcomes and corroborating
+    evidence.
