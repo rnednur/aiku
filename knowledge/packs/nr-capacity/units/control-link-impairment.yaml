@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.control-link-impairment
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Control-channel decoding difficulty mimics control resource congestion
+hypothesis: Unreliable control delivery can reduce useful grants even when resources are
+  allocated.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+research_notes:
+  mechanism: Unreliable control delivery can reduce useful grants even when resources are
+    allocated.
+  decision_question: Control-channel decoding difficulty mimics control resource congestion
+    — does the matched evidence support this explanation?
+  applicability: Authorized evidence of intended DCI, UE monitoring and applicable decode
+    proxies, matched RF.
+  confounders:
+  - PDCCH control availability limits aggregate scheduling under demand
+  - Higher PDCCH aggregation resource cost reduces available control assignments
+  - Configured PDCCH candidates or monitoring occasions constrain assignment opportunities
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_control_link_impairment_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_control_link_impairment_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.control-capacity
+- nr.cap.aggregation-level-pressure
+- nr.cap.searchspace-constraint
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Intended control assignments exist but corresponding UE behavior is missing
+    or delayed.
+  required: true
+  condition:
+    metric: capacity_control_link_impairment_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent UE/network evidence and control link-quality context support
+    decode impairment.
+  required: true
+  condition:
+    metric: capacity_control_link_impairment_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude lack of assignment, timing mismatch, DRX and collector omissions.
+  required: true
+  condition:
+    metric: capacity_control_link_impairment_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile intended and observed grant/control behavior with RF and monitoring
+    conditions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate assignment capacity from control delivery reliability.

@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.transport-feed
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Non-radio transport or processing supply limits schedulable service
+hypothesis: A constrained ingress/egress or processing stage may leave radio capacity unused
+  despite offered demand.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture, CU/DU separation, F1 and relevant user-plane/control boundaries;
+    not vendor processing or capacity limits. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A constrained ingress/egress or processing stage may leave radio capacity
+    unused despite offered demand.
+  decision_question: Non-radio transport or processing supply limits schedulable service
+    — does the matched evidence support this explanation?
+  applicability: Matched RAN boundary and transport/processing measurements with verified
+    topology and clock.
+  confounders:
+  - DL scheduler lacks data despite downstream demand
+  - Offered traffic is insufficient to exercise apparent spare capacity
+  - Connected UE or bearer context occupancy constrains access before PRB exhaustion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_transport_feed_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_transport_feed_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.dl-buffer-starvation
+- nr.cap.application-demand
+- nr.cap.context-pressure
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Eligible demand exceeds delivered goodput while radio resource headroom
+    and boundary impairment coexist.
+  required: true
+  condition:
+    metric: capacity_transport_feed_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-boundary queue, loss, delay or processing evidence localizes a bottleneck
+    outside air-interface allocation.
+  required: true
+  condition:
+    metric: capacity_transport_feed_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude low application demand, policy ceilings and measurement-layer mismatch.
+  required: true
+  condition:
+    metric: capacity_transport_feed_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile offered and delivered volume across boundaries and radio service opportunities.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify constrained boundary where evidence supports it; no generic transport fault
+    attribution.

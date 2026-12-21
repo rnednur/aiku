@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.band-eligibility
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Spare frequency-layer capacity is inaccessible to a significant demand cohort
+hypothesis: Devices or radio conditions may prohibit use of a nominally available target
+  band or combination.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Devices or radio conditions may prohibit use of a nominally available target
+    band or combination.
+  decision_question: Spare frequency-layer capacity is inaccessible to a significant demand
+    cohort — does the matched evidence support this explanation?
+  applicability: Actual UE capabilities, target RF, configured eligibility and offered
+    demand.
+  confounders:
+  - Carrier layers carry unequal demand relative to their eligible capacity
+  - CA-capable busy cohort does not realize feasible multi-carrier capacity
+  - Temporary carrier or layer unavailability raises load on surviving resources
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_band_eligibility_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_band_eligibility_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.band-imbalance
+- nr.cap.carrier-aggregation-unused
+- nr.cap.carrier-unavailability
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A backlogged source cohort remains on one layer while alternate-layer PRB
+    headroom persists.
+  required: true
+  condition:
+    metric: capacity_band_eligibility_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Qualified cohort evidence demonstrates unsupported combination, unusable
+    link or restricted target eligibility.
+  required: true
+  condition:
+    metric: capacity_band_eligibility_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude inactive carrier and temporary low demand; marketing device capability
+    is inadequate evidence.
+  required: true
+  condition:
+    metric: capacity_band_eligibility_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Quantify eligible and ineligible demand fractions for the alternative layer.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate theoretical spare resources from realizable service capacity.

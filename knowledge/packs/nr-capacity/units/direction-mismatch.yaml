@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.direction-mismatch
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Cell traffic demand direction does not match usable directional capacity
+hypothesis: Strong UL-heavy or DL-heavy workload may exhaust one direction while the other
+  shows headroom.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5). Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Strong UL-heavy or DL-heavy workload may exhaust one direction while the other
+    shows headroom.
+  decision_question: Cell traffic demand direction does not match usable directional capacity
+    — does the matched evidence support this explanation?
+  applicability: Actual traffic direction, configured slot pattern and usable-resource
+    accounting.
+  confounders:
+  - Usable DL or UL traffic-symbol budget declines relative to planning assumption
+  - Cell-wide UL demand persistently exceeds useful grant capacity
+  - Cell-wide DL demand persistently exceeds useful radio service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_direction_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_direction_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.usable-symbol-loss
+- nr.cap.ul-demand-saturation
+- nr.cap.dl-demand-saturation
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: One direction accumulates persistent backlog while the opposite direction
+    has resource headroom.
+  required: true
+  condition:
+    metric: capacity_direction_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Demand/service comparison confirms a directional capacity imbalance under
+    current configuration.
+  required: true
+  condition:
+    metric: capacity_direction_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Check neighbor TDD synchronization/interference and non-transferable resource
+    constraints before interpreting spare capacity.
+  required: true
+  condition:
+    metric: capacity_direction_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare directional backlog and resource-time budget, including coordination
+    restrictions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify constrained direction; no TDD pattern change proposed.

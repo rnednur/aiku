@@ -73,3 +73,15 @@ operator; absence of a collected event does not establish nonoccurrence. Neither
 handover success counter nor a short target dwell proves continuous service or an MRO
 failure class. The pack does not implement trace parsing, procedural classification, or
 automatic parameter optimization. Synthetic fixtures only establish conformance.
+
+## v0.7 capacity expansion
+
+The NR capacity pack adds aggregate service-pressure and resource-accounting investigations
+without changing the profile. Utilization requires actual direction and available
+resource-time; active backlog and service shortfall distinguish saturation from busy but
+healthy operation. PRB headroom may not be accessible to a given demand cohort. Compare
+new delivered payload, HARQ/RLC repeats, control and access opportunity, actual carrier and
+QoS eligibility, and non-radio constraints without summing overlapping measurements.
+Counter semantics, allocation mechanisms, thresholds and temporal models require local
+validation. No automatic capacity estimate, vendor scheduling rule or optimization action
+is implemented.

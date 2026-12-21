@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.cap.aggregation-level-pressure
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Higher PDCCH aggregation resource cost reduces available control assignments
+hypothesis: A larger CCE allocation per DCI can consume control capacity faster at a fixed
+  available CORESET budget.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH block
+    and CSI-RS resources. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A larger CCE allocation per DCI can consume control capacity faster at a fixed
+    available CORESET budget.
+  decision_question: Higher PDCCH aggregation resource cost reduces available control assignments
+    — does the matched evidence support this explanation?
+  applicability: Actual configured candidates, aggregation levels, link quality and DCI
+    demand.
+  confounders:
+  - PDCCH control availability limits aggregate scheduling under demand
+  - Configured PDCCH candidates or monitoring occasions constrain assignment opportunities
+  - Control-channel decoding difficulty mimics control resource congestion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_aggregation_level_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_aggregation_level_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.control-capacity
+- nr.cap.searchspace-constraint
+- nr.cap.control-link-impairment
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Useful assignments per control occasion fall as CCE use per scheduled DCI
+    rises.
+  required: true
+  condition:
+    metric: capacity_aggregation_level_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: CCE occupancy and aggregation distribution support increased average control-resource
+    cost.
+  required: true
+  condition:
+    metric: capacity_aggregation_level_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude search-space feasibility limits, intentional reliability adaptations
+    and changed CORESET opportunity.
+  required: true
+  condition:
+    metric: capacity_aggregation_level_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare CCE demand and assignment counts by actual aggregation level and quality
+    cohort.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify control-resource cost and reliability trade-off; do not force lower aggregation.

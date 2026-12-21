@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.denominator-change
+revision: 0.7.0
+status: draft
+domain: RAN
+title: PRB percentage variation arises from a changed available-resource denominator
+hypothesis: Different direction, bandwidth, active carrier or reserved-resource definitions
+  can change utilization without demand change.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5). Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Different direction, bandwidth, active carrier or reserved-resource definitions
+    can change utilization without demand change.
+  decision_question: PRB percentage variation arises from a changed available-resource
+    denominator — does the matched evidence support this explanation?
+  applicability: Exact applicable counter definition, covered resource-time, direction
+    and aggregation.
+  confounders:
+  - Usable DL or UL traffic-symbol budget declines relative to planning assumption
+  - Interval or carrier aggregation hides short peaks or creates misleading capacity comparisons
+  - Delivered spectral-efficiency discrepancy remains after resource and workload normalization
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_denominator_change_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_denominator_change_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.usable-symbol-loss
+- nr.cap.aggregation-alias
+- nr.cap.efficiency-residual
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Utilization jumps despite comparable absolute resource use and demand.
+  required: true
+  condition:
+    metric: capacity_denominator_change_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reconstruction using actual numerator and available resource denominator
+    explains the shift.
+  required: true
+  condition:
+    metric: capacity_denominator_change_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Check configuration/availability change rather than treating denominator
+    artifact as a capacity fault.
+  required: true
+  condition:
+    metric: capacity_denominator_change_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Recalculate comparable utilization from matched resource counts and availability.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record definition and resulting residual, avoiding arithmetic averages across unlike
+    denominators.

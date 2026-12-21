@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.cap.rach-opportunity-pressure
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Random access opportunity scarcity drives access waiting or failure
+hypothesis: High eligible access demand relative to usable configured occasions/resources
+  may degrade access before connection.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: Applicable NR MAC random access, HARQ, buffer status, scheduling request, logical-channel
+    prioritization and serving-cell operation. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: High eligible access demand relative to usable configured occasions/resources
+    may degrade access before connection.
+  decision_question: Random access opportunity scarcity drives access waiting or failure
+    — does the matched evidence support this explanation?
+  applicability: Actual access mode, PRACH configuration, eligible arrivals and applicable
+    access outcomes.
+  confounders:
+  - Contention-based access competition causes excess access work
+  - Access responses or follow-on scheduling constrain access completion
+  - Admission denies new eligible service when capacity or context is constrained
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_rach_opportunity_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_rach_opportunity_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.rach-contention
+- nr.cap.rach-response-pressure
+- nr.cap.admission-pressure
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Access demand and unsuccessful or delayed access increase on constrained
+    opportunities.
+  required: true
+  condition:
+    metric: capacity_rach_opportunity_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Opportunity accounting and stage traces support pressure at configured resources.
+  required: true
+  condition:
+    metric: capacity_rach_opportunity_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude weak-link failures, deliberate access restriction and conflation
+    of contention-free vs contention-based access.
+  required: true
+  condition:
+    metric: capacity_rach_opportunity_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare eligible attempts per usable opportunity and time to successful access.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify opportunity pressure, not collisions solely from preamble repeats.

@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.band-imbalance
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Carrier layers carry unequal demand relative to their eligible capacity
+hypothesis: Aggregate demand may concentrate on a lower-capacity band while another layer
+  has unused feasible capacity.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Aggregate demand may concentrate on a lower-capacity band while another layer
+    has unused feasible capacity.
+  decision_question: Carrier layers carry unequal demand relative to their eligible capacity
+    — does the matched evidence support this explanation?
+  applicability: Comparable frequency-layer capacity, UE capability, coverage and offered
+    demand.
+  confounders:
+  - Spare frequency-layer capacity is inaccessible to a significant demand cohort
+  - CA-capable busy cohort does not realize feasible multi-carrier capacity
+  - Neighboring sectors have unequal demand-to-effective-capacity pressure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_band_imbalance_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_band_imbalance_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.band-eligibility
+- nr.cap.carrier-aggregation-unused
+- nr.cap.sector-imbalance
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: One layer exhibits sustained pressure and another layer has measurable headroom.
+  required: true
+  condition:
+    metric: capacity_band_imbalance_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Capability and usable target coverage establish which backlogged cohort
+    could access alternative layer.
+  required: true
+  condition:
+    metric: capacity_band_imbalance_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude missing layer, rate policy and non-overlapping geographic or device
+    eligibility.
+  required: true
+  condition:
+    metric: capacity_band_imbalance_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare eligible demand and service per band, with realistic shared resource
+    limitations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify transferable versus captive load; no forced band changes.

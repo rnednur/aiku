@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.cap.allocation-disparity
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Backlogged comparable cohorts receive unequal useful radio service
+hypothesis: Aggregate scheduler allocation can differ between cohorts because of channel,
+  service priority or implementation behavior.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5). Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS flow profiles, applicable GFBR/MFBR and AMBR scopes; actual service objectives
+    and enforcement depend on configuration. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Aggregate scheduler allocation can differ between cohorts because of channel,
+    service priority or implementation behavior.
+  decision_question: Backlogged comparable cohorts receive unequal useful radio service
+    — does the matched evidence support this explanation?
+  applicability: Matched eligible backlog, QoS, link feasibility and per-cohort resource
+    allocation.
+  confounders:
+  - Weak-radio cohorts consume disproportionate resources per delivered byte
+  - Simultaneous service classes compete for constrained radio resources
+  - Short demand bursts create service delays despite modest interval-average load
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_allocation_disparity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_allocation_disparity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.edge-load-cost
+- nr.cap.qos-contention
+- nr.cap.burst-queue
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable backlogged cohorts have persistently different useful allocation
+    or service share.
+  required: true
+  condition:
+    metric: capacity_allocation_disparity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Conditional allocation distributions and queue outcomes corroborate disparity.
+  required: true
+  condition:
+    metric: capacity_allocation_disparity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional priority, channel/resource feasibility and device caps
+    before treating as anomalous.
+  required: true
+  condition:
+    metric: capacity_allocation_disparity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare eligible allocation and delivered service under matched priorities and
+    opportunities.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Document disparity and affected queues without assuming the scheduler algorithm.

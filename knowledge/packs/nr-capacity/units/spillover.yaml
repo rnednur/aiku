@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.cap.spillover
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Load migrates from constrained or unavailable cell into surviving neighbors
+hypothesis: An overloaded or unavailable source can push eligible demand onto other cells
+  and consume their headroom.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: An overloaded or unavailable source can push eligible demand onto other cells
+    and consume their headroom.
+  decision_question: Load migrates from constrained or unavailable cell into surviving
+    neighbors — does the matched evidence support this explanation?
+  applicability: Verified source impairment, eligible overlapping neighbors and matched
+    time/traffic transitions.
+  confounders:
+  - Temporary carrier or layer unavailability raises load on surviving resources
+  - Nearby sites show unequal pressure but may not have substitutable capacity
+  - Observed offered traffic migrates across geography or time without equivalent capacity
+    change
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_spillover_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_spillover_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.carrier-unavailability
+- nr.cap.site-imbalance
+- nr.cap.demand-shift
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Neighbor demand and queue pressure rise alongside source loss or service
+    constraint.
+  required: true
+  condition:
+    metric: capacity_spillover_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Directed traffic/UE transitions and exposure evidence show migration, not
+    merely coincident load.
+  required: true
+  condition:
+    metric: capacity_spillover_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude common demand event, reporting changes and independently overloaded
+    target.
+  required: true
+  condition:
+    metric: capacity_spillover_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile source demand/availability and neighbor transferred volume with matched
+    baseline.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish plausible spillover mechanism, not proof from correlation alone.

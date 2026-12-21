@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.6)
+## Public research packs (v0.3–v0.7)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -51,7 +51,9 @@ The [NR uplink throughput research collection](knowledge/packs/nr-ul-throughput/
 
 The [NR RF coverage, interference and beam management collection](knowledge/packs/nr-rf-coverage/README.md) adds 62 draft hypotheses, 190 composite evidence-request flags and 15 public technical references. It covers propagation and indoor/outdoor coverage, antenna footprint, receiver/interference mechanisms, identity and dominance, beam recovery, and measurement/prediction discrepancies. Across the first three research packs there are 144 draft AIKUs. No field validation or operational execution is claimed.
 
-The [NR mobility and handover collection](knowledge/packs/nr-mobility/README.md) adds 60 draft hypotheses, 184 composite evidence/control flags and 13 public technical references. It separates measurement, directed neighbor eligibility, Xn/NG preparation, radio execution, user-plane continuity, MRO, idle/inter-system/conditional mobility, secondary-leg changes and evidence-quality alternatives. Four public research packs now contain **204 draft AIKUs**. All remain unvalidated.
+The [NR mobility and handover collection](knowledge/packs/nr-mobility/README.md) adds 60 draft hypotheses, 184 composite evidence/control flags and 13 public technical references. It separates measurement, directed neighbor eligibility, Xn/NG preparation, radio execution, user-plane continuity, MRO, idle/inter-system/conditional mobility, secondary-leg changes and evidence-quality alternatives. The first four public research packs contain 204 draft AIKUs. All remain unvalidated.
+
+The [NR capacity, congestion and scheduler collection](knowledge/packs/nr-capacity/README.md) adds 48 draft hypotheses, 148 evidence/control flags and 15 public technical references, focusing on cell and resource-pool service pressure, control and access opportunities, traffic eligibility, load redistribution and capacity/evidence residuals. Five public research packs now contain **252 draft AIKUs**. The pack does not implement a capacity estimator or a scheduler optimizer.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -66,9 +68,14 @@ aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-c
 aiku validate knowledge/packs/nr-mobility
 aiku search knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --unit nr.mob.late-handover
+aiku validate knowledge/packs/nr-capacity
+aiku search knowledge/packs/nr-capacity --observation knowledge/packs/nr-capacity/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/nr-capacity --observation knowledge/packs/nr-capacity/example-observation.yaml --unit nr.cap.dl-demand-saturation
 ```
 
 ## Current maturity
+
+v0.7 expands the corpus with resource-pool capacity and congestion hypotheses. It preserves the draft v0.3 contract, conservative assessment and prior packs. The derived flags need independent human or connector evidence and are not computed from raw counters.
 
 v0.6 expands the corpus with stage-aware mobility investigations. The draft v0.3 schema, conservative retrieval and assessment rules, and all previous units remain unchanged. Derived flags are requested engineer/connector assertions, not an automated procedure-trace parser or production MRO classifier.
 

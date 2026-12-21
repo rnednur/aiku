@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.cap.admission-pressure
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Admission denies new eligible service when capacity or context is constrained
+hypothesis: A service admission decision may reject requests based on resource or context
+  feasibility before data scheduling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS flow profiles, applicable GFBR/MFBR and AMBR scopes; actual service objectives
+    and enforcement depend on configuration. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A service admission decision may reject requests based on resource or context
+    feasibility before data scheduling.
+  decision_question: Admission denies new eligible service when capacity or context is
+    constrained — does the matched evidence support this explanation?
+  applicability: Verified admission attempt type, outcome/cause, target resource and applicable
+    QoS profile.
+  confounders:
+  - Connected UE or bearer context occupancy constrains access before PRB exhaustion
+  - Simultaneous service classes compete for constrained radio resources
+  - Access responses or follow-on scheduling constrain access completion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_admission_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_admission_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.context-pressure
+- nr.cap.qos-contention
+- nr.cap.rach-response-pressure
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Eligible requests are explicitly rejected more often during pressure.
+  required: true
+  condition:
+    metric: capacity_admission_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Failure diagnostics and resource/context state support resource-related
+    denial.
+  required: true
+  condition:
+    metric: capacity_admission_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unsupported context, policy restriction and signaling timeout; utilization
+    alone is insufficient.
+  required: true
+  condition:
+    metric: capacity_admission_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Match request type, rejection stage and authorized cause to resource state.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify admission mechanism with unknown cause retained when unavailable.

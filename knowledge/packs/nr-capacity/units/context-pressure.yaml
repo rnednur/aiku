@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.cap.context-pressure
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Connected UE or bearer context occupancy constrains access before PRB exhaustion
+hypothesis: A finite context or processing resource may limit admitted sessions without
+  full radio occupancy.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture, CU/DU separation, F1 and relevant user-plane/control boundaries;
+    not vendor processing or capacity limits. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A finite context or processing resource may limit admitted sessions without
+    full radio occupancy.
+  decision_question: Connected UE or bearer context occupancy constrains access before
+    PRB exhaustion — does the matched evidence support this explanation?
+  applicability: Authorized context occupancy/limit evidence and explicit admission diagnostics,
+    not inferred vendor limits.
+  confounders:
+  - Admission denies new eligible service when capacity or context is constrained
+  - High connected count is not equivalent to simultaneous active demand
+  - Non-radio transport or processing supply limits schedulable service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_context_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_context_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.admission-pressure
+- nr.cap.connected-density
+- nr.cap.transport-feed
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Access or admission failures rise while radio resource utilization remains
+    modest.
+  required: true
+  condition:
+    metric: capacity_context_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Verified applicable context or processing resource pressure aligns with
+    explicit failure stage.
+  required: true
+  condition:
+    metric: capacity_context_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate RACH, signaling transport, QoS and rate policy; absent platform
+    counters remain unknown.
+  required: true
+  condition:
+    metric: capacity_context_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare context occupancy, successful attempts and processing outcomes with load.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Support the specific observed constraint, not a guessed equipment maximum.

@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.cap.demand-shift
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Observed offered traffic migrates across geography or time without equivalent capacity
+  change
+hypothesis: A capacity problem can emerge from movement of offered traffic rather than
+  deterioration of radio capability.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam
+    radio measurements; observations can be incomplete or selection-biased. Public mechanism
+    context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A capacity problem can emerge from movement of offered traffic rather than
+    deterioration of radio capability.
+  decision_question: Observed offered traffic migrates across geography or time without
+    equivalent capacity change — does the matched evidence support this explanation?
+  applicability: Comparable time windows, eligible user/session volume and available-resource
+    topology.
+  confounders:
+  - Load migrates from constrained or unavailable cell into surviving neighbors
+  - Repeated demand-aligned busy-period congestion
+  - Aggregate capacity efficiency shifts with eligible user composition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_demand_shift_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_demand_shift_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.spillover
+- nr.cap.busy-hour-pressure
+- nr.cap.cohort-mix
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched cells show changes in offered demand distribution while resource
+    availability remains broadly stable.
+  required: true
+  condition:
+    metric: capacity_demand_shift_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent traffic/UE transition evidence supports shifted exposure, not
+    simply changed served throughput.
+  required: true
+  condition:
+    metric: capacity_demand_shift_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude outage-induced spillover, measurement changes and traffic mix.
+  required: true
+  condition:
+    metric: capacity_demand_shift_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare matched cohort demand and capacity over time/geography with uncertainty.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify an observed migration candidate; no predictive claim from past patterns alone.

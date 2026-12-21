@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.cap.ul-demand-saturation
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Cell-wide UL demand persistently exceeds useful grant capacity
+hypothesis: Sustained backlogged UL demand can exceed useful uplink grant and decode capacity
+  even when users have different limits.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5). Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: Applicable NR MAC random access, HARQ, buffer status, scheduling request, logical-channel
+    prioritization and serving-cell operation. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Sustained backlogged UL demand can exceed useful uplink grant and decode capacity
+    even when users have different limits.
+  decision_question: Cell-wide UL demand persistently exceeds useful grant capacity — does
+    the matched evidence support this explanation?
+  applicability: Eligible cell/carrier windows with actual buffer/grant evidence and usable
+    UL opportunities.
+  confounders:
+  - Cell-wide DL demand persistently exceeds useful radio service
+  - Backlogged UL population experiences persistent grant access delays
+  - HARQ retransmission workload consumes shared capacity under demand
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_ul_demand_saturation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_ul_demand_saturation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.dl-demand-saturation
+- nr.cap.ul-grant-wait
+- nr.cap.retransmission-tax
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Backlogged UL cohorts show queue or request waits with heavily used UL resources.
+  required: true
+  condition:
+    metric: capacity_ul_demand_saturation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: New successful UL payload plateaus as matched demand increases.
+  required: true
+  condition:
+    metric: capacity_ul_demand_saturation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude UE power/quality impairment, control-channel scarcity and unavailable
+    UL symbols.
+  required: true
+  condition:
+    metric: capacity_ul_demand_saturation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare offered buffer evidence, delivered new payload and available UL opportunity
+    by cell and cohort.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm aggregate shortage of useful UL service, not a single power-limited UE.

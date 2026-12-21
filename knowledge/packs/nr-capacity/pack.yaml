@@ -1,0 +1,1592 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.capacity
+version: 0.7.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft NR aggregate capacity, congestion, resource efficiency,
+  scheduler/service distribution, access/control, load balance and evidence quality investigations.
+  Unvalidated, read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: capacity_anomaly_observed
+sources:
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 18.9.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf
+  scope: 5GS QoS flow profiles, applicable GFBR/MFBR and AMBR scopes; actual service objectives
+    and enforcement depend on configuration.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests
+    (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam
+    radio measurements; observations can be incomplete or selection-biased.
+- id: '38.211'
+  title: 3GPP TS 38.211 — NR physical channels and modulation
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/17.10.00_60/ts_138211v171000p.pdf
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH block
+    and CSI-RS resources.'
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: PDCCH monitoring and slot format configuration; see clauses 10 and 11.
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5).
+- id: '38.215'
+  title: 3GPP TS 38.215 — NR physical layer measurements
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.05.00_60/ts_138215v170500p.pdf
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts.'
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: Applicable NR MAC random access, HARQ, buffer status, scheduling request, logical-channel
+    prioritization and serving-cell operation.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: RLC modes, AM retransmissions and reassembly; clauses 5 and 7.3.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific.
+- id: '38.401'
+  title: 3GPP TS 38.401 — NG-RAN architecture description
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138401/18.02.00_60/ts_138401v180200p.pdf
+  scope: NG-RAN architecture, CU/DU separation, F1 and relevant user-plane/control boundaries;
+    not vendor processing or capacity limits.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications.
+- id: '38.423'
+  title: 3GPP TS 38.423 — Xn Application Protocol (XnAP)
+  version: 18.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138423/18.03.00_60/ts_138423v180300p.pdf
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures.
+metric_registry:
+- id: capacity_admission_pressure_corroboration
+  unit: flag
+  definition: Failure diagnostics and resource/context state support resource-related denial.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_admission_pressure_discriminator
+  unit: flag
+  definition: Exclude unsupported context, policy restriction and signaling timeout; utilization
+    alone is insufficient.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_admission_pressure_observation
+  unit: flag
+  definition: Eligible requests are explicitly rejected more often during pressure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_alias_corroboration
+  unit: flag
+  definition: Reaggregation with consistent resource-time weights and coverage explains
+    discrepancy.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_alias_discriminator
+  unit: flag
+  definition: Exclude real demand spike, capacity loss and changed metric definition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_alias_observation
+  unit: flag
+  definition: Aggregate KPI disagrees with qualified fine-grain or per-layer congestion
+    evidence.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_level_pressure_corroboration
+  unit: flag
+  definition: CCE occupancy and aggregation distribution support increased average control-resource
+    cost.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_level_pressure_discriminator
+  unit: flag
+  definition: Exclude search-space feasibility limits, intentional reliability adaptations
+    and changed CORESET opportunity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_aggregation_level_pressure_observation
+  unit: flag
+  definition: Useful assignments per control occasion fall as CCE use per scheduled DCI
+    rises.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_allocation_disparity_corroboration
+  unit: flag
+  definition: Conditional allocation distributions and queue outcomes corroborate disparity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_allocation_disparity_discriminator
+  unit: flag
+  definition: Exclude intentional priority, channel/resource feasibility and device caps
+    before treating as anomalous.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_allocation_disparity_observation
+  unit: flag
+  definition: Comparable backlogged cohorts have persistently different useful allocation
+    or service share.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ambr_mix_corroboration
+  unit: flag
+  definition: Verified flow/session rate policy and delivered data support the ceiling
+    effect.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ambr_mix_discriminator
+  unit: flag
+  definition: Exclude application limiting, radio resource shortages and attribution to
+    wrong policy scope.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ambr_mix_observation
+  unit: flag
+  definition: Some backlogged flows plateau around a known applicable configured rate while
+    resources remain.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_anomaly_observed
+  unit: flag
+  definition: An independently established capacity, congestion, service distribution or
+    resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_application_demand_corroboration
+  unit: flag
+  definition: Buffer/flow evidence demonstrates insufficient sustained offered traffic.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_application_demand_discriminator
+  unit: flag
+  definition: Exclude rate shaping, upstream feed limits and eligible target devices unable
+    to access the resources.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_application_demand_observation
+  unit: flag
+  definition: Observed traffic and utilization are low despite apparently available radio.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_eligibility_corroboration
+  unit: flag
+  definition: Qualified cohort evidence demonstrates unsupported combination, unusable
+    link or restricted target eligibility.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_eligibility_discriminator
+  unit: flag
+  definition: Exclude inactive carrier and temporary low demand; marketing device capability
+    is inadequate evidence.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_eligibility_observation
+  unit: flag
+  definition: A backlogged source cohort remains on one layer while alternate-layer PRB
+    headroom persists.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_imbalance_corroboration
+  unit: flag
+  definition: Capability and usable target coverage establish which backlogged cohort could
+    access alternative layer.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_imbalance_discriminator
+  unit: flag
+  definition: Exclude missing layer, rate policy and non-overlapping geographic or device
+    eligibility.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_band_imbalance_observation
+  unit: flag
+  definition: One layer exhibits sustained pressure and another layer has measurable headroom.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_burst_queue_corroboration
+  unit: flag
+  definition: Fine-grain demand/service timeline confirms brief saturation or delayed allocation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_burst_queue_discriminator
+  unit: flag
+  definition: Exclude measurement aliasing, control failures and traffic inactivity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_burst_queue_observation
+  unit: flag
+  definition: Queue age and delays spike within intervals showing moderate mean resource
+    usage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_busy_hour_pressure_corroboration
+  unit: flag
+  definition: Matched demand and usable resources exhibit a repeatable capacity boundary
+    across comparable days.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_busy_hour_pressure_discriminator
+  unit: flag
+  definition: Exclude periodic maintenance, outages, reporting changes and traffic mix;
+    time-of-day alone is not cause.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_busy_hour_pressure_observation
+  unit: flag
+  definition: Queueing and service deficits recur during locally identified high-demand
+    intervals.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_capacity_regression_corroboration
+  unit: flag
+  definition: Resource/efficiency/queue differences align with the specific mechanism and
+    matched controls.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_capacity_regression_discriminator
+  unit: flag
+  definition: Exclude concurrent outages, changing demand/cohort, seasonality and counter
+    semantic change.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_capacity_regression_observation
+  unit: flag
+  definition: Effective service margin declines after a relevant recorded change.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_aggregation_unused_corroboration
+  unit: flag
+  definition: Activation, scheduling and traffic context indicate where usable multi-carrier
+    opportunity is lost.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_aggregation_unused_discriminator
+  unit: flag
+  definition: Exclude capability, power sharing, target RF and intentional deactivation
+    during inactivity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_aggregation_unused_observation
+  unit: flag
+  definition: CA-eligible backlogged UEs show limited secondary-carrier contribution while
+    qualified headroom exists.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_unavailability_corroboration
+  unit: flag
+  definition: Availability timeline and cohort migration explain effective capacity loss.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_unavailability_discriminator
+  unit: flag
+  definition: Exclude intentional energy saving without unsatisfied demand and unsupported
+    UE combinations.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_carrier_unavailability_observation
+  unit: flag
+  definition: Carrier availability drops while surviving resources show higher load or
+    queues.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_cohort_mix_corroboration
+  unit: flag
+  definition: Within-matched-cohort productivity is stable and mix reweighting explains
+    substantial aggregate change.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_cohort_mix_discriminator
+  unit: flag
+  definition: Check measurement consistency and genuine within-cohort deterioration before
+    attributing composition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_cohort_mix_observation
+  unit: flag
+  definition: Aggregate productivity shifts as eligible device or RF/service mix changes.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_connected_density_corroboration
+  unit: flag
+  definition: The relevant active-cohort share, signaling demand or context occupancy identifies
+    the pressure mechanism.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_connected_density_discriminator
+  unit: flag
+  definition: Exclude inactive/idle population inflation and changing sampling definition;
+    do not infer saturation from RRC count alone.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_connected_density_observation
+  unit: flag
+  definition: Connected population rises while service experience or control waits degrade.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_context_pressure_corroboration
+  unit: flag
+  definition: Verified applicable context or processing resource pressure aligns with explicit
+    failure stage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_context_pressure_discriminator
+  unit: flag
+  definition: Separate RACH, signaling transport, QoS and rate policy; absent platform
+    counters remain unknown.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_context_pressure_observation
+  unit: flag
+  definition: Access or admission failures rise while radio resource utilization remains
+    modest.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_capacity_corroboration
+  unit: flag
+  definition: Control scheduling/CCE accounting shows contention within applicable monitoring
+    occasions.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_capacity_discriminator
+  unit: flag
+  definition: Separate failed PDCCH decoding, unavailable data symbols and low offered
+    demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_capacity_observation
+  unit: flag
+  definition: Backlogged users show missed or delayed scheduling opportunity while payload
+    resources remain.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_link_impairment_corroboration
+  unit: flag
+  definition: Independent UE/network evidence and control link-quality context support
+    decode impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_link_impairment_discriminator
+  unit: flag
+  definition: Exclude lack of assignment, timing mismatch, DRX and collector omissions.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_control_link_impairment_observation
+  unit: flag
+  definition: Intended control assignments exist but corresponding UE behavior is missing
+    or delayed.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_demand_shift_corroboration
+  unit: flag
+  definition: Independent traffic/UE transition evidence supports shifted exposure, not
+    simply changed served throughput.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_demand_shift_discriminator
+  unit: flag
+  definition: Exclude outage-induced spillover, measurement changes and traffic mix.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_demand_shift_observation
+  unit: flag
+  definition: Matched cells show changes in offered demand distribution while resource
+    availability remains broadly stable.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_denominator_change_corroboration
+  unit: flag
+  definition: Reconstruction using actual numerator and available resource denominator
+    explains the shift.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_denominator_change_discriminator
+  unit: flag
+  definition: Check configuration/availability change rather than treating denominator
+    artifact as a capacity fault.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_denominator_change_observation
+  unit: flag
+  definition: Utilization jumps despite comparable absolute resource use and demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_direction_mismatch_corroboration
+  unit: flag
+  definition: Demand/service comparison confirms a directional capacity imbalance under
+    current configuration.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_direction_mismatch_discriminator
+  unit: flag
+  definition: Check neighbor TDD synchronization/interference and non-transferable resource
+    constraints before interpreting spare capacity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_direction_mismatch_observation
+  unit: flag
+  definition: One direction accumulates persistent backlog while the opposite direction
+    has resource headroom.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_buffer_starvation_corroboration
+  unit: flag
+  definition: Boundary delivery and queue evidence localizes the shortage before radio
+    scheduling.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_buffer_starvation_discriminator
+  unit: flag
+  definition: Exclude application limitation, rate policy and missing buffer observability.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_buffer_starvation_observation
+  unit: flag
+  definition: User/service demand exists but target DL scheduling buffer repeatedly has
+    no data.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_demand_saturation_corroboration
+  unit: flag
+  definition: Matched load windows show rising queue age and declining marginal delivered
+    payload as active demand rises.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_demand_saturation_discriminator
+  unit: flag
+  definition: Separate retransmission overhead, control limitations and upstream starvation;
+    confirm actual usable-resource denominator.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_dl_demand_saturation_observation
+  unit: flag
+  definition: DL queued traffic and service deficits persist when usable traffic resources
+    are heavily allocated.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_edge_load_cost_corroboration
+  unit: flag
+  definition: Conditional resource-cost distribution remains elevated after demand and
+    feature matching.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_edge_load_cost_discriminator
+  unit: flag
+  definition: Distinguish expected coverage service cost from anomalous scheduler unfairness
+    and interference.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_edge_load_cost_observation
+  unit: flag
+  definition: Resource share of weak-link active users exceeds their unique payload share.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_efficiency_residual_corroboration
+  unit: flag
+  definition: Reconciled resource, retransmission, rank/MCS and cohort accounting establishes
+    residual.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_efficiency_residual_discriminator
+  unit: flag
+  definition: Exclude denominator/unit mismatch and uncalibrated predictions; residual
+    is not a root cause.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_efficiency_residual_observation
+  unit: flag
+  definition: Measured efficiency diverges persistently from matched expectation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_gbr_shortfall_corroboration
+  unit: flag
+  definition: Time-aligned resource pressure and flow/bearer delivery support a radio contribution.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_gbr_shortfall_discriminator
+  unit: flag
+  definition: Exclude demand below target, rate-policy mismatch and upstream limitations.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_gbr_shortfall_observation
+  unit: flag
+  definition: Delivered service for an eligible active GBR flow is below its applicable
+    configured objective despite adequate offered demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_growth_pressure_corroboration
+  unit: flag
+  definition: Matched capacity and resource productivity are stable while available margin
+    deteriorates.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_growth_pressure_discriminator
+  unit: flag
+  definition: Exclude traffic reclassification, temporary events, outages and censored
+    demand under congestion.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_growth_pressure_observation
+  unit: flag
+  definition: Offered demand and backlogged exposure rise over comparable periods.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_headroom_residual_corroboration
+  unit: flag
+  definition: Decomposition reconciles resource budget, useful payload efficiency and realistic
+    eligible demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_headroom_residual_discriminator
+  unit: flag
+  definition: Exclude mismatched model scope, incomplete demand and uncalibrated assumptions
+    before fault attribution.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_headroom_residual_observation
+  unit: flag
+  definition: Observed usable service margin diverges from predicted capacity margin in
+    matched windows.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_latent_capacity_corroboration
+  unit: flag
+  definition: Independent feasibility checks establish usable capacity and eligible demand,
+    or expose a binding non-radio constraint.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_latent_capacity_discriminator
+  unit: flag
+  definition: Exclude non-transferable demand, missing target eligibility and demand-limited
+    observations.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_latent_capacity_observation
+  unit: flag
+  definition: Nominal spare resource exists in a candidate cell or layer despite unmet
+    nearby demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_mcs_mix_corroboration
+  unit: flag
+  definition: Conditional comparison at similar rank, resource and successful decode scope
+    explains efficiency delta.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_mcs_mix_discriminator
+  unit: flag
+  definition: Separate justified link adaptation, aggressive-MCS retries and different
+    MCS tables.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_mcs_mix_observation
+  unit: flag
+  definition: New delivered bits per resource fall as scheduled MCS mix shifts downward.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_offpeak_pressure_corroboration
+  unit: flag
+  definition: Actual demand increase or available-resource reduction explains a changed
+    demand-to-service relationship.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_offpeak_pressure_discriminator
+  unit: flag
+  definition: Exclude misaligned clocks, planned maintenance and changed measurement scope.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_offpeak_pressure_observation
+  unit: flag
+  definition: Service queues and deficits appear outside usual busy-period pattern.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_overhead_expansion_corroboration
+  unit: flag
+  definition: Resource-use accounting identifies increased control/reference/reserved overhead
+    separately from retransmissions.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_overhead_expansion_discriminator
+  unit: flag
+  definition: Avoid double-counting overhead already excluded from the traffic-resource
+    denominator.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_overhead_expansion_observation
+  unit: flag
+  definition: Delivered bits per nominal resource decline while non-payload occupancy increases.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_qos_contention_corroboration
+  unit: flag
+  definition: Matched queue, priority and delivered data evidence supports inter-class
+    contention.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_qos_contention_discriminator
+  unit: flag
+  definition: Exclude policing, configured rate limits and distinct admission failures;
+    no inference from 5QI label alone.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_qos_contention_observation
+  unit: flag
+  definition: Service deficits concentrate in a QoS cohort when shared resources are constrained.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_contention_corroboration
+  unit: flag
+  definition: Evidence localizes failures to contention-related stage rather than preamble
+    detection alone.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_contention_discriminator
+  unit: flag
+  definition: Exclude weak coverage, response scheduling scarcity and collector duplicate
+    attempts.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_contention_observation
+  unit: flag
+  definition: Repeated access or contention resolution failures rise with qualified shared-resource
+    demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_opportunity_pressure_corroboration
+  unit: flag
+  definition: Opportunity accounting and stage traces support pressure at configured resources.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_opportunity_pressure_discriminator
+  unit: flag
+  definition: Exclude weak-link failures, deliberate access restriction and conflation
+    of contention-free vs contention-based access.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_opportunity_pressure_observation
+  unit: flag
+  definition: Access demand and unsuccessful or delayed access increase on constrained
+    opportunities.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_response_pressure_corroboration
+  unit: flag
+  definition: Response scheduling and stage progression show specific resource/processing
+    constraint.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_response_pressure_discriminator
+  unit: flag
+  definition: Separate undetected preambles, contention resolution and intentional access
+    restrictions.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rach_response_pressure_observation
+  unit: flag
+  definition: Preamble or initial access stage is observed but subsequent response/completion
+    waits rise.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rank_mix_corroboration
+  unit: flag
+  definition: Matched link-quality and traffic cohorts reproduce the aggregate capacity
+    impact of lower rank.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rank_mix_discriminator
+  unit: flag
+  definition: Exclude changing MCS, HARQ workload and mismatched rank definition; rank
+    alone is not cause.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rank_mix_observation
+  unit: flag
+  definition: Bits per allocated resource decline alongside a lower scheduled-layer mix.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_retransmission_tax_corroboration
+  unit: flag
+  definition: HARQ attempt accounting shows increased allocated share for repeats, tied
+    to matched link-quality evidence.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_retransmission_tax_discriminator
+  unit: flag
+  definition: Separate RLC repeats, control overhead and original offered demand changes.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_retransmission_tax_observation
+  unit: flag
+  definition: Total resource use remains high while new successfully delivered payload
+    per resource falls.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rlc_repeat_tax_corroboration
+  unit: flag
+  definition: RLC sequence/retransmission evidence and resource accounting show increased
+    repeated workload.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rlc_repeat_tax_discriminator
+  unit: flag
+  definition: Distinguish HARQ physical retransmission, duplicates and measurement-layer
+    differences.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_rlc_repeat_tax_observation
+  unit: flag
+  definition: RLC retransmission workload rises relative to unique upper-layer delivered
+    data.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_searchspace_constraint_corroboration
+  unit: flag
+  definition: Actual candidate/occasion accounting demonstrates local constraint instead
+    of total CCE shortage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_searchspace_constraint_discriminator
+  unit: flag
+  definition: Exclude decoding impairment and lack of data demand; no presumed proprietary
+    scheduler algorithm.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_searchspace_constraint_observation
+  unit: flag
+  definition: Aggregate CCE appears available but eligible assignments fail to find applicable
+    candidate opportunities.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_sector_imbalance_corroboration
+  unit: flag
+  definition: Eligible overlap and cohort evidence explain whether demand could use alternative
+    capacity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_sector_imbalance_discriminator
+  unit: flag
+  definition: Exclude uncovered geometry, non-substitutable demand and changed carrier
+    availability.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_sector_imbalance_observation
+  unit: flag
+  definition: One sector shows sustained queue pressure while a neighboring sector has
+    usable headroom.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_site_imbalance_corroboration
+  unit: flag
+  definition: Eligible UE/flow evidence supports or refutes access to the alternative site.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_site_imbalance_discriminator
+  unit: flag
+  definition: Distance alone, high nominal capacity and idle utilization do not establish
+    transferability.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_site_imbalance_observation
+  unit: flag
+  definition: One site is persistently pressured while another nearby site has headroom.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_smallcell_offload_corroboration
+  unit: flag
+  definition: Qualified transition eligibility and retained service evidence identify an
+    offload constraint.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_smallcell_offload_discriminator
+  unit: flag
+  definition: Exclude different service areas, unsuitable target coverage and transient
+    demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_smallcell_offload_observation
+  unit: flag
+  definition: Macro queues persist while an overlapping small cell has usable radio headroom.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_spillover_corroboration
+  unit: flag
+  definition: Directed traffic/UE transitions and exposure evidence show migration, not
+    merely coincident load.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_spillover_discriminator
+  unit: flag
+  definition: Exclude common demand event, reporting changes and independently overloaded
+    target.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_spillover_observation
+  unit: flag
+  definition: Neighbor demand and queue pressure rise alongside source loss or service
+    constraint.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_transport_feed_corroboration
+  unit: flag
+  definition: Per-boundary queue, loss, delay or processing evidence localizes a bottleneck
+    outside air-interface allocation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_transport_feed_discriminator
+  unit: flag
+  definition: Exclude low application demand, policy ceilings and measurement-layer mismatch.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_transport_feed_observation
+  unit: flag
+  definition: Eligible demand exceeds delivered goodput while radio resource headroom and
+    boundary impairment coexist.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_demand_saturation_corroboration
+  unit: flag
+  definition: New successful UL payload plateaus as matched demand increases.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_demand_saturation_discriminator
+  unit: flag
+  definition: Exclude UE power/quality impairment, control-channel scarcity and unavailable
+    UL symbols.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_demand_saturation_observation
+  unit: flag
+  definition: Backlogged UL cohorts show queue or request waits with heavily used UL resources.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_grant_wait_corroboration
+  unit: flag
+  definition: Grant/request timing identifies the stage of widespread delay.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_grant_wait_discriminator
+  unit: flag
+  definition: Exclude stale BSR, missing PDCCH decode, configured-grant scope and low power.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_ul_grant_wait_observation
+  unit: flag
+  definition: Backlogged UL cohorts have prolonged wait to useful first or additional grants.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_usable_symbol_loss_corroboration
+  unit: flag
+  definition: Resource accounting reconciles actual total and schedulable traffic symbols
+    for affected direction.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_usable_symbol_loss_discriminator
+  unit: flag
+  definition: Exclude changed PRB definition and retransmission-only efficiency loss.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: capacity_usable_symbol_loss_observation
+  unit: flag
+  definition: Delivered capacity falls when available traffic symbols decrease versus comparable
+    context.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+units:
+- units/dl-demand-saturation.yaml
+- units/ul-demand-saturation.yaml
+- units/busy-hour-pressure.yaml
+- units/offpeak-pressure.yaml
+- units/connected-density.yaml
+- units/usable-symbol-loss.yaml
+- units/carrier-unavailability.yaml
+- units/overhead-expansion.yaml
+- units/retransmission-tax.yaml
+- units/rlc-repeat-tax.yaml
+- units/rank-mix.yaml
+- units/mcs-mix.yaml
+- units/edge-load-cost.yaml
+- units/cohort-mix.yaml
+- units/direction-mismatch.yaml
+- units/efficiency-residual.yaml
+- units/allocation-disparity.yaml
+- units/qos-contention.yaml
+- units/gbr-shortfall.yaml
+- units/ambr-mix.yaml
+- units/burst-queue.yaml
+- units/dl-buffer-starvation.yaml
+- units/ul-grant-wait.yaml
+- units/application-demand.yaml
+- units/control-capacity.yaml
+- units/aggregation-level-pressure.yaml
+- units/searchspace-constraint.yaml
+- units/control-link-impairment.yaml
+- units/rach-opportunity-pressure.yaml
+- units/rach-contention.yaml
+- units/rach-response-pressure.yaml
+- units/admission-pressure.yaml
+- units/sector-imbalance.yaml
+- units/band-imbalance.yaml
+- units/site-imbalance.yaml
+- units/band-eligibility.yaml
+- units/carrier-aggregation-unused.yaml
+- units/spillover.yaml
+- units/latent-capacity.yaml
+- units/smallcell-offload.yaml
+- units/context-pressure.yaml
+- units/transport-feed.yaml
+- units/denominator-change.yaml
+- units/aggregation-alias.yaml
+- units/demand-shift.yaml
+- units/growth-pressure.yaml
+- units/headroom-residual.yaml
+- units/capacity-regression.yaml

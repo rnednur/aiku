@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.cap.headroom-residual
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Predicted capacity margin differs from observed qualified service margin
+hypothesis: A planning estimate may misstate realizable headroom if resource availability,
+  efficiency, traffic or eligibility differs.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: DL data scheduling, transport block determination, CSI reporting and PDSCH procedures
+    (clause 5). Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A planning estimate may misstate realizable headroom if resource availability,
+    efficiency, traffic or eligibility differs.
+  decision_question: Predicted capacity margin differs from observed qualified service
+    margin — does the matched evidence support this explanation?
+  applicability: Documented comparable model assumptions, actual observed demand/resource
+    scope and uncertainty.
+  confounders:
+  - Delivered spectral-efficiency discrepancy remains after resource and workload normalization
+  - Observed radio headroom may be commercially or technically unrealizable
+  - PRB percentage variation arises from a changed available-resource denominator
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_headroom_residual_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_headroom_residual_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.efficiency-residual
+- nr.cap.latent-capacity
+- nr.cap.denominator-change
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed usable service margin diverges from predicted capacity margin in
+    matched windows.
+  required: true
+  condition:
+    metric: capacity_headroom_residual_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Decomposition reconciles resource budget, useful payload efficiency and
+    realistic eligible demand.
+  required: true
+  condition:
+    metric: capacity_headroom_residual_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude mismatched model scope, incomplete demand and uncalibrated assumptions
+    before fault attribution.
+  required: true
+  condition:
+    metric: capacity_headroom_residual_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare predicted vs observed resource and demand contributions, documenting
+    unresolved residual.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish model calibration candidate from genuine capacity deterioration.

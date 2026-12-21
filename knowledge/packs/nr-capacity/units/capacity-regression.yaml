@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.capacity-regression
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Resource or service deterioration follows a documented relevant change
+hypothesis: A capacity configuration or availability change may explain lower supported
+  demand, but before/after association requires controls.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: Applicable NR RRC configuration including bandwidth parts, PDCCH search spaces,
+    carrier activation/configuration, measurements and UE state. Feature support/configured
+    values are deployment-specific. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A capacity configuration or availability change may explain lower supported
+    demand, but before/after association requires controls.
+  decision_question: Resource or service deterioration follows a documented relevant change
+    — does the matched evidence support this explanation?
+  applicability: Authorized changed scope and timestamps, matched baseline/control and
+    service metrics.
+  confounders:
+  - Usable DL or UL traffic-symbol budget declines relative to planning assumption
+  - Increased non-payload resource use reduces effective capacity
+  - PRB percentage variation arises from a changed available-resource denominator
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_capacity_regression_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_capacity_regression_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.usable-symbol-loss
+- nr.cap.overhead-expansion
+- nr.cap.denominator-change
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Effective service margin declines after a relevant recorded change.
+  required: true
+  condition:
+    metric: capacity_capacity_regression_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Resource/efficiency/queue differences align with the specific mechanism
+    and matched controls.
+  required: true
+  condition:
+    metric: capacity_capacity_regression_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude concurrent outages, changing demand/cohort, seasonality and counter
+    semantic change.
+  required: true
+  condition:
+    metric: capacity_capacity_regression_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare before/after qualified pressure and matched unaffected resources.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Document candidate contribution and remaining confounding; no automatic rollback.

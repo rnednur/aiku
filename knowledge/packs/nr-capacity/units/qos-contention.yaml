@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.cap.qos-contention
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Simultaneous service classes compete for constrained radio resources
+hypothesis: Under contention, different QoS objectives may redistribute useful service
+  across backlogged groups.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS flow profiles, applicable GFBR/MFBR and AMBR scopes; actual service objectives
+    and enforcement depend on configuration. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Under contention, different QoS objectives may redistribute useful service
+    across backlogged groups.
+  decision_question: Simultaneous service classes compete for constrained radio resources
+    — does the matched evidence support this explanation?
+  applicability: Verified 5QI/QoS profiles, DRB mapping, actual demand and eligible radio
+    resources.
+  confounders:
+  - Backlogged comparable cohorts receive unequal useful radio service
+  - Admitted GBR flow demand exceeds delivered service objective under pressure
+  - Rate ceilings can mask demand response in aggregate capacity trials
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_qos_contention_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_qos_contention_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.allocation-disparity
+- nr.cap.gbr-shortfall
+- nr.cap.ambr-mix
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Service deficits concentrate in a QoS cohort when shared resources are constrained.
+  required: true
+  condition:
+    metric: capacity_qos_contention_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched queue, priority and delivered data evidence supports inter-class
+    contention.
+  required: true
+  condition:
+    metric: capacity_qos_contention_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude policing, configured rate limits and distinct admission failures;
+    no inference from 5QI label alone.
+  required: true
+  condition:
+    metric: capacity_qos_contention_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare class-specific offered demand, allocation and objective achievement at
+    matched load.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify contention and trade-offs, not prescribe class priority.

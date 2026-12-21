@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.cap.site-imbalance
+revision: 0.7.0
+status: draft
+domain: RAN
+title: Nearby sites show unequal pressure but may not have substitutable capacity
+hypothesis: Uneven traffic across sites may reflect coverage footprint, demand density
+  or connectivity constraints.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN architectural, radio resource management, admission and load-balancing
+    context; not proprietary scheduler implementation. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable radio resource usage,
+    traffic and population measurements. Counter scope, direction and denominator require
+    actual release and implementation mapping. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+research_notes:
+  mechanism: Uneven traffic across sites may reflect coverage footprint, demand density
+    or connectivity constraints.
+  decision_question: Nearby sites show unequal pressure but may not have substitutable
+    capacity — does the matched evidence support this explanation?
+  applicability: Verified spatial service overlap, directed neighbor relationships, site/carrier
+    capacity and matched demand.
+  confounders:
+  - Neighboring sectors have unequal demand-to-effective-capacity pressure
+  - Load migrates from constrained or unavailable cell into surviving neighbors
+  - Observed radio headroom may be commercially or technically unrealizable
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: capacity_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: capacity_site_imbalance_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: capacity_site_imbalance_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.cap.sector-imbalance
+- nr.cap.spillover
+- nr.cap.latent-capacity
+evidence:
+- id: symptom
+  description: An independently established capacity, congestion, service distribution
+    or resource accounting discrepancy exists for a defined eligible scope, direction and
+    matched comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: capacity_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: One site is persistently pressured while another nearby site has headroom.
+  required: true
+  condition:
+    metric: capacity_site_imbalance_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Eligible UE/flow evidence supports or refutes access to the alternative
+    site.
+  required: true
+  condition:
+    metric: capacity_site_imbalance_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distance alone, high nominal capacity and idle utilization do not establish
+    transferability.
+  required: true
+  condition:
+    metric: capacity_site_imbalance_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare candidate site overlap, reliable throughput and directed service eligibility.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify genuine versus apparent site imbalance and bound eligible transferable demand.
