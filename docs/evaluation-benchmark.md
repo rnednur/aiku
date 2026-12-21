@@ -1,4 +1,4 @@
-# Paired engineering decision benchmark (v0.17)
+# Paired engineering decision benchmark (v0.17–v0.18)
 
 The aim is to test whether codified AIKU evidence contracts improve an
 engineering agent's candidate mechanisms, discriminating evidence, appropriate
@@ -7,9 +7,9 @@ general knowledge. It is not a test of field diagnosis or operational control.
 
 ## Public development suite
 
-The [tasks](../examples/evaluation/tasks.json) contain 20 independently
-authored **synthetic** prompts covering all fourteen public research packs.
-The separate [rubric](../examples/evaluation/rubric.json) contains versioned
+The [tasks](../examples/evaluation/tasks.json) contain 23 independently
+authored **synthetic** prompts covering all fifteen public research packs.
+The original 20 scenarios were retained; v0.18 adds energy accounting, active population and cluster saving comparisons. The separate [rubric](../examples/evaluation/rubric.json) contains versioned
 reference unit IDs, positive mechanisms a reviewer may recognize in plain
 language, three evidence facets per case, and expected dispositions:
 `insufficient_evidence`, `refuted`, or `qualified_read_only`. All cases

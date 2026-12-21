@@ -87,3 +87,14 @@ jobs:
       - run: aiku evidence-plan knowledge/packs/temporal-intelligence --observation examples/evidence-bindings/temporal-priority-uncertainty-gap-incomplete.yaml --unit time.int.priority-uncertainty-gap --bindings examples/evidence-bindings/temporal-priority-uncertainty-catalog.yaml --capabilities examples/capabilities/telecom-v0.6.yaml
       - run: aiku coverage-audit --register examples/coverage/synthetic-register.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
       - run: aiku evaluate-reviewed --tasks examples/evaluation/tasks.json --rubric examples/evaluation/rubric.json --arm-a examples/evaluation/mock-a-reviews.json --arm-b examples/evaluation/mock-b-reviews.json --packs-root knowledge/packs
+      - run: aiku validate knowledge/packs/site-energy-investment
+      - run: aiku search knowledge/packs/site-energy-investment --observation knowledge/packs/site-energy-investment/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/site-energy-investment --observation knowledge/packs/site-energy-investment/example-observation.yaml --unit site.en.energy-per-gb
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.7.yaml
+      - run: aiku energy-accounting --input examples/energy-accounting/qualified-site.json
+      - run: |
+          for binding in examples/evidence-bindings/site-energy-*-catalog.yaml; do
+            slug="$(basename "$binding" -catalog.yaml)"
+            unit="site.en.${slug#site-energy-}"
+            aiku evidence-plan knowledge/packs/site-energy-investment --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.7.yaml
+          done

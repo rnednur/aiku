@@ -1,0 +1,90 @@
+schema_version: '0.1'
+binding_id: synthetic.site_energy_meter_boundary_gap.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.site.energy-investment
+pack_version: 0.18.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.7.0
+bindings:
+- unit_id: site.en.meter-boundary-gap
+  unit_revision: 0.18.0
+  evidence_id: symptom
+  metric: site_energy_anomaly_observed
+  unit: flag
+  recipe_id: synthetic.site_energy_meter_boundary_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.site_energy_assert_meter_boundary_gap
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.site_energy_meter_intervals
+  - synthetic.site_energy_asset_meter_hierarchy
+  - synthetic.site_energy_energy_comparators
+  scope_fields:
+  - boundary_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+- unit_id: site.en.meter-boundary-gap
+  unit_revision: 0.18.0
+  evidence_id: e1
+  metric: site_energy_meter_boundary_gap_observation
+  unit: flag
+  recipe_id: synthetic.site_energy_meter_boundary_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.site_energy_assert_meter_boundary_gap
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.site_energy_meter_intervals
+  - synthetic.site_energy_asset_meter_hierarchy
+  - synthetic.site_energy_energy_comparators
+  scope_fields:
+  - boundary_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+- unit_id: site.en.meter-boundary-gap
+  unit_revision: 0.18.0
+  evidence_id: e2
+  metric: site_energy_meter_boundary_gap_corroboration
+  unit: flag
+  recipe_id: synthetic.site_energy_meter_boundary_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.site_energy_assert_meter_boundary_gap
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.site_energy_meter_intervals
+  - synthetic.site_energy_asset_meter_hierarchy
+  - synthetic.site_energy_energy_comparators
+  scope_fields:
+  - boundary_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+- unit_id: site.en.meter-boundary-gap
+  unit_revision: 0.18.0
+  evidence_id: e3
+  metric: site_energy_meter_boundary_gap_discriminator
+  unit: flag
+  recipe_id: synthetic.site_energy_meter_boundary_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.site_energy_assert_meter_boundary_gap
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.site_energy_meter_intervals
+  - synthetic.site_energy_asset_meter_hierarchy
+  - synthetic.site_energy_energy_comparators
+  scope_fields:
+  - boundary_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end

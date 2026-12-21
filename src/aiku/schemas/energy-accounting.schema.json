@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic qualified aggregate energy arithmetic inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "mode", "boundary_token", "service_scope_token", "window_start", "window_end"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "mode": {"const": "synthetic"},
+    "boundary_token": {"$ref": "#/$defs/token"},
+    "service_scope_token": {"$ref": "#/$defs/token"},
+    "window_start": {"$ref": "#/$defs/time"},
+    "window_end": {"$ref": "#/$defs/time"},
+    "energy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boundary_token", "window_start", "window_end", "complete", "nonoverlapping_boundary", "kwh", "lineage_token"],
+      "properties": {
+        "boundary_token": {"$ref": "#/$defs/token"},
+        "window_start": {"$ref": "#/$defs/time"},
+        "window_end": {"$ref": "#/$defs/time"},
+        "complete": {"type": "boolean"},
+        "nonoverlapping_boundary": {"type": "boolean"},
+        "kwh": {"type": "number", "minimum": 0, "maximum": 1e30},
+        "lineage_token": {"$ref": "#/$defs/token"}
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boundary_token", "service_scope_token", "window_start", "window_end", "complete", "unique_delivered", "bytes", "lineage_token"],
+      "properties": {
+        "boundary_token": {"$ref": "#/$defs/token"},
+        "service_scope_token": {"$ref": "#/$defs/token"},
+        "window_start": {"$ref": "#/$defs/time"},
+        "window_end": {"$ref": "#/$defs/time"},
+        "complete": {"type": "boolean"},
+        "unique_delivered": {"type": "boolean"},
+        "bytes": {"type": "integer", "minimum": 0, "maximum": 1e30},
+        "lineage_token": {"$ref": "#/$defs/token"}
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["boundary_token", "service_scope_token", "window_start", "window_end", "complete", "window_distinct", "active_users", "lineage_token"],
+      "properties": {
+        "boundary_token": {"$ref": "#/$defs/token"},
+        "service_scope_token": {"$ref": "#/$defs/token"},
+        "window_start": {"$ref": "#/$defs/time"},
+        "window_end": {"$ref": "#/$defs/time"},
+        "complete": {"type": "boolean"},
+        "window_distinct": {"type": "boolean"},
+        "active_users": {"type": "integer", "minimum": 0, "maximum": 1e15},
+        "lineage_token": {"$ref": "#/$defs/token"}
+      }
+    }
+  },
+  "$defs": {
+    "token": {"type": "string", "pattern": "^synthetic[.][A-Za-z0-9_.-]+$", "maxLength": 128},
+    "time": {"type": "string", "format": "date-time"}
+  }
+}

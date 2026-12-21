@@ -1,0 +1,1637 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.site.energy-investment
+version: 0.18.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft LTE/NR site and cluster energy accounting, efficiency, service-aware saving and investment
+  investigation; read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: LTE
+- technology: NR
+generic_symptom_metric: site_energy_anomaly_observed
+sources:
+- id: ES203228
+  title: ETSI ES 203 228 - Assessment of mobile network energy efficiency
+  version: 1.3.1 (2020-10)
+  url: https://www.etsi.org/deliver/etsi_es/203200_203299/203228/01.03.01_60/es_203228v010301p.pdf
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified.
+- id: L1331
+  title: ITU-T L.1331 - Assessment of mobile network energy efficiency
+  version: 2022 edition (recommendation record 14940)
+  url: https://www.itu.int/itu-t/recommendations/rec.aspx?lang=en&rec=14940
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+- id: '28.310'
+  title: 3GPP TS 28.310 - Management and orchestration; Energy efficiency of 5G
+  version: 18.6.0
+  url: https://www.etsi.org/deliver/etsi_ts/128300_128399/128310/18.06.00_60/ts_128310v180600p.pdf
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope must be established.
+- id: '28.554'
+  title: 3GPP TS 28.554 — 5G end-to-end key performance indicators
+  version: 15.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128554/15.07.00_60/ts_128554v150700p.pdf
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation and effective
+    revision require verification.
+- id: '32.425'
+  title: 3GPP TS 32.425 — Performance measurements E-UTRAN
+  version: 15.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/132400_132499/132425/15.03.00_60/ts_132425v150300p.pdf
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+- id: '36.314'
+  title: 3GPP TS 36.314 — E-UTRA layer 2 measurements
+  version: 13.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136314/13.01.00_60/ts_136314v130100p.pdf
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable release.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio measurements; observations
+    can be incomplete or selection-biased.
+- id: '38.314'
+  title: 3GPP TS 38.314 — NR layer 2 measurements
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138314/17.04.00_60/ts_138314v170400p.pdf
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific collection semantics.
+- id: CAUSALTS
+  title: Brodersen et al. — Inferring causal impact using Bayesian structural time-series models
+  version: '2015'
+  url: https://research.google/pubs/inferring-causal-impact-using-bayesian-structural-time-series-models/
+  scope: Public methodological research on time-series counterfactual comparisons, contemporaneous controls and temporal
+    effects; requires suitable assumptions and comparison data, does not establish causal attribution in these units.
+- id: FORECAST
+  title: 'Hyndman and Athanasopoulos — Forecasting: Principles and Practice, forecaster’s toolbox'
+  version: 3rd edition (online)
+  url: https://otexts.com/fpp3/toolbox.html
+  scope: Public methodology for benchmark forecasts, forecast errors, prediction intervals and time-series cross-validation;
+    not a normative specification or validated telecom predictor.
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent and matched evidence;
+    0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported or inapplicable. Underlying observation
+    windows, sample representativeness, thresholds and proxies need local validation. Case-scoped composite evidence
+    requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent and matched evidence;
+    0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported or inapplicable. Underlying observation
+    windows, sample representativeness, thresholds and proxies need local validation. Case-scoped composite evidence
+    requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent and matched evidence;
+    0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported or inapplicable. Underlying observation
+    windows, sample representativeness, thresholds and proxies need local validation. Case-scoped composite evidence
+    requests are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: site_energy_anomaly_observed
+  unit: flag
+  definition: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_boundary_gap_observation
+  unit: flag
+  definition: Reported energy changes when the effective metering boundary changes.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_boundary_gap_corroboration
+  unit: flag
+  definition: Meter topology, effective asset inventory and independent readings confirm excluded or newly included loads.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_boundary_gap_discriminator
+  unit: flag
+  definition: Exclude actual consumption change on a stable boundary; reconcile overlapping meters and upstream/downstream
+    flows.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_overlap_observation
+  unit: flag
+  definition: Sum of reported component kWh exceeds the qualified parent input after known losses.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_overlap_corroboration
+  unit: flag
+  definition: Effective meter hierarchy and timestamped channel lineage identify the duplicate flow.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_meter_overlap_discriminator
+  unit: flag
+  definition: Distinguish separately supplied loads, export/storage flow and calibration or unit error.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_window_gap_observation
+  unit: flag
+  definition: Energy numerator and service denominator have distinct event-time coverage.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_window_gap_corroboration
+  unit: flag
+  definition: Source watermarks, interval boundaries and valid duration show a matched recomputation changes the result.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_window_gap_discriminator
+  unit: flag
+  definition: Exclude genuine load shift; do not fill missing intervals with zero.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_counter_gap_observation
+  unit: flag
+  definition: Qualified meter register has a negative jump or discontinuity.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_counter_gap_corroboration
+  unit: flag
+  definition: Independent interval readings, reset events and meter identity reconcile the integral.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_counter_gap_discriminator
+  unit: flag
+  definition: Exclude bidirectional export or actual negative net energy semantics and changed meter multiplier.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_unit_gap_observation
+  unit: flag
+  definition: Recorded energy violates the declared power/unit/cadence relationship.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_unit_gap_corroboration
+  unit: flag
+  definition: Meter register or independently integrated qualified power supports a different value.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_unit_gap_discriminator
+  unit: flag
+  definition: Exclude real spikes, incomplete intervals and boundary changes; distinguish kW, W, Wh and kWh.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_shared_site_allocation_observation
+  unit: flag
+  definition: Requested carrier or tenant numerator is not directly metered.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_shared_site_allocation_corroboration
+  unit: flag
+  definition: Asset hierarchy and approved allocation weights reconcile to common load within known uncertainty.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_shared_site_allocation_discriminator
+  unit: flag
+  definition: Distinguish directly measured equipment from modeled allocation; prevent allocation totals exceeding parent
+    energy.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_traffic_denominator_gap_observation
+  unit: flag
+  definition: Reported delivered volume varies with accounting boundary or duplicate path.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_traffic_denominator_gap_corroboration
+  unit: flag
+  definition: Matched upper-layer accounting and delivery context identify unique eligible octets versus overhead/attempts.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_traffic_denominator_gap_discriminator
+  unit: flag
+  definition: Exclude actual demand change, unit conversion, zero exposure and unsupported byte attribution.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_active_user_denominator_observation
+  unit: flag
+  definition: Reported active users are formed from non-additive interval or carrier distinct counts.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_active_user_denominator_corroboration
+  unit: flag
+  definition: Privacy-approved unique scoped aggregate or eligible user-time definition establishes the population and
+    window.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_active_user_denominator_discriminator
+  unit: flag
+  definition: Exclude mix change, multi-connectivity duplicates, minimum activity threshold changes and suppressed populations.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_gb_observation
+  unit: flag
+  definition: For a defined energy/service boundary, positive traffic and complete common window, kWh/GB exceeds an approved
+    comparable reference.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_gb_corroboration
+  unit: flag
+  definition: Independent meter, delivery reconciliation and comparable reference confirm numerator and denominator separately.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_gb_discriminator
+  unit: flag
+  definition: Exclude changed boundaries, double counted bytes, partial periods, outages, mix and zero denominator; no
+    universal threshold.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_active_user_observation
+  unit: flag
+  definition: Complete aligned energy and positive privacy-approved window-distinct active-user denominator show higher
+    kWh/user than a comparable reference.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_active_user_corroboration
+  unit: flag
+  definition: Audit user definition and deduplication, energy completeness and independent demand/user-time context.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_per_active_user_discriminator
+  unit: flag
+  definition: Exclude summing distinct users across time/cells, changed activity eligibility, suppressed count or zero
+    denominator.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_idle_baseload_observation
+  unit: flag
+  definition: Matched low-demand periods retain substantial metered energy after accounting for availability.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_idle_baseload_corroboration
+  unit: flag
+  definition: Independent subsystem readings and verified effective resource states isolate fixed versus traffic-driven
+    consumption.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_idle_baseload_discriminator
+  unit: flag
+  definition: Exclude ambient/weather shift, meter scope change, outage-driven traffic loss and hidden load.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_load_energy_slope_observation
+  unit: flag
+  definition: Comparable load strata display a different energy-versus-load association.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_load_energy_slope_corroboration
+  unit: flag
+  definition: Qualified meter series, active resource state and demand strata confirm changed conditional association.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_load_energy_slope_discriminator
+  unit: flag
+  definition: Exclude baseline extrapolation, weather, hardware changes and hidden offered demand; no causal slope claim.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rf_efficiency_loss_observation
+  unit: flag
+  definition: Higher energy intensity coincides with qualified degraded radio efficiency and repeated transmissions.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rf_efficiency_loss_corroboration
+  unit: flag
+  definition: Aligned lower-layer attempts and unique higher-layer delivery support waste rather than increased useful
+    traffic.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rf_efficiency_loss_discriminator
+  unit: flag
+  definition: Control for load, MCS/coverage mix, power envelope, equipment state and external path bottleneck.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_downlink_uplink_mix_observation
+  unit: flag
+  definition: Intensity shift accompanies a material qualified directional mix change.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_downlink_uplink_mix_corroboration
+  unit: flag
+  definition: Separate direction-accounted volumes, load and device/network scope show mix-adjusted difference attenuates.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_downlink_uplink_mix_discriminator
+  unit: flag
+  definition: Exclude path duplicate traffic, hardware state and RF quality; site consumption is not UE battery energy.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_model_residual_observation
+  unit: flag
+  definition: Signed observed-minus-predicted consumption residual persists on the same scoped target window.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_model_residual_corroboration
+  unit: flag
+  definition: Held-out model version, input lineage, meter and uncertainty support a residual outside qualified expectation.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_energy_model_residual_discriminator
+  unit: flag
+  definition: Exclude leakage, changed boundary, missing measurements, out-of-domain use and timestamp mismatch.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_regional_comparator_bias_observation
+  unit: flag
+  definition: Efficiency rank shifts substantially under eligible context-matched cohorts.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_regional_comparator_bias_corroboration
+  unit: flag
+  definition: Independent site configuration, coverage and qualified demand stratification identify comparison imbalance.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_regional_comparator_bias_discriminator
+  unit: flag
+  definition: Exclude faulty metering, traffic denominator changes and uncertainty/low sample support.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cooling_overhead_observation
+  unit: flag
+  definition: Facility input kWh rises while comparable radio DC energy and load remain stable.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cooling_overhead_corroboration
+  unit: flag
+  definition: Independent environmental and cooling submeter/state records show higher auxiliary consumption.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cooling_overhead_discriminator
+  unit: flag
+  definition: Exclude changed containment, meter boundary, equipment load or weather differences; no physical setpoint
+    advice.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rectifier_loss_observation
+  unit: flag
+  definition: Matched AC input and DC output energy indicate greater qualified conversion loss.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rectifier_loss_corroboration
+  unit: flag
+  definition: Meter topology, direct paired readings, active module and load records support change.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_rectifier_loss_discriminator
+  unit: flag
+  definition: Exclude downstream battery charge, meter drift, unmetered auxiliaries and matched load differences.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_battery_charging_load_observation
+  unit: flag
+  definition: Site input rises during independently observed storage recharge interval.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_battery_charging_load_corroboration
+  unit: flag
+  definition: Storage telemetry and metered energy flow reconcile charging contribution and operation timing.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_battery_charging_load_discriminator
+  unit: flag
+  definition: Exclude HVAC changes, generator transitions, missing output metering and simultaneous radio demand.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_power_source_switch_observation
+  unit: flag
+  definition: Energy channel changes coincide with verified supply transition.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_power_source_switch_corroboration
+  unit: flag
+  definition: Qualified flow direction and storage state reconcile input/output and avoid double counting.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_power_source_switch_discriminator
+  unit: flag
+  definition: Exclude genuine equipment shutdown, energy register reset and omitted generator energy; no fuel estimate
+    from kWh alone.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_temperature_constraint_observation
+  unit: flag
+  definition: Matched high-temperature interval has independently indicated resource constraint and service deficit.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_temperature_constraint_corroboration
+  unit: flag
+  definition: Hardware/environment state, resource availability and load confirm temporally compatible constraint.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_temperature_constraint_discriminator
+  unit: flag
+  definition: Exclude interference, congestion, equipment failure and sensor bias; no action on thermal protections.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_hardware_efficiency_gap_observation
+  unit: flag
+  definition: Comparable equipment groups exhibit persistent energy differences for equivalent qualified load and service.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_hardware_efficiency_gap_corroboration
+  unit: flag
+  definition: Asset revision, calibrated equipment metering and effective resource states support comparison.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_hardware_efficiency_gap_discriminator
+  unit: flag
+  definition: Exclude shared-meter allocation, bands, thermal conditions, coverage obligation and capacity differences.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_legacy_resource_idle_observation
+  unit: flag
+  definition: Verified resource remains active with low qualified demand and measured associated power.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_legacy_resource_idle_corroboration
+  unit: flag
+  definition: Effective carrier state, asset-level energy and protected service/compatibility demand distinguish fixed
+    draw.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_legacy_resource_idle_discriminator
+  unit: flag
+  definition: Exclude users not admitting, missing counters and essential coverage or voice role; no switch-off eligibility.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_unmetered_auxiliary_observation
+  unit: flag
+  definition: Stable boundary input does not reconcile to qualified component energy within known uncertainty.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_unmetered_auxiliary_corroboration
+  unit: flag
+  definition: Effective inventory and meter hierarchy identify a plausible unmetered residual or unknown allocation.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_unmetered_auxiliary_discriminator
+  unit: flag
+  definition: Exclude nested meter overlap, storage flow, losses and calibration error; leave residual unattributed if
+    unresolved.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_low_utilization_observation
+  unit: flag
+  definition: Comparable eligible intervals show low actual occupied resources and low traffic.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_low_utilization_corroboration
+  unit: flag
+  definition: Demand/access outcomes, available versus configured resource-time and coverage obligations distinguish
+    genuine slack.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_low_utilization_discriminator
+  unit: flag
+  definition: Exclude denied demand, outage, sparse sampling and unsupported extrapolation to peak periods.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_pressure_observation
+  unit: flag
+  definition: Busy-window backlog or service shortfall coincides with scarce eligible resources.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_pressure_corroboration
+  unit: flag
+  definition: Qualified demand, availability, scheduling outcomes and independent experience support constraint.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_pressure_discriminator
+  unit: flag
+  definition: Exclude RF inefficiency, hidden service path bottleneck, denominator errors and transient event mix.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sector_band_imbalance_observation
+  unit: flag
+  definition: A loaded pool coexists with measured headroom in another pool within a qualified shared service region.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sector_band_imbalance_corroboration
+  unit: flag
+  definition: Actual overlap, device compatibility, mobility and effective neighbor relationships corroborate feasible
+    demand redistribution context.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sector_band_imbalance_discriminator
+  unit: flag
+  definition: Exclude inaccessible spectrum, asymmetric RF, QoS obligations and nonoverlapping footprints; no steering
+    action.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_obligation_observation
+  unit: flag
+  definition: Observed eligible traffic is low but independent service context indicates unique or protected reach.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_obligation_corroboration
+  unit: flag
+  definition: Spatial service evidence, available alternatives and applicable service obligations show coverage dependency.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_obligation_discriminator
+  unit: flag
+  definition: Exclude unsampled areas, modeled-only coverage, inability to attach and unsupported obligation inference.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_headroom_gap_observation
+  unit: flag
+  definition: Projected displacement exceeds qualified recipient capacity or causes unresolved coverage uncertainty.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_headroom_gap_corroboration
+  unit: flag
+  definition: Current neighbor relations, overlapping service eligibility, observed demand and independently qualified
+    forecast support risk.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_headroom_gap_discriminator
+  unit: flag
+  definition: Exclude mere geographic adjacency, incompatible devices, non-additive demand and model extrapolation.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_upgrade_mismatch_observation
+  unit: flag
+  definition: Candidate investment targets a resource that is not corroborated as limiting service.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_upgrade_mismatch_corroboration
+  unit: flag
+  definition: Actual load, radio delivery, transport/service dependency and independent demand indicate alternate constraint.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_capacity_upgrade_mismatch_discriminator
+  unit: flag
+  definition: Exclude simultaneous limitations, future demand and changed resource eligibility; no investment approval.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_site_redundancy_gap_observation
+  unit: flag
+  definition: Candidate alternate site seems to cover footprint but common dependency or capacity gap remains.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_site_redundancy_gap_corroboration
+  unit: flag
+  definition: Effective physical/logical dependency and observed service resilience evidence identify shared risk.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_site_redundancy_gap_discriminator
+  unit: flag
+  definition: Exclude modeled-only overlap, missing contingency demand, individual subscriber tracing and incomplete
+    failover state.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_demand_forecast_gap_observation
+  unit: flag
+  definition: Capacity forecast breaches or spare capacity changes when decision horizon or eligible demand changes.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_demand_forecast_gap_corroboration
+  unit: flag
+  definition: Versioned forecast origin, horizon, outcome maturity/uncertainty and qualified deployment scenario align
+    need.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_demand_forecast_gap_discriminator
+  unit: flag
+  definition: Exclude leakage, obsolete forecasts, event shift, double count of offloaded demand and unqualified extrapolation.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_opportunity_observation
+  unit: flag
+  definition: A repeated low-demand window coincides with verified controllable resource scope and meaningful measured
+    draw.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_opportunity_corroboration
+  unit: flag
+  definition: Matched historical states, coverage/accessibility, contingency demand and feasible alternate capacity provide
+    review evidence.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_opportunity_discriminator
+  unit: flag
+  definition: Exclude essential coverage, missing demand, protected operations, wake-up uncertainty and unsupported state
+    transitions; no activation.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_state_mismatch_observation
+  unit: flag
+  definition: Configured sleep or inactive indicator disagrees with measured consumption or verified effective availability.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_state_mismatch_corroboration
+  unit: flag
+  definition: Independent state telemetry, resource inventory and meter context establish actual state.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_sleep_state_mismatch_discriminator
+  unit: flag
+  definition: Exclude stale config, meter boundary, transitional charge and hidden shared auxiliary loads.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_wakeup_delay_observation
+  unit: flag
+  definition: Independently verified resource restoration occurs after qualified demand starts and service degrades.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_wakeup_delay_corroboration
+  unit: flag
+  definition: State-transition timelines, access outcomes and neighboring load corroborate delay.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_wakeup_delay_discriminator
+  unit: flag
+  definition: Exclude unrelated faults, clock mismatch, lack of demand evidence and planned maintenance; never attempt
+    transition.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_regression_observation
+  unit: flag
+  definition: Matched observed service outcomes deteriorate geographically during a documented state interval.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_regression_corroboration
+  unit: flag
+  definition: Independent availability, eligible aggregates and actual serving/neighbor context corroborate service reach
+    loss.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_regression_discriminator
+  unit: flag
+  definition: Exclude same-time faults, sample selection, changed mix and planned work; temporal association not causal
+    proof.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_energy_rebound_observation
+  unit: flag
+  definition: Comparable local energy decreases while qualified recipient demand and energy increase.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_energy_rebound_corroboration
+  unit: flag
+  definition: Matched nonoverlapping cluster meter boundaries, demand and actual serving redistribution establish net
+    change.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_neighbor_energy_rebound_discriminator
+  unit: flag
+  definition: Exclude external workload, weather, simultaneous changes and missing cluster members; compare equivalent
+    service.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cluster_energy_comparison_observation
+  unit: flag
+  definition: Matched cluster boundaries and comparable delivered service show an energy difference across specified
+    periods.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cluster_energy_comparison_corroboration
+  unit: flag
+  definition: Complete scoped nonoverlapping meter totals and supported coverage/demand/service guardrails confirm accounting
+    and uncertainty.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cluster_energy_comparison_discriminator
+  unit: flag
+  definition: Exclude member changes, unmatched demand/service, rebound, outages and confounded before-after attribution.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_saving_estimate_gap_observation
+  unit: flag
+  definition: Projected kWh saving differs from qualified observed energy or lacks a comparable baseline.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_saving_estimate_gap_corroboration
+  unit: flag
+  definition: Model version, state duration, input assumptions and matched meter/supporting outcomes establish estimate
+    validity.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_saving_estimate_gap_discriminator
+  unit: flag
+  definition: Exclude extrapolation, forecast leakage, neighbor rebound and unavailable measurements; never claim realized
+    savings.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_saving_service_gap_observation
+  unit: flag
+  definition: Qualified energy declines while access, retainability, throughput or service exposure worsens.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_saving_service_gap_corroboration
+  unit: flag
+  definition: Independent KPI denominators, availability, served demand and protected strata show a non-equivalent outcome.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_saving_service_gap_discriminator
+  unit: flag
+  definition: Exclude shifted demand, comparator contamination, missing telemetry or deferred recovery; no net benefit
+    claim.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cost_boundary_gap_observation
+  unit: flag
+  definition: Scenario costs differ even when qualified consumption and timing are comparable.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cost_boundary_gap_corroboration
+  unit: flag
+  definition: Approved abstract cost-policy version, time bands and included cost categories identify assumption difference.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_cost_boundary_gap_discriminator
+  unit: flag
+  definition: Exclude private contract values, unmodeled demand charges and unsupported extrapolation; no actual monetary
+    estimate.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_asset_comparison_gap_observation
+  unit: flag
+  definition: Candidate rankings change when benefit horizon, asset scope or omitted dependencies are aligned.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_asset_comparison_gap_corroboration
+  unit: flag
+  definition: Approved scenario inputs, asset inventory, demand and qualified outcome assumptions expose comparison asymmetry.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_asset_comparison_gap_discriminator
+  unit: flag
+  definition: Exclude sunk-cost confusion, already committed work, double counting and unbounded forecast assumptions.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_investment_priority_gap_observation
+  unit: flag
+  definition: Relative candidate order changes under approved alternate scenarios or uncertainty bounds.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_investment_priority_gap_corroboration
+  unit: flag
+  definition: Versioned policy, qualified baseline, comparable benefit/cost scope and scenario uncertainty support sensitivity.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_investment_priority_gap_discriminator
+  unit: flag
+  definition: Exclude unsupported causal savings, noncomparable options and confidential financial inputs; no ranking
+    authority.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_value_gap_observation
+  unit: flag
+  definition: A low-traffic candidate has observed unique or highly constrained coverage/service dependency.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_value_gap_corroboration
+  unit: flag
+  definition: Qualified aggregate footprint and effective alternatives plus approved obligation context establish decision
+    relevance.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_coverage_value_gap_discriminator
+  unit: flag
+  definition: Exclude inferred individual value, modeled-only service, inadequate sampling and implicit monetization.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_resilience_investment_gap_observation
+  unit: flag
+  definition: Qualified alternative has a different dependency/failure-domain profile at similar normal demand.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_resilience_investment_gap_corroboration
+  unit: flag
+  definition: Effective infrastructure dependencies, scenario outcomes and protected exposure establish resilience difference.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_resilience_investment_gap_discriminator
+  unit: flag
+  definition: Exclude assumed physical diversity, unvalidated failure rates, double counting and unsupported financial
+    value.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_deployment_constraint_gap_observation
+  unit: flag
+  definition: A scenario assumes an asset configuration not supported by qualified effective resource or readiness context.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_deployment_constraint_gap_corroboration
+  unit: flag
+  definition: Asset inventory, approved scenario constraints and service-path dependencies distinguish feasibility gap.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_deployment_constraint_gap_discriminator
+  unit: flag
+  definition: Exclude outdated inventory, speculative dates, assumed permits and unauthorized network changes.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_benefit_double_count_gap_observation
+  unit: flag
+  definition: Sum of candidate scenario effects exceeds a reconciled joint scenario for the same scope.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_benefit_double_count_gap_corroboration
+  unit: flag
+  definition: Qualified overlap/serving relations, scenario lineage and common baseline identify intersecting benefits.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_benefit_double_count_gap_discriminator
+  unit: flag
+  definition: Exclude compatible independent benefit components, unit mismatch and scenario horizon differences.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_investment_validation_gap_observation
+  unit: flag
+  definition: Actual post-change outcome differs from promised scenario with uncertain attribution.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_investment_validation_gap_corroboration
+  unit: flag
+  definition: Matched pre/post cohort, change history, comparator validity and actual service/energy scope identify comparison
+    limits.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+- id: site_energy_post_investment_validation_gap_discriminator
+  unit: flag
+  definition: Exclude regression to mean, spillover, censoring and incomplete deployment; no causal or financial claim.
+  derivation: Supply 1 only when the specific scope-bound assertion is supported by authorized matched and sufficient
+    evidence; 0 only on explicit refutation; omit unknown, missing, stale, censored, suppressed or inapplicable data.
+    Preserve effective metering topology and nonoverlapping boundaries, units/polarity, coverage and complete aligned
+    windows, distinct traffic or activity definitions, eligible load and service context, comparator/scenario identity,
+    provenance and uncertainty. No personal identifier, individual history, proprietary measurement, cost figure or executable
+    command. Assertions are not validated classifiers or raw metrics.
+  kind: operator_derived
+units:
+- units/meter-boundary-gap.yaml
+- units/meter-overlap.yaml
+- units/energy-window-gap.yaml
+- units/energy-counter-gap.yaml
+- units/energy-unit-gap.yaml
+- units/shared-site-allocation.yaml
+- units/traffic-denominator-gap.yaml
+- units/active-user-denominator.yaml
+- units/energy-per-gb.yaml
+- units/energy-per-active-user.yaml
+- units/idle-baseload.yaml
+- units/load-energy-slope.yaml
+- units/rf-efficiency-loss.yaml
+- units/downlink-uplink-mix.yaml
+- units/energy-model-residual.yaml
+- units/regional-comparator-bias.yaml
+- units/cooling-overhead.yaml
+- units/rectifier-loss.yaml
+- units/battery-charging-load.yaml
+- units/power-source-switch.yaml
+- units/temperature-constraint.yaml
+- units/hardware-efficiency-gap.yaml
+- units/legacy-resource-idle.yaml
+- units/unmetered-auxiliary.yaml
+- units/low-utilization.yaml
+- units/capacity-pressure.yaml
+- units/sector-band-imbalance.yaml
+- units/coverage-obligation.yaml
+- units/neighbor-headroom-gap.yaml
+- units/capacity-upgrade-mismatch.yaml
+- units/site-redundancy-gap.yaml
+- units/demand-forecast-gap.yaml
+- units/sleep-opportunity.yaml
+- units/sleep-state-mismatch.yaml
+- units/wakeup-delay.yaml
+- units/coverage-regression.yaml
+- units/neighbor-energy-rebound.yaml
+- units/cluster-energy-comparison.yaml
+- units/saving-estimate-gap.yaml
+- units/post-saving-service-gap.yaml
+- units/cost-boundary-gap.yaml
+- units/asset-comparison-gap.yaml
+- units/investment-priority-gap.yaml
+- units/coverage-value-gap.yaml
+- units/resilience-investment-gap.yaml
+- units/deployment-constraint-gap.yaml
+- units/benefit-double-count-gap.yaml
+- units/post-investment-validation-gap.yaml

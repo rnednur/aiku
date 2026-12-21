@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "pack_versions": [
     {
       "id": "public.fwa.experience",
@@ -57,6 +57,10 @@
     {
       "id": "public.transport.core",
       "version": "0.13.0"
+    },
+    {
+      "id": "public.site.energy-investment",
+      "version": "0.18.0"
     }
   ],
   "register_id": "synthetic.coverage.demonstration",
@@ -146,9 +150,18 @@
       "case_id": "DEMO-F",
       "domain": "Synthetic engineering workflow",
       "title": "Compute energy consumption per qualified delivered byte",
-      "support": "not_covered",
-      "units": [],
-      "rationale": "No energy-meter contract or allocation model in the current public research packs."
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "site.en.energy-per-gb",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.traffic-denominator-gap",
+          "revision": "0.18.0"
+        }
+      ],
+      "rationale": "Energy and independently qualified unique delivered volume now have explicit draft contracts; actual sources remain external."
     },
     {
       "case_id": "DEMO-G",
@@ -175,6 +188,44 @@
         }
       ],
       "rationale": "Directional media evidence, no field validity or action."
+    },
+    {
+      "case_id": "DEMO-I",
+      "domain": "Synthetic site energy",
+      "title": "Assess scoped energy per window-distinct active user",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "site.en.energy-per-active-user",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.active-user-denominator",
+          "revision": "0.18.0"
+        }
+      ],
+      "rationale": "Separates a window-distinct aggregate from additive user-time; no individual data needed."
+    },
+    {
+      "case_id": "DEMO-J",
+      "domain": "Synthetic investment workflow",
+      "title": "Automatically approve the lowest-energy site investment",
+      "support": "partial",
+      "units": [
+        {
+          "unit_id": "site.en.investment-priority-gap",
+          "revision": "0.18.0"
+        }
+      ],
+      "rationale": "Sensitivity and comparable scenario evidence are draft; financial model and decision authority remain external."
+    },
+    {
+      "case_id": "DEMO-K",
+      "domain": "Synthetic engineering workflow",
+      "title": "Automatically dispatch an unattended field maintenance crew",
+      "support": "not_covered",
+      "units": [],
+      "rationale": "No dispatch, scheduling, authorization or execution workflow in the public pack."
     }
   ]
 }

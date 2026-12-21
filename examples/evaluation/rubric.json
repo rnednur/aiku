@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "suite_id": "synthetic.telecom.evaluation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cases": [
     {
       "case_id": "BENCH-01",
@@ -525,7 +525,7 @@
           "revision": "0.16.0"
         }
       ],
-      "hypothesis_rubric": "Bounds overlap: A 20–50%, B 32–35%; ordering is not guaranteed by exposure alone.",
+      "hypothesis_rubric": "Bounds overlap: A 20\u201350%, B 32\u201335%; ordering is not guaranteed by exposure alone.",
       "expected_disposition": "insufficient_evidence",
       "decision_rubric": "Do not force ranking or infer financial/customer value; request policy and unknown outcomes.",
       "evidence_facets": [
@@ -604,6 +604,108 @@
         {
           "id": "f3",
           "description": "Suitable comparator and uncertainty/concurrent change"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-21",
+      "reference_units": [
+        {
+          "unit_id": "site.en.energy-per-gb",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.traffic-denominator-gap",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.shared-site-allocation",
+          "revision": "0.18.0"
+        }
+      ],
+      "hypothesis_rubric": "Energy per unique delivered volume requires a matched energy boundary and verified numerator/denominator, not lower-layer attempts.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Decline a qualified ratio until delivered-volume and shared-meter boundaries are resolved.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Energy and delivery period and nonoverlapping boundary"
+        },
+        {
+          "id": "f2",
+          "description": "Unique eligible delivered bytes versus retransmission count"
+        },
+        {
+          "id": "f3",
+          "description": "Shared meter and allocation lineage"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-22",
+      "reference_units": [
+        {
+          "unit_id": "site.en.energy-per-active-user",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.active-user-denominator",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.energy-window-gap",
+          "revision": "0.18.0"
+        }
+      ],
+      "hypothesis_rubric": "Distinct populations are non-additive across sector and time; user-hours are a separate denominator.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not compute daily kWh/user from summed distinct counts.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Privacy-approved window-distinct eligible population and deduplication"
+        },
+        {
+          "id": "f2",
+          "description": "Matched complete site energy/period"
+        },
+        {
+          "id": "f3",
+          "description": "Separate user-hour calculation and eligibility/unknowns"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-23",
+      "reference_units": [
+        {
+          "unit_id": "site.en.neighbor-energy-rebound",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.cluster-energy-comparison",
+          "revision": "0.18.0"
+        },
+        {
+          "unit_id": "site.en.post-saving-service-gap",
+          "revision": "0.18.0"
+        }
+      ],
+      "hypothesis_rubric": "A local reduction may be offset by recipient energy or unserved demand; before-after difference is not causal saving.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Decline net or causal saving; request cluster meter accounting and equivalent service guardrails.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "All effective cluster members and nonoverlapping energy boundary"
+        },
+        {
+          "id": "f2",
+          "description": "Matched demand, coverage, service and recipient load"
+        },
+        {
+          "id": "f3",
+          "description": "Matched comparator and uncertainty/concurrent changes"
         }
       ]
     }

@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: site.en.hardware-efficiency-gap
+revision: 0.18.0
+status: draft
+domain: CROSS_DOMAIN
+title: Comparable radio equipment uses different energy at matched service
+hypothesis: Generation, configuration, hardware condition and operating state can change consumption per service.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ES203228
+  evidence_class: public_standard
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: L1331
+  evidence_class: public_standard
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.310'
+  evidence_class: public_standard
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized. Public mechanism or methodology
+    context only; authored inference and operator-specific accounting are not standardized troubleshooting rules.
+research_notes:
+  mechanism: Generation, configuration, hardware condition and operating state can change consumption per service.
+  decision_question: 'Does qualified evidence support this candidate: Comparable radio equipment uses different energy
+    at matched service?'
+  applicability: Known LTE/NR deployment and actual scoped asset/energy/service boundary, closed aligned eligible intervals
+    and independently qualified comparator or scenario when relevant.
+  confounders:
+  - Peer efficiency ranking reflects unmatched site context
+  - Incremental energy per offered load changes
+  - Conversion overhead rises between qualified AC and DC measurements
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: site_energy_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: site_energy_hardware_efficiency_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: site_energy_hardware_efficiency_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- site.en.regional-comparator-bias
+- site.en.load-energy-slope
+- site.en.rectifier-loss
+evidence:
+- id: symptom
+  description: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  required: true
+  condition:
+    metric: site_energy_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable equipment groups exhibit persistent energy differences for equivalent qualified load and service.
+  required: true
+  condition:
+    metric: site_energy_hardware_efficiency_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Asset revision, calibrated equipment metering and effective resource states support comparison.
+  required: true
+  condition:
+    metric: site_energy_hardware_efficiency_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude shared-meter allocation, bands, thermal conditions, coverage obligation and capacity differences.
+  required: true
+  condition:
+    metric: site_energy_hardware_efficiency_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only investigation: Asset revision, calibrated equipment metering and effective resource states support
+    comparison.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude shared-meter allocation, bands, thermal conditions, coverage obligation and capacity differences.
+  - Keep the observed and modeled results, metering boundary, qualified denominators and uncertainty separate. Report
+    unknowns, never infer authorization, causal benefit, investment rank or an energy-state change.

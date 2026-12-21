@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: site.en.active-user-denominator
+revision: 0.18.0
+status: draft
+domain: CROSS_DOMAIN
+title: Active-user denominator confuses users, sessions or user-time
+hypothesis: Summing per-cell or per-minute distinct counts double counts a user; active-user hours are a different unit.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ES203228
+  evidence_class: public_standard
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: L1331
+  evidence_class: public_standard
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.310'
+  evidence_class: public_standard
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized. Public mechanism or methodology
+    context only; authored inference and operator-specific accounting are not standardized troubleshooting rules.
+research_notes:
+  mechanism: Summing per-cell or per-minute distinct counts double counts a user; active-user hours are a different unit.
+  decision_question: 'Does qualified evidence support this candidate: Active-user denominator confuses users, sessions
+    or user-time?'
+  applicability: Known LTE/NR deployment and actual scoped asset/energy/service boundary, closed aligned eligible intervals
+    and independently qualified comparator or scenario when relevant.
+  confounders:
+  - Qualified energy per active user is elevated
+  - Traffic volume denominator is not unique useful delivery
+  - Energy and delivered service windows are misaligned
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: site_energy_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: site_energy_active_user_denominator_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: site_energy_active_user_denominator_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- site.en.energy-per-active-user
+- site.en.traffic-denominator-gap
+- site.en.energy-window-gap
+evidence:
+- id: symptom
+  description: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  required: true
+  condition:
+    metric: site_energy_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported active users are formed from non-additive interval or carrier distinct counts.
+  required: true
+  condition:
+    metric: site_energy_active_user_denominator_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Privacy-approved unique scoped aggregate or eligible user-time definition establishes the population and
+    window.
+  required: true
+  condition:
+    metric: site_energy_active_user_denominator_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude mix change, multi-connectivity duplicates, minimum activity threshold changes and suppressed populations.
+  required: true
+  condition:
+    metric: site_energy_active_user_denominator_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only investigation: Privacy-approved unique scoped aggregate or eligible user-time definition establishes
+    the population and window.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude mix change, multi-connectivity duplicates, minimum activity threshold changes and suppressed populations.
+  - Keep the observed and modeled results, metering boundary, qualified denominators and uncertainty separate. Report
+    unknowns, never infer authorization, causal benefit, investment rank or an energy-state change.

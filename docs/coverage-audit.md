@@ -56,7 +56,7 @@ duplicate hypothesis. Semantic overlap review is a separate engineering task.
 aiku coverage-audit --register examples/coverage/synthetic-register.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
 ```
 
-The bundled eight-case register is an independent public synthetic example,
+The bundled eleven-case register is an independent public synthetic example,
 not a real operator catalog or a report of private use-case coverage. The
 contract accepts an authorized external register without changing/publishing
 it. A caller decides where to store the resulting report. No private source,

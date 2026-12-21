@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: site.en.investment-priority-gap
+revision: 0.18.0
+status: draft
+domain: CROSS_DOMAIN
+title: Investment ranking is unstable under uncertain benefits and constraints
+hypothesis: Capacity, service, coverage, cost and risk involve operator priorities and uncertain modeled outcomes.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ES203228
+  evidence_class: public_standard
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: L1331
+  evidence_class: public_standard
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.310'
+  evidence_class: public_standard
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized. Public mechanism or methodology
+    context only; authored inference and operator-specific accounting are not standardized troubleshooting rules.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio measurements; observations
+    can be incomplete or selection-biased. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: CAUSALTS
+  evidence_class: public_standard
+  scope: Public methodological research on time-series counterfactual comparisons, contemporaneous controls and temporal
+    effects; requires suitable assumptions and comparison data, does not establish causal attribution in these units.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: FORECAST
+  evidence_class: public_standard
+  scope: Public methodology for benchmark forecasts, forecast errors, prediction intervals and time-series cross-validation;
+    not a normative specification or validated telecom predictor. Public mechanism or methodology context only; authored
+    inference and operator-specific accounting are not standardized troubleshooting rules.
+research_notes:
+  mechanism: Capacity, service, coverage, cost and risk involve operator priorities and uncertain modeled outcomes.
+  decision_question: 'Does qualified evidence support this candidate: Investment ranking is unstable under uncertain
+    benefits and constraints?'
+  applicability: Known LTE/NR deployment and actual scoped asset/energy/service boundary, closed aligned eligible intervals
+    and independently qualified comparator or scenario when relevant.
+  confounders:
+  - Investment alternatives use unlike service or cost boundaries
+  - Future demand and capacity horizon are not aligned
+  - Energy cost comparison uses unmatched tariff or boundary assumptions
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: site_energy_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: site_energy_investment_priority_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: site_energy_investment_priority_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- site.en.asset-comparison-gap
+- site.en.demand-forecast-gap
+- site.en.cost-boundary-gap
+evidence:
+- id: symptom
+  description: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  required: true
+  condition:
+    metric: site_energy_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Relative candidate order changes under approved alternate scenarios or uncertainty bounds.
+  required: true
+  condition:
+    metric: site_energy_investment_priority_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Versioned policy, qualified baseline, comparable benefit/cost scope and scenario uncertainty support sensitivity.
+  required: true
+  condition:
+    metric: site_energy_investment_priority_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unsupported causal savings, noncomparable options and confidential financial inputs; no ranking
+    authority.
+  required: true
+  condition:
+    metric: site_energy_investment_priority_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only investigation: Versioned policy, qualified baseline, comparable benefit/cost scope and scenario
+    uncertainty support sensitivity.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude unsupported causal savings, noncomparable options and confidential financial inputs; no ranking authority.
+  - Keep the observed and modeled results, metering boundary, qualified denominators and uncertainty separate. Report
+    unknowns, never infer authorization, causal benefit, investment rank or an energy-state change.

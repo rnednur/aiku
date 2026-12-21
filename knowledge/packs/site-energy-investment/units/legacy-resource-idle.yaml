@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: site.en.legacy-resource-idle
+revision: 0.18.0
+status: draft
+domain: CROSS_DOMAIN
+title: Legacy or low-use resources retain persistent energy draw
+hypothesis: An always-on carrier or resource pool may serve coverage, compatibility or protected service despite low
+  traffic.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ES203228
+  evidence_class: public_standard
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: L1331
+  evidence_class: public_standard
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.310'
+  evidence_class: public_standard
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized. Public mechanism or methodology
+    context only; authored inference and operator-specific accounting are not standardized troubleshooting rules.
+research_notes:
+  mechanism: An always-on carrier or resource pool may serve coverage, compatibility or protected service despite low
+    traffic.
+  decision_question: 'Does qualified evidence support this candidate: Legacy or low-use resources retain persistent energy
+    draw?'
+  applicability: Known LTE/NR deployment and actual scoped asset/energy/service boundary, closed aligned eligible intervals
+    and independently qualified comparator or scenario when relevant.
+  confounders:
+  - Persistent site energy does not fall with qualified off-peak traffic
+  - Low observed utilization is not proof of excess capacity
+  - Low traffic masks essential coverage or protected service role
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: site_energy_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: site_energy_legacy_resource_idle_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: site_energy_legacy_resource_idle_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- site.en.idle-baseload
+- site.en.low-utilization
+- site.en.coverage-obligation
+evidence:
+- id: symptom
+  description: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  required: true
+  condition:
+    metric: site_energy_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified resource remains active with low qualified demand and measured associated power.
+  required: true
+  condition:
+    metric: site_energy_legacy_resource_idle_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Effective carrier state, asset-level energy and protected service/compatibility demand distinguish fixed
+    draw.
+  required: true
+  condition:
+    metric: site_energy_legacy_resource_idle_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude users not admitting, missing counters and essential coverage or voice role; no switch-off eligibility.
+  required: true
+  condition:
+    metric: site_energy_legacy_resource_idle_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only investigation: Effective carrier state, asset-level energy and protected service/compatibility demand
+    distinguish fixed draw.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude users not admitting, missing counters and essential coverage or voice role; no switch-off eligibility.
+  - Keep the observed and modeled results, metering boundary, qualified denominators and uncertainty separate. Report
+    unknowns, never infer authorization, causal benefit, investment rank or an energy-state change.

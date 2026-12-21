@@ -1,0 +1,168 @@
+schema_version: '0.3'
+id: site.en.rf-efficiency-loss
+revision: 0.18.0
+status: draft
+domain: CROSS_DOMAIN
+title: Poor delivery efficiency increases energy per useful service
+hypothesis: RF impairment and retransmission can consume transmission opportunities without increasing useful delivered
+  data.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ES203228
+  evidence_class: public_standard
+  scope: Mobile network energy assessment methodology, boundary, energy and data volume/coverage context. Local accounting
+    and allocation remain to be qualified. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: L1331
+  evidence_class: public_standard
+  scope: Assessment metrics and methods for mobile networks defined by geographic, demographic or topological boundaries.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.310'
+  evidence_class: public_standard
+  scope: 5G energy efficiency and energy-saving management context; neighboring capacity, coverage and service considerations.
+    Operator-approved deployment and policy required; no control decision authorized. Public mechanism or methodology
+    context only; authored inference and operator-specific accounting are not standardized troubleshooting rules.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope must be established.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation and effective
+    revision require verification. Public mechanism or methodology context only; authored inference and operator-specific
+    accounting are not standardized troubleshooting rules.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established. Public mechanism
+    or methodology context only; authored inference and operator-specific accounting are not standardized troubleshooting
+    rules.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific collection semantics.
+    Public mechanism or methodology context only; authored inference and operator-specific accounting are not standardized
+    troubleshooting rules.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable release. Public mechanism
+    or methodology context only; authored inference and operator-specific accounting are not standardized troubleshooting
+    rules.
+research_notes:
+  mechanism: RF impairment and retransmission can consume transmission opportunities without increasing useful delivered
+    data.
+  decision_question: 'Does qualified evidence support this candidate: Poor delivery efficiency increases energy per useful
+    service?'
+  applicability: Known LTE/NR deployment and actual scoped asset/energy/service boundary, closed aligned eligible intervals
+    and independently qualified comparator or scenario when relevant.
+  confounders:
+  - Traffic volume denominator is not unique useful delivery
+  - Incremental energy per offered load changes
+  - Qualified offered demand exceeds eligible resource headroom
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: site_energy_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: site_energy_rf_efficiency_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: site_energy_rf_efficiency_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- site.en.traffic-denominator-gap
+- site.en.load-energy-slope
+- site.en.capacity-pressure
+evidence:
+- id: symptom
+  description: Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment
+    scenario discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  required: true
+  condition:
+    metric: site_energy_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Higher energy intensity coincides with qualified degraded radio efficiency and repeated transmissions.
+  required: true
+  condition:
+    metric: site_energy_rf_efficiency_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Aligned lower-layer attempts and unique higher-layer delivery support waste rather than increased useful
+    traffic.
+  required: true
+  condition:
+    metric: site_energy_rf_efficiency_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Control for load, MCS/coverage mix, power envelope, equipment state and external path bottleneck.
+  required: true
+  condition:
+    metric: site_energy_rf_efficiency_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only investigation: Aligned lower-layer attempts and unique higher-layer delivery support waste rather
+    than increased useful traffic.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Control for load, MCS/coverage mix, power envelope, equipment state and external path bottleneck.
+  - Keep the observed and modeled results, metering boundary, qualified denominators and uncertainty separate. Report
+    unknowns, never infer authorization, causal benefit, investment rank or an energy-state change.

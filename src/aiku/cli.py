@@ -2,7 +2,9 @@
 import argparse
 import json
 import sys
-from .core import PackError, load_pack, load_observation, search, assess
+from .core import PackError, load_pack, load_observation, search, assess, read_yaml
+from pathlib import Path
+from .energy_accounting import calculate_energy_accounting
 from .catalog import load_catalog, resolve_parameter, traverse, ontology
 from .evidence_bindings import evidence_plan
 from .data_capabilities import load_capabilities
@@ -58,8 +60,13 @@ def main(argv=None):
     evaluation.add_argument('--arm-a', required=True)
     evaluation.add_argument('--arm-b', required=True)
     evaluation.add_argument('--packs-root', required=True)
+    energy = commands.add_parser('energy-accounting', help='Compute scoped synthetic energy ratios from qualified aggregates (no data access)')
+    energy.add_argument('--input', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'energy-accounting':
+            print(json.dumps(calculate_energy_accounting(read_yaml(Path(args.input))), indent=2, allow_nan=False))
+            return 0
         if args.command == 'coverage-audit':
             print(json.dumps(audit_coverage(args.register,args.packs_root,args.bindings_root,args.catalog_root),indent=2,allow_nan=False))
             return 0
