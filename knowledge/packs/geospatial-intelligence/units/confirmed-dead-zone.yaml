@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: geo.int.confirmed-dead-zone
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Observed service unavailability recurs in a sampled geographic zone
+hypothesis: A spatial pocket can lack viable access even while nearby sectors remain available.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.'
+research_notes:
+  mechanism: A spatial pocket can lack viable access even while nearby sectors remain available.
+  decision_question: 'Does matched evidence support this candidate: Observed service unavailability
+    recurs in a sampled geographic zone?'
+  applicability: Authorized qualified attempts, bounded spatial accuracy, service eligibility and
+    contemporaneous controls.
+  confounders:
+  - Geolocated measurement population underrepresents the target area
+  - Matched indoor service degrades relative to outdoor service
+  - Qualified service failures overlap a contemporaneous network outage footprint
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_confirmed_dead_zone_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_confirmed_dead_zone_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.measurement-selection-gap
+- geo.int.indoor-outdoor-gap
+- geo.int.outage-exposure
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated qualified access or service failures are localized within the zone.
+  required: true
+  condition:
+    metric: geo_confirmed_dead_zone_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent radio/access outcome evidence corroborates unavailable service despite
+    eligible demand.
+  required: true
+  condition:
+    metric: geo_confirmed_dead_zone_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no reporting, indoor-only sample mix, device or subscription restrictions,
+    and unrelated service-path outages.
+  required: true
+  condition:
+    metric: geo_confirmed_dead_zone_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare existing qualified access results and nearby controls; unsampled zones
+    stay unknown.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare existing qualified access results and nearby controls; unsampled zones stay unknown.
+    Preserve actual versus predicted service, known and unknown exposure, privacy suppression, spatial
+    and temporal join provenance, and independent evidence.

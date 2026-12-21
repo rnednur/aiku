@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.spatial-edge-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Truncated study boundary biases local-neighborhood comparisons
+hypothesis: A neighborhood near an analysis boundary may lack relevant outside observations.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+- source_id: GeoParquet
+  evidence_class: public_standard
+  scope: Geospatial column encoding and geometry/CRS metadata; producer and join validity must be
+    independently established. Public technical or methodological context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: OGCDGGS
+  evidence_class: public_standard
+  scope: Conceptual discrete global grid reference and operations, including equal-area systems;
+    no claim of H3 equal-area properties or OGC conformance. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: SPATIALCV
+  evidence_class: public_standard
+  scope: Public methodological research, not a normative standard; dependence-aware evaluation and
+    holdout design context, not specific validation of these hypotheses. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A neighborhood near an analysis boundary may lack relevant outside observations.
+  decision_question: 'Does matched evidence support this candidate: Truncated study boundary biases
+    local-neighborhood comparisons?'
+  applicability: Declared study extent, neighborhood policy, accessible bordering context and support.
+  confounders:
+  - Spatial association changes with analytical grain or zone boundaries
+  - Spatial rates or residuals are unstable under sparse qualified support
+  - An interpolated map implies service in places without qualified observation support
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_spatial_edge_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_spatial_edge_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.scale-sensitivity
+- geo.int.small-sample-gap
+- geo.int.interpolation-support-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Border clusters or estimates change under a justified comparable boundary treatment.
+  required: true
+  condition:
+    metric: geo_spatial_edge_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent neighboring support or methodological audit confirms truncation effect.
+  required: true
+  condition:
+    metric: geo_spatial_edge_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude real service transition at the boundary and suppressed outside data misread
+    as zero.
+  required: true
+  condition:
+    metric: geo_spatial_edge_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review boundary sensitivity and mark unavailable adjacent context unknown.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review boundary sensitivity and mark unavailable adjacent context unknown. Preserve actual versus
+    predicted service, known and unknown exposure, privacy suppression, spatial and temporal join
+    provenance, and independent evidence.

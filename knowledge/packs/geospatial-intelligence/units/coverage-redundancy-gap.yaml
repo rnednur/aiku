@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: geo.int.coverage-redundancy-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: A qualified zone lacks independently usable alternate cell service
+hypothesis: Service can depend on one actual usable cell even when predicted coverage overlaps.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Service can depend on one actual usable cell even when predicted coverage overlaps.
+  decision_question: 'Does matched evidence support this candidate: A qualified zone lacks independently
+    usable alternate cell service?'
+  applicability: Actual serving/candidate identities, service eligibility and contemporaneous qualified
+    measurements.
+  confounders:
+  - Qualified service in a zone depends disproportionately on lower-frequency coverage
+  - Observed handover transition lacks an adequate usable overlap zone
+  - Predicted backup serving coverage is not corroborated by actual alternate service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_coverage_redundancy_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_coverage_redundancy_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.low-band-only-gap
+- geo.int.insufficient-overlap
+- geo.int.alternate-service-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Only one cell is observed as viable for the eligible cohort under matched conditions.
+  required: true
+  condition:
+    metric: geo_coverage_redundancy_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent candidate access or measurement evidence shows alternatives not qualified.
+  required: true
+  condition:
+    metric: geo_coverage_redundancy_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude sampling bias, access policy and deliberate service restrictions; no outage
+    inferred.
+  required: true
+  condition:
+    metric: geo_coverage_redundancy_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review alternate qualified service evidence; do not disable cells to test
+    redundancy.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review alternate qualified service evidence; do not disable cells to test redundancy. Preserve
+    actual versus predicted service, known and unknown exposure, privacy suppression, spatial and
+    temporal join provenance, and independent evidence.

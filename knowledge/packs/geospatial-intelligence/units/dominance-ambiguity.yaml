@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: geo.int.dominance-ambiguity
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Several qualified candidates have similar radio strength without clear dominance
+hypothesis: Comparable candidates may yield unstable serving or ambiguous model assignment.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.'
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Comparable candidates may yield unstable serving or ambiguous model assignment.
+  decision_question: 'Does matched evidence support this candidate: Several qualified candidates
+    have similar radio strength without clear dominance?'
+  applicability: Matched measurement type, bands, neighbor eligibility and known accuracy.
+  confounders:
+  - Spatial association is ambiguous for reused physical cell identities
+  - Multiple usable footprints overlap with correlated service instability
+  - Predicted dominant cell differs from qualified measured candidate ordering
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_dominance_ambiguity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_dominance_ambiguity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.pci-spatial-ambiguity
+- geo.int.excessive-overlap
+- geo.int.dominance-residual
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Several qualified candidates have margins comparable to measurement uncertainty.
+  required: true
+  condition:
+    metric: geo_dominance_ambiguity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent radio and mobility evidence confirms ambiguous candidate ordering.
+  required: true
+  condition:
+    metric: geo_dominance_ambiguity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude PCI identity ambiguity, unlike signal types and sample censoring.
+  required: true
+  condition:
+    metric: geo_dominance_ambiguity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review eligible candidate margins and serving outcomes, not simply strongest
+    signal.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review eligible candidate margins and serving outcomes, not simply strongest signal. Preserve
+    actual versus predicted service, known and unknown exposure, privacy suppression, spatial and
+    temporal join provenance, and independent evidence.

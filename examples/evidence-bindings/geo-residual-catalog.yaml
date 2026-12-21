@@ -1,0 +1,68 @@
+schema_version: '0.1'
+binding_id: synthetic.spatial_residual.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.geo.intelligence
+pack_version: 0.15.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.5.0
+bindings:
+- unit_id: geo.int.residual-spatial-cluster
+  unit_revision: 0.15.0
+  evidence_id: e2
+  metric: geo_residual_spatial_cluster_corroboration
+  unit: flag
+  recipe_id: synthetic.spatial_residual
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_spatial_residual
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.spatial_grid_definitions
+  - synthetic.spatial_observation_index
+  - synthetic.spatial_service_observations
+  - synthetic.spatial_exposure_aggregates
+  - synthetic.spatial_prediction_snapshots
+  - synthetic.spatial_context_inventory
+  - synthetic.configuration
+  - synthetic.changes
+  - synthetic.baseline_metrics
+  - synthetic.cell_metrics
+  scope_fields:
+  - zone_token
+  - window_start
+  - window_end
+  - cell_token
+  - cohort_token
+  - direction
+  - candidate_cell_token
+  - model_token
+- unit_id: geo.int.residual-spatial-cluster
+  unit_revision: 0.15.0
+  evidence_id: e3
+  metric: geo_residual_spatial_cluster_discriminator
+  unit: flag
+  recipe_id: synthetic.spatial_residual
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_spatial_residual
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.spatial_grid_definitions
+  - synthetic.spatial_observation_index
+  - synthetic.spatial_service_observations
+  - synthetic.spatial_exposure_aggregates
+  - synthetic.spatial_prediction_snapshots
+  - synthetic.spatial_context_inventory
+  - synthetic.configuration
+  - synthetic.changes
+  - synthetic.baseline_metrics
+  - synthetic.cell_metrics
+  scope_fields:
+  - zone_token
+  - window_start
+  - window_end
+  - cell_token
+  - cohort_token
+  - direction
+  - candidate_cell_token
+  - model_token

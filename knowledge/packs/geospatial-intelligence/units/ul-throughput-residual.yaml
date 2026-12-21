@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: geo.int.ul-throughput-residual
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified measured uplink throughput differs from modeled uplink delivery
+hypothesis: UL capability, power, demand and path assumptions can affect predicted delivery.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical or methodological context
+    only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical or methodological context
+    only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: UL capability, power, demand and path assumptions can affect predicted delivery.
+  decision_question: 'Does matched evidence support this candidate: Qualified measured uplink throughput
+    differs from modeled uplink delivery?'
+  applicability: Compatible UL boundary, offered demand, device capability and forecast context.
+  confounders:
+  - A zone has adequate downlink radio evidence but constrained uplink service
+  - Qualified measured downlink throughput differs from modeled downlink delivery
+  - Predicted and observed quantities refer to different service or radio targets
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_ul_throughput_residual_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_ul_throughput_residual_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.uplink-spatial-gap
+- geo.int.dl-throughput-residual
+- geo.int.model-target-mismatch
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Signed UL throughput residual persists in qualified comparison.
+  required: true
+  condition:
+    metric: geo_ul_throughput_residual_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent UL radio/resource and observed service evidence corroborate mismatch.
+  required: true
+  condition:
+    metric: geo_ul_throughput_residual_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude direction reversal, inactive demand, path/endpoint mismatch and population
+    bias.
+  required: true
+  condition:
+    metric: geo_ul_throughput_residual_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare UL demand-qualified residuals separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare UL demand-qualified residuals separately. Preserve actual versus predicted service,
+    known and unknown exposure, privacy suppression, spatial and temporal join provenance, and independent
+    evidence.

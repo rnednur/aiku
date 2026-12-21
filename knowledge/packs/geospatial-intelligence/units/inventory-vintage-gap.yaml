@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: geo.int.inventory-vintage-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Spatial analysis joins measurement and network inventory from incompatible effective times
+hypothesis: Topology or geometry can change before an observation is collected.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: GeoParquet
+  evidence_class: public_standard
+  scope: Geospatial column encoding and geometry/CRS metadata; producer and join validity must be
+    independently established. Public technical or methodological context only; authored inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Topology or geometry can change before an observation is collected.
+  decision_question: 'Does matched evidence support this candidate: Spatial analysis joins measurement
+    and network inventory from incompatible effective times?'
+  applicability: Effective-dated inventory, sample and model timestamps with known version lineage.
+  confounders:
+  - Spatial join uses incompatible coordinate reference or axis order
+  - Previously qualified spatial prediction calibration deteriorates after effective change
+  - Geospatial inputs use incompatible observation windows
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_inventory_vintage_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_inventory_vintage_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.coordinate-reference-gap
+- geo.int.model-drift
+- geo.int.temporal-alignment-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Measurement window crosses or follows an inventory change absent from joined snapshot.
+  required: true
+  condition:
+    metric: geo_inventory_vintage_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent change record and version-valid join reconcile the apparent mismatch.
+  required: true
+  condition:
+    metric: geo_inventory_vintage_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude coordinate displacement and actual new RF/service behavior.
+  required: true
+  condition:
+    metric: geo_inventory_vintage_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review as-of joins and preserve effective and ingestion timestamps.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review as-of joins and preserve effective and ingestion timestamps. Preserve actual versus predicted
+    service, known and unknown exposure, privacy suppression, spatial and temporal join provenance,
+    and independent evidence.

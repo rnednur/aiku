@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.14)
+## Public research packs (v0.3–v0.15)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -68,6 +68,8 @@ The [LTE/EPS and NR/5GS QoS and latency collection](knowledge/packs/qos-latency/
 The [transport, core and service-path collection](knowledge/packs/transport-core/README.md) adds 66 draft hypotheses, 202 evidence/control flags, 39 pinned technical references and 32 synthetic examples. Eleven public research packs now contain **598 draft AIKUs**. It separates physical/fronthaul timing, midhaul and packet transport, routing/OAM, GTP-U lifecycle, core forwarding, slicing, DNS/application boundaries and multi-domain service evidence. The actual effective-time dependency and direction must be established independently.
 
 The [FWA qualification and experience collection](knowledge/packs/fwa-experience/README.md) adds 72 draft hypotheses, 220 evidence/control flags, 49 pinned technical references and 43 synthetic examples. Twelve public research packs now contain **670 draft AIKUs**. It separates model/qualification, actual installation/building sensitivity, cellular RF/capacity, gateway, Wi-Fi/LAN, path/application delivery and qualified premise-time service/cohort evidence. No real qualification model, customer prediction or active tests are implemented.
+
+The [geospatial network intelligence collection](knowledge/packs/geospatial-intelligence/README.md) adds 80 drafts, 244 evidence/control flags, 32 technical or methodological references and 80 synthetic examples. Thirteen public research packs now contain **750 draft AIKUs**. Distinguish spatial join quality, measured coverage, actual serving footprints, corridor/POI cohorts, compatible model residuals, outage exposure and statistical uncertainty. No live geospatial analytics, prediction, individual mobility tracking or field validation is implemented.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -106,6 +108,9 @@ aiku assess knowledge/packs/transport-core --observation knowledge/packs/transpo
 aiku validate knowledge/packs/fwa-experience
 aiku search knowledge/packs/fwa-experience --observation knowledge/packs/fwa-experience/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/fwa-experience --observation knowledge/packs/fwa-experience/example-observation.yaml --unit fwa.exp.home-wifi-bottleneck
+aiku validate knowledge/packs/geospatial-intelligence
+aiku search knowledge/packs/geospatial-intelligence --observation knowledge/packs/geospatial-intelligence/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/geospatial-intelligence --observation knowledge/packs/geospatial-intelligence/example-observation.yaml --unit geo.int.confirmed-dead-zone
 ```
 
 ## Experimental evidence-to-recipe planning
@@ -118,7 +123,7 @@ aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/e
 
 ## Reusable data capability metadata (experimental)
 
-The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). The v0.3.0 catalog extends these to 30 primitive and 10 composite contracts (40) with four new service-path, interface and core primitives and two additional pinned recipes. The v0.4.0 catalog adds six premises/gateway, model, local-link and experience primitives and six composites, yielding 52 capabilities (36 primitive + 16 composite) across 36 logical sources. Prior catalog versions remain available for exact pins. No real connector or production result contract is implemented.
+The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). The v0.3.0 catalog extends these to 30 primitive and 10 composite contracts (40) with four new service-path, interface and core primitives and two additional pinned recipes. The v0.4.0 catalog adds six premises/gateway, model, local-link and experience primitives and six composites, yielding 52 capabilities (36 primitive + 16 composite) across 36 logical sources. The v0.5.0 catalog adds eight spatial primitives and eight composite contracts for four new recipes, yielding 68 capabilities (44 primitive + 24 composite) across 44 logical sources. Prior catalog versions remain available for exact pins. No real connector or production result contract is implemented.
 
 ```sh
 aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
@@ -132,9 +137,16 @@ aiku validate-capabilities --catalog examples/capabilities/telecom-v0.4.yaml
 aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-qualification-calibration-gap-incomplete.yaml --unit fwa.exp.qualification-calibration-gap --bindings examples/evidence-bindings/fwa-qualification-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml
 aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-home-wifi-bottleneck-incomplete.yaml --unit fwa.exp.home-wifi-bottleneck --bindings examples/evidence-bindings/fwa-home-wifi-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml
 aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-busy-hour-capacity-incomplete.yaml --unit fwa.exp.busy-hour-capacity --bindings examples/evidence-bindings/fwa-busy-hour-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml
+aiku validate-capabilities --catalog examples/capabilities/telecom-v0.5.yaml
+aiku evidence-plan knowledge/packs/geospatial-intelligence --observation examples/evidence-bindings/geo-confirmed-dead-zone-incomplete.yaml --unit geo.int.confirmed-dead-zone --bindings examples/evidence-bindings/geo-coverage-catalog.yaml --capabilities examples/capabilities/telecom-v0.5.yaml
+aiku evidence-plan knowledge/packs/geospatial-intelligence --observation examples/evidence-bindings/geo-residual-spatial-cluster-incomplete.yaml --unit geo.int.residual-spatial-cluster --bindings examples/evidence-bindings/geo-residual-catalog.yaml --capabilities examples/capabilities/telecom-v0.5.yaml
+aiku evidence-plan knowledge/packs/geospatial-intelligence --observation examples/evidence-bindings/geo-outage-exposure-incomplete.yaml --unit geo.int.outage-exposure --bindings examples/evidence-bindings/geo-outage-catalog.yaml --capabilities examples/capabilities/telecom-v0.5.yaml
+aiku evidence-plan knowledge/packs/geospatial-intelligence --observation examples/evidence-bindings/geo-corridor-mobility-gap-incomplete.yaml --unit geo.int.corridor-mobility-gap --bindings examples/evidence-bindings/geo-corridor-catalog.yaml --capabilities examples/capabilities/telecom-v0.5.yaml
 ```
 
 ## Current maturity
+
+v0.15 adds geospatial intelligence and four pinned aggregate evidence recipes, with a synthetic [digital-twin exposure walkthrough](examples/geospatial/exposure-walkthrough.md). Actual geometry, spatial statistics, model evaluation, privacy enforcement, exposure estimation and production data connections remain external.
 
 v0.14 adds FWA premise/qualification, radio/capacity, device/local-network and customer-service hypotheses, three additional pinned evidence recipes and an illustrative [premise fingerprint walkthrough](examples/fwa/fingerprint-walkthrough.md). Model calibration, actual spatial joins, active tests, private policies, customer impact prediction and production evaluation remain external.
 

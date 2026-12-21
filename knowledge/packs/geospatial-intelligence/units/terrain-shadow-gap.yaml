@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: geo.int.terrain-shadow-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Observed spatial coverage deficit aligns with terrain or obstruction context
+hypothesis: Terrain diffraction or obstruction may attenuate the path to serving and candidate cells.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.1812
+  evidence_class: public_standard
+  scope: Applicable path-specific terrestrial propagation approach from 30 MHz to 6 GHz; model range,
+    terrain data and conditions matter; not evidence of actual service. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: P.526
+  evidence_class: public_standard
+  scope: Diffraction mechanisms and applicable model assumptions, not a verified local obstruction
+    or loss estimate. Public technical or methodological context only; authored inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Terrain diffraction or obstruction may attenuate the path to serving and candidate
+    cells.
+  decision_question: 'Does matched evidence support this candidate: Observed spatial coverage deficit
+    aligns with terrain or obstruction context?'
+  applicability: Versioned terrain/clutter geometry and applicable propagation frequency range.
+  confounders:
+  - Qualified service weakens between actual serving footprints
+  - Spatial join uses incompatible coordinate reference or axis order
+  - Matched indoor service degrades relative to outdoor service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_terrain_shadow_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_terrain_shadow_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.inter-site-gap
+- geo.int.coordinate-reference-gap
+- geo.int.indoor-outdoor-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A qualified deficit aligns with plausible obstruction relative to actual serving
+    geometry.
+  required: true
+  condition:
+    metric: geo_terrain_shadow_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent RF samples and validated path/terrain context support the pattern.
+  required: true
+  condition:
+    metric: geo_terrain_shadow_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cell outage, geometry error and indoor-only sample bias.
+  required: true
+  condition:
+    metric: geo_terrain_shadow_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review existing propagation evidence and sampled controls on both sides of
+    obstacle.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review existing propagation evidence and sampled controls on both sides of obstacle. Preserve
+    actual versus predicted service, known and unknown exposure, privacy suppression, spatial and
+    temporal join provenance, and independent evidence.

@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: geo.int.serving-overshoot
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified serving observations extend beyond expected footprint
+hypothesis: A serving sector may reach farther than intended due to propagation or configuration.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: P.1812
+  evidence_class: public_standard
+  scope: Applicable path-specific terrestrial propagation approach from 30 MHz to 6 GHz; model range,
+    terrain data and conditions matter; not evidence of actual service. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A serving sector may reach farther than intended due to propagation or configuration.
+  decision_question: 'Does matched evidence support this candidate: Qualified serving observations
+    extend beyond expected footprint?'
+  applicability: Actual cell identity, current antenna/topology context and qualified positions.
+  confounders:
+  - Actual serving-cell distribution differs from candidate footprint
+  - Position uncertainty intersects multiple candidate spatial zones
+  - Several qualified candidates have similar radio strength without clear dominance
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_serving_overshoot_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_serving_overshoot_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.unexpected-serving-footprint
+- geo.int.location-uncertainty
+- geo.int.dominance-ambiguity
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Serving evidence extends beyond versioned expected footprint with substantial support.
+  required: true
+  condition:
+    metric: geo_serving_overshoot_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent radio/neighbor context confirms persistent long-distance serving association.
+  required: true
+  condition:
+    metric: geo_serving_overshoot_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude mistaken identity, position uncertainty and stale predictions; distance alone
+    is insufficient.
+  required: true
+  condition:
+    metric: geo_serving_overshoot_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review actual serving area relative to intended coverage and candidate availability.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review actual serving area relative to intended coverage and candidate availability. Preserve
+    actual versus predicted service, known and unknown exposure, privacy suppression, spatial and
+    temporal join provenance, and independent evidence.

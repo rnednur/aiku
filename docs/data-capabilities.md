@@ -220,3 +220,7 @@ and the [premise fingerprint walkthrough](../examples/fwa/fingerprint-walkthroug
 The qualification recipe applies to installed comparable service, not
 pre-sale unknown service; missing input remains unknown. No queries, active
 tests, geometry calculations, policy decisions or customer models are invoked.
+
+## v0.5.0: spatial evidence contracts
+
+The [versioned catalog](../examples/capabilities/telecom-v0.5.yaml) preserves all 52 earlier capabilities and 36 source contracts, adding 8 primitive/8 composite contracts (68 total: 44 primitive, 24 composite; 44 sources). New logical primitives are spatial grid context, sample binding, RF/service observations, exposure, prediction, dependency, mobility aggregates and context inventory. Four paired corroboration/discriminator recipes cover [coverage](../examples/recipes/geo-coverage.md), [residual cluster](../examples/recipes/geo-residual.md), [outage](../examples/recipes/geo-outage.md) and [corridor mobility](../examples/recipes/geo-corridor.md). All require a zone, eligible aggregate cohort, actual cell, direction and window; residual adds separate candidate-cell/model tokens, outage actual path, corridor corridor token. The exact transitive scope and source set are verified against the pinned catalog. Scope metadata does not prove a valid spatial intersection, actual serving relation, deduplication or statistical independence. The private harness must independently qualify those relationships and privacy controls. No real GIS, query, exact location, prediction, customer record or execution is included.

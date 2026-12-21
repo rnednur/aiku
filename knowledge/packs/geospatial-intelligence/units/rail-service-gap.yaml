@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.rail-service-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Localized service deficit recurs in qualified rail corridor observations
+hypothesis: Speed, carriage context and coverage transition may jointly affect rail service.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Speed, carriage context and coverage transition may jointly affect rail service.
+  decision_question: 'Does matched evidence support this candidate: Localized service deficit recurs
+    in qualified rail corridor observations?'
+  applicability: Approved aggregate segment, speed class, time and eligible samples without passenger
+    paths.
+  confounders:
+  - Qualified mobility failures recur on a traveled corridor segment
+  - Opposing highway travel directions exhibit different eligible service outcomes
+  - Geolocated measurement population underrepresents the target area
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_rail_service_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_rail_service_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.corridor-mobility-gap
+- geo.int.highway-direction-gap
+- geo.int.measurement-selection-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched rail cohort exhibits recurring segment-specific access or service deficit.
+  required: true
+  condition:
+    metric: geo_rail_service_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent RF/mobility evidence and corridor context reproduce the pattern.
+  required: true
+  condition:
+    metric: geo_rail_service_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude road samples, carriages or bands with different eligibility, and incomplete
+    reporting.
+  required: true
+  condition:
+    metric: geo_rail_service_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review aggregate rail corridor outcomes by direction and speed class.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review aggregate rail corridor outcomes by direction and speed class. Preserve actual versus
+    predicted service, known and unknown exposure, privacy suppression, spatial and temporal join
+    provenance, and independent evidence.

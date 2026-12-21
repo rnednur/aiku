@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: geo.int.low-band-only-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified service in a zone depends disproportionately on lower-frequency coverage
+hypothesis: Propagation and actual deployment may leave higher-band service unavailable in a location.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: P.1812
+  evidence_class: public_standard
+  scope: Applicable path-specific terrestrial propagation approach from 30 MHz to 6 GHz; model range,
+    terrain data and conditions matter; not evidence of actual service. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.'
+research_notes:
+  mechanism: Propagation and actual deployment may leave higher-band service unavailable in a location.
+  decision_question: 'Does matched evidence support this candidate: Qualified service in a zone
+    depends disproportionately on lower-frequency coverage?'
+  applicability: Known deployed band inventory, capable eligible devices and band-specific comparable
+    windows.
+  confounders:
+  - Qualified service weakens between actual serving footprints
+  - Matched indoor service degrades relative to outdoor service
+  - A qualified zone lacks independently usable alternate cell service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_low_band_only_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_low_band_only_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.inter-site-gap
+- geo.int.indoor-outdoor-gap
+- geo.int.coverage-redundancy-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Low-band qualified service persists where higher-band attempts or observations are
+    deficient.
+  required: true
+  condition:
+    metric: geo_low_band_only_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent configuration and radio evidence support constrained higher-band availability.
+  required: true
+  condition:
+    metric: geo_low_band_only_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude access policy, capability exclusions, measurement filtering and demand differences.
+  required: true
+  condition:
+    metric: geo_low_band_only_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare band-specific eligible populations and observed alternative service.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare band-specific eligible populations and observed alternative service. Preserve actual
+    versus predicted service, known and unknown exposure, privacy suppression, spatial and temporal
+    join provenance, and independent evidence.

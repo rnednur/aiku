@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.coverage-discontinuity
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Observed service alternates across adjacent qualified zones
+hypothesis: Irregular usable footprint boundaries can produce discontinuous spatial service.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.'
+research_notes:
+  mechanism: Irregular usable footprint boundaries can produce discontinuous spatial service.
+  decision_question: 'Does matched evidence support this candidate: Observed service alternates
+    across adjacent qualified zones?'
+  applicability: Contiguous eligible spatial samples with known uncertainty and same service definition.
+  confounders:
+  - Logical grid rollup is confused with exact polygon containment
+  - Observed handover transition lacks an adequate usable overlap zone
+  - Qualified mobility failures recur on a traveled corridor segment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_coverage_discontinuity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_coverage_discontinuity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.grid-parent-boundary-gap
+- geo.int.insufficient-overlap
+- geo.int.corridor-mobility-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Alternating qualified and deficient service appears in adjacent zones beyond uncertainty.
+  required: true
+  condition:
+    metric: geo_coverage_discontinuity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent samples reproduce the discontinuity under matched context.
+  required: true
+  condition:
+    metric: geo_coverage_discontinuity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude grid artifacts, sparse support and temporal or handover transitions.
+  required: true
+  condition:
+    metric: geo_coverage_discontinuity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare adjacent geometries and independent observations; avoid interpolating
+    unsupported gaps.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare adjacent geometries and independent observations; avoid interpolating unsupported gaps.
+    Preserve actual versus predicted service, known and unknown exposure, privacy suppression, spatial
+    and temporal join provenance, and independent evidence.

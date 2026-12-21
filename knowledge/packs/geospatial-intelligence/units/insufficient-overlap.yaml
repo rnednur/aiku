@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: geo.int.insufficient-overlap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Observed handover transition lacks an adequate usable overlap zone
+hypothesis: Insufficient simultaneously usable source and target service may impede transitions.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Insufficient simultaneously usable source and target service may impede transitions.
+  decision_question: 'Does matched evidence support this candidate: Observed handover transition
+    lacks an adequate usable overlap zone?'
+  applicability: Qualified aggregate corridor mobility events and neighbor measurements with valid
+    time/position.
+  confounders:
+  - Qualified service weakens between actual serving footprints
+  - Geographically plausible neighbor is not an eligible mobility target
+  - Qualified mobility failures recur on a traveled corridor segment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_insufficient_overlap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_insufficient_overlap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.inter-site-gap
+- geo.int.neighbor-eligibility-gap
+- geo.int.corridor-mobility-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Transitions fail where source degrades before eligible target becomes viable.
+  required: true
+  condition:
+    metric: geo_insufficient_overlap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent preparation/execution outcome and target RF corroborate the overlap limitation.
+  required: true
+  condition:
+    metric: geo_insufficient_overlap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude target admission failure, configuration policy and sample gaps.
+  required: true
+  condition:
+    metric: geo_insufficient_overlap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review stage-specific mobility and usable overlap without changing thresholds.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review stage-specific mobility and usable overlap without changing thresholds. Preserve actual
+    versus predicted service, known and unknown exposure, privacy suppression, spatial and temporal
+    join provenance, and independent evidence.

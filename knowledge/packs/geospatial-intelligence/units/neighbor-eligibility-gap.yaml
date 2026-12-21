@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: geo.int.neighbor-eligibility-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Geographically plausible neighbor is not an eligible mobility target
+hypothesis: Proximity or predicted strength does not guarantee eligibility for handover.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Proximity or predicted strength does not guarantee eligibility for handover.
+  decision_question: 'Does matched evidence support this candidate: Geographically plausible neighbor
+    is not an eligible mobility target?'
+  applicability: Actual relation, capability, frequency/measurement and access policy context.
+  confounders:
+  - Observed handover transition lacks an adequate usable overlap zone
+  - Spatial association is ambiguous for reused physical cell identities
+  - Actual serving-cell distribution differs from candidate footprint
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_neighbor_eligibility_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_neighbor_eligibility_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.insufficient-overlap
+- geo.int.pci-spatial-ambiguity
+- geo.int.unexpected-serving-footprint
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Plausible candidate shows qualified radio evidence but is ineligible for the evaluated
+    transition.
+  required: true
+  condition:
+    metric: geo_neighbor_eligibility_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent configuration and mobility-stage evidence corroborate eligibility restriction.
+  required: true
+  condition:
+    metric: geo_neighbor_eligibility_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no candidate measurement, stale topology and temporary target admission failure.
+  required: true
+  condition:
+    metric: geo_neighbor_eligibility_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review existing neighbor relation and stage context; no relation changes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review existing neighbor relation and stage context; no relation changes. Preserve actual versus
+    predicted service, known and unknown exposure, privacy suppression, spatial and temporal join
+    provenance, and independent evidence.

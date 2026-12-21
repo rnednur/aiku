@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: geo.int.latency-residual
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified measured delay differs from prediction at the same path boundary
+hypothesis: A delay model may misrepresent queueing, routing or radio conditions.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A delay model may misrepresent queueing, routing or radio conditions.
+  decision_question: 'Does matched evidence support this candidate: Qualified measured delay differs
+    from prediction at the same path boundary?'
+  applicability: Same direction, path/endpoint, delay definition, clock quality and demand class.
+  confounders:
+  - Qualified measured delay variation differs from compatible forecast
+  - Predicted and observed quantities refer to different service or radio targets
+  - Qualified observed traffic volume differs from matched demand forecast
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_latency_residual_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_latency_residual_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.jitter-residual
+- geo.int.model-target-mismatch
+- geo.int.traffic-load-residual
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Signed delay residual persists in qualified observations.
+  required: true
+  condition:
+    metric: geo_latency_residual_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent boundary-specific service and path evidence corroborate the discrepancy.
+  required: true
+  condition:
+    metric: geo_latency_residual_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude RTT versus one-way mismatch, unsynchronized clocks and changed traffic profile.
+  required: true
+  condition:
+    metric: geo_latency_residual_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare compatible delay statistics and actual boundaries; no active probes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare compatible delay statistics and actual boundaries; no active probes. Preserve actual
+    versus predicted service, known and unknown exposure, privacy suppression, spatial and temporal
+    join provenance, and independent evidence.

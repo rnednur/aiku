@@ -190,3 +190,7 @@ pseudonymous effective-time relationships and coverage; absence of telemetry
 is not customer downtime, and technical risk is not churn prediction. The
 72 drafts and 43 synthetic examples do not provide a live qualification model,
 actual device diagnostics, production data integration or field-accuracy claim.
+
+## v0.15 geospatial intelligence
+
+The spatial pack adds 80 draft units and 80 synthetic positive fixtures while preserving v0.3 schemas and all prior units. The cross-domain LTE/NR scope requires qualified aggregate locations, zone and cohort context, actual versus candidate cell/path/model, effective window and measurement semantics. Privacy suppression, uncertainty and unobserved outcomes remain unknown. Public H3 documentation, GeoParquet, the OGC abstract specification and methodological references supplement telecom protocol/model sources; their scopes explicitly distinguish technical context from normative troubleshooting rules. No GIS join, individual tracking, actual model, statistical test or outage exposure computation is implemented.

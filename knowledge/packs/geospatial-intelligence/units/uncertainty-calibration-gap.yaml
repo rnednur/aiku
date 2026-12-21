@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.uncertainty-calibration-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Prediction intervals miss qualified observations at an unexpected rate
+hypothesis: Model uncertainty may underestimate or overestimate actual prediction error.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+- source_id: SPATIALCV
+  evidence_class: public_standard
+  scope: Public methodological research, not a normative standard; dependence-aware evaluation and
+    holdout design context, not specific validation of these hypotheses. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Model uncertainty may underestimate or overestimate actual prediction error.
+  decision_question: 'Does matched evidence support this candidate: Prediction intervals miss qualified
+    observations at an unexpected rate?'
+  applicability: Declared interval level, target, holdout independence and eligible evaluation population.
+  confounders:
+  - Predicted coverage probability is miscalibrated against eligible measured outcomes
+  - Prediction evaluation shares spatially dependent or duplicated data with training
+  - Spatial rates or residuals are unstable under sparse qualified support
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_uncertainty_calibration_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_uncertainty_calibration_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.coverage-probability-gap
+- geo.int.spatial-holdout-leakage
+- geo.int.small-sample-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Coverage of prediction intervals differs from declared level beyond evaluation uncertainty.
+  required: true
+  condition:
+    metric: geo_uncertainty_calibration_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent spatial/temporal holdout strata confirm miscalibration.
+  required: true
+  condition:
+    metric: geo_uncertainty_calibration_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude target mismatch, leakage, small samples and reported-only selection.
+  required: true
+  condition:
+    metric: geo_uncertainty_calibration_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review empirical interval coverage with retained uncertainty and sample counts.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review empirical interval coverage with retained uncertainty and sample counts. Preserve actual
+    versus predicted service, known and unknown exposure, privacy suppression, spatial and temporal
+    join provenance, and independent evidence.

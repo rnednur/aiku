@@ -1,0 +1,66 @@
+schema_version: '0.1'
+binding_id: synthetic.spatial_corridor.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.geo.intelligence
+pack_version: 0.15.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.5.0
+bindings:
+- unit_id: geo.int.corridor-mobility-gap
+  unit_revision: 0.15.0
+  evidence_id: e2
+  metric: geo_corridor_mobility_gap_corroboration
+  unit: flag
+  recipe_id: synthetic.spatial_corridor
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_spatial_corridor
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.spatial_grid_definitions
+  - synthetic.spatial_observation_index
+  - synthetic.spatial_service_observations
+  - synthetic.spatial_exposure_aggregates
+  - synthetic.spatial_mobility_aggregates
+  - synthetic.spatial_context_inventory
+  - synthetic.topology
+  - synthetic.configuration
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  scope_fields:
+  - zone_token
+  - window_start
+  - window_end
+  - cell_token
+  - cohort_token
+  - direction
+  - corridor_token
+- unit_id: geo.int.corridor-mobility-gap
+  unit_revision: 0.15.0
+  evidence_id: e3
+  metric: geo_corridor_mobility_gap_discriminator
+  unit: flag
+  recipe_id: synthetic.spatial_corridor
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_spatial_corridor
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.spatial_grid_definitions
+  - synthetic.spatial_observation_index
+  - synthetic.spatial_service_observations
+  - synthetic.spatial_exposure_aggregates
+  - synthetic.spatial_mobility_aggregates
+  - synthetic.spatial_context_inventory
+  - synthetic.topology
+  - synthetic.configuration
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  scope_fields:
+  - zone_token
+  - window_start
+  - window_end
+  - cell_token
+  - cohort_token
+  - direction
+  - corridor_token

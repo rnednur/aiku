@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.location-uncertainty
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Position uncertainty intersects multiple candidate spatial zones
+hypothesis: Location error can make a sample's grid allocation ambiguous.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.305'
+  evidence_class: public_standard
+  scope: NG-RAN positioning method and applicable positioning information context; not an LTE positioning-method
+    specification, deployment guarantee or actual sample accuracy. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+- source_id: '36.305'
+  evidence_class: public_standard
+  scope: E-UTRAN positioning functionality and applicable method/accuracy context, not a guarantee
+    of deployed accuracy. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Location error can make a sample's grid allocation ambiguous.
+  decision_question: 'Does matched evidence support this candidate: Position uncertainty intersects
+    multiple candidate spatial zones?'
+  applicability: Retained aggregate positioning method, accuracy bounds and zone geometry for the
+    same window.
+  confounders:
+  - Spatial join uses incompatible coordinate reference or axis order
+  - Selected spatial resolution hides local service heterogeneity
+  - Position or route uncertainty makes corridor attribution ambiguous
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_location_uncertainty_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_location_uncertainty_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.coordinate-reference-gap
+- geo.int.grid-resolution-gap
+- geo.int.corridor-map-match-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Uncertainty envelope spans relevant zone boundaries or exceeds intended resolution.
+  required: true
+  condition:
+    metric: geo_location_uncertainty_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent quality metadata confirms ambiguity at the analysis grain.
+  required: true
+  condition:
+    metric: geo_location_uncertainty_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude CRS error and actual spatial movement; if bounds absent keep assignment unknown.
+  required: true
+  condition:
+    metric: geo_location_uncertainty_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review uncertainty-aware allocation and sensitivity at coarser grain.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review uncertainty-aware allocation and sensitivity at coarser grain. Preserve actual versus
+    predicted service, known and unknown exposure, privacy suppression, spatial and temporal join
+    provenance, and independent evidence.

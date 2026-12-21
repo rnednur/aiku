@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.corridor-map-match-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Position or route uncertainty makes corridor attribution ambiguous
+hypothesis: Adjacent roads, rails or parallel paths can share a location uncertainty envelope.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.305'
+  evidence_class: public_standard
+  scope: NG-RAN positioning method and applicable positioning information context; not an LTE positioning-method
+    specification, deployment guarantee or actual sample accuracy. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: GeoParquet
+  evidence_class: public_standard
+  scope: Geospatial column encoding and geometry/CRS metadata; producer and join validity must be
+    independently established. Public technical or methodological context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '36.305'
+  evidence_class: public_standard
+  scope: E-UTRAN positioning functionality and applicable method/accuracy context, not a guarantee
+    of deployed accuracy. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Adjacent roads, rails or parallel paths can share a location uncertainty envelope.
+  decision_question: 'Does matched evidence support this candidate: Position or route uncertainty
+    makes corridor attribution ambiguous?'
+  applicability: Approved aggregate match confidence, geometry versions and candidate segment classes.
+  confounders:
+  - Position uncertainty intersects multiple candidate spatial zones
+  - Spatial join uses incompatible coordinate reference or axis order
+  - Opposing highway travel directions exhibit different eligible service outcomes
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_corridor_map_match_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_corridor_map_match_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.location-uncertainty
+- geo.int.coordinate-reference-gap
+- geo.int.highway-direction-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A meaningful share of eligible sample support has ambiguous corridor assignment.
+  required: true
+  condition:
+    metric: geo_corridor_map_match_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent geometry and positioning-quality evidence verifies ambiguity.
+  required: true
+  condition:
+    metric: geo_corridor_map_match_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude actual multi-route flow and known coordinate errors; do not choose a route
+    arbitrarily.
+  required: true
+  condition:
+    metric: geo_corridor_map_match_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review aggregate ambiguous-match bucket and resolution sensitivity.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review aggregate ambiguous-match bucket and resolution sensitivity. Preserve actual versus predicted
+    service, known and unknown exposure, privacy suppression, spatial and temporal join provenance,
+    and independent evidence.

@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: geo.int.pci-spatial-ambiguity
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Spatial association is ambiguous for reused physical cell identities
+hypothesis: Physical identity alone may not uniquely identify a cell in a measurement footprint.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Physical identity alone may not uniquely identify a cell in a measurement footprint.
+  decision_question: 'Does matched evidence support this candidate: Spatial association is ambiguous
+    for reused physical cell identities?'
+  applicability: Carrier, PCI, actual global-cell mapping and effective topology context.
+  confounders:
+  - Several qualified candidates have similar radio strength without clear dominance
+  - Spatial analysis joins measurement and network inventory from incompatible effective times
+  - Actual serving-cell distribution differs from candidate footprint
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_pci_spatial_ambiguity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_pci_spatial_ambiguity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.dominance-ambiguity
+- geo.int.inventory-vintage-gap
+- geo.int.unexpected-serving-footprint
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed identity can correspond to multiple plausible qualified cells.
+  required: true
+  condition:
+    metric: geo_pci_spatial_ambiguity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent identity or event linkage resolves or confirms ambiguity.
+  required: true
+  condition:
+    metric: geo_pci_spatial_ambiguity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude incorrect position, inventory vintage and genuine serving alternation.
+  required: true
+  condition:
+    metric: geo_pci_spatial_ambiguity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Require global identity or approved mapping; unresolved matches stay unknown.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Require global identity or approved mapping; unresolved matches stay unknown. Preserve actual
+    versus predicted service, known and unknown exposure, privacy suppression, spatial and temporal
+    join provenance, and independent evidence.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: geo.int.vertical-context-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Vertical or floor context is missing from an apparent indoor coverage pattern
+hypothesis: Horizontal co-location does not imply the same propagation environment.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.305'
+  evidence_class: public_standard
+  scope: NG-RAN positioning method and applicable positioning information context; not an LTE positioning-method
+    specification, deployment guarantee or actual sample accuracy. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+- source_id: P.1238
+  evidence_class: public_standard
+  scope: Scenario-specific statistical indoor propagation and frequency applicability; not a measured
+    link or actual building model. Public technical or methodological context only; authored inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.305'
+  evidence_class: public_standard
+  scope: E-UTRAN positioning functionality and applicable method/accuracy context, not a guarantee
+    of deployed accuracy. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Horizontal co-location does not imply the same propagation environment.
+  decision_question: 'Does matched evidence support this candidate: Vertical or floor context is
+    missing from an apparent indoor coverage pattern?'
+  applicability: Qualified aggregate floor/height categories, building context and comparable service
+    samples.
+  confounders:
+  - Matched indoor service degrades relative to outdoor service
+  - Higher-floor coverage and interference differ from street-level service
+  - Position uncertainty intersects multiple candidate spatial zones
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_vertical_context_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_vertical_context_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.indoor-outdoor-gap
+- geo.int.high-rise-gap
+- geo.int.location-uncertainty
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Service distribution differs across retained floor or height categories.
+  required: true
+  condition:
+    metric: geo_vertical_context_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent building and measurement metadata confirms vertical separation.
+  required: true
+  condition:
+    metric: geo_vertical_context_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude shifts in device, band, exposure and position quality; do not infer a floor
+    from RF alone.
+  required: true
+  condition:
+    metric: geo_vertical_context_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare qualified floor bands without exposing precise premises.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare qualified floor bands without exposing precise premises. Preserve actual versus predicted
+    service, known and unknown exposure, privacy suppression, spatial and temporal join provenance,
+    and independent evidence.

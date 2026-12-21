@@ -1,0 +1,136 @@
+schema_version: '0.3'
+id: geo.int.grid-parent-boundary-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Logical grid rollup is confused with exact polygon containment
+hypothesis: Index hierarchy and geometric intersection can produce different spatial assignments.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+- source_id: GeoParquet
+  evidence_class: public_standard
+  scope: Geospatial column encoding and geometry/CRS metadata; producer and join validity must be
+    independently established. Public technical or methodological context only; authored inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Index hierarchy and geometric intersection can produce different spatial assignments.
+  decision_question: 'Does matched evidence support this candidate: Logical grid rollup is confused
+    with exact polygon containment?'
+  applicability: Declared H3 version, resolutions and exact geometry when containment matters.
+  confounders:
+  - Selected spatial resolution hides local service heterogeneity
+  - Spatial join uses incompatible coordinate reference or axis order
+  - Overlapping or invalid geometry double-counts service observations
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_grid_parent_boundary_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_grid_parent_boundary_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.grid-resolution-gap
+- geo.int.coordinate-reference-gap
+- geo.int.geometry-overlap-gap
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Logical child-parent mapping disagrees with a geometry-intersection assignment at
+    a boundary.
+  required: true
+  condition:
+    metric: geo_grid_parent_boundary_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent intersection metadata identifies affected overlap and weights.
+  required: true
+  condition:
+    metric: geo_grid_parent_boundary_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude mixed CRS, outdated geometry and genuine boundary movement.
+  required: true
+  condition:
+    metric: geo_grid_parent_boundary_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare logical aggregation and explicit geometric intersection, never assert
+    exact containment.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare logical aggregation and explicit geometric intersection, never assert exact containment.
+    Preserve actual versus predicted service, known and unknown exposure, privacy suppression, spatial
+    and temporal join provenance, and independent evidence.

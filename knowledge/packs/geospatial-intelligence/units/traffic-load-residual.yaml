@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: geo.int.traffic-load-residual
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified observed traffic volume differs from matched demand forecast
+hypothesis: A demand model may miss spatial redistribution or time-dependent exposure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A demand model may miss spatial redistribution or time-dependent exposure.
+  decision_question: 'Does matched evidence support this candidate: Qualified observed traffic volume
+    differs from matched demand forecast?'
+  applicability: Same traffic boundary, direction, metric units and eligible time/cohort definition.
+  confounders:
+  - Privacy-qualified directional flow changes between spatial cohorts
+  - Observed resource utilization differs from compatible modeled utilization
+  - Spatial distribution of qualified demand or service changes by comparable daily periods
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_traffic_load_residual_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_traffic_load_residual_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.aggregate-flow-shift
+- geo.int.prb-load-residual
+- geo.int.diurnal-spatial-shift
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed volume residual persists across matched zones/windows.
+  required: true
+  condition:
+    metric: geo_traffic_load_residual_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent exposure and delivery/demand evidence corroborate forecast discrepancy.
+  required: true
+  condition:
+    metric: geo_traffic_load_residual_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude carried versus offered traffic mismatch, outage censoring and missing intervals.
+  required: true
+  condition:
+    metric: geo_traffic_load_residual_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review spatial demand residuals and exposure; carried volume is not necessarily
+    offered demand.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review spatial demand residuals and exposure; carried volume is not necessarily offered demand.
+    Preserve actual versus predicted service, known and unknown exposure, privacy suppression, spatial
+    and temporal join provenance, and independent evidence.

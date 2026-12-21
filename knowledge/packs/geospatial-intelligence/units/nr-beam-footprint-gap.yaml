@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: geo.int.nr-beam-footprint-gap
+revision: 0.15.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified NR beam observations reveal a localized usable-beam deficit
+hypothesis: Beam-specific coverage may differ from cell-level coverage.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical or
+    methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical or methodological context only; authored inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: Beam-specific coverage may differ from cell-level coverage.
+  decision_question: 'Does matched evidence support this candidate: Qualified NR beam observations
+    reveal a localized usable-beam deficit?'
+  applicability: Known SSB/CSI-RS measurement basis, beam identity and applicable configuration.
+  confounders:
+  - Strong reference signal coincides with localized low qualified signal quality
+  - Observed service alternates across adjacent qualified zones
+  - Position uncertainty intersects multiple candidate spatial zones
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: geo_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: geo_nr_beam_footprint_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: geo_nr_beam_footprint_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- geo.int.interference-footprint
+- geo.int.coverage-discontinuity
+- geo.int.location-uncertainty
+evidence:
+- id: symptom
+  description: Independently established spatial RF, service, mobility, model, exposure or data-quality
+    discrepancy in a qualified context; not alone evidence of actual impairment, causal association
+    or customer impact.
+  required: true
+  condition:
+    metric: geo_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified service deficit aligns with a missing or weak usable beam at comparable
+    locations.
+  required: true
+  condition:
+    metric: geo_nr_beam_footprint_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent beam and service outcome observations corroborate the localized deficit.
+  required: true
+  condition:
+    metric: geo_nr_beam_footprint_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cell identity, beam selection/reporting filters, location error and demand
+    differences.
+  required: true
+  condition:
+    metric: geo_nr_beam_footprint_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare beam-aware aggregates and source provenance; no beam configuration
+    change.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare beam-aware aggregates and source provenance; no beam configuration change. Preserve
+    actual versus predicted service, known and unknown exposure, privacy suppression, spatial and
+    temporal join provenance, and independent evidence.
