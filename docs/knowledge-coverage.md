@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.7 adds the [NR capacity, congestion and scheduler collection](../knowledge/packs/nr-capacity/README.md): 48 draft hypotheses across six groups, bringing five public research packs to 252 draft AIKUs. Distinguish resource exhaustion, useful resource-time, efficiency, control/access bottlenecks, cohort distribution and eligible spare capacity. The next proposed expansion is accessibility, retainability and chronic failures.
+v0.8 adds the [NR/5GS reliability collection](../knowledge/packs/nr-reliability/README.md): 62 draft hypotheses, bringing six public research packs to 314 draft AIKUs. Diagnosis separates protocol stages, explicit rejections from missing evidence, intentional releases from unexpected service loss, and alarm lifecycle from independent service impact. Next: detailed HARQ/radio reliability and multi-connectivity/CA, followed by voice and transport/core.
+
+v0.7 adds the [NR capacity, congestion and scheduler collection](../knowledge/packs/nr-capacity/README.md): 48 draft hypotheses across six groups, bringing five public research packs to 252 draft AIKUs. Distinguish resource exhaustion, useful resource-time, efficiency, control/access bottlenecks, cohort distribution and eligible spare capacity. Accessibility, retainability and chronic failures were subsequently addressed by v0.8.
 
 v0.6 adds the [NR mobility and handover collection](../knowledge/packs/nr-mobility/README.md): 60 draft hypotheses across six groups, bringing the four public research packs to 204 draft AIKUs. Distinguish reporting, preparation, execution, recovery and continuity, and abstain on incomplete failure histories. Capacity, congestion and scheduler investigations were subsequently addressed by v0.7.
 

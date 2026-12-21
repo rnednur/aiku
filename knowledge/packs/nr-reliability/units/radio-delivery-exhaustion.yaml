@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.radio-delivery-exhaustion
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Applicable RLC AM maximum retransmission indication precedes connection impairment
+hypothesis: Persistent RLC AM recovery failure can trigger an upper-layer indication associated
+  with connection loss.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: RLC modes and AM retransmission/maximum retransmission indication; not actual
+    deployed timer/limit values. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Persistent RLC AM recovery failure can trigger an upper-layer indication associated
+    with connection loss.
+  decision_question: 'Does matched evidence support this candidate: Applicable RLC AM maximum
+    retransmission indication precedes connection impairment?'
+  applicability: Actual AM bearer, matched retransmission status, applicable upper-layer
+    response and link context.
+  confounders:
+  - Unexpected UE context release interrupts active eligible service
+  - Connection recovery after radio failure does not restore eligible service
+  - Signaling success is not followed by usable bidirectional user plane
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_radio_delivery_exhaustion_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_radio_delivery_exhaustion_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.abnormal-ue-release
+- nr.rel.rrc-recovery-failure
+- nr.rel.userplane-unreachable
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed retransmission exhaustion indication is followed by connection/service
+    degradation.
+  required: true
+  condition:
+    metric: reliability_radio_delivery_exhaustion_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: RLC and relevant RRC/MAC status align on the affected bearer and transaction.
+  required: true
+  condition:
+    metric: reliability_radio_delivery_exhaustion_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate HARQ retries, unrelated RLF trigger, intentional release and mere
+    high RLC retry counts.
+  required: true
+  condition:
+    metric: reliability_radio_delivery_exhaustion_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct applicable RLC recovery and upper-layer outcome with independent
+    radio/traffic evidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Attribute observed trigger, not root cause or a proposed retransmission-limit change.

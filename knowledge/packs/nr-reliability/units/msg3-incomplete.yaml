@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.msg3-incomplete
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Four-step access does not progress through expected Msg3 delivery
+hypothesis: For applicable four-step access, an uplink transmission after the response
+  may be absent or not successfully received.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: For applicable four-step access, an uplink transmission after the response
+    may be absent or not successfully received.
+  decision_question: 'Does matched evidence support this candidate: Four-step access does
+    not progress through expected Msg3 delivery?'
+  applicability: Verified four-step access, applicable grant, contention mode and attempt
+    correlation.
+  confounders:
+  - Detected four-step access preamble lacks successful RAR reception
+  - Four-step contention resolution does not complete
+  - Initial-access preamble lacks corroborated target detection
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_msg3_incomplete_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_msg3_incomplete_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.response-undelivered
+- nr.rel.contention-unresolved
+- nr.rel.preamble-undetected
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE receives response but expected subsequent uplink message is absent or
+    unsuccessfully received.
+  required: true
+  condition:
+    metric: reliability_msg3_incomplete_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Grant, UE transmission and cell decoding evidence establish the affected
+    stage.
+  required: true
+  condition:
+    metric: reliability_msg3_incomplete_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude response non-reception, contention resolution failure after successful
+    delivery, and missing trace.
+  required: true
+  condition:
+    metric: reliability_msg3_incomplete_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate response, uplink grant, transmission and decoded content within authorized
+    trace scope.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify UL follow-on failure rather than treating all access retries as collisions.

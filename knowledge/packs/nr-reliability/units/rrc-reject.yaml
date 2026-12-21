@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.rel.rrc-reject
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Explicit RRCReject prevents establishment or resume
+hypothesis: A network RRC rejection is distinct from lack of response and does not alone
+  identify the underlying policy or resource cause.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A network RRC rejection is distinct from lack of response and does not alone
+    identify the underlying policy or resource cause.
+  decision_question: 'Does matched evidence support this candidate: Explicit RRCReject
+    prevents establishment or resume?'
+  applicability: Actual establishment/resume attempt, decoded RRCReject and applicable
+    wait-time context.
+  confounders:
+  - Unified access control defers an eligible access attempt
+  - T300 expiry indicates incomplete applicable RRC establishment
+  - Explicit RRC rejection during inactive-state resume
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.uac-deferral
+- nr.rel.rrc-setup-timeout
+- nr.rel.resume-reject
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE receives an explicit RRCReject linked to the request.
+  required: true
+  condition:
+    metric: reliability_rrc_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched network context establishes whether policy, load or another supported
+    reason explains rejection.
+  required: true
+  condition:
+    metric: reliability_rrc_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Do not infer a cause solely from RRCReject or mistake a wait interval for
+    random access failure.
+  required: true
+  condition:
+    metric: reliability_rrc_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare response and approved admission/resource context without overriding wait
+    time.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate explicit reject count from timeout and preserve unknown rejection reason where
+    unobservable.

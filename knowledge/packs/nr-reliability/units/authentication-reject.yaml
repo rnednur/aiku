@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.authentication-reject
+revision: 0.8.0
+status: draft
+domain: CORE
+title: 5GS authentication explicitly fails during eligible registration
+hypothesis: An authentication failure outcome can block registration independently of good
+  radio coverage.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '33.501'
+  evidence_class: public_standard
+  scope: Authentication, NAS/AS security context and procedures; use authorized non-secret
+    status only, never key material or credentials. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An authentication failure outcome can block registration independently of
+    good radio coverage.
+  decision_question: 'Does matched evidence support this candidate: 5GS authentication
+    explicitly fails during eligible registration?'
+  applicability: Authorized non-secret result/cause metadata and applicable authentication
+    transaction.
+  confounders:
+  - Authentication transaction does not complete within applicable procedure context
+  - Applicable NAS identity procedure does not complete
+  - NAS security activation fails after required authentication context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_authentication_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_authentication_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.authentication-timeout
+- nr.rel.identity-procedure-gap
+- nr.rel.nas-security-failure
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An explicit authentication failure or rejection is linked to the qualifying
+    registration attempt.
+  required: true
+  condition:
+    metric: reliability_authentication_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Core/UE stage metadata corroborates identified authentication outcome or
+    reason class.
+  required: true
+  condition:
+    metric: reliability_authentication_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude NAS message delivery, security activation and nonapplicable authentication
+    requests; no credential inspection.
+  required: true
+  condition:
+    metric: reliability_authentication_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Analyze approved failure metadata and authorized provisioning/support context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Isolate authentication outcome without accessing secrets or recommending bypass.

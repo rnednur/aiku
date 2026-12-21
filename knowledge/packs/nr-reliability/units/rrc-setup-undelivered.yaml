@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.rrc-setup-undelivered
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Network sends RRCSetup but UE receipt is not confirmed
+hypothesis: A setup response can be generated but not successfully acquired, decoded or
+  applied by the intended UE.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A setup response can be generated but not successfully acquired, decoded or
+    applied by the intended UE.
+  decision_question: 'Does matched evidence support this candidate: Network sends RRCSetup
+    but UE receipt is not confirmed?'
+  applicability: Matched setup request, response transmission and UE trace with correct
+    attempt identity.
+  confounders:
+  - Initial RRC request is not decoded at the network
+  - UE receives RRCSetup but completion is not confirmed
+  - T300 expiry indicates incomplete applicable RRC establishment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_setup_undelivered_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_setup_undelivered_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.rrc-request-unseen
+- nr.rel.rrc-complete-missing
+- nr.rel.rrc-setup-timeout
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Network sends a corresponding RRCSetup but UE reception or application is
+    absent.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_undelivered_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Radio/signaling evidence localizes the gap to response delivery or UE application.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_undelivered_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude RRCReject, request non-detection and subsequent missing SetupComplete
+    after confirmed receipt.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_undelivered_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile network response and UE reception with access and radio observations.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify delivered versus applied setup evidence without treating sent messages as
+    successful establishment.

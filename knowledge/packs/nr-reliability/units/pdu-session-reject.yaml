@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rel.pdu-session-reject
+revision: 0.8.0
+status: draft
+domain: CORE
+title: Explicit PDU session establishment rejection precedes usable user plane
+hypothesis: A session rejection can reflect varied core decision mechanisms and is not
+  itself proof of RAN setup failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture, network functions, access and subscription eligibility, PDU
+    sessions and applicable QoS context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A session rejection can reflect varied core decision mechanisms and is not
+    itself proof of RAN setup failure.
+  decision_question: 'Does matched evidence support this candidate: Explicit PDU session
+    establishment rejection precedes usable user plane?'
+  applicability: Verified PDU session procedure type, request and explicit response cause
+    metadata.
+  confounders:
+  - Requested DNN or slice is not eligible for PDU session establishment
+  - Core receives PDU session request but final UE outcome is incomplete
+  - Core network-function transaction delay limits access or session establishment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_pdu_session_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_pdu_session_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.session-eligibility
+- nr.rel.pdu-response-missing
+- nr.rel.core-transaction-delay
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE receives matching PDU Session Establishment Reject.
+  required: true
+  condition:
+    metric: reliability_pdu_session_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Applicable cause and approved core or policy context corroborate a candidate
+    class of reason.
+  required: true
+  condition:
+    metric: reliability_pdu_session_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no response, subsequent NGAP resource failures and intentional restriction.
+  required: true
+  condition:
+    metric: reliability_pdu_session_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare eligible rejection causes and requested session context across matched
+    cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record explicit rejection and unknown cause where evidence is insufficient.

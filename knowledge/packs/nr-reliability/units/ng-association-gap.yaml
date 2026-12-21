@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.ng-association-gap
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: NG signaling association or reset affects multiple eligible contexts
+hypothesis: A verified shared NG procedure or association disruption can affect access
+  or retainability across associated contexts.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture and logical CU/DU, CU-CP/CU-UP, F1/E1/NG boundaries; not a
+    site-specific physical dependency inventory. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A verified shared NG procedure or association disruption can affect access
+    or retainability across associated contexts.
+  decision_question: 'Does matched evidence support this candidate: NG signaling association
+    or reset affects multiple eligible contexts?'
+  applicability: Actual NG topology, authorized state/reset scope and matched per-context
+    events.
+  confounders:
+  - NGAP initial UE context setup is unsuccessful
+  - Completed RRC access does not establish confirmed initial NAS delivery
+  - Correlated impairments align with a verified common dependency
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_ng_association_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_ng_association_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.initial-context-failure
+- nr.rel.nas-delivery-gap
+- nr.rel.shared-dependency-failure
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Access/release impairments cluster on the affected NG association during
+    recorded disruption.
+  required: true
+  condition:
+    metric: reliability_ng_association_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Endpoint state or reset confirmation and topology support common affected
+    scope.
+  required: true
+  condition:
+    metric: reliability_ng_association_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude independent RF degradation, partial reset scope, intended maintenance
+    and collector-wide missingness.
+  required: true
+  condition:
+    metric: reliability_ng_association_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare recorded NG state/reset scope with qualifying context outcomes and unaffected
+    paths.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify verified signaling failure domain; no reset action is authorized.

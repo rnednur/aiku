@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.rrc-setup-timeout
+revision: 0.8.0
+status: draft
+domain: RAN
+title: T300 expiry indicates incomplete applicable RRC establishment
+hypothesis: An observed establishment timer expiry indicates the procedure did not reach
+  the relevant completion condition; it is not a root cause.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An observed establishment timer expiry indicates the procedure did not reach
+    the relevant completion condition; it is not a root cause.
+  decision_question: 'Does matched evidence support this candidate: T300 expiry indicates
+    incomplete applicable RRC establishment?'
+  applicability: Actual UE establishment context, T300 configuration, observed timer behavior
+    and attempt trace.
+  confounders:
+  - Initial RRC request is not decoded at the network
+  - Network sends RRCSetup but UE receipt is not confirmed
+  - UE receives RRCSetup but completion is not confirmed
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_setup_timeout_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_setup_timeout_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.rrc-request-unseen
+- nr.rel.rrc-setup-undelivered
+- nr.rel.rrc-complete-missing
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An applicable establishment attempt ends with T300 expiry.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_timeout_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched access and RRC evidence identifies the latest confirmed stage and
+    missing outcome.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_timeout_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish explicit RRCReject, access deferral, setup receipt and newer
+    attempts; do not prescribe changing the timer.
+  required: true
+  condition:
+    metric: reliability_rrc_setup_timeout_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct actual establishment timeline and timer result with applicable release
+    semantics.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report timer symptom and independently supported failure stage.

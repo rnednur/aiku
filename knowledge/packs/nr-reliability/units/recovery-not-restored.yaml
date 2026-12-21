@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.recovery-not-restored
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Cleared alarm or restored connectivity precedes incomplete service recovery
+hypothesis: A cleared fault or operational state restoration may not mean full accessibility,
+  capacity or service is restored.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A cleared fault or operational state restoration may not mean full accessibility,
+    capacity or service is restored.
+  decision_question: 'Does matched evidence support this candidate: Cleared alarm or restored
+    connectivity precedes incomplete service recovery?'
+  applicability: Verified fault episode, restoration event and qualified before/during/after
+    service measurements.
+  confounders:
+  - A subset of site sectors or carriers is unavailable while others remain usable
+  - Connection recovery after radio failure does not restore eligible service
+  - Repeated or persistent degradation survives matched-cohort baseline comparison
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_recovery_not_restored_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_recovery_not_restored_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.partial-site-loss
+- nr.rel.rrc-recovery-failure
+- nr.rel.chronic-degradation
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Operational status or alarm clears while service deficits persist.
+  required: true
+  condition:
+    metric: reliability_recovery_not_restored_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent access, session and traffic outcomes confirm incomplete or delayed
+    recovery.
+  required: true
+  condition:
+    metric: reliability_recovery_not_restored_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude low returning demand, measurement lag, intended capacity restriction
+    and unrelated subsequent fault.
+  required: true
+  condition:
+    metric: reliability_recovery_not_restored_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare staged restoration of operational state, eligible procedures and actual
+    user-plane continuity.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify recovery gap and uncertainty without recommending automatic restart or rollback.

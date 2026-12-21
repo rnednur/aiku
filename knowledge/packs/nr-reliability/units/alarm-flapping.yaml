@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.rel.alarm-flapping
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Repeated genuine alarm state transitions correspond to recurring impairment
+hypothesis: Repeated raise/clear cycles can indicate unstable equipment or dependency state
+  if verified independently.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Repeated raise/clear cycles can indicate unstable equipment or dependency
+    state if verified independently.
+  decision_question: 'Does matched evidence support this candidate: Repeated genuine alarm
+    state transitions correspond to recurring impairment?'
+  applicability: Stable monitored-object and alarm identity, authoritative state transitions
+    and independent service/state evidence.
+  confounders:
+  - Notification duplication or lifecycle semantics mimic alarm flapping
+  - Recurring intermittent service impairment is corroborated by state or boundary evidence
+  - Repeated distinct alarms coincide with independently verified service impairment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_alarm_flapping_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_alarm_flapping_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.alarm-artifact
+- nr.rel.intermittent-fault
+- nr.rel.alarm-heavy-service
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A qualified alarm repeatedly changes active/cleared state under comparable
+    scope.
+  required: true
+  condition:
+    metric: reliability_alarm_flapping_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent operational or service evidence indicates real state oscillation
+    with aligned transitions.
+  required: true
+  condition:
+    metric: reliability_alarm_flapping_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude duplicate delivery, acknowledgement updates, event replay and collection
+    gaps.
+  required: true
+  condition:
+    metric: reliability_alarm_flapping_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct distinct alarm state episodes and compare actual service/operational
+    transitions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm real flapping versus message churn; no suppression or reset is proposed.

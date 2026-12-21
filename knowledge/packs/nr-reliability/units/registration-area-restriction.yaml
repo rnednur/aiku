@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.registration-area-restriction
+revision: 0.8.0
+status: draft
+domain: CORE
+title: Allowed area or network-selection eligibility constrains registration
+hypothesis: Applicable tracking area, PLMN, access type or subscription restrictions may
+  explain failure despite NR radio availability.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture, network functions, access and subscription eligibility, PDU
+    sessions and applicable QoS context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable tracking area, PLMN, access type or subscription restrictions may
+    explain failure despite NR radio availability.
+  decision_question: 'Does matched evidence support this candidate: Allowed area or network-selection
+    eligibility constrains registration?'
+  applicability: Authorized intended service eligibility, actual network/area context and
+    decoded outcome metadata.
+  confounders:
+  - Explicit 5GS registration rejection identifies core-side decision outcome
+  - Cell access restriction prevents eligible UE access
+  - Requested DNN or slice is not eligible for PDU session establishment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_registration_area_restriction_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_registration_area_restriction_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.registration-reject
+- nr.rel.cell-barred
+- nr.rel.session-eligibility
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Registration failures cluster in verified area/network or eligibility context.
+  required: true
+  condition:
+    metric: reliability_registration_area_restriction_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Relevant rejection or allowed-area metadata and authorized policy support
+    the restriction.
+  required: true
+  condition:
+    metric: reliability_registration_area_restriction_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude radio access restriction, temporary congestion and roaming policy
+    intentional behavior.
+  required: true
+  condition:
+    metric: reliability_registration_area_restriction_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare qualifying area/network context and approved service policy without revealing
+    private subscription information.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify restriction versus expected policy; do not propose evasion.

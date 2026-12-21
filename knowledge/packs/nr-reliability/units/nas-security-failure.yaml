@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.nas-security-failure
+revision: 0.8.0
+status: draft
+domain: CORE
+title: NAS security activation fails after required authentication context
+hypothesis: An applicable NAS security mode exchange can be unsuccessful independent of
+  AS security.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '33.501'
+  evidence_class: public_standard
+  scope: Authentication, NAS/AS security context and procedures; use authorized non-secret
+    status only, never key material or credentials. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An applicable NAS security mode exchange can be unsuccessful independent of
+    AS security.
+  decision_question: 'Does matched evidence support this candidate: NAS security activation
+    fails after required authentication context?'
+  applicability: Authorized NAS procedure outcome/cause metadata and relevant security
+    stage only.
+  confounders:
+  - 5GS authentication explicitly fails during eligible registration
+  - Access-stratum security procedure does not complete
+  - Completed RRC access does not establish confirmed initial NAS delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_nas_security_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_nas_security_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.authentication-reject
+- nr.rel.as-security-failure
+- nr.rel.nas-delivery-gap
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: NAS security procedure is explicitly unsuccessful or completion is not confirmed.
+  required: true
+  condition:
+    metric: reliability_nas_security_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched security status and message progression localize the affected stage.
+  required: true
+  condition:
+    metric: reliability_nas_security_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate authentication failure, AS security, message-delivery loss and
+    missing traces; no secret material.
+  required: true
+  condition:
+    metric: reliability_nas_security_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare security-mode procedure status using approved metadata and applicable
+    capability context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify NAS rather than AS security stage while keeping protected material out of
+    evidence.

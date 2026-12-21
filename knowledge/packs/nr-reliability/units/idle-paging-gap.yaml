@@ -1,0 +1,152 @@
+schema_version: '0.3'
+id: nr.rel.idle-paging-gap
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Idle UE misses a relevant core-originated paging opportunity
+hypothesis: Service reachability can degrade when a qualifying idle paging event does not
+  reach the UE or is not observed at the expected occasion.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Service reachability can degrade when a qualifying idle paging event does
+    not reach the UE or is not observed at the expected occasion.
+  decision_question: 'Does matched evidence support this candidate: Idle UE misses a relevant
+    core-originated paging opportunity?'
+  applicability: Verified idle state, applicable tracking/paging scope, UE monitoring context
+    and matched paging intent.
+  confounders:
+  - RAN paging for inactive UE does not yield expected resume
+  - NG signaling association or reset affects multiple eligible contexts
+  - Registered UE service restoration is rejected or incomplete
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_idle_paging_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_idle_paging_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.inactive-paging-gap
+- nr.rel.ng-association-gap
+- nr.rel.service-request-reject
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Incoming qualified service intent generates paging but corresponding UE
+    response is missing.
+  required: true
+  condition:
+    metric: reliability_idle_paging_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: NGAP paging scope, radio paging and UE reception evidence localize the missing
+    stage.
+  required: true
+  condition:
+    metric: reliability_idle_paging_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude absent paging intent, moved/unreachable UE, invalid scope and incomplete
+    tracing.
+  required: true
+  condition:
+    metric: reliability_idle_paging_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Match authorized core paging request, cell paging observations and eligible UE
+    response.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Differentiate core dispatch, radio paging and UE response; no use of real subscriber
+    identifiers in public examples.

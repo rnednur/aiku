@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.shared-dependency-failure
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Correlated impairments align with a verified common dependency
+hypothesis: Multiple affected sites or contexts may share a transport, power or logical
+  dependency, but temporal correlation does not establish causality.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture and logical CU/DU, CU-CP/CU-UP, F1/E1/NG boundaries; not a
+    site-specific physical dependency inventory. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Multiple affected sites or contexts may share a transport, power or logical
+    dependency, but temporal correlation does not establish causality.
+  decision_question: 'Does matched evidence support this candidate: Correlated impairments
+    align with a verified common dependency?'
+  applicability: Authorized actual dependency topology, impairment status/timeline and
+    matched unaffected controls.
+  confounders:
+  - NG signaling association or reset affects multiple eligible contexts
+  - Shared F1 control or user-plane dependency disruption affects served cells or contexts
+  - A subset of site sectors or carriers is unavailable while others remain usable
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_shared_dependency_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_shared_dependency_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.ng-association-gap
+- nr.rel.f1-association-loss
+- nr.rel.partial-site-loss
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A group of dependent service objects exhibits aligned degradation.
+  required: true
+  condition:
+    metric: reliability_shared_dependency_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent evidence shows impairment of a shared actual dependency and
+    consistent affected subset.
+  required: true
+  condition:
+    metric: reliability_shared_dependency_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude common load event, maintenance, collector failure and coincident
+    unrelated RAN issues.
+  required: true
+  condition:
+    metric: reliability_shared_dependency_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare dependency path scope, time alignment and unaffected control objects.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Support common dependency candidate or retain competing explanations when topology
+    is uncertain.

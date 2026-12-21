@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.intermittent-fault
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Recurring intermittent service impairment is corroborated by state or boundary evidence
+hypothesis: Short recurring failures can be masked by long averages and normal periods.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT radio measurement collection scope and available sample/time/location association;
+    observations may be incomplete or selection-biased. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Short recurring failures can be masked by long averages and normal periods.
+  decision_question: 'Does matched evidence support this candidate: Recurring intermittent
+    service impairment is corroborated by state or boundary evidence?'
+  applicability: Sufficiently fine aligned observation windows, stable resource identity
+    and active service exposure.
+  confounders:
+  - Repeated genuine alarm state transitions correspond to recurring impairment
+  - Repeated or persistent degradation survives matched-cohort baseline comparison
+  - Repeated bearer loss and restoration reduces service continuity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_intermittent_fault_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_intermittent_fault_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.alarm-flapping
+- nr.rel.chronic-degradation
+- nr.rel.recurrent-bearer-recovery
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified service failure and recovery intervals recur with normal intervals
+    between.
+  required: true
+  condition:
+    metric: reliability_intermittent_fault_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent state, transaction or traffic evidence corroborates distinct
+    episodes.
+  required: true
+  condition:
+    metric: reliability_intermittent_fault_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude replayed events, demand gaps, aggregation aliasing and planned changes.
+  required: true
+  condition:
+    metric: reliability_intermittent_fault_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct episode duration and recurrence under comparable exposure and correlation
+    confidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm distinct recurring impairment and affected service without claiming one root
+    cause.

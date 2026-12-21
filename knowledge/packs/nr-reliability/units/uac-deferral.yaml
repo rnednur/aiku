@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rel.uac-deferral
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Unified access control defers an eligible access attempt
+hypothesis: Applicable UAC checks may postpone access before random access; deferred attempts
+  are not failed RACH attempts.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable UAC checks may postpone access before random access; deferred attempts
+    are not failed RACH attempts.
+  decision_question: 'Does matched evidence support this candidate: Unified access control
+    defers an eligible access attempt?'
+  applicability: Verified UE access category/identity, applicable UAC configuration and
+    access intent.
+  confounders:
+  - Cell access restriction prevents eligible UE access
+  - Explicit RRCReject prevents establishment or resume
+  - Applicable NAS retry/back-off context suppresses new attempts after rejection
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_uac_deferral_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_uac_deferral_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.cell-barred
+- nr.rel.rrc-reject
+- nr.rel.nas-backoff
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE access intent is recorded while over-the-air access is deferred.
+  required: true
+  condition:
+    metric: reliability_uac_deferral_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE evaluation and broadcast access-control context explain the deferral.
+  required: true
+  condition:
+    metric: reliability_uac_deferral_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Differentiate intentional congestion management, RRCReject wait time and
+    absent user demand.
+  required: true
+  condition:
+    metric: reliability_uac_deferral_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare authorized UAC evaluation and policy scope by access category and time.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Count deferred demand separately from initiated access and preserve intentional restrictions.

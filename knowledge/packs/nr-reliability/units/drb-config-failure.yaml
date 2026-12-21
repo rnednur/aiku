@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.drb-config-failure
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: RRC data-radio-bearer reconfiguration does not complete
+hypothesis: A requested bearer may not become usable when applied radio reconfiguration
+  fails or lacks confirmed completion.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.473'
+  evidence_class: public_standard
+  scope: Applicable F1 setup/reset and UE context setup/modification/release, failure outcomes
+    and transfer of RRC messages; not vendor fault mappings. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A requested bearer may not become usable when applied radio reconfiguration
+    fails or lacks confirmed completion.
+  decision_question: 'Does matched evidence support this candidate: RRC data-radio-bearer
+    reconfiguration does not complete?'
+  applicability: Actual DRB configuration scope, matched RRC reconfiguration and applicable
+    endpoint outcome.
+  confounders:
+  - Some requested QoS flows fail while PDU session resources otherwise succeed
+  - CU-CP to CU-UP bearer context setup is unsuccessful
+  - UE receives RRCSetup but completion is not confirmed
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_drb_config_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_drb_config_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.qos-partial-failure
+- nr.rel.e1-bearer-failure
+- nr.rel.rrc-complete-missing
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Requested bearer configuration lacks confirmed successful application or
+    completion.
+  required: true
+  condition:
+    metric: reliability_drb_config_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE and RAN outcome evidence localizes missing radio configuration stage.
+  required: true
+  condition:
+    metric: reliability_drb_config_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude earlier session resource rejection, intentional bearer release or
+    measurement of unrelated DRB.
+  required: true
+  condition:
+    metric: reliability_drb_config_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare requested DRB configuration, application and corresponding completion
+    using authorized status.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify bearer establishment stage without guessing vendor parameter or forcing configuration.

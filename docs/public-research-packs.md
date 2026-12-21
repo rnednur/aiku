@@ -85,3 +85,17 @@ QoS eligibility, and non-radio constraints without summing overlapping measureme
 Counter semantics, allocation mechanisms, thresholds and temporal models require local
 validation. No automatic capacity estimate, vendor scheduling rule or optimization action
 is implemented.
+
+## v0.8 reliability expansion
+
+NR/5GS accessibility, retainability and chronic fault investigations keep the existing
+research evidence and review contract. Distinguish intended access restrictions, initiated
+attempts, explicit failures, valid fallback, RRC and NAS procedure stages, session/flow
+resource outcomes and verified service continuity. An alarm state or RRC context release
+does not establish a customer-impacting failure. Align independent service observations
+with verified state, topology and episode evidence; distinguish truly absent evidence from
+collection gaps, duplicates and lifecycle updates. Authentication and security investigations
+use only approved non-secret outcome metadata, never keys or subscriber identifiers.
+The pack does not implement a trace parser, live fault correlation, automated causality or
+configuration tuning. LTE-specific, IMS and general transport/core investigations remain
+separate future knowledge domains.

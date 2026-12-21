@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.rel.silent-degradation
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Sustained qualified service deterioration lacks corresponding actionable alarm
+hypothesis: Independent service evidence can show real degradation even when observed fault
+  management has no matching alarm.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Independent service evidence can show real degradation even when observed
+    fault management has no matching alarm.
+  decision_question: 'Does matched evidence support this candidate: Sustained qualified
+    service deterioration lacks corresponding actionable alarm?'
+  applicability: Comparable demand, device/site exposure and telemetry trust, verified
+    relevant alarm collection coverage.
+  confounders:
+  - Repeated or persistent degradation survives matched-cohort baseline comparison
+  - Collection gaps bias accessibility, outage or recovery classification
+  - Release KPI changes with numerator or eligible exposure semantics
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_silent_degradation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_silent_degradation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.chronic-degradation
+- nr.rel.trace-censoring
+- nr.rel.release-denominator
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A qualified accessibility, retainability or service metric degrades persistently
+    without a matched alarm.
+  required: true
+  condition:
+    metric: reliability_silent_degradation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent service evidence and unchanged collection semantics corroborate
+    degradation; alarm feed scope is verified.
+  required: true
+  condition:
+    metric: reliability_silent_degradation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude missing alarm collection, changed denominator, seasonality and intended
+    config/maintenance.
+  required: true
+  condition:
+    metric: reliability_silent_degradation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare matched service baselines, resource evidence and actual alarm collection
+    scope.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify silent-degradation candidate without claiming no alarm exists outside observed
+    scope.

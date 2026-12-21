@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.7)
+## Public research packs (v0.3–v0.8)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -53,7 +53,9 @@ The [NR RF coverage, interference and beam management collection](knowledge/pack
 
 The [NR mobility and handover collection](knowledge/packs/nr-mobility/README.md) adds 60 draft hypotheses, 184 composite evidence/control flags and 13 public technical references. It separates measurement, directed neighbor eligibility, Xn/NG preparation, radio execution, user-plane continuity, MRO, idle/inter-system/conditional mobility, secondary-leg changes and evidence-quality alternatives. The first four public research packs contain 204 draft AIKUs. All remain unvalidated.
 
-The [NR capacity, congestion and scheduler collection](knowledge/packs/nr-capacity/README.md) adds 48 draft hypotheses, 148 evidence/control flags and 15 public technical references, focusing on cell and resource-pool service pressure, control and access opportunities, traffic eligibility, load redistribution and capacity/evidence residuals. Five public research packs now contain **252 draft AIKUs**. The pack does not implement a capacity estimator or a scheduler optimizer.
+The [NR capacity, congestion and scheduler collection](knowledge/packs/nr-capacity/README.md) adds 48 draft hypotheses, 148 evidence/control flags and 15 public technical references, focusing on cell and resource-pool service pressure, control and access opportunities, traffic eligibility, load redistribution and capacity/evidence residuals. The first five public research packs contain 252 draft AIKUs. The pack does not implement a capacity estimator or a scheduler optimizer.
+
+The [NR/5GS accessibility, retainability and chronic fault collection](knowledge/packs/nr-reliability/README.md) adds 62 draft hypotheses, 190 evidence/control flags and 19 public standards references. It distinguishes random access and RRC outcomes, NAS registration, session and bearer establishment, abnormal releases, shared dependencies, alarm lifecycle, actual service restoration, chronic/silent degradation and incomplete evidence. Six public research packs now contain **314 draft AIKUs**. The pack uses approved procedure metadata only; no secrets, live credentials, raw trace parser, automatic diagnosis, or changes.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -71,9 +73,14 @@ aiku assess knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobilit
 aiku validate knowledge/packs/nr-capacity
 aiku search knowledge/packs/nr-capacity --observation knowledge/packs/nr-capacity/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/nr-capacity --observation knowledge/packs/nr-capacity/example-observation.yaml --unit nr.cap.dl-demand-saturation
+aiku validate knowledge/packs/nr-reliability
+aiku search knowledge/packs/nr-reliability --observation knowledge/packs/nr-reliability/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/nr-reliability --observation knowledge/packs/nr-reliability/example-observation.yaml --unit nr.rel.rrc-setup-timeout
 ```
 
 ## Current maturity
+
+v0.8 expands the corpus with procedure-stage and fault-evidence hypotheses for NR/5GS accessibility, retainability and chronic faults. The v0.3 profile is unchanged; previous units are preserved. Composite flags require authorized independent evidence and do not implement real trace processing, alarm correlation or service-impact classification.
 
 v0.7 expands the corpus with resource-pool capacity and congestion hypotheses. It preserves the draft v0.3 contract, conservative assessment and prior packs. The derived flags need independent human or connector evidence and are not computed from raw counters.
 

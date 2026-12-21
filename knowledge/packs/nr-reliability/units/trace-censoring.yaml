@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.rel.trace-censoring
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Collection gaps bias accessibility, outage or recovery classification
+hypothesis: Unobserved procedure endpoints or PM/alarms can incorrectly appear as failures,
+  zero traffic or missing faults.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT radio measurement collection scope and available sample/time/location association;
+    observations may be incomplete or selection-biased. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Unobserved procedure endpoints or PM/alarms can incorrectly appear as failures,
+    zero traffic or missing faults.
+  decision_question: 'Does matched evidence support this candidate: Collection gaps bias
+    accessibility, outage or recovery classification?'
+  applicability: Known collection scopes, authorized transaction keys, clock quality and
+    exposure evidence.
+  confounders:
+  - Verified cell service loss differs from absent PM or low traffic
+  - Release KPI changes with numerator or eligible exposure semantics
+  - Notification duplication or lifecycle semantics mimic alarm flapping
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_trace_censoring_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_trace_censoring_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.cell-service-loss
+- nr.rel.release-denominator
+- nr.rel.alarm-artifact
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Apparent failures or missing service concentrate in partially observed sources
+    or periods.
+  required: true
+  condition:
+    metric: reliability_trace_censoring_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent source coverage or clock/join checks confirm incomplete observation.
+  required: true
+  condition:
+    metric: reliability_trace_censoring_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude actual service disappearance using independent qualified observations;
+    missing is unknown.
+  required: true
+  condition:
+    metric: reliability_trace_censoring_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Audit endpoint coverage, timestamp alignment and deduplication, then recompute
+    qualified outcomes.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report missingness independently of observed service failures and abstain where required
+    evidence is absent.

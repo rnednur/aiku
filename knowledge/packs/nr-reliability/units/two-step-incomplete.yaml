@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.rel.two-step-incomplete
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Two-step access fails at MsgA or MsgB rather than four-step stages
+hypothesis: Applicable two-step random access has distinct initial payload and response
+  outcomes, including fallback where configured.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: Applicable two-step random access has distinct initial payload and response
+    outcomes, including fallback where configured.
+  decision_question: 'Does matched evidence support this candidate: Two-step access fails
+    at MsgA or MsgB rather than four-step stages?'
+  applicability: Actual supported and selected two-step mode, MsgA/MsgB observations and
+    fallback context.
+  confounders:
+  - Initial-access preamble lacks corroborated target detection
+  - Detected four-step access preamble lacks successful RAR reception
+  - Four-step contention resolution does not complete
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_two_step_incomplete_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_two_step_incomplete_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.preamble-undetected
+- nr.rel.response-undelivered
+- nr.rel.contention-unresolved
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An initiated two-step attempt does not reach successful access or applicable
+    fallback completion.
+  required: true
+  condition:
+    metric: reliability_two_step_incomplete_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Correlated trace localizes missing/unsuccessful initial payload, response
+    or fallback outcome.
+  required: true
+  condition:
+    metric: reliability_two_step_incomplete_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Do not use four-step counters or classify successful permitted fallback
+    as failure.
+  required: true
+  condition:
+    metric: reliability_two_step_incomplete_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Stratify two-step outcomes by observed stage and fallback; compare only eligible
+    attempts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish two-step failure from successful fallback without tuning access parameters.

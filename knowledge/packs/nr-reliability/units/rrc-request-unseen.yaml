@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rel.rrc-request-unseen
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Initial RRC request is not decoded at the network
+hypothesis: A UE-side RRC setup intent or transmission may not yield an identifiable network-side
+  request.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.473'
+  evidence_class: public_standard
+  scope: Applicable F1 setup/reset and UE context setup/modification/release, failure outcomes
+    and transfer of RRC messages; not vendor fault mappings. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A UE-side RRC setup intent or transmission may not yield an identifiable network-side
+    request.
+  decision_question: 'Does matched evidence support this candidate: Initial RRC request
+    is not decoded at the network?'
+  applicability: Actual RRC establishment attempt and access mode with correlated UE/DU/CU
+    evidence.
+  confounders:
+  - Four-step access does not progress through expected Msg3 delivery
+  - Network sends RRCSetup but UE receipt is not confirmed
+  - Collection gaps bias accessibility, outage or recovery classification
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_request_unseen_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_request_unseen_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.msg3-incomplete
+- nr.rel.rrc-setup-undelivered
+- nr.rel.trace-censoring
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Setup request is recorded at UE but not decoded at the applicable endpoint.
+  required: true
+  condition:
+    metric: reliability_rrc_request_unseen_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Access and signaling-stage evidence localize loss before RRC request processing.
+  required: true
+  condition:
+    metric: reliability_rrc_request_unseen_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude access deferral, RRCReject received, and collector or correlation
+    problems.
+  required: true
+  condition:
+    metric: reliability_rrc_request_unseen_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate access and RRC message observations; distinguish DU and CU visibility
+    where split applies.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify or retain unknown before RRC setup processing.

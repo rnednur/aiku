@@ -1,0 +1,2223 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.reliability
+version: 0.8.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft NR/5GS accessibility, retainability, session establishment,
+  service restoration, outages, chronic impairments and fault evidence investigations;
+  unvalidated and read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: reliability_anomaly_observed
+sources:
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 16.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/16.17.00_60/ts_123501v161700p.pdf
+  scope: 5GS architecture, network functions, access and subscription eligibility, PDU
+    sessions and applicable QoS context.
+- id: '23.502'
+  title: 3GPP TS 23.502 — Procedures for the 5G System
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/17.13.00_60/ts_123502v171300p.pdf
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures.
+- id: '24.501'
+  title: 3GPP TS 24.501 — NAS protocol for 5GS
+  version: 18.6.0
+  url: https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.06.00_60/ts_124501v180600p.pdf
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified.
+- id: '28.111'
+  title: 3GPP TS 28.111 — Fault management
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/128100_128199/128111/18.02.00_60/ts_128111v180200p.pdf
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle
+    representation. Alarm severity or presence is not independently measured customer impact.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established.
+- id: '33.501'
+  title: 3GPP TS 33.501 — Security architecture and procedures for 5GS
+  version: 18.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/133500_133599/133501/18.07.00_60/ts_133501v180700p.pdf
+  scope: Authentication, NAS/AS security context and procedures; use authorized non-secret
+    status only, never key material or credentials.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests
+    (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT radio measurement collection scope and available sample/time/location association;
+    observations may be incomplete or selection-biased.
+- id: '38.211'
+  title: 3GPP TS 38.211 — NR physical channels and modulation
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/17.10.00_60/ts_138211v171000p.pdf
+  scope: 'Clause 7.4: physical-layer cell identity, synchronization signals, SS/PBCH block
+    and CSI-RS resources.'
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures.'
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures.
+- id: '38.304'
+  title: 3GPP TS 38.304 — NR UE procedures in idle mode and RRC inactive state
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138304/18.02.00_60/ts_138304v180200p.pdf
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: RLC modes and AM retransmission/maximum retransmission indication; not actual
+    deployed timer/limit values.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values.
+- id: '38.401'
+  title: 3GPP TS 38.401 — NG-RAN architecture description
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138401/18.02.00_60/ts_138401v180200p.pdf
+  scope: NG-RAN architecture and logical CU/DU, CU-CP/CU-UP, F1/E1/NG boundaries; not a
+    site-specific physical dependency inventory.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context.
+- id: '38.423'
+  title: 3GPP TS 38.423 — Xn Application Protocol (XnAP)
+  version: 18.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138423/18.03.00_60/ts_138423v180300p.pdf
+  scope: Applicable Xn procedures and UE context retrieval, paging and mobility context.
+- id: '38.463'
+  title: 3GPP TS 38.463 — E1 Application Protocol (E1AP)
+  version: 16.14.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138463/16.14.00_60/ts_138463v161400p.pdf
+  scope: Applicable E1 bearer context setup, modification, release, failure outcome and
+    reset; assess actual split architecture and release.
+- id: '38.473'
+  title: 3GPP TS 38.473 — F1 Application Protocol (F1AP)
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138473/18.01.00_60/ts_138473v180100p.pdf
+  scope: Applicable F1 setup/reset and UE context setup/modification/release, failure outcomes
+    and transfer of RRC messages; not vendor fault mappings.
+metric_registry:
+- id: reliability_abnormal_session_release_corroboration
+  unit: flag
+  definition: Session-specific cause and core/RAN context corroborate loss and service
+    consequence.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_abnormal_session_release_discriminator
+  unit: flag
+  definition: Exclude requested or planned release, normal context idle transition and
+    partial unrelated flow changes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_abnormal_session_release_observation
+  unit: flag
+  definition: An active session receives unexpected qualifying release with interrupted
+    demand.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_abnormal_ue_release_corroboration
+  unit: flag
+  definition: Matched radio, RAN/core release status and active traffic corroborate affected
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_abnormal_ue_release_discriminator
+  unit: flag
+  definition: Separate normal inactivity, planned mobility, UE-requested release and missing
+    trace partitions.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_abnormal_ue_release_observation
+  unit: flag
+  definition: UE context is released with unexpected service interruption or qualifying
+    abnormal cause.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_artifact_corroboration
+  unit: flag
+  definition: Deduplication and state reconstruction explain apparent cycles without corresponding
+    actual state change.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_artifact_discriminator
+  unit: flag
+  definition: Exclude real raise/clear oscillation and uncertain gaps in authoritative
+    state collection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_artifact_observation
+  unit: flag
+  definition: Apparent repeated alarm changes are observed in the event stream.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_flapping_corroboration
+  unit: flag
+  definition: Independent operational or service evidence indicates real state oscillation
+    with aligned transitions.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_flapping_discriminator
+  unit: flag
+  definition: Exclude duplicate delivery, acknowledgement updates, event replay and collection
+    gaps.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_flapping_observation
+  unit: flag
+  definition: A qualified alarm repeatedly changes active/cleared state under comparable
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_heavy_service_corroboration
+  unit: flag
+  definition: Matched qualified performance/service evidence supports association with
+    some episodes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_heavy_service_discriminator
+  unit: flag
+  definition: Exclude duplicates, cascaded symptoms, planned work and unrelated alarms;
+    no cause solely from severity.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_alarm_heavy_service_observation
+  unit: flag
+  definition: Distinct alarm episodes increase in an affected serving-resource group.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_anomaly_observed
+  unit: flag
+  definition: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_as_security_failure_corroboration
+  unit: flag
+  definition: Matched endpoint status and capability/context diagnostics localize the security
+    stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_as_security_failure_discriminator
+  unit: flag
+  definition: Separate NAS security, radio delivery loss and prior context failure; never
+    extract or disclose keys.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_as_security_failure_observation
+  unit: flag
+  definition: Applicable AS security activation procedure is explicitly unsuccessful or
+    lacks confirmed completion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_reject_corroboration
+  unit: flag
+  definition: Core/UE stage metadata corroborates identified authentication outcome or
+    reason class.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_reject_discriminator
+  unit: flag
+  definition: Exclude NAS message delivery, security activation and nonapplicable authentication
+    requests; no credential inspection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_reject_observation
+  unit: flag
+  definition: An explicit authentication failure or rejection is linked to the qualifying
+    registration attempt.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_timeout_corroboration
+  unit: flag
+  definition: Core-side and UE observations localize pending or missing response boundary.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_timeout_discriminator
+  unit: flag
+  definition: Distinguish explicit authentication failure, collector loss and legitimate
+    alternate procedure path.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_authentication_timeout_observation
+  unit: flag
+  definition: Authentication begins but expected result is not observed within recorded
+    procedure outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_barred_corroboration
+  unit: flag
+  definition: Decoded cell suitability, barring or access-category evaluation explains
+    the observed restriction.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_barred_discriminator
+  unit: flag
+  definition: Exclude intentional restriction, unsupported band, absent synchronization
+    and mistaken cell identity.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_barred_observation
+  unit: flag
+  definition: Affected UEs detect the cell but do not initiate expected access.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_service_loss_corroboration
+  unit: flag
+  definition: Independent operational state and eligible neighboring/UE evidence corroborate
+    loss of service.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_service_loss_discriminator
+  unit: flag
+  definition: Exclude planned inactive state, no demand, measurement outage and identity
+    error.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_cell_service_loss_observation
+  unit: flag
+  definition: Cell is reported unavailable or qualifying access/service evidence disappears
+    across matched exposure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_chronic_degradation_corroboration
+  unit: flag
+  definition: Matched cohorts and independent service/state evidence support stable recurring
+    signal despite nuisance variation.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_chronic_degradation_discriminator
+  unit: flag
+  definition: Exclude one-off outage, changed population, seasonal pattern and missing
+    data; no universal time threshold.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_chronic_degradation_observation
+  unit: flag
+  definition: Service deficit persists or recurs across multiple qualified windows.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_contention_unresolved_corroboration
+  unit: flag
+  definition: Contention-resolution evidence and UE outcome corroborate missing or failed
+    resolution.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_contention_unresolved_discriminator
+  unit: flag
+  definition: Exclude undecoded earlier transmission, wrong temporary identity and missing
+    downlink collection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_contention_unresolved_observation
+  unit: flag
+  definition: Earlier applicable steps progress but contention resolution is not confirmed.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_core_transaction_delay_corroboration
+  unit: flag
+  definition: Endpoint status/timing localizes the boundary or dependency and links to
+    affected qualified outcomes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_core_transaction_delay_discriminator
+  unit: flag
+  definition: Exclude transport delay, policy rejection, authentication outcome and synchronized-load
+    confounding; missing visibility remains unknown.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_core_transaction_delay_observation
+  unit: flag
+  definition: A specific core transaction is pending, unsuccessful or late during affected
+    procedure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_drb_config_failure_corroboration
+  unit: flag
+  definition: UE and RAN outcome evidence localizes missing radio configuration stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_drb_config_failure_discriminator
+  unit: flag
+  definition: Exclude earlier session resource rejection, intentional bearer release or
+    measurement of unrelated DRB.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_drb_config_failure_observation
+  unit: flag
+  definition: Requested bearer configuration lacks confirmed successful application or
+    completion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_association_loss_corroboration
+  unit: flag
+  definition: Endpoint evidence and bearer/context mapping establish common affected scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_association_loss_discriminator
+  unit: flag
+  definition: Separate independent user-plane tunnel loss, NG problem, non-split architecture
+    and intentional reset.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_association_loss_observation
+  unit: flag
+  definition: Bearer establishment or retainability degrades on shared CU-UP association
+    during verified impairment.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_bearer_failure_corroboration
+  unit: flag
+  definition: Endpoint cause and associated bearer/session context establish E1 stage and
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_bearer_failure_discriminator
+  unit: flag
+  definition: Exclude non-split deployment, NG-only rejection, and downstream DRB failure
+    after E1 success.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_e1_bearer_failure_observation
+  unit: flag
+  definition: E1 setup request receives explicit failure or verified uncompleted outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_association_loss_corroboration
+  unit: flag
+  definition: Endpoint state or reset scope aligns with affected topology and control/service
+    outcomes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_association_loss_discriminator
+  unit: flag
+  definition: Exclude non-split deployments, partial-reset mismatch, common RF/power event
+    and data loss at collector.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_association_loss_observation
+  unit: flag
+  definition: A set of served contexts degrades during an independently observed F1 disruption.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_context_failure_corroboration
+  unit: flag
+  definition: DU/CU status and cause/context evidence localize resource, compatibility
+    or signaling issue.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_context_failure_discriminator
+  unit: flag
+  definition: Exclude non-split deployments, NG context failure and incomplete captures.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_f1_context_failure_observation
+  unit: flag
+  definition: F1 UE context setup request receives explicit failure or verified noncompletion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_identity_procedure_gap_corroboration
+  unit: flag
+  definition: Matched UE and AMF status localizes delivery, response or validation stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_identity_procedure_gap_discriminator
+  unit: flag
+  definition: Exclude cases where identity procedure is unnecessary, authentication failure
+    and incomplete monitoring.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_identity_procedure_gap_observation
+  unit: flag
+  definition: An applicable identity request has no confirmed valid outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_idle_paging_gap_corroboration
+  unit: flag
+  definition: NGAP paging scope, radio paging and UE reception evidence localize the missing
+    stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_idle_paging_gap_discriminator
+  unit: flag
+  definition: Exclude absent paging intent, moved/unreachable UE, invalid scope and incomplete
+    tracing.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_idle_paging_gap_observation
+  unit: flag
+  definition: Incoming qualified service intent generates paging but corresponding UE response
+    is missing.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_inactive_paging_gap_corroboration
+  unit: flag
+  definition: RAN paging scope, context ownership and UE monitoring evidence support the
+    missing stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_inactive_paging_gap_discriminator
+  unit: flag
+  definition: Exclude core idle paging, UE departure, successful other-cell resume and
+    capture loss.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_inactive_paging_gap_observation
+  unit: flag
+  definition: Qualified RAN paging attempt is not followed by expected eligible resume.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_initial_context_failure_corroboration
+  unit: flag
+  definition: RAN/core endpoint result and associated subprocedure status support identified
+    failure stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_initial_context_failure_discriminator
+  unit: flag
+  definition: Exclude initial NAS delivery failure, F1 context failure unless correlated,
+    and successful context with partial session failure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_initial_context_failure_observation
+  unit: flag
+  definition: NGAP initial context setup receives explicit failure or verified noncompletion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intentional_release_corroboration
+  unit: flag
+  definition: Release cause, expected inactivity/state transition and subsequent service
+    restoration support intentional release.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intentional_release_discriminator
+  unit: flag
+  definition: Exclude abnormal outcomes, active-service interruption, deregistration and
+    counting scope changes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intentional_release_observation
+  unit: flag
+  definition: A rise in release events is observed without clear service consequence.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intermittent_fault_corroboration
+  unit: flag
+  definition: Independent state, transaction or traffic evidence corroborates distinct
+    episodes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intermittent_fault_discriminator
+  unit: flag
+  definition: Exclude replayed events, demand gaps, aggregation aliasing and planned changes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_intermittent_fault_observation
+  unit: flag
+  definition: Qualified service failure and recovery intervals recur with normal intervals
+    between.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_msg3_incomplete_corroboration
+  unit: flag
+  definition: Grant, UE transmission and cell decoding evidence establish the affected
+    stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_msg3_incomplete_discriminator
+  unit: flag
+  definition: Exclude response non-reception, contention resolution failure after successful
+    delivery, and missing trace.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_msg3_incomplete_observation
+  unit: flag
+  definition: UE receives response but expected subsequent uplink message is absent or
+    unsuccessfully received.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_backoff_corroboration
+  unit: flag
+  definition: UE status and configured/applicable timer semantics explain deferred attempts.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_backoff_discriminator
+  unit: flag
+  definition: Exclude unrelated idle inactivity, UAC deferral and collector loss; no timer
+    bypass.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_backoff_observation
+  unit: flag
+  definition: Demand remains present but new NAS requests are deferred following a qualifying
+    prior outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_delivery_gap_corroboration
+  unit: flag
+  definition: RRC-to-NGAP and endpoint evidence locates the observed message boundary failure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_delivery_gap_discriminator
+  unit: flag
+  definition: Exclude explicit NAS rejection, different procedure type and tracing gaps.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_delivery_gap_observation
+  unit: flag
+  definition: RRC completion is confirmed but corresponding initial NAS delivery at AMF
+    is absent or late.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_security_failure_corroboration
+  unit: flag
+  definition: Matched security status and message progression localize the affected stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_security_failure_discriminator
+  unit: flag
+  definition: Separate authentication failure, AS security, message-delivery loss and missing
+    traces; no secret material.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_nas_security_failure_observation
+  unit: flag
+  definition: NAS security procedure is explicitly unsuccessful or completion is not confirmed.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_ng_association_gap_corroboration
+  unit: flag
+  definition: Endpoint state or reset confirmation and topology support common affected
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_ng_association_gap_discriminator
+  unit: flag
+  definition: Exclude independent RF degradation, partial reset scope, intended maintenance
+    and collector-wide missingness.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_ng_association_gap_observation
+  unit: flag
+  definition: Access/release impairments cluster on the affected NG association during
+    recorded disruption.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_partial_site_loss_corroboration
+  unit: flag
+  definition: Independent state and eligible service/traffic migration evidence confirm
+    partial scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_partial_site_loss_discriminator
+  unit: flag
+  definition: Exclude intended carrier deactivation, planned work, missing collection and
+    unsupported coverage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_partial_site_loss_observation
+  unit: flag
+  definition: A subset of expected serving resources is unavailable while other site resources
+    remain usable.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_resource_failure_corroboration
+  unit: flag
+  definition: Per-session and associated RAN/UP resource evidence corroborate failure stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_resource_failure_discriminator
+  unit: flag
+  definition: Exclude complete NAS rejection before resource procedure, partial flow success
+    and unrelated session ID.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_resource_failure_observation
+  unit: flag
+  definition: At least one requested session receives failed resource setup outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_response_missing_corroboration
+  unit: flag
+  definition: Available core and RAN progression localizes the pending or failed stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_response_missing_discriminator
+  unit: flag
+  definition: Exclude explicit rejection, retransmitted duplicate requests and partial
+    collection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_response_missing_observation
+  unit: flag
+  definition: A qualifying request reaches core but applicable accept/reject outcome is
+    missing or late.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_session_reject_corroboration
+  unit: flag
+  definition: Applicable cause and approved core or policy context corroborate a candidate
+    class of reason.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_session_reject_discriminator
+  unit: flag
+  definition: Exclude no response, subsequent NGAP resource failures and intentional restriction.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_pdu_session_reject_observation
+  unit: flag
+  definition: UE receives matching PDU Session Establishment Reject.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_preamble_undetected_corroboration
+  unit: flag
+  definition: Authorized receiver-side evidence supports detection impairment at the correct
+    opportunity and beam.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_preamble_undetected_discriminator
+  unit: flag
+  definition: Exclude collision, incorrect opportunity/correlation, missing capture and
+    undelivered response after detection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_preamble_undetected_observation
+  unit: flag
+  definition: UE attempts applicable preamble transmission but matching detection is not
+    confirmed.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_qos_partial_failure_corroboration
+  unit: flag
+  definition: Per-flow cause, resource and QoS profile evidence localizes affected service
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_qos_partial_failure_discriminator
+  unit: flag
+  definition: Exclude intentional flow deletion or modification, duplicate identifiers
+    and session-wide failure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_qos_partial_failure_observation
+  unit: flag
+  definition: A session resource setup reports one or more unsuccessful requested flows.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_radio_delivery_exhaustion_corroboration
+  unit: flag
+  definition: RLC and relevant RRC/MAC status align on the affected bearer and transaction.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_radio_delivery_exhaustion_discriminator
+  unit: flag
+  definition: Separate HARQ retries, unrelated RLF trigger, intentional release and mere
+    high RLC retry counts.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_radio_delivery_exhaustion_observation
+  unit: flag
+  definition: Observed retransmission exhaustion indication is followed by connection/service
+    degradation.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recovery_not_restored_corroboration
+  unit: flag
+  definition: Independent access, session and traffic outcomes confirm incomplete or delayed
+    recovery.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recovery_not_restored_discriminator
+  unit: flag
+  definition: Exclude low returning demand, measurement lag, intended capacity restriction
+    and unrelated subsequent fault.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recovery_not_restored_observation
+  unit: flag
+  definition: Operational status or alarm clears while service deficits persist.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recurrent_bearer_recovery_corroboration
+  unit: flag
+  definition: Independent traffic and signaling evidence confirms repeated impact and recurrence.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recurrent_bearer_recovery_discriminator
+  unit: flag
+  definition: Exclude intentional release/re-addition, duplicate events, inactive periods
+    and new unrelated contexts.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_recurrent_bearer_recovery_observation
+  unit: flag
+  definition: Bearer failures and restorations recur on the same qualified context or cohort.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_area_restriction_corroboration
+  unit: flag
+  definition: Relevant rejection or allowed-area metadata and authorized policy support
+    the restriction.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_area_restriction_discriminator
+  unit: flag
+  definition: Exclude radio access restriction, temporary congestion and roaming policy
+    intentional behavior.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_area_restriction_observation
+  unit: flag
+  definition: Registration failures cluster in verified area/network or eligibility context.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_no_accept_corroboration
+  unit: flag
+  definition: Intermediate procedure state and endpoint records isolate pending processing
+    or response delivery.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_no_accept_discriminator
+  unit: flag
+  definition: Exclude explicit reject, alternate successful path and collector truncation;
+    do not assume AMF overload.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_no_accept_observation
+  unit: flag
+  definition: Core receipt is confirmed but applicable final response outcome is absent
+    or late.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_reject_corroboration
+  unit: flag
+  definition: Applicable cause interpretation and intended eligibility or core state corroborate
+    candidate reason.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_reject_discriminator
+  unit: flag
+  definition: Do not infer general outage or subscription issue from aggregate failures;
+    check authorized policy and applicability.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_registration_reject_observation
+  unit: flag
+  definition: Registration response explicitly rejects the qualifying attempt.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_regression_change_corroboration
+  unit: flag
+  definition: Specific procedure/resource differences align with intended mechanism and
+    control comparison.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_regression_change_discriminator
+  unit: flag
+  definition: Exclude concurrent outages, changing exposure, seasonality, planned work
+    and metric definition changes.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_regression_change_observation
+  unit: flag
+  definition: Qualified access, retainability or availability outcomes worsen after a relevant
+    recorded change.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_release_denominator_corroboration
+  unit: flag
+  definition: Recalculation from comparable qualified outcomes explains some or all discrepancy.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_release_denominator_discriminator
+  unit: flag
+  definition: Exclude genuine service degradation, zero-attempt intervals and changed collector
+    scope.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_release_denominator_observation
+  unit: flag
+  definition: Reported abnormal release KPI shifts with denominator, scope or cause definition.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_response_undelivered_corroboration
+  unit: flag
+  definition: Network response record and UE observation distinguish absent scheduling
+    from failed reception.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_response_undelivered_discriminator
+  unit: flag
+  definition: Exclude preamble non-detection, response-identity mismatch and capture loss.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_response_undelivered_observation
+  unit: flag
+  definition: Preamble is detected but UE does not confirm applicable response reception.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_fallback_corroboration
+  unit: flag
+  definition: Context retrieval/availability and actual procedure semantics explain fallback
+    or establish its stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_fallback_discriminator
+  unit: flag
+  definition: Distinguish successful fallback from failed access; do not treat every RRCSetup
+    after resume as fault.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_fallback_observation
+  unit: flag
+  definition: Resume request is followed by setup rather than the expected resume response.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_reject_corroboration
+  unit: flag
+  definition: Authorized context and policy evidence isolates a supported rejection reason
+    or confirms explicit reject only.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_reject_discriminator
+  unit: flag
+  definition: Separate initial establishment, fallback to setup and T319 expiry; preserve
+    applicable wait restriction.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_reject_observation
+  unit: flag
+  definition: Resume attempt receives RRCReject.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_timeout_corroboration
+  unit: flag
+  definition: Observed request, retrieval and response timeline localizes last confirmed
+    stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_timeout_discriminator
+  unit: flag
+  definition: Exclude explicit reject, valid fallback to setup and unobserved endpoint
+    collection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_resume_timeout_observation
+  unit: flag
+  definition: UE records applicable T319 expiry without expected resume result.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_complete_missing_corroboration
+  unit: flag
+  definition: UL signaling/transport or UE application evidence locates the completion
+    gap.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_complete_missing_discriminator
+  unit: flag
+  definition: Exclude response non-delivery and capture censoring; do not infer NAS registration
+    failure from incomplete RRC.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_complete_missing_observation
+  unit: flag
+  definition: Setup is received but matching RRCSetupComplete is absent or late.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_recovery_failure_corroboration
+  unit: flag
+  definition: Matched recovery, context retrieval, access and resource events localize
+    missing recovery stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_recovery_failure_discriminator
+  unit: flag
+  definition: Exclude intentional state transition, later independent session and incomplete
+    collection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_recovery_failure_observation
+  unit: flag
+  definition: After qualifying radio failure, re-establishment or subsequent service restoration
+    is unsuccessful or delayed.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_reject_corroboration
+  unit: flag
+  definition: Matched network context establishes whether policy, load or another supported
+    reason explains rejection.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_reject_discriminator
+  unit: flag
+  definition: Do not infer a cause solely from RRCReject or mistake a wait interval for
+    random access failure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_reject_observation
+  unit: flag
+  definition: UE receives an explicit RRCReject linked to the request.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_request_unseen_corroboration
+  unit: flag
+  definition: Access and signaling-stage evidence localize loss before RRC request processing.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_request_unseen_discriminator
+  unit: flag
+  definition: Exclude access deferral, RRCReject received, and collector or correlation
+    problems.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_request_unseen_observation
+  unit: flag
+  definition: Setup request is recorded at UE but not decoded at the applicable endpoint.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_timeout_corroboration
+  unit: flag
+  definition: Matched access and RRC evidence identifies the latest confirmed stage and
+    missing outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_timeout_discriminator
+  unit: flag
+  definition: Distinguish explicit RRCReject, access deferral, setup receipt and newer
+    attempts; do not prescribe changing the timer.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_timeout_observation
+  unit: flag
+  definition: An applicable establishment attempt ends with T300 expiry.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_undelivered_corroboration
+  unit: flag
+  definition: Radio/signaling evidence localizes the gap to response delivery or UE application.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_undelivered_discriminator
+  unit: flag
+  definition: Exclude RRCReject, request non-detection and subsequent missing SetupComplete
+    after confirmed receipt.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_rrc_setup_undelivered_observation
+  unit: flag
+  definition: Network sends a corresponding RRCSetup but UE reception or application is
+    absent.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_service_request_reject_corroboration
+  unit: flag
+  definition: Procedure outcome and RAN/core resource or context evidence localize the
+    stage.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_service_request_reject_discriminator
+  unit: flag
+  definition: Distinguish registration failure, idle paging loss and new PDU session establishment.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_service_request_reject_observation
+  unit: flag
+  definition: Qualified service request receives rejection or lacks expected completion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_session_eligibility_corroboration
+  unit: flag
+  definition: Explicit cause and permitted service metadata corroborate unsupported or
+    restricted request.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_session_eligibility_discriminator
+  unit: flag
+  definition: Exclude general SMF delay, RAN admission and unrelated subscriber/device
+    mix; never reveal customer values.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_session_eligibility_observation
+  unit: flag
+  definition: PDU session rejection clusters in a verified requested-service context.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_shared_dependency_failure_corroboration
+  unit: flag
+  definition: Independent evidence shows impairment of a shared actual dependency and consistent
+    affected subset.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_shared_dependency_failure_discriminator
+  unit: flag
+  definition: Exclude common load event, maintenance, collector failure and coincident
+    unrelated RAN issues.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_shared_dependency_failure_observation
+  unit: flag
+  definition: A group of dependent service objects exhibits aligned degradation.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_silent_degradation_corroboration
+  unit: flag
+  definition: Independent service evidence and unchanged collection semantics corroborate
+    degradation; alarm feed scope is verified.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_silent_degradation_discriminator
+  unit: flag
+  definition: Exclude missing alarm collection, changed denominator, seasonality and intended
+    config/maintenance.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_silent_degradation_observation
+  unit: flag
+  definition: A qualified accessibility, retainability or service metric degrades persistently
+    without a matched alarm.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_system_information_gap_corroboration
+  unit: flag
+  definition: UE and available network evidence localize acquisition or decoding gap.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_system_information_gap_discriminator
+  unit: flag
+  definition: Exclude cell restriction, unsupported UE configuration and trace censoring;
+    distinguish scheduled vs on-demand SI.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_system_information_gap_observation
+  unit: flag
+  definition: UE detects a cell but lacks required information to proceed to access.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_trace_censoring_corroboration
+  unit: flag
+  definition: Independent source coverage or clock/join checks confirm incomplete observation.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_trace_censoring_discriminator
+  unit: flag
+  definition: Exclude actual service disappearance using independent qualified observations;
+    missing is unknown.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_trace_censoring_observation
+  unit: flag
+  definition: Apparent failures or missing service concentrate in partially observed sources
+    or periods.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_two_step_incomplete_corroboration
+  unit: flag
+  definition: Correlated trace localizes missing/unsuccessful initial payload, response
+    or fallback outcome.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_two_step_incomplete_discriminator
+  unit: flag
+  definition: Do not use four-step counters or classify successful permitted fallback as
+    failure.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_two_step_incomplete_observation
+  unit: flag
+  definition: An initiated two-step attempt does not reach successful access or applicable
+    fallback completion.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_uac_deferral_corroboration
+  unit: flag
+  definition: UE evaluation and broadcast access-control context explain the deferral.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_uac_deferral_discriminator
+  unit: flag
+  definition: Differentiate intentional congestion management, RRCReject wait time and
+    absent user demand.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_uac_deferral_observation
+  unit: flag
+  definition: UE access intent is recorded while over-the-air access is deferred.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_userplane_unreachable_corroboration
+  unit: flag
+  definition: Authorized per-boundary delivery/tunnel status localizes loss or nonavailability
+    after control-plane success.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_userplane_unreachable_discriminator
+  unit: flag
+  definition: Exclude no application demand, DNS/application limitation, deliberate policy
+    filter or unsupported traffic test.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: reliability_userplane_unreachable_observation
+  unit: flag
+  definition: Signaling succeeds but eligible bidirectional traffic does not resume or
+    reach expected service boundary.
+  derivation: Supply 1 only if the documented proposition is supported by appropriate authorized,
+    matched, synchronized and independently corroborated evidence; 0 only if explicitly
+    refuted; omit if unavailable, stale, ambiguous, unsupported or inapplicable. Apply
+    actual procedure, release, state, data-collection coverage, eligible exposure and local
+    criteria. Use only authorized non-secret and appropriately pseudonymized evidence.
+    Composite predicates are not vendor counters or a validated diagnostic classifier.
+  kind: operator_derived
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+units:
+- units/cell-barred.yaml
+- units/uac-deferral.yaml
+- units/system-information-gap.yaml
+- units/preamble-undetected.yaml
+- units/response-undelivered.yaml
+- units/msg3-incomplete.yaml
+- units/contention-unresolved.yaml
+- units/two-step-incomplete.yaml
+- units/rrc-request-unseen.yaml
+- units/rrc-reject.yaml
+- units/rrc-setup-undelivered.yaml
+- units/rrc-complete-missing.yaml
+- units/rrc-setup-timeout.yaml
+- units/resume-reject.yaml
+- units/resume-timeout.yaml
+- units/resume-fallback.yaml
+- units/idle-paging-gap.yaml
+- units/inactive-paging-gap.yaml
+- units/as-security-failure.yaml
+- units/f1-context-failure.yaml
+- units/nas-delivery-gap.yaml
+- units/identity-procedure-gap.yaml
+- units/authentication-reject.yaml
+- units/authentication-timeout.yaml
+- units/nas-security-failure.yaml
+- units/registration-reject.yaml
+- units/registration-no-accept.yaml
+- units/registration-area-restriction.yaml
+- units/nas-backoff.yaml
+- units/service-request-reject.yaml
+- units/session-eligibility.yaml
+- units/pdu-session-reject.yaml
+- units/pdu-response-missing.yaml
+- units/core-transaction-delay.yaml
+- units/initial-context-failure.yaml
+- units/pdu-resource-failure.yaml
+- units/qos-partial-failure.yaml
+- units/e1-bearer-failure.yaml
+- units/drb-config-failure.yaml
+- units/userplane-unreachable.yaml
+- units/intentional-release.yaml
+- units/abnormal-ue-release.yaml
+- units/abnormal-session-release.yaml
+- units/radio-delivery-exhaustion.yaml
+- units/rrc-recovery-failure.yaml
+- units/ng-association-gap.yaml
+- units/f1-association-loss.yaml
+- units/e1-association-loss.yaml
+- units/recurrent-bearer-recovery.yaml
+- units/release-denominator.yaml
+- units/cell-service-loss.yaml
+- units/partial-site-loss.yaml
+- units/shared-dependency-failure.yaml
+- units/alarm-heavy-service.yaml
+- units/alarm-flapping.yaml
+- units/alarm-artifact.yaml
+- units/silent-degradation.yaml
+- units/chronic-degradation.yaml
+- units/intermittent-fault.yaml
+- units/recovery-not-restored.yaml
+- units/regression-change.yaml
+- units/trace-censoring.yaml

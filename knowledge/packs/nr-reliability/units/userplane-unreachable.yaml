@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.rel.userplane-unreachable
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Signaling success is not followed by usable bidirectional user plane
+hypothesis: A successfully established PDU session can still lack usable forwarding, tunnel
+  or data-path service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture, network functions, access and subscription eligibility, PDU
+    sessions and applicable QoS context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture and logical CU/DU, CU-CP/CU-UP, F1/E1/NG boundaries; not a
+    site-specific physical dependency inventory. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: A successfully established PDU session can still lack usable forwarding, tunnel
+    or data-path service.
+  decision_question: 'Does matched evidence support this candidate: Signaling success is
+    not followed by usable bidirectional user plane?'
+  applicability: Confirmed session and resource establishment, actual path scope and qualified
+    permitted traffic.
+  confounders:
+  - NGAP PDU session resource setup fails for a requested session
+  - CU-CP to CU-UP bearer context setup is unsuccessful
+  - Correlated impairments align with a verified common dependency
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_userplane_unreachable_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_userplane_unreachable_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.pdu-resource-failure
+- nr.rel.e1-bearer-failure
+- nr.rel.shared-dependency-failure
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Signaling succeeds but eligible bidirectional traffic does not resume or
+    reach expected service boundary.
+  required: true
+  condition:
+    metric: reliability_userplane_unreachable_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Authorized per-boundary delivery/tunnel status localizes loss or nonavailability
+    after control-plane success.
+  required: true
+  condition:
+    metric: reliability_userplane_unreachable_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no application demand, DNS/application limitation, deliberate policy
+    filter or unsupported traffic test.
+  required: true
+  condition:
+    metric: reliability_userplane_unreachable_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile permitted observed traffic across applicable RAN/N3/UPF/data-network
+    boundaries; no intrusive probes.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate qualified user-plane service consequence and preserve unresolved boundary
+    if evidence absent.

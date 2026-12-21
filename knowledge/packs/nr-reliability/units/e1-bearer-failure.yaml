@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rel.e1-bearer-failure
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: CU-CP to CU-UP bearer context setup is unsuccessful
+hypothesis: In applicable split architecture, failure of bearer context setup at E1 can
+  prevent user-plane resources from being established.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.463'
+  evidence_class: public_standard
+  scope: Applicable E1 bearer context setup, modification, release, failure outcome and
+    reset; assess actual split architecture and release. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: NG-RAN architecture and logical CU/DU, CU-CP/CU-UP, F1/E1/NG boundaries; not a
+    site-specific physical dependency inventory. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: In applicable split architecture, failure of bearer context setup at E1 can
+    prevent user-plane resources from being established.
+  decision_question: 'Does matched evidence support this candidate: CU-CP to CU-UP bearer
+    context setup is unsuccessful?'
+  applicability: Verified CU-CP/CU-UP split and matched E1AP bearer setup transaction.
+  confounders:
+  - NGAP PDU session resource setup fails for a requested session
+  - RRC data-radio-bearer reconfiguration does not complete
+  - E1 dependency disruption affects shared bearer contexts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_e1_bearer_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_e1_bearer_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.pdu-resource-failure
+- nr.rel.drb-config-failure
+- nr.rel.e1-association-loss
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: E1 setup request receives explicit failure or verified uncompleted outcome.
+  required: true
+  condition:
+    metric: reliability_e1_bearer_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Endpoint cause and associated bearer/session context establish E1 stage
+    and scope.
+  required: true
+  condition:
+    metric: reliability_e1_bearer_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude non-split deployment, NG-only rejection, and downstream DRB failure
+    after E1 success.
+  required: true
+  condition:
+    metric: reliability_e1_bearer_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate E1 outcomes and relevant session resource setup, preserving unsupported
+    cause as unknown.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify bearer context failure independently of core service eligibility.

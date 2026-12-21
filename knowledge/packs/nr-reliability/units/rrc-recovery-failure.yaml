@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.rel.rrc-recovery-failure
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Connection recovery after radio failure does not restore eligible service
+hypothesis: Successful detection of a failure does not ensure successful re-establishment
+  or return to service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Successful detection of a failure does not ensure successful re-establishment
+    or return to service.
+  decision_question: 'Does matched evidence support this candidate: Connection recovery
+    after radio failure does not restore eligible service?'
+  applicability: Actual UE failure/recovery procedure, eligible cell and active service
+    continuity evidence.
+  confounders:
+  - Applicable T319 expiry indicates unsuccessful resume progression
+  - Applicable RLC AM maximum retransmission indication precedes connection impairment
+  - Signaling success is not followed by usable bidirectional user plane
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_recovery_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_recovery_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.resume-timeout
+- nr.rel.radio-delivery-exhaustion
+- nr.rel.userplane-unreachable
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: After qualifying radio failure, re-establishment or subsequent service restoration
+    is unsuccessful or delayed.
+  required: true
+  condition:
+    metric: reliability_rrc_recovery_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched recovery, context retrieval, access and resource events localize
+    missing recovery stage.
+  required: true
+  condition:
+    metric: reliability_rrc_recovery_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional state transition, later independent session and incomplete
+    collection.
+  required: true
+  condition:
+    metric: reliability_rrc_recovery_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace failed connection through recovery, context outcome and actual resumed
+    service.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish recovered RRC state from restored user-plane service.

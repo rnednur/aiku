@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.rel.response-undelivered
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Detected four-step access preamble lacks successful RAR reception
+hypothesis: A detected preamble may be followed by a missing or unsuccessfully received
+  random access response.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format
+    procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A detected preamble may be followed by a missing or unsuccessfully received
+    random access response.
+  decision_question: 'Does matched evidence support this candidate: Detected four-step
+    access preamble lacks successful RAR reception?'
+  applicability: Applicable four-step mode, correlated detection, network response scheduling
+    and UE reception.
+  confounders:
+  - Initial-access preamble lacks corroborated target detection
+  - Four-step access does not progress through expected Msg3 delivery
+  - Network sends RRCSetup but UE receipt is not confirmed
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_response_undelivered_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_response_undelivered_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.preamble-undetected
+- nr.rel.msg3-incomplete
+- nr.rel.rrc-setup-undelivered
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Preamble is detected but UE does not confirm applicable response reception.
+  required: true
+  condition:
+    metric: reliability_response_undelivered_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Network response record and UE observation distinguish absent scheduling
+    from failed reception.
+  required: true
+  condition:
+    metric: reliability_response_undelivered_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude preamble non-detection, response-identity mismatch and capture loss.
+  required: true
+  condition:
+    metric: reliability_response_undelivered_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Match response opportunity and actual network/UE records to the same access attempt.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize response stage without assuming resource scarcity or DL impairment before
+    evidence.

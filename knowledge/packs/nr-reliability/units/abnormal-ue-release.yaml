@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.rel.abnormal-ue-release
+revision: 0.8.0
+status: draft
+domain: CROSS_DOMAIN
+title: Unexpected UE context release interrupts active eligible service
+hypothesis: A qualified unexpected context release may cause retainability impairment when
+  active demand is affected.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP initial UE/NAS transport, paging, association/reset, initial UE context,
+    per-session and QoS flow resource setup and release; actual cause and scope require
+    release context. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions including applicable access, connection,
+    resource and service outcomes; actual numerator, scope, denominator and aggregation
+    must be established. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A qualified unexpected context release may cause retainability impairment
+    when active demand is affected.
+  decision_question: 'Does matched evidence support this candidate: Unexpected UE context
+    release interrupts active eligible service?'
+  applicability: Verified active context, decoded cause metadata, user-plane continuity
+    and procedure context.
+  confounders:
+  - Normal inactivity or intended state transition is mistaken for a service drop
+  - Applicable RLC AM maximum retransmission indication precedes connection impairment
+  - NG signaling association or reset affects multiple eligible contexts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_abnormal_ue_release_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_abnormal_ue_release_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.intentional-release
+- nr.rel.radio-delivery-exhaustion
+- nr.rel.ng-association-gap
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE context is released with unexpected service interruption or qualifying
+    abnormal cause.
+  required: true
+  condition:
+    metric: reliability_abnormal_ue_release_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched radio, RAN/core release status and active traffic corroborate affected
+    scope.
+  required: true
+  condition:
+    metric: reliability_abnormal_ue_release_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate normal inactivity, planned mobility, UE-requested release and missing
+    trace partitions.
+  required: true
+  condition:
+    metric: reliability_abnormal_ue_release_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare release direction, cause and actual user-plane interruption across matched
+    active contexts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Determine qualified abnormal context loss without inferring a single RF cause.

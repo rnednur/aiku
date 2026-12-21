@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.rel.rrc-complete-missing
+revision: 0.8.0
+status: draft
+domain: RAN
+title: UE receives RRCSetup but completion is not confirmed
+hypothesis: The setup procedure may fail to reach network-observed completion after response
+  receipt.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC random access including applicable contention and two-step/four-step procedures,
+    HARQ and upper-layer indications. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.473'
+  evidence_class: public_standard
+  scope: Applicable F1 setup/reset and UE context setup/modification/release, failure outcomes
+    and transfer of RRC messages; not vendor fault mappings. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: The setup procedure may fail to reach network-observed completion after response
+    receipt.
+  decision_question: 'Does matched evidence support this candidate: UE receives RRCSetup
+    but completion is not confirmed?'
+  applicability: Confirmed RRCSetup receipt and matched UE/network completion observations.
+  confounders:
+  - Network sends RRCSetup but UE receipt is not confirmed
+  - T300 expiry indicates incomplete applicable RRC establishment
+  - Completed RRC access does not establish confirmed initial NAS delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_rrc_complete_missing_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_rrc_complete_missing_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.rrc-setup-undelivered
+- nr.rel.rrc-setup-timeout
+- nr.rel.nas-delivery-gap
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Setup is received but matching RRCSetupComplete is absent or late.
+  required: true
+  condition:
+    metric: reliability_rrc_complete_missing_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UL signaling/transport or UE application evidence locates the completion
+    gap.
+  required: true
+  condition:
+    metric: reliability_rrc_complete_missing_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude response non-delivery and capture censoring; do not infer NAS registration
+    failure from incomplete RRC.
+  required: true
+  condition:
+    metric: reliability_rrc_complete_missing_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare UE setup application and completion transmission/receipt.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize completion-stage failure with trace confidence.

@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.resume-fallback
+revision: 0.8.0
+status: draft
+domain: RAN
+title: Inactive resume falls back to setup because context or applicability differs
+hypothesis: A fallback to fresh establishment may be permitted and succeed but can add
+  service delay.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC system information, access control, setup/reject/resume, security, reconfiguration,
+    release, failure recovery and applicable timers; no assumed parameter values. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture, access, paging, mobility, radio context, service
+    and resource procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures and UE context retrieval, paging and mobility context.
+    Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A fallback to fresh establishment may be permitted and succeed but can add
+    service delay.
+  decision_question: 'Does matched evidence support this candidate: Inactive resume falls
+    back to setup because context or applicability differs?'
+  applicability: Verified inactive resume request, applicable network response and subsequent
+    setup outcome.
+  confounders:
+  - Applicable T319 expiry indicates unsuccessful resume progression
+  - Explicit RRC rejection during inactive-state resume
+  - Split gNB UE context setup fails at F1 boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_resume_fallback_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_resume_fallback_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.resume-timeout
+- nr.rel.resume-reject
+- nr.rel.f1-context-failure
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Resume request is followed by setup rather than the expected resume response.
+  required: true
+  condition:
+    metric: reliability_resume_fallback_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Context retrieval/availability and actual procedure semantics explain fallback
+    or establish its stage.
+  required: true
+  condition:
+    metric: reliability_resume_fallback_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish successful fallback from failed access; do not treat every RRCSetup
+    after resume as fault.
+  required: true
+  condition:
+    metric: reliability_resume_fallback_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare valid fallback outcomes and end-to-end service delay with successful
+    resume.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify fallback frequency and delay for eligible attempts, retaining context uncertainty.

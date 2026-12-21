@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.rel.identity-procedure-gap
+revision: 0.8.0
+status: draft
+domain: CORE
+title: Applicable NAS identity procedure does not complete
+hypothesis: When requested, identity exchange may fail before authentication/registration
+  can progress.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: Applicable NAS registration, authentication/security procedures, service request,
+    PDU session procedures, reject causes and retry/backoff semantics. Actual state and
+    release applicability must be verified. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS registration, service requests, session establishment/release,
+    user-plane resource and network-function procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '33.501'
+  evidence_class: public_standard
+  scope: Authentication, NAS/AS security context and procedures; use authorized non-secret
+    status only, never key material or credentials. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: When requested, identity exchange may fail before authentication/registration
+    can progress.
+  decision_question: 'Does matched evidence support this candidate: Applicable NAS identity
+    procedure does not complete?'
+  applicability: Authorized non-identifying status metadata, verified applicable identity
+    procedure and attempt context.
+  confounders:
+  - Authentication transaction does not complete within applicable procedure context
+  - Completed RRC access does not establish confirmed initial NAS delivery
+  - Registration request reaches core without confirmed accept or reject
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: reliability_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: reliability_identity_procedure_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: reliability_identity_procedure_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.rel.authentication-timeout
+- nr.rel.nas-delivery-gap
+- nr.rel.registration-no-accept
+evidence:
+- id: symptom
+  description: An independently established accessibility, retainability, service continuity,
+    availability or fault-evidence discrepancy exists for a defined eligible scope and
+    matched comparison. This does not alone establish a fault.
+  required: true
+  condition:
+    metric: reliability_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An applicable identity request has no confirmed valid outcome.
+  required: true
+  condition:
+    metric: reliability_identity_procedure_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched UE and AMF status localizes delivery, response or validation stage.
+  required: true
+  condition:
+    metric: reliability_identity_procedure_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cases where identity procedure is unnecessary, authentication failure
+    and incomplete monitoring.
+  required: true
+  condition:
+    metric: reliability_identity_procedure_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review only approved pseudonymized procedure states and timing, never actual
+    subscriber identity values.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm identity-stage noncompletion without inferring subscription fraud or revealing
+    identifiers.
