@@ -1,0 +1,131 @@
+schema_version: '0.3'
+id: nr.harq.rlc-segment-gap
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Missing RLC segment prevents complete SDU delivery
+hypothesis: One unresolved segment can delay reassembly despite successful delivery of others.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: One unresolved segment can delay reassembly despite successful delivery of others.
+  decision_question: 'Does matched evidence support this candidate: Missing RLC segment prevents
+    complete SDU delivery?'
+  applicability: Actual RLC mode, SN and segment offset context with SDU identity where available.
+  confounders:
+  - RLC AM recovery follows unresolved MAC delivery
+  - Reassembly waiting or timer outcome contributes to higher-layer delivery delay
+  - RLC UM missing data persists without AM retransmission recovery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_segment_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_segment_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-am-recovery
+- nr.harq.rlc-reassembly-gap
+- nr.harq.rlc-um-loss
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Receiver evidence identifies a gap among segments needed for a particular SDU.
+  required: true
+  condition:
+    metric: harq_rlc_segment_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reassembly and applicable AM STATUS or UM outcome corroborate the incomplete delivery.
+  required: true
+  condition:
+    metric: harq_rlc_segment_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid segmentation, unrelated TB errors, duplicate segments and trace omissions.
+  required: true
+  condition:
+    metric: harq_rlc_segment_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Track byte/segment coverage and eventual reassembly for scoped SDUs.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report unresolved and recovered SDUs without equating TB count to SDU count.

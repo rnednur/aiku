@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.8)
+## Public research packs (v0.3–v0.9)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -55,7 +55,9 @@ The [NR mobility and handover collection](knowledge/packs/nr-mobility/README.md)
 
 The [NR capacity, congestion and scheduler collection](knowledge/packs/nr-capacity/README.md) adds 48 draft hypotheses, 148 evidence/control flags and 15 public technical references, focusing on cell and resource-pool service pressure, control and access opportunities, traffic eligibility, load redistribution and capacity/evidence residuals. The first five public research packs contain 252 draft AIKUs. The pack does not implement a capacity estimator or a scheduler optimizer.
 
-The [NR/5GS accessibility, retainability and chronic fault collection](knowledge/packs/nr-reliability/README.md) adds 62 draft hypotheses, 190 evidence/control flags and 19 public standards references. It distinguishes random access and RRC outcomes, NAS registration, session and bearer establishment, abnormal releases, shared dependencies, alarm lifecycle, actual service restoration, chronic/silent degradation and incomplete evidence. Six public research packs now contain **314 draft AIKUs**. The pack uses approved procedure metadata only; no secrets, live credentials, raw trace parser, automatic diagnosis, or changes.
+The [NR/5GS accessibility, retainability and chronic fault collection](knowledge/packs/nr-reliability/README.md) adds 62 draft hypotheses, 190 evidence/control flags and 19 public standards references. It distinguishes random access and RRC outcomes, NAS registration, session and bearer establishment, abnormal releases, shared dependencies, alarm lifecycle, actual service restoration, chronic/silent degradation and incomplete evidence. The first six public research packs contain 314 draft AIKUs. The pack uses approved procedure metadata only; no secrets, live credentials, raw trace parser, automatic diagnosis, or changes.
+
+The [NR HARQ, BLER and radio reliability collection](knowledge/packs/nr-harq-reliability/README.md) adds 56 draft hypotheses, 172 composite evidence/control flags and 15 public standards references. It separates initial and unresolved DL/UL block outcomes, feedback and timing, format and RF context, MAC/RLC/PDCP recovery, mobility and measurement confounding. Seven public research packs contain **370 draft AIKUs**. The flags are evidence requests, not raw counters, automated classifiers, or recommendations to alter timers, MCS or retry limits.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -76,9 +78,14 @@ aiku assess knowledge/packs/nr-capacity --observation knowledge/packs/nr-capacit
 aiku validate knowledge/packs/nr-reliability
 aiku search knowledge/packs/nr-reliability --observation knowledge/packs/nr-reliability/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/nr-reliability --observation knowledge/packs/nr-reliability/example-observation.yaml --unit nr.rel.rrc-setup-timeout
+aiku validate knowledge/packs/nr-harq-reliability
+aiku search knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --unit nr.harq.dl-initial-failure
 ```
 
 ## Current maturity
+
+v0.9 expands protocol-specific DL/UL transport-block, feedback, retransmission service, RLC/PDCP and radio-link investigations. Preserve actual block lifetimes and denominators; incomplete observations are not outcomes. The existing schema and conservative assessment engine are unchanged, with 17 synthetic fixtures for the new pack. No field accuracy, raw trace processing or network execution is claimed.
 
 v0.8 expands the corpus with procedure-stage and fault-evidence hypotheses for NR/5GS accessibility, retainability and chronic faults. The v0.3 profile is unchanged; previous units are preserved. Composite flags require authorized independent evidence and do not implement real trace processing, alarm correlation or service-impact classification.
 

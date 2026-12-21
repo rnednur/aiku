@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.uci-multiplexing
+revision: 0.9.0
+status: draft
+domain: RAN
+title: HARQ-ACK outcome ambiguity arises during UCI multiplexing or collision
+hypothesis: HARQ feedback may move or be multiplexed with other control/data; observing only nominal
+  PUCCH can miss it.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: HARQ feedback may move or be multiplexed with other control/data; observing only nominal
+    PUCCH can miss it.
+  decision_question: 'Does matched evidence support this candidate: HARQ-ACK outcome ambiguity arises
+    during UCI multiplexing or collision?'
+  applicability: Applicable UCI priority, PUCCH/PUSCH resources and actual scheduling overlaps.
+  confounders:
+  - Expected DL HARQ feedback cannot be associated with an eligible uplink occasion
+  - HARQ-ACK codebook association ambiguity mimics incorrect DL outcome
+  - UE decodes DL data but expected HARQ feedback is not reliably received
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_uci_multiplexing_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_uci_multiplexing_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.feedback-opportunity
+- nr.harq.dl-feedback-map
+- nr.harq.dl-feedback-loss
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Feedback classified missing at nominal PUCCH coincides with alternate UCI opportunity
+    or overlap.
+  required: true
+  condition:
+    metric: harq_uci_multiplexing_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reconstructed actual UCI location and decode outcome corroborate relocation, loss
+    or ambiguity.
+  required: true
+  condition:
+    metric: harq_uci_multiplexing_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude legitimately absent feedback, codebook misassociation and incomplete PUSCH
+    capture.
+  required: true
+  condition:
+    metric: harq_uci_multiplexing_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Resolve feedback routing and actual decode across PUCCH and PUSCH.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Assign missing feedback only after applicable alternate path is checked.

@@ -1,0 +1,1790 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.harq-reliability
+version: 0.9.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft NR HARQ, transport-block decoding, feedback, link adaptation,
+  retransmission service, RLC/PDCP and radio reliability investigations; unvalidated and read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: harq_anomaly_observed
+sources:
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 16.17.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/16.17.00_60/ts_123501v161700p.pdf
+  scope: 5GS QoS flow architecture and QoS characteristics; no inferred vendor scheduler policy
+    or guaranteed data-block attribution.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT measurement collection and associated time/location context; does not define HARQ geospatial
+    analytics.
+- id: '38.133'
+  title: 3GPP TS 38.133 — NR radio resource management supporting requirements
+  version: 17.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/17.15.00_60/ts_138133v171500p.pdf
+  scope: NR RRM supporting requirements, including radio link monitoring and recovery requirements;
+    not deployed BLER thresholds.
+- id: '38.211'
+  title: 3GPP TS 38.211 — NR physical channels and modulation
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138211/17.10.00_60/ts_138211v171000p.pdf
+  scope: NR physical channels, modulation, time/frequency resources and reference signals.
+- id: '38.212'
+  title: 3GPP TS 38.212 — NR multiplexing and channel coding
+  version: 17.12.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/17.12.00_60/ts_138212v171200p.pdf
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding.
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.10.00_60/ts_138213v171000p.pdf
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures.'
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures.
+- id: '38.215'
+  title: 3GPP TS 38.215 — NR physical layer measurements
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.05.00_60/ts_138215v170500p.pdf
+  scope: NR physical-layer measurements; reference-signal and receive-quality scope, not direct
+    proof of data-channel outcome.
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN overall architecture and protocol, mobility and radio resource context.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: UE radio access capabilities and feature eligibility, not device-specific fault evidence.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication.
+- id: '38.323'
+  title: 3GPP TS 38.323 — NR PDCP protocol specification
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/17.05.00_60/ts_138323v170500p.pdf
+  scope: NR PDCP sequence processing, duplication, reordering and delivery mechanisms.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context.
+metric_registry:
+- id: harq_anomaly_observed
+  unit: flag
+  definition: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_context_corroboration
+  unit: flag
+  definition: Independent receiver measurements or beam history corroborate relevant changed data
+    conditions.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_context_discriminator
+  unit: flag
+  definition: Exclude incomparable SSB/CSI-RS measurements, rank/MCS and mobility or missing mapping.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_context_observation
+  unit: flag
+  definition: Errors concentrate in a verified beam-context or beam-transition cohort.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_failure_recovery_corroboration
+  unit: flag
+  definition: Data/control association and subsequent delivery corroborate the affected beam context
+    and recovery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_failure_recovery_discriminator
+  unit: flag
+  definition: Separate RLF, mobility, beam measurements without declared BFR and generic interference.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_beam_failure_recovery_observation
+  unit: flag
+  definition: Verified beam failure/recovery events coincide with a qualified error episode.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_bwp_context_corroboration
+  unit: flag
+  definition: Reconstruction using actual BWP and relevant timing resolves or isolates unmatched
+    events.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_bwp_context_discriminator
+  unit: flag
+  definition: Exclude genuine data failure, clock mismatch and process reset; do not assume BWP
+    switch itself causes loss.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_bwp_context_observation
+  unit: flag
+  definition: Apparent HARQ mismatch or delay clusters around verified BWP context changes.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_chronic_cluster_corroboration
+  unit: flag
+  definition: Independent RF, configuration or boundary evidence and matched controls support persistence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_chronic_cluster_discriminator
+  unit: flag
+  definition: Exclude changes in UE/traffic mix, sparse/biased spatial sampling and collection gaps.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_chronic_cluster_observation
+  unit: flag
+  definition: Elevated first or residual failures recur in a stable scoped cluster across comparable
+    windows.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_cqi_aging_corroboration
+  unit: flag
+  definition: Report-to-grant alignment and independent time-varying channel evidence support mismatch.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_cqi_aging_discriminator
+  unit: flag
+  definition: Exclude wrong CQI table, beam/resource mismatch and workload/format confounding; no
+    fixed age threshold.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_cqi_aging_observation
+  unit: flag
+  definition: Errors rise where selected-format decisions are associated with aged or mismatched
+    CSI context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_device_cohort_corroboration
+  unit: flag
+  definition: Matched cell, band, RF, format, demand and feature eligibility preserve the cohort
+    difference.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_device_cohort_discriminator
+  unit: flag
+  definition: Exclude selection bias, route/device mix, sparse samples and capability-driven scheduling.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_device_cohort_observation
+  unit: flag
+  definition: A specific cohort exhibits elevated directional initial or residual failures.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_codeword_asymmetry_corroboration
+  unit: flag
+  definition: Layer/codeword mapping and grant-specific conditions remain associated with the disparity.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_codeword_asymmetry_discriminator
+  unit: flag
+  definition: Exclude single-codeword scheduling, unequal MCS/TBS mix and ambiguous feedback-bit
+    mapping.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_codeword_asymmetry_observation
+  unit: flag
+  definition: One codeword shows excess failures relative to matched exposures for the other or
+    its baseline.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_dci_miss_corroboration
+  unit: flag
+  definition: UE control monitoring/decoding outcome or independent control-channel evidence localizes
+    the gap before data decode.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_dci_miss_discriminator
+  unit: flag
+  definition: Separate intended DRX inactivity, search-space mismatch, trace omission and actual
+    PDSCH failure.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_dci_miss_observation
+  unit: flag
+  definition: gNB records a DL assignment but UE acquisition is not established despite eligible
+    monitoring.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_loss_corroboration
+  unit: flag
+  definition: UE feedback transmission or applicable UCI multiplexing is linked to expected reception
+    occasion and network outcome.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_loss_discriminator
+  unit: flag
+  definition: Separate ACK/NACK decoding ambiguity, feedback bundling/codebook mapping and legitimately
+    absent feedback.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_loss_observation
+  unit: flag
+  definition: UE decode succeeds but relevant HARQ-ACK reception at gNB is absent or uncertain.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_map_corroboration
+  unit: flag
+  definition: Reconstruction using actual assignment context and applicable codebook reconciles
+    or identifies ambiguous bits.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_map_discriminator
+  unit: flag
+  definition: Exclude genuine UCI decode failure and unscheduled or unobserved assignments before
+    assigning an outcome.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_feedback_map_observation
+  unit: flag
+  definition: Recorded feedback bits do not reconcile with assumed DL assignment-to-bit mapping.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_initial_failure_corroboration
+  unit: flag
+  definition: Matched gNB scheduling and UE decoding identify the initial attempt rather than a
+    repeat.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_initial_failure_discriminator
+  unit: flag
+  definition: Separate explicit NACK, missing feedback, unscheduled blocks and changes in denominator.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_initial_failure_observation
+  unit: flag
+  definition: UE-side first-attempt CRC failures increase among matched new transport blocks.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_process_reuse_corroboration
+  unit: flag
+  definition: Reconstructed block identities differ despite reused process IDs.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_process_reuse_discriminator
+  unit: flag
+  definition: Exclude incomplete history and use applicable special cases for NDI interpretation.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_process_reuse_observation
+  unit: flag
+  definition: Apparent repeated process identifiers span a new-data indication or documented reset/context
+    boundary.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_repeat_overhead_corroboration
+  unit: flag
+  definition: With comparable backlog, delivered new payload per available resource-time deteriorates.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_repeat_overhead_discriminator
+  unit: flag
+  definition: Separate proactive repetitions, control overhead, low MCS and demand changes; avoid
+    counting recovered payload twice.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_repeat_overhead_observation
+  unit: flag
+  definition: Same-block retransmissions account for a rising share of actual DL resource-time.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_residual_failure_corroboration
+  unit: flag
+  definition: Actual process termination or upper-layer recovery corroborates unresolved delivery,
+    with sufficient observation after last attempt.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_residual_failure_discriminator
+  unit: flag
+  definition: Separate reset, handover, trace truncation, late ACK and a subsequently delivered
+    block; do not assume a universal retry limit.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_residual_failure_observation
+  unit: flag
+  definition: A tracked DL block fails decoding over its observed delivery lifetime without subsequent
+    ACK or corroborated delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_soft_combining_corroboration
+  unit: flag
+  definition: Same-block identity and RV sequence are verified, with channel or receiver evidence
+    relevant to combining.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_soft_combining_discriminator
+  unit: flag
+  definition: Exclude process reuse, resets, variable retry censoring and missing outcomes; do not
+    infer implementation defects without evidence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_dl_soft_combining_observation
+  unit: flag
+  definition: Conditional recovery across repeated DL attempts is worse than an appropriately matched
+    baseline.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_drx_context_corroboration
+  unit: flag
+  definition: Applicable active-time and retransmission timer context reconciles expected versus
+    monitored occasions.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_drx_context_discriminator
+  unit: flag
+  definition: Exclude control decoding failure, unobserved monitoring and intended inactivity with
+    no backlog.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_drx_context_observation
+  unit: flag
+  definition: Apparent missing/delayed control events align with a verified monitoring-state transition.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_feedback_opportunity_corroboration
+  unit: flag
+  definition: Slot direction, applicable timing and multiplexing/deferral semantics explain or localize
+    the gap.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_feedback_opportunity_discriminator
+  unit: flag
+  definition: Distinguish intended feedback scheduling, UE decode/control miss and collector gaps.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_feedback_opportunity_observation
+  unit: flag
+  definition: An expected feedback obligation has no corroborated eligible or used occasion in the
+    reconstructed context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_process_pressure_corroboration
+  unit: flag
+  definition: Matched resource opportunity and release/reuse histories corroborate limited new-data
+    scheduling.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_process_pressure_discriminator
+  unit: flag
+  definition: Exclude no demand, control/slot limits, scheduler policy and process attribution errors.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_process_pressure_observation
+  unit: flag
+  definition: Backlog persists while eligible HARQ processes are occupied by outstanding blocks.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_rtt_delay_corroboration
+  unit: flag
+  definition: Timeline attributes delay to feedback, scheduling opportunity or observed processing
+    boundary.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_rtt_delay_discriminator
+  unit: flag
+  definition: Exclude DRX, configured repetitions, reordering, resets and clock mismatch.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_harq_rtt_delay_observation
+  unit: flag
+  definition: Repeated TBs have long measured attempt-to-attempt intervals relative to matched context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_initial_rate_denominator_corroboration
+  unit: flag
+  definition: Independent reconstruction of comparable first-attempt outcomes identifies discrepancy.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_initial_rate_denominator_discriminator
+  unit: flag
+  definition: Exclude genuinely changed measured outcome; report unknown/censored samples rather
+    than treating as ACK/NACK.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_initial_rate_denominator_observation
+  unit: flag
+  definition: Reported rate numerator or denominator includes non-first-attempt or ambiguous events.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_interference_burst_corroboration
+  unit: flag
+  definition: Within matched signal and format cohorts, affected resources/times differ from controls.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_interference_burst_discriminator
+  unit: flag
+  definition: Exclude scheduling changes, beam transitions, missing samples and desired-signal fade.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_interference_burst_observation
+  unit: flag
+  definition: Clustered failures align with short independently observed quality/interference disturbances.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_aggressive_corroboration
+  unit: flag
+  definition: Matched more robust format cohorts or validated laboratory replay show lower failure
+    at comparable conditions.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_aggressive_discriminator
+  unit: flag
+  definition: Exclude stale or mismatched quality reports, interference, rank and resource mix;
+    do not prescribe a BLER target.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_aggressive_observation
+  unit: flag
+  definition: Initial decoding failure is elevated for selected formats within comparable radio
+    context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_conservative_corroboration
+  unit: flag
+  definition: Matched channel and capability context supports comparison to higher efficiency without
+    assuming acceptability.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_conservative_discriminator
+  unit: flag
+  definition: Exclude reliability-critical QoS, control overhead, actual resource constraints and
+    stale quality.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mcs_conservative_observation
+  unit: flag
+  definition: Low initial failure and low delivered payload per resource occur at relatively robust
+    formats.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mix_normalization_corroboration
+  unit: flag
+  definition: Standardized comparable-stratum outcomes reduce or isolate the change.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mix_normalization_discriminator
+  unit: flag
+  definition: Exclude true within-stratum degradation, insufficient overlap and omitted strata.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mix_normalization_observation
+  unit: flag
+  definition: Raw HARQ metric shifts alongside changed cohort weights.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mobility_harq_corroboration
+  unit: flag
+  definition: Actual procedure stage, context reset and matched non-mobility cohort help localize
+    the association.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mobility_harq_discriminator
+  unit: flag
+  definition: Exclude unrelated cell/beam change, incomplete cross-cell capture and changed RF/traffic
+    mix.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_mobility_harq_observation
+  unit: flag
+  definition: Scoped first/repeat/residual failure changes around matched mobility episodes.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_duplication_corroboration
+  unit: flag
+  definition: Per-leg transmission and first unique PDCP delivery corroborate duplicate elimination.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_duplication_discriminator
+  unit: flag
+  definition: Exclude repeat of same MAC TB, RLC AM retransmission and unrelated packet sequence
+    reuse.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_duplication_observation
+  unit: flag
+  definition: Repeated data across legs matches an applicable duplication context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_reorder_corroboration
+  unit: flag
+  definition: Arrival/reordering history and eventual upper-layer delivery establish the delay stage.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_reorder_discriminator
+  unit: flag
+  definition: Exclude RLC reassembly wait, duplicate arrivals and different delivery direction/bearer.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pdcp_reorder_observation
+  unit: flag
+  definition: PDCP delivery waits or timer outcome coincides with unresolved sequence gap.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_predicted_rf_residual_corroboration
+  unit: flag
+  definition: Held-out comparison and actual data-format/beam/resource conditions confirm a qualified
+    mismatch.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_predicted_rf_residual_discriminator
+  unit: flag
+  definition: Exclude model extrapolation, selection and missing-data bias, reference-vs-data mismatch
+    and traffic mix.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_predicted_rf_residual_observation
+  unit: flag
+  definition: Reliability residual is material relative to calibrated uncertainty and matched exposure.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pucch_quality_corroboration
+  unit: flag
+  definition: Matched PDSCH decode outcome and control receive evidence distinguish the feedback
+    path from data errors.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pucch_quality_discriminator
+  unit: flag
+  definition: Exclude alternative UCI-on-PUSCH routing, codebook mismatch and telemetry loss.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_pucch_quality_observation
+  unit: flag
+  definition: Missing or uncertain feedback clusters in corroborated low-quality PUCCH reception.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_qos_mix_corroboration
+  unit: flag
+  definition: Traffic pattern, actual format/priority and RF context corroborate the observed difference.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_qos_mix_discriminator
+  unit: flag
+  definition: Exclude mixed logical-channel TBs with unknown attribution, device and packet-size
+    mix; no presumed target BLER.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_qos_mix_observation
+  unit: flag
+  definition: Compared QoS cohorts show differentiated repeat or decode outcome with valid attribution.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rank_codeword_risk_corroboration
+  unit: flag
+  definition: CSI/rank recommendation and independent channel or codeword evidence corroborate poorer
+    separability.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rank_codeword_risk_discriminator
+  unit: flag
+  definition: Exclude unequal format, TBS, beam, device capability and changed traffic mix.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rank_codeword_risk_observation
+  unit: flag
+  definition: Higher-rank eligible allocations show excess decoding failures or low unique delivery
+    efficiency.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_recovery_priority_corroboration
+  unit: flag
+  definition: Matched resource/processing opportunity and backlog corroborate a service difference.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_recovery_priority_discriminator
+  unit: flag
+  definition: Exclude different channel, packet deadlines, QoS policy and intentionally inactive
+    traffic.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_recovery_priority_observation
+  unit: flag
+  definition: Recovery waiting time differs persistently across comparable eligible cohorts.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_am_recovery_corroboration
+  unit: flag
+  definition: Receiver STATUS and subsequent RLC delivery reconcile the affected sequence or segment.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_am_recovery_discriminator
+  unit: flag
+  definition: Exclude status ambiguity, poll behavior, unrelated sequence gaps and incomplete cross-layer
+    mapping.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_am_recovery_observation
+  unit: flag
+  definition: RLC AM retransmission follows a corroborated gap in corresponding data delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_max_retx_corroboration
+  unit: flag
+  definition: RRC or bearer recovery history and corresponding delivery evidence link the event
+    to affected context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_max_retx_discriminator
+  unit: flag
+  definition: Exclude HARQ attempt limits, normal releases, unrelated bearer events and trace truncation.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_max_retx_observation
+  unit: flag
+  definition: A verified AM maximum retransmission event exists for relevant bearer/data.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_reassembly_gap_corroboration
+  unit: flag
+  definition: Mode-specific receive state and later SDU delivery/discard evidence corroborate the
+    effect.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_reassembly_gap_discriminator
+  unit: flag
+  definition: Exclude PDCP reordering, already complete SDUs, clock error and unsupported timer
+    interpretation.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_reassembly_gap_observation
+  unit: flag
+  definition: Observed reassembly wait or timer event aligns with incomplete segment sequence and
+    delayed delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_repeat_overhead_corroboration
+  unit: flag
+  definition: Corresponding MAC resource use and unique SDU delivery show reduced useful efficiency.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_repeat_overhead_discriminator
+  unit: flag
+  definition: Do not add RLC retransmitted bytes to MAC repeat resources as if disjoint; exclude
+    padding and duplication.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_repeat_overhead_observation
+  unit: flag
+  definition: Retransmitted RLC bytes rise within active demand cohort.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_segment_gap_corroboration
+  unit: flag
+  definition: Reassembly and applicable AM STATUS or UM outcome corroborate the incomplete delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_segment_gap_discriminator
+  unit: flag
+  definition: Exclude valid segmentation, unrelated TB errors, duplicate segments and trace omissions.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_segment_gap_observation
+  unit: flag
+  definition: Receiver evidence identifies a gap among segments needed for a particular SDU.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_status_delay_corroboration
+  unit: flag
+  definition: Matched timer/status and actual opposite-direction service evidence localizes feedback
+    versus scheduling delay.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_status_delay_discriminator
+  unit: flag
+  definition: Exclude normal permitted status suppression, no missing data, trace censoring and
+    MAC recovery still in progress.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_status_delay_observation
+  unit: flag
+  definition: A missing-data interval persists while relevant status/poll outcome is delayed or
+    unresolved.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_um_loss_corroboration
+  unit: flag
+  definition: Receiver sequence/reassembly outcome supports loss rather than ordinary delay.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_um_loss_discriminator
+  unit: flag
+  definition: Exclude AM bearers, PDCP duplicate or alternate-path delivery, incomplete observation
+    and later recovery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlc_um_loss_observation
+  unit: flag
+  definition: Incomplete UM delivery persists for affected SDUs after the applicable receive procedure.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlf_t310_corroboration
+  unit: flag
+  definition: RRC failure handling and subsequent recovery evidence identify the affected cell group
+    and service outcome.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlf_t310_discriminator
+  unit: flag
+  definition: Separate recovered in-sync sequence, other failure triggers, mobility procedure and
+    missing timer evidence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlf_t310_observation
+  unit: flag
+  definition: Applicable out-of-sync progression and verified T310 expiry are observed.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlm_recovered_corroboration
+  unit: flag
+  definition: RRC state and service-delivery follow-up corroborate continued or restored service.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlm_recovered_discriminator
+  unit: flag
+  definition: Exclude separate RLF trigger, trace censoring and unconfirmed restoration.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rlm_recovered_observation
+  unit: flag
+  definition: Out-of-sync episode is followed by verified applicable in-sync recovery before failure
+    declaration.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rv_context_corroboration
+  unit: flag
+  definition: Independent grant and decoder records confirm or correct the apparent discrepancy.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rv_context_discriminator
+  unit: flag
+  definition: Separate configured repetitions, NDI/process reuse, incomplete history and permitted
+    alternate schedules.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_rv_context_observation
+  unit: flag
+  definition: Observed RV or rate-matching context is inconsistent with the verified expected configuration
+    or trace interpretation.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tbs_mix_corroboration
+  unit: flag
+  definition: Comparable size/format strata substantially reduce the apparent shift.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tbs_mix_discriminator
+  unit: flag
+  definition: Exclude true within-stratum reliability change and missing block outcomes.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tbs_mix_observation
+  unit: flag
+  definition: Headline error rate shifts alongside a material change in size/format distribution.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tdd_opportunity_corroboration
+  unit: flag
+  definition: Timeline matches actual slot availability and handling of feedback or grant scheduling.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tdd_opportunity_discriminator
+  unit: flag
+  definition: Exclude congestion, DRX, control decode failures and invalid numerology alignment.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_tdd_opportunity_observation
+  unit: flag
+  definition: Long recovery intervals align with sparse eligible opportunities for the required
+    direction.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_trace_process_alignment_corroboration
+  unit: flag
+  definition: Clock/identity reconciliation or independent coverage evidence supports ambiguity
+    or repairs match.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_trace_process_alignment_discriminator
+  unit: flag
+  definition: Do not treat absent events as failed transmission, and do not use UE identifiers outside
+    approved scope.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_trace_process_alignment_observation
+  unit: flag
+  definition: Apparent failure timeline has measurable gaps or incompatible event association.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_uci_multiplexing_corroboration
+  unit: flag
+  definition: Reconstructed actual UCI location and decode outcome corroborate relocation, loss
+    or ambiguity.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_uci_multiplexing_discriminator
+  unit: flag
+  definition: Exclude legitimately absent feedback, codebook misassociation and incomplete PUSCH
+    capture.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_uci_multiplexing_observation
+  unit: flag
+  definition: Feedback classified missing at nominal PUCCH coincides with alternate UCI opportunity
+    or overlap.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_grant_repeat_corroboration
+  unit: flag
+  definition: Grant type, configured repetition context and actual transmissions reconcile the sequence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_grant_repeat_discriminator
+  unit: flag
+  definition: Distinguish retransmissions after prior delivery outcome, skipped occasions and new
+    TBs.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_grant_repeat_observation
+  unit: flag
+  definition: Observed repeats correspond to configured transmission occasions rather than verified
+    feedback-driven rescheduling.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_initial_crc_corroboration
+  unit: flag
+  definition: Matched grant, received signal and UE transmit evidence corroborate that the first
+    attempt occurred.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_initial_crc_discriminator
+  unit: flag
+  definition: Distinguish DTX/no transmission, detection uncertainty, configured repetitions and
+    prior attempts.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_initial_crc_observation
+  unit: flag
+  definition: gNB detects an eligible PUSCH transmission and its initial TB CRC fails.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_interference_corroboration
+  unit: flag
+  definition: Other comparable resources or intervals have lower failures at similar receive signal
+    and UE power context.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_interference_discriminator
+  unit: flag
+  definition: Exclude low received signal, receiver branch fault, allocation changes and unsynchronized
+    evidence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_interference_observation
+  unit: flag
+  definition: UL first or repeated CRC failures concentrate on resources with corroborated raised
+    interference.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_no_transmission_corroboration
+  unit: flag
+  definition: UE trace, grant acquisition and resource eligibility narrow whether transmission occurred.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_no_transmission_discriminator
+  unit: flag
+  definition: Exclude intentionally skipped eligible configured-grant occasions with no data and
+    receiver observation gaps.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_no_transmission_observation
+  unit: flag
+  definition: Expected PUSCH occasion has no confirmed transmission at the receiver.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_power_clipping_corroboration
+  unit: flag
+  definition: Matched allocation size and actual available/used power support a receive-quality
+    deficit.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_power_clipping_discriminator
+  unit: flag
+  definition: PHR alone is not saturation; exclude interference bursts, MCS mix and receiver issue.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_power_clipping_observation
+  unit: flag
+  definition: Failed UL blocks concentrate in allocations with corroborated power constraint.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_process_reuse_corroboration
+  unit: flag
+  definition: Grant and MAC histories establish distinct TB identities or an unresolved sequence.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_process_reuse_discriminator
+  unit: flag
+  definition: Do not infer NDI interpretation without configuration or conflate repetitions with
+    retransmissions.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_process_reuse_observation
+  unit: flag
+  definition: UL process events labeled repeats cross a verified new-data or reset boundary.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_repeat_overhead_corroboration
+  unit: flag
+  definition: Unique UL delivery efficiency falls with active demand and comparable quality/eligible
+    opportunities.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_repeat_overhead_discriminator
+  unit: flag
+  definition: Separate configured repetitions, power-related allocation constraints and RLC repeats.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_repeat_overhead_observation
+  unit: flag
+  definition: HARQ retransmission resource-time share rises for actual UL allocations.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_residual_failure_corroboration
+  unit: flag
+  definition: Termination or upper-layer recovery evidence corroborates unresolved delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_residual_failure_discriminator
+  unit: flag
+  definition: Separate successful unobserved recovery, reset, mobility and censored tails.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_residual_failure_observation
+  unit: flag
+  definition: Repeated applicable UL decode failures occur without confirmed successful TB delivery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_rv_recovery_corroboration
+  unit: flag
+  definition: Actual receive quality, RV and same-block histories corroborate poor recovery.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_rv_recovery_discriminator
+  unit: flag
+  definition: Separate configured PUSCH repetitions, missing reception, resets and cohort censoring.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_ul_rv_recovery_observation
+  unit: flag
+  definition: UL conditional decoding success after repeat attempts is below a matched baseline.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_weak_signal_corroboration
+  unit: flag
+  definition: Receiver quality and comparable format/resource cohorts corroborate reduced decode
+    margin.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_weak_signal_discriminator
+  unit: flag
+  definition: Separate interference-dominated quality, reference beam mismatch and mix shifts.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: harq_weak_signal_observation
+  unit: flag
+  definition: Eligible DL or UL blocks fail more often in a cohort with independently lower desired-signal
+    levels.
+  derivation: Supply 1 only for the documented proposition supported by authorized, independently
+    corroborated, time-aligned and matched evidence in the actual eligible direction, cell, block/bearer
+    and procedure context; 0 only when explicitly refuted; omit if unavailable, stale, ambiguous
+    or inapplicable. Apply local validated metric definitions, exposure and collection scope. Composite
+    flags are not vendor counters or an automatic classifier.
+  kind: operator_derived
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+units:
+- units/dl-initial-failure.yaml
+- units/dl-residual-failure.yaml
+- units/dl-feedback-loss.yaml
+- units/dl-feedback-map.yaml
+- units/dl-dci-miss.yaml
+- units/dl-codeword-asymmetry.yaml
+- units/dl-soft-combining.yaml
+- units/dl-process-reuse.yaml
+- units/dl-repeat-overhead.yaml
+- units/ul-initial-crc.yaml
+- units/ul-no-transmission.yaml
+- units/ul-power-clipping.yaml
+- units/ul-interference.yaml
+- units/ul-rv-recovery.yaml
+- units/ul-process-reuse.yaml
+- units/ul-grant-repeat.yaml
+- units/ul-repeat-overhead.yaml
+- units/ul-residual-failure.yaml
+- units/mcs-aggressive.yaml
+- units/mcs-conservative.yaml
+- units/cqi-aging.yaml
+- units/rank-codeword-risk.yaml
+- units/weak-signal.yaml
+- units/interference-burst.yaml
+- units/beam-context.yaml
+- units/tbs-mix.yaml
+- units/rv-context.yaml
+- units/feedback-opportunity.yaml
+- units/uci-multiplexing.yaml
+- units/pucch-quality.yaml
+- units/harq-rtt-delay.yaml
+- units/harq-process-pressure.yaml
+- units/tdd-opportunity.yaml
+- units/drx-context.yaml
+- units/bwp-context.yaml
+- units/recovery-priority.yaml
+- units/rlc-am-recovery.yaml
+- units/rlc-status-delay.yaml
+- units/rlc-segment-gap.yaml
+- units/rlc-reassembly-gap.yaml
+- units/rlc-max-retx.yaml
+- units/rlc-um-loss.yaml
+- units/rlc-repeat-overhead.yaml
+- units/pdcp-reorder.yaml
+- units/pdcp-duplication.yaml
+- units/rlf-t310.yaml
+- units/rlm-recovered.yaml
+- units/beam-failure-recovery.yaml
+- units/mobility-harq.yaml
+- units/device-cohort.yaml
+- units/chronic-cluster.yaml
+- units/qos-mix.yaml
+- units/mix-normalization.yaml
+- units/initial-rate-denominator.yaml
+- units/trace-process-alignment.yaml
+- units/predicted-rf-residual.yaml

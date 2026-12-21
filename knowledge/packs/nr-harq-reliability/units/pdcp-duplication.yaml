@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.harq.pdcp-duplication
+revision: 0.9.0
+status: draft
+domain: RAN
+title: PDCP duplicate transmission distorts radio reliability and efficiency comparison
+hypothesis: Intentional duplicate path transmission can improve delivery reliability while consuming
+  resources on multiple legs.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP sequence processing, duplication, reordering and delivery mechanisms. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Intentional duplicate path transmission can improve delivery reliability while consuming
+    resources on multiple legs.
+  decision_question: 'Does matched evidence support this candidate: PDCP duplicate transmission
+    distorts radio reliability and efficiency comparison?'
+  applicability: Actual duplication state, path and PDCP sequence identity with per-leg outcomes.
+  confounders:
+  - RLC AM retransmitted data amplifies apparent radio traffic
+  - PDCP reordering delays delivery despite some successful radio blocks
+  - RLC UM missing data persists without AM retransmission recovery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_pdcp_duplication_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_pdcp_duplication_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-repeat-overhead
+- nr.harq.pdcp-reorder
+- nr.harq.rlc-um-loss
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated data across legs matches an applicable duplication context.
+  required: true
+  condition:
+    metric: harq_pdcp_duplication_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-leg transmission and first unique PDCP delivery corroborate duplicate elimination.
+  required: true
+  condition:
+    metric: harq_pdcp_duplication_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude repeat of same MAC TB, RLC AM retransmission and unrelated packet sequence
+    reuse.
+  required: true
+  condition:
+    metric: harq_pdcp_duplication_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Account per-leg use and unique PDCP delivery separately.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report duplication resource cost and observed unique delivery, not double-counted failures or
+    payload.

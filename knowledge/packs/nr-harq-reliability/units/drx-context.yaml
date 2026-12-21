@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.drx-context
+revision: 0.9.0
+status: draft
+domain: RAN
+title: DRX or state-transition context confounds interpretation of delayed HARQ activity
+hypothesis: Monitoring and timers depend on UE active-time and configured context, including retransmission
+  handling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: Monitoring and timers depend on UE active-time and configured context, including retransmission
+    handling.
+  decision_question: 'Does matched evidence support this candidate: DRX or state-transition context
+    confounds interpretation of delayed HARQ activity?'
+  applicability: Actual DRX configuration, active time, relevant timers and same-block history.
+  confounders:
+  - Missed DL scheduling control is mistaken for PDSCH decoding failure
+  - Long interval between same-block attempts delays recovery
+  - Expected DL HARQ feedback cannot be associated with an eligible uplink occasion
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_drx_context_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_drx_context_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-dci-miss
+- nr.harq.harq-rtt-delay
+- nr.harq.feedback-opportunity
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Apparent missing/delayed control events align with a verified monitoring-state transition.
+  required: true
+  condition:
+    metric: harq_drx_context_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Applicable active-time and retransmission timer context reconciles expected versus
+    monitored occasions.
+  required: true
+  condition:
+    metric: harq_drx_context_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude control decoding failure, unobserved monitoring and intended inactivity with
+    no backlog.
+  required: true
+  condition:
+    metric: harq_drx_context_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct applicable active-time and HARQ-related monitoring intervals.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report expected monitoring versus confirmed gaps without changing DRX configuration.

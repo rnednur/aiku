@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.cqi-aging
+revision: 0.9.0
+status: draft
+domain: RAN
+title: DL format selection is associated with stale or mismatched CSI
+hypothesis: A reported CQI/CSI context may no longer describe scheduled resources and channel at
+  transmission time.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR physical-layer measurements; reference-signal and receive-quality scope, not direct
+    proof of data-channel outcome. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A reported CQI/CSI context may no longer describe scheduled resources and channel at
+    transmission time.
+  decision_question: 'Does matched evidence support this candidate: DL format selection is associated
+    with stale or mismatched CSI?'
+  applicability: Actual report configuration, report time/resource, scheduling time, rank and channel
+    evolution.
+  confounders:
+  - Selected MCS is associated with elevated first-attempt error rate
+  - High-rank scheduling is associated with lower per-stream decoding reliability
+  - Scheduled data errors align with an adverse beam or reference-signal context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_cqi_aging_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_cqi_aging_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.mcs-aggressive
+- nr.harq.rank-codeword-risk
+- nr.harq.beam-context
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Errors rise where selected-format decisions are associated with aged or mismatched
+    CSI context.
+  required: true
+  condition:
+    metric: harq_cqi_aging_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Report-to-grant alignment and independent time-varying channel evidence support mismatch.
+  required: true
+  condition:
+    metric: harq_cqi_aging_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude wrong CQI table, beam/resource mismatch and workload/format confounding;
+    no fixed age threshold.
+  required: true
+  condition:
+    metric: harq_cqi_aging_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Group outcomes by observed report-to-transmission interval and context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show age/context-associated error or abstain when used feedback cannot be identified.

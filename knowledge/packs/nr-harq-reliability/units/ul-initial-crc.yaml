@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.harq.ul-initial-crc
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Scheduled new UL transport block fails gNB decoding
+hypothesis: First PUSCH CRC failure is distinct from absent PUSCH energy or no actual grant.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: First PUSCH CRC failure is distinct from absent PUSCH energy or no actual grant.
+  decision_question: 'Does matched evidence support this candidate: Scheduled new UL transport block
+    fails gNB decoding?'
+  applicability: Matched eligible new UL blocks with expected transmission, receive evidence and
+    process/NDI context.
+  confounders:
+  - Expected PUSCH opportunity lacks confirmed UE transmission
+  - UL HARQ failures coincide with raised gNB receive interference
+  - UL HARQ failures are associated with UE transmit power constraint
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_initial_crc_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_initial_crc_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-no-transmission
+- nr.harq.ul-interference
+- nr.harq.ul-power-clipping
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: gNB detects an eligible PUSCH transmission and its initial TB CRC fails.
+  required: true
+  condition:
+    metric: harq_ul_initial_crc_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched grant, received signal and UE transmit evidence corroborate that the first
+    attempt occurred.
+  required: true
+  condition:
+    metric: harq_ul_initial_crc_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish DTX/no transmission, detection uncertainty, configured repetitions and
+    prior attempts.
+  required: true
+  condition:
+    metric: harq_ul_initial_crc_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare first-attempt CRC outcomes and received conditions in matched UL cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report initial failures separately from missing or ambiguous receptions.

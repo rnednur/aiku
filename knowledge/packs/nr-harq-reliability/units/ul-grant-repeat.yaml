@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.ul-grant-repeat
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Configured UL repetitions are mistaken for feedback-driven retries
+hypothesis: Configured repeat transmissions can consume several occasions for one block without
+  a new decoding-failure trigger.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Configured repeat transmissions can consume several occasions for one block without
+    a new decoding-failure trigger.
+  decision_question: 'Does matched evidence support this candidate: Configured UL repetitions are
+    mistaken for feedback-driven retries?'
+  applicability: Applicable PUSCH repetition/grant configuration and same-block occasion sequence.
+  confounders:
+  - UL process reuse across NDI or configured-grant context distorts repeat counts
+  - Expected PUSCH opportunity lacks confirmed UE transmission
+  - UL HARQ repeat resource use limits new UL service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_grant_repeat_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_grant_repeat_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-process-reuse
+- nr.harq.ul-no-transmission
+- nr.harq.ul-repeat-overhead
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed repeats correspond to configured transmission occasions rather than verified
+    feedback-driven rescheduling.
+  required: true
+  condition:
+    metric: harq_ul_grant_repeat_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Grant type, configured repetition context and actual transmissions reconcile the
+    sequence.
+  required: true
+  condition:
+    metric: harq_ul_grant_repeat_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish retransmissions after prior delivery outcome, skipped occasions and new
+    TBs.
+  required: true
+  condition:
+    metric: harq_ul_grant_repeat_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Classify configured repetitions separately from HARQ recovery attempts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconcile resource use without inflating HARQ failure evidence.

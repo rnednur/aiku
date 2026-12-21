@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.harq.rlc-am-recovery
+revision: 0.9.0
+status: draft
+domain: RAN
+title: RLC AM recovery follows unresolved MAC delivery
+hypothesis: Upper-layer AM retransmission can recover missing RLC data after lower-layer delivery
+  problems, but layers have different units.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP sequence processing, duplication, reordering and delivery mechanisms. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Upper-layer AM retransmission can recover missing RLC data after lower-layer delivery
+    problems, but layers have different units.
+  decision_question: 'Does matched evidence support this candidate: RLC AM recovery follows unresolved
+    MAC delivery?'
+  applicability: Verified AM bearer, direction, matched RLC SN/segments and MAC delivery history.
+  confounders:
+  - RLC AM status feedback or poll-response timing prolongs recovery
+  - Missing RLC segment prevents complete SDU delivery
+  - DL transport block remains undecoded after observed HARQ delivery attempts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_am_recovery_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_am_recovery_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-status-delay
+- nr.harq.rlc-segment-gap
+- nr.harq.dl-residual-failure
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: RLC AM retransmission follows a corroborated gap in corresponding data delivery.
+  required: true
+  condition:
+    metric: harq_rlc_am_recovery_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Receiver STATUS and subsequent RLC delivery reconcile the affected sequence or segment.
+  required: true
+  condition:
+    metric: harq_rlc_am_recovery_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude status ambiguity, poll behavior, unrelated sequence gaps and incomplete cross-layer
+    mapping.
+  required: true
+  condition:
+    metric: harq_rlc_am_recovery_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace the same RLC data through MAC and AM recovery with authorized metadata.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish MAC repeats, RLC recovery and unique eventual delivery.

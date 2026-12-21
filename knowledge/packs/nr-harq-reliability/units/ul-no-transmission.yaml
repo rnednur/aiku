@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.harq.ul-no-transmission
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Expected PUSCH opportunity lacks confirmed UE transmission
+hypothesis: No useful detected transmission after an expected grant can reflect control, eligibility,
+  power or collection gaps rather than a decoded CRC failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: No useful detected transmission after an expected grant can reflect control, eligibility,
+    power or collection gaps rather than a decoded CRC failure.
+  decision_question: 'Does matched evidence support this candidate: Expected PUSCH opportunity lacks
+    confirmed UE transmission?'
+  applicability: Actual dynamic or configured grant occasion and UE eligibility with receive monitoring.
+  confounders:
+  - Scheduled new UL transport block fails gNB decoding
+  - Configured UL repetitions are mistaken for feedback-driven retries
+  - Incomplete or misaligned cross-layer traces create apparent HARQ or RLC anomalies
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_no_transmission_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_no_transmission_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-initial-crc
+- nr.harq.ul-grant-repeat
+- nr.harq.trace-process-alignment
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected PUSCH occasion has no confirmed transmission at the receiver.
+  required: true
+  condition:
+    metric: harq_ul_no_transmission_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE trace, grant acquisition and resource eligibility narrow whether transmission
+    occurred.
+  required: true
+  condition:
+    metric: harq_ul_no_transmission_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentionally skipped eligible configured-grant occasions with no data and
+    receiver observation gaps.
+  required: true
+  condition:
+    metric: harq_ul_no_transmission_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconcile grant, demand, UE transmit and gNB detect stages.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Assign not-transmitted, not-detected or unknown separately; avoid false NACK counts.

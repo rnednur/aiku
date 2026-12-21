@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.rank-codeword-risk
+revision: 0.9.0
+status: draft
+domain: RAN
+title: High-rank scheduling is associated with lower per-stream decoding reliability
+hypothesis: Spatial multiplexing can be inefficient when channel separation is poor, but rank itself
+  is not the cause.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: NR physical channels, modulation, time/frequency resources and reference signals. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Spatial multiplexing can be inefficient when channel separation is poor, but rank itself
+    is not the cause.
+  decision_question: 'Does matched evidence support this candidate: High-rank scheduling is associated
+    with lower per-stream decoding reliability?'
+  applicability: Actual scheduled rank/layer/codeword mapping and comparable RF/format context.
+  confounders:
+  - One DL codeword has disproportionate decoding failure
+  - Selected MCS is associated with elevated first-attempt error rate
+  - Scheduled data errors align with an adverse beam or reference-signal context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rank_codeword_risk_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rank_codeword_risk_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-codeword-asymmetry
+- nr.harq.mcs-aggressive
+- nr.harq.beam-context
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Higher-rank eligible allocations show excess decoding failures or low unique delivery
+    efficiency.
+  required: true
+  condition:
+    metric: harq_rank_codeword_risk_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: CSI/rank recommendation and independent channel or codeword evidence corroborate
+    poorer separability.
+  required: true
+  condition:
+    metric: harq_rank_codeword_risk_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unequal format, TBS, beam, device capability and changed traffic mix.
+  required: true
+  condition:
+    metric: harq_rank_codeword_risk_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare actual rank cohorts with matched allocation context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report conditional rank/efficiency tradeoffs, without a rank cap recommendation.

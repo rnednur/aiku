@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.recovery-priority
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Timing of retransmission service differs across eligible scheduled demand cohorts
+hypothesis: Scheduler allocation among new and retry demand can affect recovery latency; vendor
+  policy is not standardized.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Scheduler allocation among new and retry demand can affect recovery latency; vendor
+    policy is not standardized.
+  decision_question: 'Does matched evidence support this candidate: Timing of retransmission service
+    differs across eligible scheduled demand cohorts?'
+  applicability: Concurrent eligible new/retry demand, actual grants, outstanding block histories
+    and QoS context.
+  confounders:
+  - Occupied eligible HARQ processes constrain new-data scheduling
+  - Long interval between same-block attempts delays recovery
+  - HARQ outcome differences across QoS cohorts reflect distinct service or transmission context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_recovery_priority_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_recovery_priority_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.harq-process-pressure
+- nr.harq.harq-rtt-delay
+- nr.harq.qos-mix
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Recovery waiting time differs persistently across comparable eligible cohorts.
+  required: true
+  condition:
+    metric: harq_recovery_priority_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched resource/processing opportunity and backlog corroborate a service difference.
+  required: true
+  condition:
+    metric: harq_recovery_priority_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude different channel, packet deadlines, QoS policy and intentionally inactive
+    traffic.
+  required: true
+  condition:
+    metric: harq_recovery_priority_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare retry waiting and new-service distribution within matched eligibility.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report observed service tradeoff without inferring undisclosed scheduler algorithms.

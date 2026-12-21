@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.rlc-status-delay
+revision: 0.9.0
+status: draft
+domain: RAN
+title: RLC AM status feedback or poll-response timing prolongs recovery
+hypothesis: AM STATUS and polling behavior may delay knowledge of missing data and retransmission
+  service.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: AM STATUS and polling behavior may delay knowledge of missing data and retransmission
+    service.
+  decision_question: 'Does matched evidence support this candidate: RLC AM status feedback or poll-response
+    timing prolongs recovery?'
+  applicability: AM entity configuration, SN/segment and poll/STATUS control history on both sides.
+  confounders:
+  - RLC AM recovery follows unresolved MAC delivery
+  - Reassembly waiting or timer outcome contributes to higher-layer delivery delay
+  - Long interval between same-block attempts delays recovery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_status_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_status_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-am-recovery
+- nr.harq.rlc-reassembly-gap
+- nr.harq.harq-rtt-delay
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A missing-data interval persists while relevant status/poll outcome is delayed or
+    unresolved.
+  required: true
+  condition:
+    metric: harq_rlc_status_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched timer/status and actual opposite-direction service evidence localizes feedback
+    versus scheduling delay.
+  required: true
+  condition:
+    metric: harq_rlc_status_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude normal permitted status suppression, no missing data, trace censoring and
+    MAC recovery still in progress.
+  required: true
+  condition:
+    metric: harq_rlc_status_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct poll, status, retransmission and delivery progression.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report status-related time and unresolved gaps without suggesting timer values.

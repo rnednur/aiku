@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.tdd-opportunity
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Direction-specific TDD opportunities prolong HARQ recovery intervals
+hypothesis: Actual DL/UL eligible slot structure can affect feedback and subsequent retransmission
+  opportunities.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Actual DL/UL eligible slot structure can affect feedback and subsequent retransmission
+    opportunities.
+  decision_question: 'Does matched evidence support this candidate: Direction-specific TDD opportunities
+    prolong HARQ recovery intervals?'
+  applicability: Current slot/symbol configuration, dynamic indications if applicable, and same-block
+    timelines.
+  confounders:
+  - Long interval between same-block attempts delays recovery
+  - Expected DL HARQ feedback cannot be associated with an eligible uplink occasion
+  - Occupied eligible HARQ processes constrain new-data scheduling
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_tdd_opportunity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_tdd_opportunity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.harq-rtt-delay
+- nr.harq.feedback-opportunity
+- nr.harq.harq-process-pressure
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Long recovery intervals align with sparse eligible opportunities for the required
+    direction.
+  required: true
+  condition:
+    metric: harq_tdd_opportunity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Timeline matches actual slot availability and handling of feedback or grant scheduling.
+  required: true
+  condition:
+    metric: harq_tdd_opportunity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude congestion, DRX, control decode failures and invalid numerology alignment.
+  required: true
+  condition:
+    metric: harq_tdd_opportunity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Evaluate recovery delay conditional on actual directional opportunities.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify opportunity-related portion without asserting a universally optimal TDD pattern.

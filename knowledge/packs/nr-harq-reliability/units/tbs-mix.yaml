@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.harq.tbs-mix
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Transport-block size changes distort aggregate error comparisons
+hypothesis: Different coding/resource contexts and block sizes can change observed failure rates
+  without a fault.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Different coding/resource contexts and block sizes can change observed failure rates
+    without a fault.
+  decision_question: 'Does matched evidence support this candidate: Transport-block size changes
+    distort aggregate error comparisons?'
+  applicability: Actual TBS, codeword, MCS and allocation distribution across periods.
+  confounders:
+  - Aggregate HARQ shift is explained by changing exposure composition
+  - HARQ initial failure metric is distorted by incompatible outcome denominator
+  - Selected MCS is associated with elevated first-attempt error rate
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_tbs_mix_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_tbs_mix_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.mix-normalization
+- nr.harq.initial-rate-denominator
+- nr.harq.mcs-aggressive
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Headline error rate shifts alongside a material change in size/format distribution.
+  required: true
+  condition:
+    metric: harq_tbs_mix_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Comparable size/format strata substantially reduce the apparent shift.
+  required: true
+  condition:
+    metric: harq_tbs_mix_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude true within-stratum reliability change and missing block outcomes.
+  required: true
+  condition:
+    metric: harq_tbs_mix_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare standardized and raw error rates using explicit weights.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show contribution of TBS/format mix versus within-stratum changes.

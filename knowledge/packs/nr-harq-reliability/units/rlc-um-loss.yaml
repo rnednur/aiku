@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.harq.rlc-um-loss
+revision: 0.9.0
+status: draft
+domain: RAN
+title: RLC UM missing data persists without AM retransmission recovery
+hypothesis: UM does not use AM acknowledged-mode retransmission; missing segments may remain lost
+  despite lower-layer recovery attempts.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP sequence processing, duplication, reordering and delivery mechanisms. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: UM does not use AM acknowledged-mode retransmission; missing segments may remain lost
+    despite lower-layer recovery attempts.
+  decision_question: 'Does matched evidence support this candidate: RLC UM missing data persists
+    without AM retransmission recovery?'
+  applicability: Verified UM bearer and relevant SDU/segment outcome with MAC history.
+  confounders:
+  - Missing RLC segment prevents complete SDU delivery
+  - Reassembly waiting or timer outcome contributes to higher-layer delivery delay
+  - PDCP duplicate transmission distorts radio reliability and efficiency comparison
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_um_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_um_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-segment-gap
+- nr.harq.rlc-reassembly-gap
+- nr.harq.pdcp-duplication
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Incomplete UM delivery persists for affected SDUs after the applicable receive procedure.
+  required: true
+  condition:
+    metric: harq_rlc_um_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Receiver sequence/reassembly outcome supports loss rather than ordinary delay.
+  required: true
+  condition:
+    metric: harq_rlc_um_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude AM bearers, PDCP duplicate or alternate-path delivery, incomplete observation
+    and later recovery.
+  required: true
+  condition:
+    metric: harq_rlc_um_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace UM SDU outcome and corresponding MAC evidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate confirmed UM loss, delayed delivery and unresolved observations.

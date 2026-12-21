@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.device-cohort
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Device cohort shows disproportionate HARQ failure under matched conditions
+hypothesis: Device capability, RF behavior or software cohort may mediate outcome; association cannot
+  establish a device defect.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE radio access capabilities and feature eligibility, not device-specific fault evidence.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Device capability, RF behavior or software cohort may mediate outcome; association
+    cannot establish a device defect.
+  decision_question: 'Does matched evidence support this candidate: Device cohort shows disproportionate
+    HARQ failure under matched conditions?'
+  applicability: Pseudonymized authorized device-model/software and capability strata with sufficient
+    exposure.
+  confounders:
+  - Aggregate HARQ shift is explained by changing exposure composition
+  - Selected MCS is associated with elevated first-attempt error rate
+  - HARQ outcome differences across QoS cohorts reflect distinct service or transmission context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_device_cohort_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_device_cohort_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.mix-normalization
+- nr.harq.mcs-aggressive
+- nr.harq.qos-mix
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A specific cohort exhibits elevated directional initial or residual failures.
+  required: true
+  condition:
+    metric: harq_device_cohort_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched cell, band, RF, format, demand and feature eligibility preserve the cohort
+    difference.
+  required: true
+  condition:
+    metric: harq_device_cohort_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude selection bias, route/device mix, sparse samples and capability-driven scheduling.
+  required: true
+  condition:
+    metric: harq_device_cohort_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare cohort-conditioned outcomes with matched controls and uncertainty.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report reproducible difference and evidence gaps; no vendor blame or customer identifiers.

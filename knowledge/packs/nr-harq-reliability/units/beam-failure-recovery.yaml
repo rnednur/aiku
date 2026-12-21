@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.harq.beam-failure-recovery
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Beam failure/recovery episode aligns with temporary HARQ impairment
+hypothesis: A beam recovery procedure may interrupt or alter data/control conditions, without establishing
+  complete cell-link failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements, including radio link monitoring and recovery requirements;
+    not deployed BLER thresholds. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A beam recovery procedure may interrupt or alter data/control conditions, without establishing
+    complete cell-link failure.
+  decision_question: 'Does matched evidence support this candidate: Beam failure/recovery episode
+    aligns with temporary HARQ impairment?'
+  applicability: Applicable BFR configuration, beam indications/recovery history and scoped TB outcomes.
+  confounders:
+  - Scheduled data errors align with an adverse beam or reference-signal context
+  - Transient radio-link indication episode resolves without confirmed RLF
+  - Applicable T310 expiry corroborates a radio-link failure path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_beam_failure_recovery_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_beam_failure_recovery_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.beam-context
+- nr.harq.rlm-recovered
+- nr.harq.rlf-t310
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified beam failure/recovery events coincide with a qualified error episode.
+  required: true
+  condition:
+    metric: harq_beam_failure_recovery_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Data/control association and subsequent delivery corroborate the affected beam context
+    and recovery.
+  required: true
+  condition:
+    metric: harq_beam_failure_recovery_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate RLF, mobility, beam measurements without declared BFR and generic interference.
+  required: true
+  condition:
+    metric: harq_beam_failure_recovery_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct beam event and HARQ outcome timeline.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report actual beam recovery and service outcome, not assumed failure of entire cell.

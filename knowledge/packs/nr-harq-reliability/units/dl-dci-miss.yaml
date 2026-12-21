@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.harq.dl-dci-miss
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Missed DL scheduling control is mistaken for PDSCH decoding failure
+hypothesis: Without a successfully acquired relevant grant, absence of data feedback does not establish
+  a PDSCH CRC failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Without a successfully acquired relevant grant, absence of data feedback does not establish
+    a PDSCH CRC failure.
+  decision_question: 'Does matched evidence support this candidate: Missed DL scheduling control
+    is mistaken for PDSCH decoding failure?'
+  applicability: Matched PDCCH/DCI evidence with monitored occasions, expected RNTI context and
+    UE state.
+  confounders:
+  - DL first-transmission transport block decoding failures rise
+  - Expected DL HARQ feedback cannot be associated with an eligible uplink occasion
+  - UE decodes DL data but expected HARQ feedback is not reliably received
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_dl_dci_miss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_dl_dci_miss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-initial-failure
+- nr.harq.feedback-opportunity
+- nr.harq.dl-feedback-loss
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: gNB records a DL assignment but UE acquisition is not established despite eligible
+    monitoring.
+  required: true
+  condition:
+    metric: harq_dl_dci_miss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE control monitoring/decoding outcome or independent control-channel evidence localizes
+    the gap before data decode.
+  required: true
+  condition:
+    metric: harq_dl_dci_miss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate intended DRX inactivity, search-space mismatch, trace omission and actual
+    PDSCH failure.
+  required: true
+  condition:
+    metric: harq_dl_dci_miss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace grant generation, eligible monitoring, DCI acquisition and data outcome.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report control-stage gaps separately from data decode failure.

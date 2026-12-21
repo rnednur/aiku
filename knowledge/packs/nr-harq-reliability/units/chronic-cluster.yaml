@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.chronic-cluster
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Spatial or temporal HARQ failure cluster persists across matched exposures
+hypothesis: Persistent qualified clusters may indicate repeatable engineering impairment, whereas
+  aggregate hotspots may reflect demand mix.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT measurement collection and associated time/location context; does not define HARQ geospatial
+    analytics. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR physical-layer measurements; reference-signal and receive-quality scope, not direct
+    proof of data-channel outcome. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Persistent qualified clusters may indicate repeatable engineering impairment, whereas
+    aggregate hotspots may reflect demand mix.
+  decision_question: 'Does matched evidence support this candidate: Spatial or temporal HARQ failure
+    cluster persists across matched exposures?'
+  applicability: Authorized time/location or cell-resource association with matched directional
+    blocks and sufficient independent windows.
+  confounders:
+  - Device cohort shows disproportionate HARQ failure under matched conditions
+  - Aggregate HARQ shift is explained by changing exposure composition
+  - Short receive-quality deterioration aligns with clustered HARQ failures
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_chronic_cluster_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_chronic_cluster_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.device-cohort
+- nr.harq.mix-normalization
+- nr.harq.interference-burst
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Elevated first or residual failures recur in a stable scoped cluster across comparable
+    windows.
+  required: true
+  condition:
+    metric: harq_chronic_cluster_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent RF, configuration or boundary evidence and matched controls support persistence.
+  required: true
+  condition:
+    metric: harq_chronic_cluster_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude changes in UE/traffic mix, sparse/biased spatial sampling and collection
+    gaps.
+  required: true
+  condition:
+    metric: harq_chronic_cluster_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Estimate exposure-qualified outcome distribution and repeatability by scoped cluster.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report persistent cluster with sample size, missingness and competing explanations.

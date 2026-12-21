@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.rlf-t310
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Applicable T310 expiry corroborates a radio-link failure path
+hypothesis: Layer-1 radio-link indications and applicable RRC timer context characterize one failure
+  path distinct from data HARQ BLER.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements, including radio link monitoring and recovery requirements;
+    not deployed BLER thresholds. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Layer-1 radio-link indications and applicable RRC timer context characterize one failure
+    path distinct from data HARQ BLER.
+  decision_question: 'Does matched evidence support this candidate: Applicable T310 expiry corroborates
+    a radio-link failure path?'
+  applicability: Actual cell-group RLM configuration, indications, timer and connection state.
+  confounders:
+  - Applicable RLC AM maximum retransmission indication is associated with radio failure
+  - Beam failure/recovery episode aligns with temporary HARQ impairment
+  - HARQ impairment precedes or follows a verified mobility event
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlf_t310_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlf_t310_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-max-retx
+- nr.harq.beam-failure-recovery
+- nr.harq.mobility-harq
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Applicable out-of-sync progression and verified T310 expiry are observed.
+  required: true
+  condition:
+    metric: harq_rlf_t310_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: RRC failure handling and subsequent recovery evidence identify the affected cell
+    group and service outcome.
+  required: true
+  condition:
+    metric: harq_rlf_t310_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate recovered in-sync sequence, other failure triggers, mobility procedure and
+    missing timer evidence.
+  required: true
+  condition:
+    metric: harq_rlf_t310_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct RLM indications, timer state and RRC outcome.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report failure path separately from association with data error rate.

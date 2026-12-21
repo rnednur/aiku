@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.harq.mobility-harq
+revision: 0.9.0
+status: draft
+domain: RAN
+title: HARQ impairment precedes or follows a verified mobility event
+hypothesis: Changing serving context can coincide with degraded decoding, interrupted scheduling
+  or HARQ reset; temporal order alone is not causal proof.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and protocol, mobility and radio resource context. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Changing serving context can coincide with degraded decoding, interrupted scheduling
+    or HARQ reset; temporal order alone is not causal proof.
+  decision_question: 'Does matched evidence support this candidate: HARQ impairment precedes or
+    follows a verified mobility event?'
+  applicability: Source/target cell identity, timing, mobility outcome and direction-specific TB
+    history.
+  confounders:
+  - Applicable T310 expiry corroborates a radio-link failure path
+  - DL HARQ process reuse or reset is misclassified as a retransmission
+  - Beam failure/recovery episode aligns with temporary HARQ impairment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_mobility_harq_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_mobility_harq_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlf-t310
+- nr.harq.dl-process-reuse
+- nr.harq.beam-failure-recovery
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Scoped first/repeat/residual failure changes around matched mobility episodes.
+  required: true
+  condition:
+    metric: harq_mobility_harq_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual procedure stage, context reset and matched non-mobility cohort help localize
+    the association.
+  required: true
+  condition:
+    metric: harq_mobility_harq_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unrelated cell/beam change, incomplete cross-cell capture and changed RF/traffic
+    mix.
+  required: true
+  condition:
+    metric: harq_mobility_harq_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Align HARQ lifetimes with mobility timeline without connecting reused process IDs across
+    contexts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report pre/during/post mobility outcomes and qualified association.

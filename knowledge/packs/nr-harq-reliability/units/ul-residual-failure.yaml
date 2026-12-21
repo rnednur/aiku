@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.harq.ul-residual-failure
+revision: 0.9.0
+status: draft
+domain: RAN
+title: UL transport block remains unresolved through observed HARQ lifetime
+hypothesis: Persistent decoding failure can lead to upper-layer loss or recovery, but grant termination
+  is not itself proof of lost packet.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Persistent decoding failure can lead to upper-layer loss or recovery, but grant termination
+    is not itself proof of lost packet.
+  decision_question: 'Does matched evidence support this candidate: UL transport block remains unresolved
+    through observed HARQ lifetime?'
+  applicability: Complete enough UL TB, process and upper-layer history with known termination context.
+  confounders:
+  - UL repeated transmissions provide weak conditional decoding recovery
+  - Expected PUSCH opportunity lacks confirmed UE transmission
+  - RLC AM recovery follows unresolved MAC delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_residual_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_residual_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-rv-recovery
+- nr.harq.ul-no-transmission
+- nr.harq.rlc-am-recovery
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated applicable UL decode failures occur without confirmed successful TB delivery.
+  required: true
+  condition:
+    metric: harq_ul_residual_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Termination or upper-layer recovery evidence corroborates unresolved delivery.
+  required: true
+  condition:
+    metric: harq_ul_residual_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate successful unobserved recovery, reset, mobility and censored tails.
+  required: true
+  condition:
+    metric: harq_ul_residual_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Track failure and recovery across UL MAC and corresponding upper-layer units.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report confirmed unresolved, recovered and unknown histories separately.

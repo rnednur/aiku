@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.dl-feedback-map
+revision: 0.9.0
+status: draft
+domain: RAN
+title: HARQ-ACK codebook association ambiguity mimics incorrect DL outcome
+hypothesis: Incorrect interpretation of a feedback bit across cells or assignments can create false
+  per-block failures.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Incorrect interpretation of a feedback bit across cells or assignments can create false
+    per-block failures.
+  decision_question: 'Does matched evidence support this candidate: HARQ-ACK codebook association
+    ambiguity mimics incorrect DL outcome?'
+  applicability: Known codebook type, configured serving cells, assignment context and feedback
+    occasion.
+  confounders:
+  - UE decodes DL data but expected HARQ feedback is not reliably received
+  - Missed DL scheduling control is mistaken for PDSCH decoding failure
+  - Incomplete or misaligned cross-layer traces create apparent HARQ or RLC anomalies
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_dl_feedback_map_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_dl_feedback_map_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-feedback-loss
+- nr.harq.dl-dci-miss
+- nr.harq.trace-process-alignment
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Recorded feedback bits do not reconcile with assumed DL assignment-to-bit mapping.
+  required: true
+  condition:
+    metric: harq_dl_feedback_map_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reconstruction using actual assignment context and applicable codebook reconciles
+    or identifies ambiguous bits.
+  required: true
+  condition:
+    metric: harq_dl_feedback_map_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude genuine UCI decode failure and unscheduled or unobserved assignments before
+    assigning an outcome.
+  required: true
+  condition:
+    metric: harq_dl_feedback_map_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Audit HARQ-ACK association with configuration and observed assignment sequence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconciled or explicitly unknown per-block outcomes replace unsupported inferred NACKs.

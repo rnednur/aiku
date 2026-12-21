@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.harq.dl-residual-failure
+revision: 0.9.0
+status: draft
+domain: RAN
+title: DL transport block remains undecoded after observed HARQ delivery attempts
+hypothesis: Repeated failed decoding can leave a residual block delivery failure; incomplete follow-up
+  cannot prove exhaustion.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Repeated failed decoding can leave a residual block delivery failure; incomplete follow-up
+    cannot prove exhaustion.
+  decision_question: 'Does matched evidence support this candidate: DL transport block remains undecoded
+    after observed HARQ delivery attempts?'
+  applicability: Matched DL HARQ process lifetimes with known initial and retransmission outcomes
+    and actual termination cause.
+  confounders:
+  - DL first-transmission transport block decoding failures rise
+  - DL HARQ process reuse or reset is misclassified as a retransmission
+  - RLC AM recovery follows unresolved MAC delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_dl_residual_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_dl_residual_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-initial-failure
+- nr.harq.dl-process-reuse
+- nr.harq.rlc-am-recovery
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A tracked DL block fails decoding over its observed delivery lifetime without subsequent
+    ACK or corroborated delivery.
+  required: true
+  condition:
+    metric: harq_dl_residual_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual process termination or upper-layer recovery corroborates unresolved delivery,
+    with sufficient observation after last attempt.
+  required: true
+  condition:
+    metric: harq_dl_residual_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate reset, handover, trace truncation, late ACK and a subsequently delivered
+    block; do not assume a universal retry limit.
+  required: true
+  condition:
+    metric: harq_dl_residual_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Follow NDI, process, codeword, attempts and upper-layer continuity through the observed
+    termination.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report unresolved and censored blocks separately, with recovery outcomes.

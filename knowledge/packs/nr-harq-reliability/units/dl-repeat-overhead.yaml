@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.dl-repeat-overhead
+revision: 0.9.0
+status: draft
+domain: RAN
+title: DL HARQ retransmission resource-time reduces useful new-payload service
+hypothesis: Repeated PDSCH resource use can consume opportunities without proportionally increasing
+  new delivered bytes.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Repeated PDSCH resource use can consume opportunities without proportionally increasing
+    new delivered bytes.
+  decision_question: 'Does matched evidence support this candidate: DL HARQ retransmission resource-time
+    reduces useful new-payload service?'
+  applicability: Active demand and matched actual DL scheduling, resource-time, delivered unique
+    payload and outcomes.
+  confounders:
+  - Selected MCS is associated with elevated first-attempt error rate
+  - Occupied eligible HARQ processes constrain new-data scheduling
+  - RLC AM retransmitted data amplifies apparent radio traffic
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_dl_repeat_overhead_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_dl_repeat_overhead_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.mcs-aggressive
+- nr.harq.harq-process-pressure
+- nr.harq.rlc-repeat-overhead
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Same-block retransmissions account for a rising share of actual DL resource-time.
+  required: true
+  condition:
+    metric: harq_dl_repeat_overhead_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: With comparable backlog, delivered new payload per available resource-time deteriorates.
+  required: true
+  condition:
+    metric: harq_dl_repeat_overhead_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate proactive repetitions, control overhead, low MCS and demand changes; avoid
+    counting recovered payload twice.
+  required: true
+  condition:
+    metric: harq_dl_repeat_overhead_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Decompose DL grants into initial/repeat resources and confirmed unique delivery.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify repeat-resource share and matched unique delivery efficiency.

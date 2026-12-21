@@ -99,3 +99,17 @@ use only approved non-secret outcome metadata, never keys or subscriber identifi
 The pack does not implement a trace parser, live fault correlation, automated causality or
 configuration tuning. LTE-specific, IMS and general transport/core investigations remain
 separate future knowledge domains.
+
+## v0.9 HARQ and radio reliability expansion
+
+The NR HARQ collection retains schema 0.3 and the read-only, draft intervention contract.
+Track block identity with actual process, direction, serving cell, codeword, NDI, grant and
+lifecycle context. Distinguish known first-decode results, feedback ambiguity, repeat
+resource-time, unresolved delivery, and censored histories. Actual eligible feedback timing
+and codebook interpretation depend on configuration and procedures. Compare matched RF,
+format, rank, size, QoS and device strata. MAC and RLC recovery counts may overlap; PDCP
+reordering and intentional duplication are distinct. Model residuals and mobility or
+radio-link event associations are not causal proof. Composite flags require independently
+corroborated evidence and approved scope, not an assumption from an aggregate KPI. No
+automated trace reconstruction, universal BLER target, production estimator, or safe
+parameter optimizer is implemented. Seventeen synthetic fixtures exercise conformance.

@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.harq.ul-interference
+revision: 0.9.0
+status: draft
+domain: RAN
+title: UL HARQ failures coincide with raised gNB receive interference
+hypothesis: Time/frequency-localized interference can impair PUSCH decoding independently of UE
+  transmit power.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: NR physical channels, modulation, time/frequency resources and reference signals. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR physical-layer measurements; reference-signal and receive-quality scope, not direct
+    proof of data-channel outcome. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Time/frequency-localized interference can impair PUSCH decoding independently of UE
+    transmit power.
+  decision_question: 'Does matched evidence support this candidate: UL HARQ failures coincide with
+    raised gNB receive interference?'
+  applicability: Matched UL resource/power context and independent gNB receive-quality or interference
+    observations.
+  confounders:
+  - UL HARQ failures are associated with UE transmit power constraint
+  - Scheduled new UL transport block fails gNB decoding
+  - Short receive-quality deterioration aligns with clustered HARQ failures
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_interference_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_interference_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-power-clipping
+- nr.harq.ul-initial-crc
+- nr.harq.interference-burst
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UL first or repeated CRC failures concentrate on resources with corroborated raised
+    interference.
+  required: true
+  condition:
+    metric: harq_ul_interference_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Other comparable resources or intervals have lower failures at similar receive signal
+    and UE power context.
+  required: true
+  condition:
+    metric: harq_ul_interference_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude low received signal, receiver branch fault, allocation changes and unsynchronized
+    evidence.
+  required: true
+  condition:
+    metric: harq_ul_interference_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Stratify CRC outcomes by observed resource interference and desired-signal context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report matched interference/failure association without identifying an interferer from HARQ
+    alone.

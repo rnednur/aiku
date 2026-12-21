@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.harq.ul-rv-recovery
+revision: 0.9.0
+status: draft
+domain: RAN
+title: UL repeated transmissions provide weak conditional decoding recovery
+hypothesis: Persistent poor reception or differing coding context may reduce observed recovery after
+  UL repeats.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.212'
+  evidence_class: public_standard
+  scope: NR transport block/code block CRC, channel coding, LDPC rate matching and redundancy versions;
+    control and UCI coding. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Persistent poor reception or differing coding context may reduce observed recovery
+    after UL repeats.
+  decision_question: 'Does matched evidence support this candidate: UL repeated transmissions provide
+    weak conditional decoding recovery?'
+  applicability: Verified same TB process, NDI, RV and actual UL receive outcomes.
+  confounders:
+  - Scheduled new UL transport block fails gNB decoding
+  - UL HARQ failures are associated with UE transmit power constraint
+  - UL process reuse across NDI or configured-grant context distorts repeat counts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_rv_recovery_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_rv_recovery_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-initial-crc
+- nr.harq.ul-power-clipping
+- nr.harq.ul-process-reuse
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UL conditional decoding success after repeat attempts is below a matched baseline.
+  required: true
+  condition:
+    metric: harq_ul_rv_recovery_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual receive quality, RV and same-block histories corroborate poor recovery.
+  required: true
+  condition:
+    metric: harq_ul_rv_recovery_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate configured PUSCH repetitions, missing reception, resets and cohort censoring.
+  required: true
+  condition:
+    metric: harq_ul_rv_recovery_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct UL decode recovery by attempt number and transmission conditions.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report conditional recovery and unresolved lifetime outcomes separately.

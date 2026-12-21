@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.harq-process-pressure
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Occupied eligible HARQ processes constrain new-data scheduling
+hypothesis: Unresolved block lifetimes may reduce scheduling opportunities even where some resources
+  appear free.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: Unresolved block lifetimes may reduce scheduling opportunities even where some resources
+    appear free.
+  decision_question: 'Does matched evidence support this candidate: Occupied eligible HARQ processes
+    constrain new-data scheduling?'
+  applicability: Actual active process configuration, occupancy, backlog and eligible resource opportunity.
+  confounders:
+  - Long interval between same-block attempts delays recovery
+  - DL HARQ retransmission resource-time reduces useful new-payload service
+  - UL HARQ repeat resource use limits new UL service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_harq_process_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_harq_process_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.harq-rtt-delay
+- nr.harq.dl-repeat-overhead
+- nr.harq.ul-repeat-overhead
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Backlog persists while eligible HARQ processes are occupied by outstanding blocks.
+  required: true
+  condition:
+    metric: harq_harq_process_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched resource opportunity and release/reuse histories corroborate limited new-data
+    scheduling.
+  required: true
+  condition:
+    metric: harq_harq_process_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no demand, control/slot limits, scheduler policy and process attribution
+    errors.
+  required: true
+  condition:
+    metric: harq_harq_process_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare new-data scheduling with eligible process occupancy and resource-time.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Demonstrate association between verified occupancy and new-service gap.

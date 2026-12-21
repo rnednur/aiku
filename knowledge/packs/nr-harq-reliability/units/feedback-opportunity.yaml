@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.harq.feedback-opportunity
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Expected DL HARQ feedback cannot be associated with an eligible uplink occasion
+hypothesis: Timing and slot availability may constrain applicable feedback opportunity; a missing
+  log is not proof of unavailable resources.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'NR physical control: HARQ-ACK timing and codebook, PUCCH/PUSCH UCI, slot format and power
+    control procedures. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Timing and slot availability may constrain applicable feedback opportunity; a missing
+    log is not proof of unavailable resources.
+  decision_question: 'Does matched evidence support this candidate: Expected DL HARQ feedback cannot
+    be associated with an eligible uplink occasion?'
+  applicability: Actual DCI feedback timing, slot-format and UCI configuration with UE state.
+  confounders:
+  - UE decodes DL data but expected HARQ feedback is not reliably received
+  - HARQ-ACK outcome ambiguity arises during UCI multiplexing or collision
+  - Missed DL scheduling control is mistaken for PDSCH decoding failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_feedback_opportunity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_feedback_opportunity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-feedback-loss
+- nr.harq.uci-multiplexing
+- nr.harq.dl-dci-miss
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An expected feedback obligation has no corroborated eligible or used occasion in
+    the reconstructed context.
+  required: true
+  condition:
+    metric: harq_feedback_opportunity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Slot direction, applicable timing and multiplexing/deferral semantics explain or
+    localize the gap.
+  required: true
+  condition:
+    metric: harq_feedback_opportunity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Distinguish intended feedback scheduling, UE decode/control miss and collector gaps.
+  required: true
+  condition:
+    metric: harq_feedback_opportunity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct expected and actually used feedback occasions using release context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify confirmed opportunity issue, valid deferral or unresolved feedback.

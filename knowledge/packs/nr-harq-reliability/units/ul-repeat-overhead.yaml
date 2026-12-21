@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: nr.harq.ul-repeat-overhead
+revision: 0.9.0
+status: draft
+domain: RAN
+title: UL HARQ repeat resource use limits new UL service
+hypothesis: Repeat PUSCH allocations may consume capacity and delay new queued traffic.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, transport block size, rank, CSI context, PDSCH/PUSCH
+    and applicable repetition procedures. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Repeat PUSCH allocations may consume capacity and delay new queued traffic.
+  decision_question: 'Does matched evidence support this candidate: UL HARQ repeat resource use
+    limits new UL service?'
+  applicability: Matched UE demand and UL scheduled resource-time, TB histories and unique goodput.
+  confounders:
+  - Configured UL repetitions are mistaken for feedback-driven retries
+  - UL HARQ failures are associated with UE transmit power constraint
+  - RLC AM retransmitted data amplifies apparent radio traffic
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_ul_repeat_overhead_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_ul_repeat_overhead_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.ul-grant-repeat
+- nr.harq.ul-power-clipping
+- nr.harq.rlc-repeat-overhead
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: HARQ retransmission resource-time share rises for actual UL allocations.
+  required: true
+  condition:
+    metric: harq_ul_repeat_overhead_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Unique UL delivery efficiency falls with active demand and comparable quality/eligible
+    opportunities.
+  required: true
+  condition:
+    metric: harq_ul_repeat_overhead_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate configured repetitions, power-related allocation constraints and RLC repeats.
+  required: true
+  condition:
+    metric: harq_ul_repeat_overhead_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Decompose UL resource-time and delivery by new/repeated block status.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify repeat resource share alongside unique payload and queue service.

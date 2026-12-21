@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.harq.rlc-repeat-overhead
+revision: 0.9.0
+status: draft
+domain: RAN
+title: RLC AM retransmitted data amplifies apparent radio traffic
+hypothesis: Upper-layer retries can generate further MAC transmissions while adding little unique
+  payload; layer-specific counts overlap.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC HARQ entities, DL and UL HARQ, NDI/process behavior, DRX, configured grants and
+    beam failure recovery. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and object scope; no assumption that local counters
+    use a common denominator. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Upper-layer retries can generate further MAC transmissions while adding little unique
+    payload; layer-specific counts overlap.
+  decision_question: 'Does matched evidence support this candidate: RLC AM retransmitted data amplifies
+    apparent radio traffic?'
+  applicability: Mapped AM SN/segment, MAC block/resource-use and unique delivery measurements.
+  confounders:
+  - DL HARQ retransmission resource-time reduces useful new-payload service
+  - UL HARQ repeat resource use limits new UL service
+  - RLC AM recovery follows unresolved MAC delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_repeat_overhead_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_repeat_overhead_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.dl-repeat-overhead
+- nr.harq.ul-repeat-overhead
+- nr.harq.rlc-am-recovery
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Retransmitted RLC bytes rise within active demand cohort.
+  required: true
+  condition:
+    metric: harq_rlc_repeat_overhead_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Corresponding MAC resource use and unique SDU delivery show reduced useful efficiency.
+  required: true
+  condition:
+    metric: harq_rlc_repeat_overhead_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Do not add RLC retransmitted bytes to MAC repeat resources as if disjoint; exclude
+    padding and duplication.
+  required: true
+  condition:
+    metric: harq_rlc_repeat_overhead_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Account unique delivered data and overlapping repeat mechanisms at separate layers.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify layer-specific overhead without double counting.

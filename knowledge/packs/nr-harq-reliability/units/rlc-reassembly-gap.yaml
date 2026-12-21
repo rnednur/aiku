@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.harq.rlc-reassembly-gap
+revision: 0.9.0
+status: draft
+domain: RAN
+title: Reassembly waiting or timer outcome contributes to higher-layer delivery delay
+hypothesis: Out-of-order/missing RLC segments can delay or prevent delivery according to mode and
+  timer semantics.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segmentation/reassembly, AM STATUS/polling and retransmission, maximum retransmission
+    indication. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC configuration for MAC, physical, RLC and PDCP, RLM/RLF, timers, reestablishment
+    and mobility context. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP sequence processing, duplication, reordering and delivery mechanisms. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Out-of-order/missing RLC segments can delay or prevent delivery according to mode and
+    timer semantics.
+  decision_question: 'Does matched evidence support this candidate: Reassembly waiting or timer
+    outcome contributes to higher-layer delivery delay?'
+  applicability: Actual AM/UM mode, reassembly state, configured timer and complete relevant sequence
+    window.
+  confounders:
+  - Missing RLC segment prevents complete SDU delivery
+  - RLC AM status feedback or poll-response timing prolongs recovery
+  - PDCP reordering delays delivery despite some successful radio blocks
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: harq_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: harq_rlc_reassembly_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: harq_rlc_reassembly_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.harq.rlc-segment-gap
+- nr.harq.rlc-status-delay
+- nr.harq.pdcp-reorder
+evidence:
+- id: symptom
+  description: Independently established radio delivery, retransmission, reliability, resource efficiency
+    or measurement discrepancy in a defined eligible and matched scope. This by itself does not
+    establish a fault.
+  required: true
+  condition:
+    metric: harq_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed reassembly wait or timer event aligns with incomplete segment sequence and
+    delayed delivery.
+  required: true
+  condition:
+    metric: harq_rlc_reassembly_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Mode-specific receive state and later SDU delivery/discard evidence corroborate the
+    effect.
+  required: true
+  condition:
+    metric: harq_rlc_reassembly_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude PDCP reordering, already complete SDUs, clock error and unsupported timer
+    interpretation.
+  required: true
+  condition:
+    metric: harq_rlc_reassembly_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct RLC reassembly and delivery progression by mode.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate wait, recovered SDU and confirmed loss using actual state.
