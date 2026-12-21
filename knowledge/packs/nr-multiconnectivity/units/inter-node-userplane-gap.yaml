@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mc.inter-node-userplane-gap
+revision: 0.10.0
+status: draft
+domain: CROSS_DOMAIN
+title: Inter-node user-plane impairment limits secondary bearer delivery
+hypothesis: A verified inter-node forwarding dependency may constrain payload despite healthy radio
+  and signaling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.425'
+  evidence_class: public_standard
+  scope: NR user-plane protocol and delivery status/flow-control context on applicable interface;
+    verify actual forwarding topology. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A verified inter-node forwarding dependency may constrain payload despite healthy radio
+    and signaling.
+  decision_question: 'Does matched evidence support this candidate: Inter-node user-plane impairment
+    limits secondary bearer delivery?'
+  applicability: Actual bearer path, X2-U/Xn-U or applicable forwarding topology and scoped delivery
+    metadata.
+  confounders:
+  - Leg-specific delivery path adds latency relative to matched service context
+  - Service bearer placement differs from assumed MCG/SCG/split topology
+  - Secondary-leg reliability deteriorates with independently verified interference
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_inter_node_userplane_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_inter_node_userplane_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.bearer-path-delay
+- nr.mc.bearer-placement-mismatch
+- nr.mc.secondary-interference
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Secondary service deficit coincides with impaired confirmed user-plane boundary.
+  required: true
+  condition:
+    metric: mc_inter_node_userplane_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched ingress/egress unique delivery, delay/loss and healthy qualifying radio conditions
+    localize gap.
+  required: true
+  condition:
+    metric: mc_inter_node_userplane_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude transport path assumption from control relation, radio errors, traffic demand
+    and collector gaps.
+  required: true
+  condition:
+    metric: mc_inter_node_userplane_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Trace verified user-plane boundary without exposing packet payload or endpoints.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Trace verified user-plane boundary without exposing packet payload or endpoints. Include eligible
+    exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

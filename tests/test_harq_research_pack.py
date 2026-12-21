@@ -13,7 +13,7 @@ class HarqResearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.pack = load_pack(ROOT)
         cls.obs = load_observation(ROOT / 'example-observation.yaml')
-        cls.others = [load_pack(p) for p in sorted(PACKS.iterdir()) if p.is_dir() and p != ROOT]
+        cls.others = [load_pack(PACKS / name) for name in ('nr-dl-throughput','nr-ul-throughput','nr-rf-coverage','nr-mobility','nr-capacity','nr-reliability')]
 
     def test_inventory_and_scope(self):
         self.assertEqual(len(self.pack.units), 56)

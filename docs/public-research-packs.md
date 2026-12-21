@@ -113,3 +113,17 @@ radio-link event associations are not causal proof. Composite flags require inde
 corroborated evidence and approved scope, not an assumption from an aggregate KPI. No
 automated trace reconstruction, universal BLER target, production estimator, or safe
 parameter optimizer is implemented. Seventeen synthetic fixtures exercise conformance.
+
+## v0.10 multi-connectivity and carrier aggregation expansion
+
+NR SA and MR-DC/CA investigations maintain schema 0.3. Actual architecture and
+master/secondary roles, applicable X2/Xn procedure, feature and capability
+combination, eligible scope and direction must be established independently.
+Distinguish candidate, configuration, preparation, activation/dormancy, eligible
+resource opportunity, actual scheduling and unique delivery. Do not equate
+SCG and SCell state, or mode indicator and actual payload carriage. The existing
+NR technology selector does not compute deployment mode or enforce free-text
+applicability. Source editions are mechanism references only. Nineteen synthetic
+fixtures exercise conformance, not field accuracy. The separate
+[evidence-binding overlay](evidence-bindings.md) is planning-only; no data
+source or recipe is invoked.

@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: nr.mc.measurement-addition-gap
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Eligible secondary candidate measurement or report is unavailable
+hypothesis: Candidate measurements and reports depend on applicable configured objects, gaps, triggers
+  and state.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: E-UTRA RRC including EN-DC configuration, NR measurements and applicable SCG failure handling
+    via LTE master. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements including carrier/serving cell activation and radio link
+    monitoring; not a field threshold. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Candidate measurements and reports depend on applicable configured objects, gaps, triggers
+    and state.
+  decision_question: 'Does matched evidence support this candidate: Eligible secondary candidate
+    measurement or report is unavailable?'
+  applicability: Actual EN-DC or NR MR-DC measurement configuration and eligible candidate scope.
+  confounders:
+  - An LTE master connection has no eligible EN-DC addition opportunity
+  - Qualified secondary-node candidate is not pursued
+  - Secondary cell or carrier has insufficient qualified RF performance
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_measurement_addition_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_measurement_addition_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.endc-eligibility
+- nr.mc.addition-not-attempted
+- nr.mc.weak-secondary-rf
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected secondary candidate evidence is not present during eligible observation.
+  required: true
+  condition:
+    metric: mc_measurement_addition_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE measurement/report and configured opportunity context localizes absence or missing
+    collection.
+  required: true
+  condition:
+    metric: mc_measurement_addition_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no eligible candidate, unsupported combination, configured suppression and
+    threshold inference from aggregate KPI.
+  required: true
+  condition:
+    metric: mc_measurement_addition_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Trace candidate measurement opportunity and confirmed report before judging
+    addition decision.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Trace candidate measurement opportunity and confirmed report before judging addition decision.
+    Include eligible exposure, known and unknown outcomes and the evidence supporting or refuting
+    this candidate.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.mc.scell-activation-latency
+revision: 0.10.0
+status: draft
+domain: RAN
+title: SCell activation takes longer than matched eligible baseline
+hypothesis: Configured and actual activation timing can vary with feature, reference signals and
+  state.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements including carrier/serving cell activation and radio link
+    monitoring; not a field threshold. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: NR physical layer control, scheduling/feedback and power-control procedures; verify release
+    and actual configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Configured and actual activation timing can vary with feature, reference signals and
+    state.
+  decision_question: 'Does matched evidence support this candidate: SCell activation takes longer
+    than matched eligible baseline?'
+  applicability: Actual activation procedure and timestamps with verified outcome.
+  confounders:
+  - Configured SCell does not enter expected activation state
+  - Secondary cell or carrier has insufficient qualified RF performance
+  - Dormant BWP or intentionally inactive SCell is mistaken for a fault
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scell_activation_latency_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scell_activation_latency_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.scell-activation-gap
+- nr.mc.weak-secondary-rf
+- nr.mc.ca-dormant-state
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: SCell activation latency deteriorates in comparable completed attempts.
+  required: true
+  condition:
+    metric: mc_scell_activation_latency_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Command/configuration, reference/measurement readiness and UE state corroborate delay
+    stage.
+  required: true
+  condition:
+    metric: mc_scell_activation_latency_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude censored attempts, incomparable activation modes and clock ambiguity.
+  required: true
+  condition:
+    metric: mc_scell_activation_latency_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Measure eligible activation timing by method and outcome; avoid universal
+    timing threshold.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Measure eligible activation timing by method and outcome; avoid universal timing threshold.
+    Include eligible exposure, known and unknown outcomes and the evidence supporting or refuting
+    this candidate.

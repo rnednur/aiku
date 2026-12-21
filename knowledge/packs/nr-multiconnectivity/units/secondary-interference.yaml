@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: nr.mc.secondary-interference
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Secondary-leg reliability deteriorates with independently verified interference
+hypothesis: Interference exposure may be carrier or resource specific despite healthy anchor observations.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR physical-layer measurements and reference-signal scope, not proof of data-channel delivery.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.211'
+  evidence_class: public_standard
+  scope: NR physical channels, modulation, resources and reference signals. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Interference exposure may be carrier or resource specific despite healthy anchor observations.
+  decision_question: 'Does matched evidence support this candidate: Secondary-leg reliability deteriorates
+    with independently verified interference?'
+  applicability: Direction-specific secondary resource and receiver conditions, matched TB outcomes.
+  confounders:
+  - Secondary cell or carrier has insufficient qualified RF performance
+  - Simultaneous UL legs or carriers face a qualified shared UE power constraint
+  - SCell receives grants but contributes little unique useful delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_secondary_interference_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_secondary_interference_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.weak-secondary-rf
+- nr.mc.ul-shared-power
+- nr.mc.scell-granted-low-goodput
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Secondary failures concentrate in elevated measured interference context.
+  required: true
+  condition:
+    metric: mc_secondary_interference_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Comparable desired signal, format and matched resource/time controls support association.
+  required: true
+  condition:
+    metric: mc_secondary_interference_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude weak desired signal, beam mismatch, low UE UL power and missing receive data.
+  required: true
+  condition:
+    metric: mc_secondary_interference_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Link qualified interference and per-carrier service disparity without naming
+    inferred source.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Link qualified interference and per-carrier service disparity without naming inferred source.
+    Include eligible exposure, known and unknown outcomes and the evidence supporting or refuting
+    this candidate.

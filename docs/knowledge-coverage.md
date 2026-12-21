@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.9 adds the [NR HARQ, BLER and radio reliability collection](../knowledge/packs/nr-harq-reliability/README.md): 56 drafts, bringing seven public research packs to 370 draft AIKUs. The investigations distinguish first and final block outcomes, feedback loss, timing, retransmission resources, higher-layer delivery, radio-link events and cohort/model confounding. Next: SA/NSA, carrier aggregation and multi-connectivity; then voice and QoS.
+v0.10 adds the [SA/NSA, multi-connectivity and CA collection](../knowledge/packs/nr-multiconnectivity/README.md): 54 draft units, bringing eight research packs to 424 draft AIKUs. Distinguish architecture, actual capability, SCG and SCell lifecycle, resource use and bearer delivery. The experimental [evidence recipe overlay](evidence-bindings.md) supports inert missing-evidence planning. Next: VoLTE/VoNR and QoS, then transport/core.
+
+v0.9 adds the [NR HARQ, BLER and radio reliability collection](../knowledge/packs/nr-harq-reliability/README.md): 56 drafts, bringing seven public research packs to 370 draft AIKUs. The investigations distinguish first and final block outcomes, feedback loss, timing, retransmission resources, higher-layer delivery, radio-link events and cohort/model confounding. Multi-connectivity/CA was subsequently addressed by v0.10.
 
 v0.8 adds the [NR/5GS reliability collection](../knowledge/packs/nr-reliability/README.md): 62 draft hypotheses, bringing six public research packs to 314 draft AIKUs. Diagnosis separates protocol stages, explicit rejections from missing evidence, intentional releases from unexpected service loss, and alarm lifecycle from independent service impact. Detailed HARQ/radio reliability was subsequently addressed by v0.9.
 

@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mc.scell-granted-low-goodput
+revision: 0.10.0
+status: draft
+domain: RAN
+title: SCell receives grants but contributes little unique useful delivery
+hypothesis: Resource allocation without successful transfer can reflect decode/repeat overhead or
+  limited actual format.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP procedures including sequence processing, routing/duplication and reordering. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Resource allocation without successful transfer can reflect decode/repeat overhead
+    or limited actual format.
+  decision_question: 'Does matched evidence support this candidate: SCell receives grants but contributes
+    little unique useful delivery?'
+  applicability: Verified per-SCell grants, TB/DL-UL outcomes and unique delivery with demand.
+  confounders:
+  - Aggregated carrier throughput falls short of assumed bandwidth/layer capacity
+  - Secondary cell or carrier has insufficient qualified RF performance
+  - Aggregate CA utilization is distorted by configured versus active exposure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scell_granted_low_goodput_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scell_granted_low_goodput_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.ca-rank-bandwidth
+- nr.mc.weak-secondary-rf
+- nr.mc.ca-utilization-mix
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: SCell consumes meaningful resource-time yet delivers low useful payload.
+  required: true
+  condition:
+    metric: mc_scell_granted_low_goodput_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched MCS, RF, repeat and layer context support a specific efficiency gap.
+  required: true
+  condition:
+    metric: mc_scell_granted_low_goodput_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude low offered demand, duplication, cross-carrier attribution errors and aggregate-only
+    counters.
+  required: true
+  condition:
+    metric: mc_scell_granted_low_goodput_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Decompose SCell scheduled resource-time and unique delivered payload.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Decompose SCell scheduled resource-time and unique delivered payload. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

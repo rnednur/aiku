@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.mc.ca-dormant-state
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Dormant BWP or intentionally inactive SCell is mistaken for a fault
+hypothesis: Configured/activated SCell context can have a dormant BWP or other applicable reduced
+  activity.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: NR physical layer control, scheduling/feedback and power-control procedures; verify release
+    and actual configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Configured/activated SCell context can have a dormant BWP or other applicable reduced
+    activity.
+  decision_question: 'Does matched evidence support this candidate: Dormant BWP or intentionally
+    inactive SCell is mistaken for a fault?'
+  applicability: Actual SCell, BWP, activation and monitoring state with feature applicability.
+  confounders:
+  - Configured SCell does not enter expected activation state
+  - An active eligible SCell receives few actual grants despite backlog
+  - Configured SCG does not enter expected active service state
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_ca_dormant_state_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_ca_dormant_state_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.scell-activation-gap
+- nr.mc.scell-active-no-grants
+- nr.mc.scg-activation-gap
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An apparently unused SCell is corroborated as dormant or intentionally inactive.
+  required: true
+  condition:
+    metric: mc_ca_dormant_state_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual configuration and transition/monitoring history explain reduced operation.
+  required: true
+  condition:
+    metric: mc_ca_dormant_state_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unsupported dormancy, missing activation outcome and active demand with verified
+    missing opportunity.
+  required: true
+  condition:
+    metric: mc_ca_dormant_state_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Classify SCell configuration, activation, dormancy and actual use separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify SCell configuration, activation, dormancy and actual use separately. Include eligible
+    exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

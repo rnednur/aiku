@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.mc.ca-experience-delta
+revision: 0.10.0
+status: draft
+domain: CROSS_DOMAIN
+title: CA or dual-connectivity use has lower-than-expected measured service benefit
+hypothesis: Additional eligible resources may not increase unique service under limited demand or
+  another bottleneck.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: NR UE radio access capability, band combination and feature-set context; not a device-model
+    fault classification. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Additional eligible resources may not increase unique service under limited demand
+    or another bottleneck.
+  decision_question: 'Does matched evidence support this candidate: CA or dual-connectivity use
+    has lower-than-expected measured service benefit?'
+  applicability: Matched actual architecture/composition, demand, delivery, RF and qualified comparable
+    single-resource baseline.
+  confounders:
+  - Aggregated carrier throughput falls short of assumed bandwidth/layer capacity
+  - SA versus NSA experience difference is confounded by cohort composition
+  - Leg-specific delivery path adds latency relative to matched service context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_ca_experience_delta_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_ca_experience_delta_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.ca-rank-bandwidth
+- nr.mc.sa-nsa-cohort-mix
+- nr.mc.bearer-path-delay
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed useful throughput or latency gain is small despite verified added resource
+    use.
+  required: true
+  condition:
+    metric: mc_ca_experience_delta_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-leg/carrier delivery, protocol overhead and independent service path evidence
+    support limiting boundary.
+  required: true
+  condition:
+    metric: mc_ca_experience_delta_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude non-comparable devices, bandwidth, demand, QoS, traffic mix and predicted
+    peak assumptions.
+  required: true
+  condition:
+    metric: mc_ca_experience_delta_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report matched measured benefit and uncertainty, not a causal claim or optimization
+    action.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report matched measured benefit and uncertainty, not a causal claim or optimization action.
+    Include eligible exposure, known and unknown outcomes and the evidence supporting or refuting
+    this candidate.

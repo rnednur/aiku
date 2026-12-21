@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mc.bearer-path-delay
+revision: 0.10.0
+status: draft
+domain: CROSS_DOMAIN
+title: Leg-specific delivery path adds latency relative to matched service context
+hypothesis: Leg paths can differ in scheduling, forwarding and protocol recovery latency.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.425'
+  evidence_class: public_standard
+  scope: NR user-plane protocol and delivery status/flow-control context on applicable interface;
+    verify actual forwarding topology. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP procedures including sequence processing, routing/duplication and reordering. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Leg paths can differ in scheduling, forwarding and protocol recovery latency.
+  decision_question: 'Does matched evidence support this candidate: Leg-specific delivery path adds
+    latency relative to matched service context?'
+  applicability: Actual bearer topology, direction, time alignment and unique payload outcome.
+  confounders:
+  - Inter-node user-plane impairment limits secondary bearer delivery
+  - Differential leg arrival delays increase PDCP reordering wait
+  - SA registration is not followed by usable requested session resources
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_bearer_path_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_bearer_path_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.inter-node-userplane-gap
+- nr.mc.pdcp-reorder-leg
+- nr.mc.sa-session-gap
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Latency tail increases for a qualified bearer/path near a verified stage.
+  required: true
+  condition:
+    metric: mc_bearer_path_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched radio, forwarding and reassembly observations isolate delay contribution
+    or unknown boundary.
+  required: true
+  condition:
+    metric: mc_bearer_path_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude application/core delay, clock mismatch, duplicate/reordering effects and
+    changed workload.
+  required: true
+  condition:
+    metric: mc_bearer_path_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate confirmed stage delays rather than summing overlapping intervals.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate confirmed stage delays rather than summing overlapping intervals. Include eligible
+    exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

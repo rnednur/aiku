@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mc.scg-churn
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Repeated secondary-group release and addition reduces useful occupancy
+hypothesis: Frequent qualified SCG transitions can fragment secondary service, but state repetition
+  alone is not harmful.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Frequent qualified SCG transitions can fragment secondary service, but state repetition
+    alone is not harmful.
+  decision_question: 'Does matched evidence support this candidate: Repeated secondary-group release
+    and addition reduces useful occupancy?'
+  applicability: Matched session, actual cell-group state episodes and eligible secondary demand.
+  confounders:
+  - Intentional secondary release or deactivation is miscounted as failure
+  - Secondary-node or PSCell change fails before stable target service
+  - Applicable SCG radio-link failure is reported while master context may persist
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scg_churn_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scg_churn_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.scg-intentional-release
+- nr.mc.scg-change-failure
+- nr.mc.scg-rlf
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated release/add or secondary changes occur within comparable active demand windows.
+  required: true
+  condition:
+    metric: mc_scg_churn_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-leg unique delivery and state/trigger timeline corroborate repeated interruption
+    or overhead.
+  required: true
+  condition:
+    metric: mc_scg_churn_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional inactivity, expected mobility, duplicate notifications and short
+    censored sessions.
+  required: true
+  condition:
+    metric: mc_scg_churn_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report distinct episodes, dwell distribution and independently measured service
+    impact.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report distinct episodes, dwell distribution and independently measured service impact. Include
+    eligible exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

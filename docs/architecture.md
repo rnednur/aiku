@@ -19,6 +19,10 @@ flowchart LR
 
 AIKU is the portable, structured engineering knowledge contract. OKF is an operator-side harness and bundle lifecycle: it discovers knowledge, gathers evidence using authorized connectors, records execution trajectories and routes recommendations to policy controls. Keep Markdown rationale alongside machine-readable AIKU rules in OKF recipes, rather than conflating knowledge with agent instructions. A future adapter should expose `validate`, `search`, `assess` and `get_unit` via typed APIs/MCP without placing executable commands inside vendor knowledge packs.
 
+## Experimental evidence-binding overlay (v0.10)
+
+See the [evidence plan and OKF integration design](evidence-bindings.md). The synthetic MVP resolves exact-version evidence-to-recipe bindings and reports missing evidence without collector execution, data access, or any authorization. A real harness would independently resolve and authorize capabilities, bind query semantics and collection scope, preserve provenance, and submit new normalized observations for assessment.
+
 ## Milestones
 
 1. **v0.1 foundation**: draft pack/observation/unit schemas, synthetic competing RAN hypotheses, deterministic retrieval, conservative evidence evaluation, tests.

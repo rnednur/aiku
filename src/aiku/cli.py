@@ -4,6 +4,7 @@ import json
 import sys
 from .core import PackError, load_pack, load_observation, search, assess
 from .catalog import load_catalog, resolve_parameter, traverse, ontology
+from .evidence_bindings import evidence_plan
 
 
 def main(argv=None):
@@ -19,6 +20,11 @@ def main(argv=None):
     check.add_argument('pack')
     check.add_argument('--observation', required=True)
     check.add_argument('--unit', required=True)
+    plan = commands.add_parser('evidence-plan', help='Plan missing evidence from a synthetic recipe binding overlay (no execution)')
+    plan.add_argument('pack')
+    plan.add_argument('--observation', required=True)
+    plan.add_argument('--unit', required=True)
+    plan.add_argument('--bindings', required=True)
     commands.add_parser('ontology', help='Show machine-readable knowledge taxonomy and edge vocabulary')
     catalog_check = commands.add_parser('validate-catalog', help='Validate canonical registry and relationships against a pack')
     catalog_check.add_argument('pack')
@@ -53,6 +59,8 @@ def main(argv=None):
                           else traverse(catalog,args.start,context,args.depth,args.direction))
         elif args.command == 'validate':
             output = {'valid': True, 'pack_id': pack.manifest['pack_id'], 'version': pack.manifest['version'], 'units': len(pack.units)}
+        elif args.command == 'evidence-plan':
+            output = evidence_plan(pack, load_observation(args.observation), args.unit, binding_path=args.bindings)
         else:
             obs = load_observation(args.observation)
             output = search(pack, obs, args.top_k) if args.command == 'search' else assess(pack, obs, args.unit)

@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.mc.capability-combination
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Required LTE-NR or NR-CA band combination is not supported by the actual UE
+hypothesis: Support for individual bands does not establish simultaneous operation or compatible
+  feature sets.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: NR UE radio access capability, band combination and feature-set context; not a device-model
+    fault classification. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: E-UTRA RRC including EN-DC configuration, NR measurements and applicable SCG failure handling
+    via LTE master. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Support for individual bands does not establish simultaneous operation or compatible
+    feature sets.
+  decision_question: 'Does matched evidence support this candidate: Required LTE-NR or NR-CA band
+    combination is not supported by the actual UE?'
+  applicability: Authorized actual UE capability records, deployment architecture and requested
+    band combination.
+  confounders:
+  - Supported combination permits fewer carriers, layers or bandwidth than expected
+  - An LTE master connection has no eligible EN-DC addition opportunity
+  - Eligible component carrier is not configured as an SCell
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_capability_combination_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_capability_combination_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.feature-set-limit
+- nr.mc.endc-eligibility
+- nr.mc.ca-config-gap
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Requested composition is not established for affected UE cohort despite individual-band
+    support.
+  required: true
+  condition:
+    metric: mc_capability_combination_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Exact applicable advertised combination and feature-set mapping confirms incompatibility
+    or uncertainty.
+  required: true
+  condition:
+    metric: mc_capability_combination_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude capability filtering or incomplete capability transfer, network configuration
+    and RF constraints.
+  required: true
+  condition:
+    metric: mc_capability_combination_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Match requested simultaneous composition to actual capability evidence; mark
+    missing capability unknown.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Match requested simultaneous composition to actual capability evidence; mark missing capability
+    unknown. Include eligible exposure, known and unknown outcomes and the evidence supporting or
+    refuting this candidate.

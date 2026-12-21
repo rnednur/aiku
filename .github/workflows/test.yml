@@ -39,3 +39,7 @@ jobs:
       - run: aiku validate knowledge/packs/nr-harq-reliability
       - run: aiku search knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --top-k 5
       - run: aiku assess knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --unit nr.harq.dl-initial-failure
+      - run: aiku validate knowledge/packs/nr-multiconnectivity
+      - run: aiku search knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --unit nr.mc.scg-active-no-data
+      - run: aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity.yaml

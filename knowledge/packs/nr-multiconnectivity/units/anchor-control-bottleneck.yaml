@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.mc.anchor-control-bottleneck
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Master or primary control path limits otherwise available secondary service
+hypothesis: Serving resources may depend on actual master or scheduling control context, not independent
+  carrier capacity.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: NR physical layer control, scheduling/feedback and power-control procedures; verify release
+    and actual configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Serving resources may depend on actual master or scheduling control context, not independent
+    carrier capacity.
+  decision_question: 'Does matched evidence support this candidate: Master or primary control path
+    limits otherwise available secondary service?'
+  applicability: Actual MCG/PCell or PSCell control association and dependent secondary service
+    context.
+  confounders:
+  - Cross-carrier scheduling association is misinterpreted or impaired
+  - Eligible demand receives uneven service across primary and secondary resources
+  - Master group impairment coexists with secondary group availability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_anchor_control_bottleneck_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_anchor_control_bottleneck_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.cross-carrier-control
+- nr.mc.secondary-scheduler-gap
+- nr.mc.mcg-failure-secondary-survives
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified secondary service deficit coincides with verified control opportunity or
+    reachability limitation.
+  required: true
+  condition:
+    metric: mc_anchor_control_bottleneck_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Control grants/feedback and secondary data outcomes corroborate actual dependency.
+  required: true
+  condition:
+    metric: mc_anchor_control_bottleneck_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude self-scheduled secondary resources, unrelated master congestion and radio
+    failure on secondary.
+  required: true
+  condition:
+    metric: mc_anchor_control_bottleneck_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Identify verified control dependency and eligible service opportunities.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify verified control dependency and eligible service opportunities. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

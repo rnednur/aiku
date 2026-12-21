@@ -1,0 +1,140 @@
+schema_version: '0.3'
+id: nr.mc.pdcp-reorder-leg
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Differential leg arrival delays increase PDCP reordering wait
+hypothesis: Data delivered on different paths can arrive out of sequence, subject to actual PDCP
+  behavior.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: NR PDCP procedures including sequence processing, routing/duplication and reordering. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, AM retransmission/maximum retransmission and segment/reassembly context.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Data delivered on different paths can arrive out of sequence, subject to actual PDCP
+    behavior.
+  decision_question: 'Does matched evidence support this candidate: Differential leg arrival delays
+    increase PDCP reordering wait?'
+  applicability: Verified split-bearer PDCP sequence context, leg arrival and reordering state.
+  confounders:
+  - Secondary impairment is followed by incomplete retained-bearer delivery recovery
+  - Leg-specific delivery path adds latency relative to matched service context
+  - Intentional duplicated bearer transmission inflates aggregate leg payload
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_pdcp_reorder_leg_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_pdcp_reorder_leg_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.split-bearer-recovery
+- nr.mc.bearer-path-delay
+- nr.mc.duplication-accounting
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reordering wait or timer outcome aligns with differential arrivals or missing sequence.
+  required: true
+  condition:
+    metric: mc_pdcp_reorder_leg_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-leg RLC/forwarding and PDCP delivery history corroborate delay stage.
+  required: true
+  condition:
+    metric: mc_pdcp_reorder_leg_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional duplicate elimination, already complete data, clock errors and
+    missing capture.
+  required: true
+  condition:
+    metric: mc_pdcp_reorder_leg_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Measure arrival and unique delivery by sequence with actual reordering context.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Measure arrival and unique delivery by sequence with actual reordering context. Include eligible
+    exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.mc.cross-carrier-control
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Cross-carrier scheduling association is misinterpreted or impaired
+hypothesis: Scheduling-cell identity may differ from the scheduled carrier according to actual configuration.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: NR physical layer control, scheduling/feedback and power-control procedures; verify release
+    and actual configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Scheduling-cell identity may differ from the scheduled carrier according to actual
+    configuration.
+  decision_question: 'Does matched evidence support this candidate: Cross-carrier scheduling association
+    is misinterpreted or impaired?'
+  applicability: Verified cross-carrier configuration, carrier indicator context and actual DCI/grant
+    evidence.
+  confounders:
+  - Master or primary control path limits otherwise available secondary service
+  - An active eligible SCell receives few actual grants despite backlog
+  - SA/NSA or carrier contribution metric cannot be reconciled with actual payload path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_cross_carrier_control_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_cross_carrier_control_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.anchor-control-bottleneck
+- nr.mc.scell-active-no-grants
+- nr.mc.leg-traffic-attribution
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected secondary allocation or outcome is unmatched under assumed scheduling-cell
+    mapping.
+  required: true
+  condition:
+    metric: mc_cross_carrier_control_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual configuration and control records resolve scheduled cell or reveal independently
+    supported gap.
+  required: true
+  condition:
+    metric: mc_cross_carrier_control_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude self-scheduling, collector loss, inactive target and erroneous carrier mapping.
+  required: true
+  condition:
+    metric: mc_cross_carrier_control_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Reconcile scheduling carrier and scheduled carrier before computing resource
+    use.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconcile scheduling carrier and scheduled carrier before computing resource use. Include eligible
+    exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

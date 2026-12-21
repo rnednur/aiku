@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mc.weak-secondary-rf
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Secondary cell or carrier has insufficient qualified RF performance
+hypothesis: Candidate secondary coverage can differ from serving anchor and data-channel conditions.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: NR physical-layer measurements and reference-signal scope, not proof of data-channel delivery.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements including carrier/serving cell activation and radio link
+    monitoring; not a field threshold. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Candidate secondary coverage can differ from serving anchor and data-channel conditions.
+  decision_question: 'Does matched evidence support this candidate: Secondary cell or carrier has
+    insufficient qualified RF performance?'
+  applicability: Actual candidate/serving role, matched direction-specific RF and transmission outcomes.
+  confounders:
+  - Eligible secondary candidate measurement or report is unavailable
+  - SCell receives grants but contributes little unique useful delivery
+  - Secondary-leg reliability deteriorates with independently verified interference
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_weak_secondary_rf_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_weak_secondary_rf_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.measurement-addition-gap
+- nr.mc.scell-granted-low-goodput
+- nr.mc.secondary-interference
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Secondary eligible cohort shows weaker desired-signal or receive-quality evidence
+    and poor service.
+  required: true
+  condition:
+    metric: mc_weak_secondary_rf_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched beam/resource/format and actual secondary-role context corroborate impairment.
+  required: true
+  condition:
+    metric: mc_weak_secondary_rf_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude reference-vs-data mismatch, unsupported combination, unrelated target and
+    interference-only deficit.
+  required: true
+  condition:
+    metric: mc_weak_secondary_rf_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare actual secondary RF and delivery, not aggregate anchor RSRP.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare actual secondary RF and delivery, not aggregate anchor RSRP. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

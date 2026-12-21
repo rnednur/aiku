@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mc.scg-rlc-exhaustion
+revision: 0.10.0
+status: draft
+domain: RAN
+title: SCG RLC AM maximum retransmission indication aligns with secondary failure
+hypothesis: An AM maximum-retransmission indication is distinct from HARQ exhaustion and can affect
+  SCG handling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, AM retransmission/maximum retransmission and segment/reassembly context.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: E-UTRA RRC including EN-DC configuration, NR measurements and applicable SCG failure handling
+    via LTE master. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An AM maximum-retransmission indication is distinct from HARQ exhaustion and can affect
+    SCG handling.
+  decision_question: 'Does matched evidence support this candidate: SCG RLC AM maximum retransmission
+    indication aligns with secondary failure?'
+  applicability: AM entity assigned to relevant SCG leg, actual indication and RRC failure metadata.
+  confounders:
+  - Applicable SCG radio-link failure is reported while master context may persist
+  - SCG random access problem is associated with failure handling
+  - Secondary impairment is followed by incomplete retained-bearer delivery recovery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scg_rlc_exhaustion_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scg_rlc_exhaustion_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.scg-rlf
+- nr.mc.scg-ra-failure
+- nr.mc.split-bearer-recovery
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified RLC AM indication occurs on relevant secondary leg.
+  required: true
+  condition:
+    metric: mc_scg_rlc_exhaustion_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Corresponding cell-group failure context and bearer/recovery history corroborate
+    affected path.
+  required: true
+  condition:
+    metric: mc_scg_rlc_exhaustion_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude MCG entity, unrelated AM event, UM, and inferred HARQ limit.
+  required: true
+  condition:
+    metric: mc_scg_rlc_exhaustion_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Trace indicated bearer and SCG handling plus unique delivery impact.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Trace indicated bearer and SCG handling plus unique delivery impact. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

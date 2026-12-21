@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.mc.scg-rlf
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Applicable SCG radio-link failure is reported while master context may persist
+hypothesis: Secondary radio failure is distinct from total session or MCG failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: E-UTRA RRC including EN-DC configuration, NR measurements and applicable SCG failure handling
+    via LTE master. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM supporting requirements including carrier/serving cell activation and radio link
+    monitoring; not a field threshold. Public mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Secondary radio failure is distinct from total session or MCG failure.
+  decision_question: 'Does matched evidence support this candidate: Applicable SCG radio-link failure
+    is reported while master context may persist?'
+  applicability: Actual architecture, cell-group role, RLF evidence and corresponding failure information.
+  confounders:
+  - SCG random access problem is associated with failure handling
+  - SCG RLC AM maximum retransmission indication aligns with secondary failure
+  - Master group impairment coexists with secondary group availability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scg_rlf_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scg_rlf_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.scg-ra-failure
+- nr.mc.scg-rlc-exhaustion
+- nr.mc.mcg-failure-secondary-survives
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified secondary group radio-link failure indication occurs for relevant context.
+  required: true
+  condition:
+    metric: mc_scg_rlf_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: RRC failure type and MCG/SCG state plus delivery follow-up corroborate affected group.
+  required: true
+  condition:
+    metric: mc_scg_rlf_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude MCG RLF, normal SCG release/deactivation, unrelated beam event and unobserved
+    service.
+  required: true
+  condition:
+    metric: mc_scg_rlf_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Classify affected group and independently verified service consequence.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify affected group and independently verified service consequence. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

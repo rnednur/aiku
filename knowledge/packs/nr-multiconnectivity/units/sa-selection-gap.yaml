@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: nr.mc.sa-selection-gap
+revision: 0.10.0
+status: draft
+domain: RAN
+title: NR SA selection or access does not occur despite apparent NR availability
+hypothesis: SA requires the actual eligible access context rather than mere detection of an NR signal.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: Idle and inactive NR cell selection and reselection procedures, actual applicability required.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and PDU session outcomes; no authentication secrets. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS architecture, access, session and QoS context including interworking; not actual deployment.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: SA requires the actual eligible access context rather than mere detection of an NR
+    signal.
+  decision_question: 'Does matched evidence support this candidate: NR SA selection or access does
+    not occur despite apparent NR availability?'
+  applicability: SA-capable and eligible UE cohort, supported band, network selection and service
+    context.
+  confounders:
+  - Reported 5G mode differs from actual connection architecture
+  - SA RRC establishment is not followed by successful 5GS registration
+  - Required LTE-NR or NR-CA band combination is not supported by the actual UE
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_sa_selection_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_sa_selection_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.mode-misclassification
+- nr.mc.sa-registration-gap
+- nr.mc.capability-combination
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: NR is observable but eligible SA selection or access is not confirmed.
+  required: true
+  condition:
+    metric: mc_sa_selection_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Applicable idle selection, RRC and registration stage evidence identifies the latest
+    confirmed stage.
+  required: true
+  condition:
+    metric: mc_sa_selection_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude NSA-only deployment, subscriber eligibility, intended prior-RAT selection,
+    and missing UE reports.
+  required: true
+  condition:
+    metric: mc_sa_selection_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Reconstruct the selection-to-SA-registration progression without inferring
+    failure from no SA traffic.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconstruct the selection-to-SA-registration progression without inferring failure from no SA
+    traffic. Include eligible exposure, known and unknown outcomes and the evidence supporting or
+    refuting this candidate.

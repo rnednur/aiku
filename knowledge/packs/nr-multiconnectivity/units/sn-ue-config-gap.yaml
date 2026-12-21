@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: nr.mc.sn-ue-config-gap
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Successful secondary preparation does not establish UE reconfiguration completion
+hypothesis: Network resource preparation alone does not prove UE applied secondary cell group configuration.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: E-UTRA RRC including EN-DC configuration, NR measurements and applicable SCG failure handling
+    via LTE master. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '36.423'
+  evidence_class: public_standard
+  scope: X2AP procedures including applicable EN-DC SgNB preparation, change and release; not XnAP.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: XnAP procedures including applicable secondary-node preparation, modification/release and
+    failure context; not X2AP. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Network resource preparation alone does not prove UE applied secondary cell group configuration.
+  decision_question: 'Does matched evidence support this candidate: Successful secondary preparation
+    does not establish UE reconfiguration completion?'
+  applicability: Applicable EN-DC or NR MR-DC RRC reconfiguration and matched preparation transaction.
+  confounders:
+  - Secondary node explicitly rejects resource preparation
+  - Secondary group configuration is not followed by confirmed required PSCell access
+  - UE reports a secondary configuration or reconfiguration failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_sn_ue_config_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_sn_ue_config_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.sn-prep-reject
+- nr.mc.pscell-access-gap
+- nr.mc.scg-config-failure
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Preparation is successful but relevant UE configuration completion is not corroborated.
+  required: true
+  condition:
+    metric: mc_sn_ue_config_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE/master/secondary trace narrows message delivery, application or completion reporting
+    stage.
+  required: true
+  condition:
+    metric: mc_sn_ue_config_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude explicit reconfiguration success with later PSCell access failure, normal
+    release, missing trace.
+  required: true
+  condition:
+    metric: mc_sn_ue_config_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Reconstruct preparation-to-UE-configuration transitions and stage-specific
+    denominator.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Reconstruct preparation-to-UE-configuration transitions and stage-specific denominator. Include
+    eligible exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

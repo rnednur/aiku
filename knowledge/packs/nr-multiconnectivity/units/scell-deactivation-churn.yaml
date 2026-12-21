@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mc.scell-deactivation-churn
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Repeated SCell activation/deactivation fragments eligible usage
+hypothesis: Carrier state transitions can create overhead or delayed service, but may follow valid
+  inactivity behavior.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Carrier state transitions can create overhead or delayed service, but may follow valid
+    inactivity behavior.
+  decision_question: 'Does matched evidence support this candidate: Repeated SCell activation/deactivation
+    fragments eligible usage?'
+  applicability: Matched active demand, distinct per-SCell transitions, current timers and state
+    context.
+  confounders:
+  - Dormant BWP or intentionally inactive SCell is mistaken for a fault
+  - SCell activation takes longer than matched eligible baseline
+  - Aggregate CA utilization is distorted by configured versus active exposure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scell_deactivation_churn_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scell_deactivation_churn_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.ca-dormant-state
+- nr.mc.scell-activation-latency
+- nr.mc.ca-utilization-mix
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Frequent verified state transitions recur during eligible demand.
+  required: true
+  condition:
+    metric: mc_scell_deactivation_churn_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Usage, activation timing and delivered payload correlate with distinct interruption
+    episodes.
+  required: true
+  condition:
+    metric: mc_scell_deactivation_churn_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional inactivity, expected dormant transitions, duplicate messages
+    and unsupported cause assumptions.
+  required: true
+  condition:
+    metric: mc_scell_deactivation_churn_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare state dwell and actual service per eligible demand window.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare state dwell and actual service per eligible demand window. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mc.scell-active-no-grants
+revision: 0.10.0
+status: draft
+domain: RAN
+title: An active eligible SCell receives few actual grants despite backlog
+hypothesis: Activation enables use under relevant conditions but does not guarantee scheduler allocation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: NR physical layer control, scheduling/feedback and power-control procedures; verify release
+    and actual configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Activation enables use under relevant conditions but does not guarantee scheduler allocation.
+  decision_question: 'Does matched evidence support this candidate: An active eligible SCell receives
+    few actual grants despite backlog?'
+  applicability: Active non-dormant SCell, eligible demand, radio/feature context and actual grant
+    history.
+  confounders:
+  - Dormant BWP or intentionally inactive SCell is mistaken for a fault
+  - Cross-carrier scheduling association is misinterpreted or impaired
+  - Eligible demand receives uneven service across primary and secondary resources
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_scell_active_no_grants_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_scell_active_no_grants_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.ca-dormant-state
+- nr.mc.cross-carrier-control
+- nr.mc.secondary-scheduler-gap
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Little actual scheduled resource-time is observed despite demand eligible for SCell.
+  required: true
+  condition:
+    metric: mc_scell_active_no_grants_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched scheduling and control opportunity plus serving context support a service
+    gap.
+  required: true
+  condition:
+    metric: mc_scell_active_no_grants_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cross-carrier grant misattribution, no eligible backlog, power/feature limits
+    and poor RF.
+  required: true
+  condition:
+    metric: mc_scell_active_no_grants_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Measure actual resource allocation conditional on active eligible time.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Measure actual resource allocation conditional on active eligible time. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

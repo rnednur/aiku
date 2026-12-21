@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mc.feature-set-limit
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Supported combination permits fewer carriers, layers or bandwidth than expected
+hypothesis: An available combination can carry direction- and feature-specific limitations.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: NR UE radio access capability, band combination and feature-set context; not a device-model
+    fault classification. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: NR data procedures including MCS, CSI, scheduling, allocation and applicable UL/DL configuration.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An available combination can carry direction- and feature-specific limitations.
+  decision_question: 'Does matched evidence support this candidate: Supported combination permits
+    fewer carriers, layers or bandwidth than expected?'
+  applicability: Actual combination, applied feature set, carrier bandwidth, layer configuration
+    and direction.
+  confounders:
+  - Required LTE-NR or NR-CA band combination is not supported by the actual UE
+  - DL aggregation is present but expected UL aggregation is ineligible or unused
+  - Aggregated carrier throughput falls short of assumed bandwidth/layer capacity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_feature_set_limit_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_feature_set_limit_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.capability-combination
+- nr.mc.ul-ca-eligibility
+- nr.mc.ca-rank-bandwidth
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Configured or used composition is narrower than assumed capability headline.
+  required: true
+  condition:
+    metric: mc_feature_set_limit_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Exact feature-set and combination context explains observed allowed resources or
+    layers.
+  required: true
+  condition:
+    metric: mc_feature_set_limit_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude scheduler choice, inactive carriers, actual RF quality and mistaken device-model
+    assumptions.
+  required: true
+  condition:
+    metric: mc_feature_set_limit_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare applied composition with verified capability and distinguish configured
+    versus used capacity.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare applied composition with verified capability and distinguish configured versus used
+    capacity. Include eligible exposure, known and unknown outcomes and the evidence supporting
+    or refuting this candidate.

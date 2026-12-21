@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mc.inter-node-association
+revision: 0.10.0
+status: draft
+domain: CROSS_DOMAIN
+title: Shared inter-node signaling dependency interrupts secondary setup or maintenance
+hypothesis: A verified X2 or Xn association disruption may affect multiple qualified contexts.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.423'
+  evidence_class: public_standard
+  scope: X2AP procedures including applicable EN-DC SgNB preparation, change and release; not XnAP.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: XnAP procedures including applicable secondary-node preparation, modification/release and
+    failure context; not X2AP. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurements and object scope; compare actual definitions, not vendor counter
+    names. Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: A verified X2 or Xn association disruption may affect multiple qualified contexts.
+  decision_question: 'Does matched evidence support this candidate: Shared inter-node signaling
+    dependency interrupts secondary setup or maintenance?'
+  applicability: Actual MR-DC topology and association, scoped control outcomes and time alignment.
+  confounders:
+  - Secondary-node preparation lacks confirmed response
+  - Secondary node explicitly rejects resource preparation
+  - Secondary-node or PSCell change fails before stable target service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_inter_node_association_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_inter_node_association_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.sn-prep-timeout
+- nr.mc.sn-prep-reject
+- nr.mc.scg-change-failure
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Several dependent additions or modifications fail around verified association interruption.
+  required: true
+  condition:
+    metric: mc_inter_node_association_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Endpoint state, reset or transport reachability and procedure records corroborate
+    shared boundary.
+  required: true
+  condition:
+    metric: mc_inter_node_association_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude independent target overload, per-UE eligibility, unrelated association and
+    PM collection gaps.
+  required: true
+  condition:
+    metric: mc_inter_node_association_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Locate shared control dependency and affected procedures without inferring
+    physical path.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Locate shared control dependency and affected procedures without inferring physical path. Include
+    eligible exposure, known and unknown outcomes and the evidence supporting or refuting this candidate.

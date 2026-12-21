@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: nr.mc.ca-config-failure
+revision: 0.10.0
+status: draft
+domain: RAN
+title: Attempted SCell configuration does not complete
+hypothesis: An attempted RRC carrier configuration can fail before MAC activation or scheduling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including serving-cell/BWP, CA and MR-DC configuration, mobility, applicable SCG
+    failure/recovery and measurement context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: NR UE radio access capability, band combination and feature-set context; not a device-model
+    fault classification. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC including SCell activation/deactivation, BWP context, DRX, random access and MAC
+    service. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: An attempted RRC carrier configuration can fail before MAC activation or scheduling.
+  decision_question: 'Does matched evidence support this candidate: Attempted SCell configuration
+    does not complete?'
+  applicability: Actual applicable RRC SCell add/modify context with UE result.
+  confounders:
+  - Eligible component carrier is not configured as an SCell
+  - Configured SCell does not enter expected activation state
+  - UE reports a secondary configuration or reconfiguration failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mc_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mc_ca_config_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mc_ca_config_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mc.ca-config-gap
+- nr.mc.scell-activation-gap
+- nr.mc.scg-config-failure
+evidence:
+- id: symptom
+  description: Independently established architecture, multi-connectivity, carrier-use, secondary
+    service or delivery discrepancy in an eligible, matched context; this alone does not establish
+    failure.
+  required: true
+  condition:
+    metric: mc_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: SCell configuration transaction is explicitly unsuccessful or not confirmed.
+  required: true
+  condition:
+    metric: mc_ca_config_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched RRC message, UE outcome and configuration/capability evidence narrow the
+    stage.
+  required: true
+  condition:
+    metric: mc_ca_config_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude successful config but later inactive SCell, unrelated RRC failure and missing
+    response capture.
+  required: true
+  condition:
+    metric: mc_ca_config_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track attempted, completed, rejected and unknown configuration outcomes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track attempted, completed, rejected and unknown configuration outcomes. Include eligible exposure,
+    known and unknown outcomes and the evidence supporting or refuting this candidate.

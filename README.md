@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.9)
+## Public research packs (v0.3–v0.10)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -57,7 +57,9 @@ The [NR capacity, congestion and scheduler collection](knowledge/packs/nr-capaci
 
 The [NR/5GS accessibility, retainability and chronic fault collection](knowledge/packs/nr-reliability/README.md) adds 62 draft hypotheses, 190 evidence/control flags and 19 public standards references. It distinguishes random access and RRC outcomes, NAS registration, session and bearer establishment, abnormal releases, shared dependencies, alarm lifecycle, actual service restoration, chronic/silent degradation and incomplete evidence. The first six public research packs contain 314 draft AIKUs. The pack uses approved procedure metadata only; no secrets, live credentials, raw trace parser, automatic diagnosis, or changes.
 
-The [NR HARQ, BLER and radio reliability collection](knowledge/packs/nr-harq-reliability/README.md) adds 56 draft hypotheses, 172 composite evidence/control flags and 15 public standards references. It separates initial and unresolved DL/UL block outcomes, feedback and timing, format and RF context, MAC/RLC/PDCP recovery, mobility and measurement confounding. Seven public research packs contain **370 draft AIKUs**. The flags are evidence requests, not raw counters, automated classifiers, or recommendations to alter timers, MCS or retry limits.
+The [NR HARQ, BLER and radio reliability collection](knowledge/packs/nr-harq-reliability/README.md) adds 56 draft hypotheses, 172 composite evidence/control flags and 15 public standards references. It separates initial and unresolved DL/UL block outcomes, feedback and timing, format and RF context, MAC/RLC/PDCP recovery, mobility and measurement confounding. The first seven public research packs contain 370 draft AIKUs. The flags are evidence requests, not raw counters, automated classifiers, or recommendations to alter timers, MCS or retry limits.
+
+The [NR SA/NSA, multi-connectivity and carrier aggregation collection](knowledge/packs/nr-multiconnectivity/README.md) adds 54 draft hypotheses, 166 composite flags and 22 public mechanism references. It separates architecture and capability, secondary-node preparation, SCG failure/recovery, SCell configuration and activation, cross-carrier scheduling, bearer routing and unique delivery. Eight public research packs contain **424 draft AIKUs**. Actual MR-DC variant, role, release and configuration must be established; NR technology matching alone is insufficient.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -81,9 +83,22 @@ aiku assess knowledge/packs/nr-reliability --observation knowledge/packs/nr-reli
 aiku validate knowledge/packs/nr-harq-reliability
 aiku search knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/nr-harq-reliability --observation knowledge/packs/nr-harq-reliability/example-observation.yaml --unit nr.harq.dl-initial-failure
+aiku validate knowledge/packs/nr-multiconnectivity
+aiku search knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/nr-multiconnectivity --observation knowledge/packs/nr-multiconnectivity/example-observation.yaml --unit nr.mc.scg-active-no-data
+```
+
+## Experimental evidence-to-recipe planning
+
+The [optional evidence-binding overlay](docs/evidence-bindings.md) connects an exact AIKU evidence predicate to symbolic recipe, capability and source IDs in a separate versioned, synthetic overlay. The planner identifies missing evidence, preserves refutations and emits inert binding suggestions, not queries or authorization. Operator/vendor specifics remain outside the public pack. No OKF adapter, live data or recipe execution is implemented.
+
+```sh
+aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity.yaml
 ```
 
 ## Current maturity
+
+v0.10 adds NR SA/NSA and multi-connectivity/CA with the existing v0.3 public knowledge contract, plus an independent experimental synthetic evidence-binding overlay. The 19 synthetic pack fixtures do not establish real diagnostic accuracy or validate real data connectors. No change execution is implemented.
 
 v0.9 expands protocol-specific DL/UL transport-block, feedback, retransmission service, RLC/PDCP and radio-link investigations. Preserve actual block lifetimes and denominators; incomplete observations are not outcomes. The existing schema and conservative assessment engine are unchanged, with 17 synthetic fixtures for the new pack. No field accuracy, raw trace processing or network execution is claimed.
 
