@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: time.int.contract-context-gap
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Aggregate service experience is compared against incompatible service commitments
+hypothesis: Different eligible service classes and policy revisions can change interpretation of
+  outcome burden.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification. Public technical or methodological context only;
+    authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Different eligible service classes and policy revisions can change interpretation of
+    outcome burden.
+  decision_question: 'Does matched evidence support this candidate: Aggregate service experience
+    is compared against incompatible service commitments?'
+  applicability: Approved abstract service commitment/version, eligible aggregate class and measured
+    boundary.
+  confounders:
+  - Temporal service-class composition changes network performance aggregates
+  - Equivalent technical degradation has different approved business criticality context
+  - Observed service burden may breach a defined eligible service window
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_contract_context_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_contract_context_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.traffic-mix-shift
+- time.int.business-criticality-gap
+- time.int.sla-window-gap
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Outcome classification changes when applicable commitment and effective cohort match
+    are used.
+  required: true
+  condition:
+    metric: temporal_contract_context_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent policy lineage and measurement reconciliation corroborates mismatch.
+  required: true
+  condition:
+    metric: temporal_contract_context_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude assumed individual contract, raw rate compared with incompatible KPI and
+    unknown entitlement.
+  required: true
+  condition:
+    metric: temporal_contract_context_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review aggregate contractual context only under authorized policy; no customer
+    terms exposed.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review aggregate contractual context only under authorized policy; no customer terms exposed.
+    Preserve versioned time, eligible support, baseline and independent source lineage, observed
+    versus predicted outcomes, and known versus unresolved effects. No causal inference or policy
+    decision is authorized.

@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: time.int.business-residential-shift
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Demand moves between business and residential spatial cohorts by time
+hypothesis: Activity redistribution can alter serving load without net demand growth.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: H3INDEX
+  evidence_class: public_standard
+  scope: 'H3 public implementation documentation: logical parent/child containment need not imply
+    exact geometric containment. Not an OGC conformance assertion. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Activity redistribution can alter serving load without net demand growth.
+  decision_question: 'Does matched evidence support this candidate: Demand moves between business
+    and residential spatial cohorts by time?'
+  applicability: Aggregate permitted zone classes, actual serving associations and comparable time/exposure.
+  confounders:
+  - Same network resources experience recurring within-day demand shifts
+  - Traffic redistributes after neighboring service or configuration changes
+  - Aggregate temporal service trend changes with eligible population composition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_business_residential_shift_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_business_residential_shift_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.diurnal-demand-shift
+- time.int.load-displacement
+- time.int.cohort-mix-shift
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Relative eligible demand shares shift between zone classes in recurring matched windows.
+  required: true
+  condition:
+    metric: temporal_business_residential_shift_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent spatial exposure and resource/load aggregates support redistribution.
+  required: true
+  condition:
+    metric: temporal_business_residential_shift_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude overlapping zones, reporting gaps and outage-driven redistribution.
+  required: true
+  condition:
+    metric: temporal_business_residential_shift_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare aggregate zone classes and actual serving cells, not individual mobility.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare aggregate zone classes and actual serving cells, not individual mobility. Preserve versioned
+    time, eligible support, baseline and independent source lineage, observed versus predicted outcomes,
+    and known versus unresolved effects. No causal inference or policy decision is authorized.

@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: time.int.chronic-cohort-degradation
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Privacy-qualified stable cohort experiences repeated poor service across windows
+hypothesis: Persistent eligible service impairment may accumulate independently of network-level
+  averages.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification. Public technical or methodological context only;
+    authored inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical or methodological
+    context only; authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Persistent eligible service impairment may accumulate independently of network-level
+    averages.
+  decision_question: 'Does matched evidence support this candidate: Privacy-qualified stable cohort
+    experiences repeated poor service across windows?'
+  applicability: Approved aggregate cohort membership method, service criterion, comparable windows
+    and exposure.
+  confounders:
+  - Upper delay or lower throughput tail degrades while average remains stable
+  - Eligible cohort exposure disappears from observed service population
+  - Aggregate temporal service trend changes with eligible population composition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_chronic_cohort_degradation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_chronic_cohort_degradation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.tail-experience-degradation
+- time.int.selective-cohort-loss
+- time.int.cohort-mix-shift
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified poor-service burden recurs within the same defined aggregate cohort.
+  required: true
+  condition:
+    metric: temporal_chronic_cohort_degradation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent network/service evidence corroborates recurrent impairment with known
+    support.
+  required: true
+  condition:
+    metric: temporal_chronic_cohort_degradation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude changing cohort mix, repeated observation duplication and selective disappearance.
+  required: true
+  condition:
+    metric: temporal_chronic_cohort_degradation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review aggregate longitudinal outcomes without reconstructing individual histories.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review aggregate longitudinal outcomes without reconstructing individual histories. Preserve
+    versioned time, eligible support, baseline and independent source lineage, observed versus predicted
+    outcomes, and known versus unresolved effects. No causal inference or policy decision is authorized.

@@ -1,0 +1,66 @@
+schema_version: '0.1'
+binding_id: synthetic.temporal_cohort.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.temporal.intelligence
+pack_version: 0.16.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.6.0
+bindings:
+- unit_id: time.int.chronic-cohort-degradation
+  unit_revision: 0.16.0
+  evidence_id: e2
+  metric: temporal_chronic_cohort_degradation_corroboration
+  unit: flag
+  recipe_id: synthetic.temporal_cohort
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_temporal_cohort
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  - synthetic.availability
+  - synthetic.faults
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end
+- unit_id: time.int.chronic-cohort-degradation
+  unit_revision: 0.16.0
+  evidence_id: e3
+  metric: temporal_chronic_cohort_degradation_discriminator
+  unit: flag
+  recipe_id: synthetic.temporal_cohort
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_temporal_cohort
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  - synthetic.availability
+  - synthetic.faults
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end

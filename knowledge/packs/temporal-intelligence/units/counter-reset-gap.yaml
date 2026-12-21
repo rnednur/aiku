@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: time.int.counter-reset-gap
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Reset or rollover is interpreted as an actual rate change
+hypothesis: Differencing cumulative counters across reset or wrap can produce artificial extremes.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical or methodological context only; authored
+    inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Differencing cumulative counters across reset or wrap can produce artificial extremes.
+  decision_question: 'Does matched evidence support this candidate: Reset or rollover is interpreted
+    as an actual rate change?'
+  applicability: Counter type, width, discontinuity metadata, interval and effective equipment identity.
+  confounders:
+  - Incomplete reporting interval is mistaken for completed observation
+  - A KPI definition changes within the comparison period
+  - Missing measurement periods masquerade as good or bad service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_counter_reset_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_counter_reset_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.late-window-gap
+- time.int.metric-revision-gap
+- time.int.missing-telemetry-gap
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Derived delta is inconsistent with qualified counter continuity.
+  required: true
+  condition:
+    metric: temporal_counter_reset_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent reset/wrap or lifecycle evidence supports discontinuity.
+  required: true
+  condition:
+    metric: temporal_counter_reset_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude actual traffic reduction, scope swap and reporting outage.
+  required: true
+  condition:
+    metric: temporal_counter_reset_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review valid delta boundaries; never repair without counter semantics.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review valid delta boundaries; never repair without counter semantics. Preserve versioned time,
+    eligible support, baseline and independent source lineage, observed versus predicted outcomes,
+    and known versus unresolved effects. No causal inference or policy decision is authorized.

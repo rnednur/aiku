@@ -1,0 +1,76 @@
+schema_version: '0.1'
+binding_id: synthetic.temporal_change.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.temporal.intelligence
+pack_version: 0.16.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.6.0
+bindings:
+- unit_id: time.int.change-regression
+  unit_revision: 0.16.0
+  evidence_id: e2
+  metric: temporal_change_regression_corroboration
+  unit: flag
+  recipe_id: synthetic.temporal_change
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_temporal_change
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_intervention_ledger
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.topology
+  - synthetic.configuration
+  - synthetic.changes
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  - synthetic.faults
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - change_token
+  - comparison_cohort_token
+- unit_id: time.int.change-regression
+  unit_revision: 0.16.0
+  evidence_id: e3
+  metric: temporal_change_regression_discriminator
+  unit: flag
+  recipe_id: synthetic.temporal_change
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_temporal_change
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_intervention_ledger
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.topology
+  - synthetic.configuration
+  - synthetic.changes
+  - synthetic.cell_metrics
+  - synthetic.baseline_metrics
+  - synthetic.faults
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - change_token
+  - comparison_cohort_token

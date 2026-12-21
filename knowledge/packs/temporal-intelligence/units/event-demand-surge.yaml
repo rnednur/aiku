@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: time.int.event-demand-surge
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Time-bounded event is associated with localized demand surge
+hypothesis: Unusual activity may temporarily increase offered demand and resource pressure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical or methodological context only; authored inference is
+    not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical or methodological context only; authored inference is not a standardized troubleshooting
+    rule.
+- source_id: NISTSEASON
+  evidence_class: public_standard
+  scope: 'Public statistical methodology: seasonality and appropriate time-series context; no standardized
+    telecom baseline or actual seasonality. Public technical or methodological context only; authored
+    inference is not a standardized troubleshooting rule.'
+research_notes:
+  mechanism: Unusual activity may temporarily increase offered demand and resource pressure.
+  decision_question: 'Does matched evidence support this candidate: Time-bounded event is associated
+    with localized demand surge?'
+  applicability: Authorized event class/window, actual cell/zone exposure, matched non-event baseline.
+  confounders:
+  - Demand-qualified recurring busy-hour resource pressure degrades service
+  - Longer seasonal evolution invalidates a previously matched baseline
+  - Same network resources experience recurring within-day demand shifts
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_event_demand_surge_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_event_demand_surge_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.busy-hour-capacity-gap
+- time.int.seasonal-baseline-drift
+- time.int.diurnal-demand-shift
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Demand-qualified service/resource metrics depart from comparable baseline during
+    event.
+  required: true
+  condition:
+    metric: temporal_event_demand_surge_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent exposure and resource evidence corroborates temporary demand context.
+  required: true
+  condition:
+    metric: temporal_event_demand_surge_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unrelated outage, topology change, ordinary seasonality and assumed attendance.
+  required: true
+  condition:
+    metric: temporal_event_demand_surge_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare event-window and matched controls; no personal event participation
+    inference.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare event-window and matched controls; no personal event participation inference. Preserve
+    versioned time, eligible support, baseline and independent source lineage, observed versus predicted
+    outcomes, and known versus unresolved effects. No causal inference or policy decision is authorized.

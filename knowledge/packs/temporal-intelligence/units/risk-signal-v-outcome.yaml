@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: time.int.risk-signal-v-outcome
+revision: 0.16.0
+status: draft
+domain: CROSS_DOMAIN
+title: Aggregate network experience risk signal is confused with observed business outcome
+hypothesis: Technical service burden can be an input to risk models but not proof of churn, revenue
+  loss or intent.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: FORECAST
+  evidence_class: public_standard
+  scope: Public methodology for benchmark forecasts, forecast errors, prediction intervals and time-series
+    cross-validation; not a normative specification or validated telecom predictor. Public technical
+    or methodological context only; authored inference is not a standardized troubleshooting rule.
+- source_id: CAUSALTS
+  evidence_class: public_standard
+  scope: Public methodological research on time-series counterfactual comparisons, contemporaneous
+    controls and temporal effects; requires suitable assumptions and comparison data, does not establish
+    causal attribution in these units. Public technical or methodological context only; authored
+    inference is not a standardized troubleshooting rule.
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification. Public technical or methodological context only;
+    authored inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Technical service burden can be an input to risk models but not proof of churn, revenue
+    loss or intent.
+  decision_question: 'Does matched evidence support this candidate: Aggregate network experience
+    risk signal is confused with observed business outcome?'
+  applicability: Approved aggregate outcome definition, model origin/horizon, exposure and outcome
+    observability.
+  confounders:
+  - Existing forecast indicates increased future qualified service degradation risk
+  - Technical improvement does not establish realized customer or business benefit
+  - Aggregate business outcome variation has nonnetwork contextual alternatives
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: temporal_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: temporal_risk_signal_v_outcome_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: temporal_risk_signal_v_outcome_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- time.int.service-risk-forecast
+- time.int.post-change-benefit-gap
+- time.int.commercial-context-confounding
+evidence:
+- id: symptom
+  description: Independently established qualified temporal measurement, network/service, alarm,
+    demand, prediction, customer-cohort or business-context discrepancy; not alone evidence of actual
+    impairment, causal effect, future outcome or business priority.
+  required: true
+  condition:
+    metric: temporal_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Proposed interpretation equates forecasted risk or service deficit with observed
+    business outcome.
+  required: true
+  condition:
+    metric: temporal_risk_signal_v_outcome_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent outcome contract and matured aggregate evidence establish distinction.
+  required: true
+  condition:
+    metric: temporal_risk_signal_v_outcome_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unobserved outcomes, leakage and causal attribution from association alone.
+  required: true
+  condition:
+    metric: temporal_risk_signal_v_outcome_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Present risk proxy and observed outcome separately; no customer-level prediction
+    or revenue estimate.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Present risk proxy and observed outcome separately; no customer-level prediction or revenue
+    estimate. Preserve versioned time, eligible support, baseline and independent source lineage,
+    observed versus predicted outcomes, and known versus unresolved effects. No causal inference
+    or policy decision is authorized.

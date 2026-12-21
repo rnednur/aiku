@@ -1,0 +1,74 @@
+schema_version: '0.1'
+binding_id: synthetic.temporal_forecast_risk.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.temporal.intelligence
+pack_version: 0.16.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.6.0
+bindings:
+- unit_id: time.int.service-risk-forecast
+  unit_revision: 0.16.0
+  evidence_id: e2
+  metric: temporal_service_risk_forecast_corroboration
+  unit: flag
+  recipe_id: synthetic.temporal_forecast_risk
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_temporal_forecast_risk
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_forecast_artifacts
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.cell_metrics
+  - synthetic.changes
+  - synthetic.baseline_metrics
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - forecast_token
+  - forecast_origin
+  - target_start
+  - target_end
+- unit_id: time.int.service-risk-forecast
+  unit_revision: 0.16.0
+  evidence_id: e3
+  metric: temporal_service_risk_forecast_discriminator
+  unit: flag
+  recipe_id: synthetic.temporal_forecast_risk
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_temporal_forecast_risk
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.temporal_metric_series
+  - synthetic.temporal_collection_metadata
+  - synthetic.temporal_baseline_artifacts
+  - synthetic.temporal_forecast_artifacts
+  - synthetic.temporal_cohort_aggregates
+  - synthetic.cell_metrics
+  - synthetic.changes
+  - synthetic.baseline_metrics
+  scope_fields:
+  - cell_token
+  - cohort_token
+  - metric_token
+  - window_start
+  - window_end
+  - direction
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - forecast_token
+  - forecast_origin
+  - target_start
+  - target_end
