@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: net.path.timing-holdover
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Timing receiver loses its qualified reference and holdover performance degrades
+hypothesis: A reference loss can initiate holdover whose suitability depends on actual oscillator
+  and elapsed time; holdover is not automatically service failure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: G.8275.1
+  evidence_class: public_standard
+  scope: Telecom PTP full timing support profile and time/phase distribution context; deployment
+    profile, tolerances and equipment behavior must be verified. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '103859'
+  evidence_class: public_standard
+  scope: Applicable O-RAN lower-layer split 7-2x C/U/S-plane transport, messages and configured
+    timing windows; verify actual deployed profile. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A reference loss can initiate holdover whose suitability depends on actual oscillator
+    and elapsed time; holdover is not automatically service failure.
+  decision_question: 'Does matched evidence support this candidate: Timing receiver loses its qualified
+    reference and holdover performance degrades?'
+  applicability: Actual clock dependency, reference selection, holdover state, required timing tolerance.
+  confounders:
+  - Applicable telecom time or phase synchronization exceeds required tolerance
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  - Repeated transport oper-state transitions disrupt matched service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_timing_holdover_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_timing_holdover_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.ptp-phase-gap
+- net.path.measurement-clock-gap
+- net.path.link-flap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Receiver enters verified holdover and qualified timing quality degrades.
+  required: true
+  condition:
+    metric: path_timing_holdover_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched loss-of-reference, receiver state and dependent-service timing evidence corroborate
+    degradation.
+  required: true
+  condition:
+    metric: path_timing_holdover_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude source switch without performance impact, misleading status, clock measurement
+    artifact and unrelated RF issue.
+  required: true
+  condition:
+    metric: path_timing_holdover_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track reference status and independently confirmed phase/frequency performance;
+    no clock changes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track reference status and independently confirmed phase/frequency performance; no clock changes.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

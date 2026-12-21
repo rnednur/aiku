@@ -157,3 +157,19 @@ duplicate and unresolved delivery. The 54 draft mechanisms and 19 synthetic
 examples do not validate diagnosis in production. See the separate version-pinned
 [data capability and evidence contracts](data-capabilities.md); no raw data
 classifier, geo engine or operational changes are implemented.
+
+
+## v0.13 transport and core service-path expansion
+
+Use actual effective-time dependencies and direction, not architecture labels,
+cell location or current topology alone. Distinguish O-RAN fronthaul timing
+and synchronization from link continuity, F1 flow control from midhaul loss,
+queueing from physical errors and enforcement, and OAM/active-measurement scope
+from the actual service cohort. Track endpoint-scoped tunnel lifecycle, GTP-U
+path events, PFCP association/session state, applied UPF forwarding disposition
+and unique eligible ingress/egress. Slice selection, membership and actual
+shared resource dependency need independent evidence. Distinguish DNS response,
+timeout/cache cohort and application gateway status from access/core loss.
+Explicitly retain multiple contributions and unresolved boundaries. The 66
+draft units and 32 synthetic examples are not field-accuracy validation or
+implementation of network instrumentation. No probes or queries are sent.

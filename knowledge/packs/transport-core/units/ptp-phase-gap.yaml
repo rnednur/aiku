@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: net.path.ptp-phase-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applicable telecom time or phase synchronization exceeds required tolerance
+hypothesis: Clock distribution may be impaired while packet connectivity remains; time/phase quality
+  is a distinct service dependency.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: G.8275.1
+  evidence_class: public_standard
+  scope: Telecom PTP full timing support profile and time/phase distribution context; deployment
+    profile, tolerances and equipment behavior must be verified. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '103859'
+  evidence_class: public_standard
+  scope: Applicable O-RAN lower-layer split 7-2x C/U/S-plane transport, messages and configured
+    timing windows; verify actual deployed profile. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: Logical NG-RAN CU/DU, CU-CP/CU-UP, F1/NG/Xn roles and boundaries; not actual physical transport
+    topology. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Clock distribution may be impaired while packet connectivity remains; time/phase quality
+    is a distinct service dependency.
+  decision_question: 'Does matched evidence support this candidate: Applicable telecom time or phase
+    synchronization exceeds required tolerance?'
+  applicability: Actual timing architecture/profile, dependent radio feature, receiver clock domain
+    and approved tolerance.
+  confounders:
+  - Timing receiver loses its qualified reference and holdover performance degrades
+  - Open fronthaul delivery falls outside the applicable reception window
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_ptp_phase_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_ptp_phase_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.timing-holdover
+- net.path.fronthaul-window
+- net.path.measurement-clock-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified receiver timing or synchronization quality departs from the applicable
+    tolerance.
+  required: true
+  condition:
+    metric: path_ptp_phase_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent timing-source, path and receiver evidence aligns with affected synchronization-dependent
+    operation.
+  required: true
+  condition:
+    metric: path_ptp_phase_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude measurement clock artifact, intended time-source switch, nondependent feature,
+    frequency-only issue and missing receiver state.
+  required: true
+  condition:
+    metric: path_ptp_phase_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Distinguish time/phase, frequency, source selection and holdover using approved
+    timing telemetry.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish time/phase, frequency, source selection and holdover using approved timing telemetry.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

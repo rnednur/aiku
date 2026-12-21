@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: net.path.link-flap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Repeated transport oper-state transitions disrupt matched service
+hypothesis: Repeated verified link transitions may trigger service gaps even when averaged availability
+  looks high.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: RFC5880
+  evidence_class: public_standard
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: Y.1731
+  evidence_class: public_standard
+  scope: Applicable Ethernet user-plane OAM scope, continuity and performance mechanisms; no inference
+    beyond configured maintenance entity. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Repeated verified link transitions may trigger service gaps even when averaged availability
+    looks high.
+  decision_question: 'Does matched evidence support this candidate: Repeated transport oper-state
+    transitions disrupt matched service?'
+  applicability: Actual logical/physical interface hierarchy and effective path dependency, qualifying
+    episode history.
+  confounders:
+  - Physical transport errors coincide with impaired radio service
+  - Verified route or protection transition briefly interrupts service
+  - Reported transport or core fault has no independently demonstrated impact on scoped service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_link_flap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_link_flap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.fronthaul-physical-error
+- net.path.path-failover-gap
+- net.path.alarm-without-impact
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Operational transitions repeat and time-align with loss of eligible delivery.
+  required: true
+  condition:
+    metric: path_link_flap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent peer/interface and service evidence confirms true transitions and repeated
+    exposure.
+  required: true
+  condition:
+    metric: path_link_flap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude duplicate alarms, administrative maintenance, unrelated standby link and
+    stale state.
+  required: true
+  condition:
+    metric: path_link_flap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Deduplicate episodes and quantify known service impairment rather than notification
+    count.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Deduplicate episodes and quantify known service impairment rather than notification count. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.

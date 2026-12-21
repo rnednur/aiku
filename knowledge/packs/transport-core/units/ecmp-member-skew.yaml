@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: net.path.ecmp-member-skew
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Uneven actual ECMP or bundle-member traffic creates a constrained path member
+hypothesis: Hash-based selection can create imbalance across usable paths even if aggregate capacity
+  appears sufficient.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2992
+  evidence_class: public_standard
+  scope: ECMP selection and distribution context; informational algorithm analysis, not actual vendor
+    hashing behavior. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: RFC2475
+  evidence_class: public_standard
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Hash-based selection can create imbalance across usable paths even if aggregate capacity
+    appears sufficient.
+  decision_question: 'Does matched evidence support this candidate: Uneven actual ECMP or bundle-member
+    traffic creates a constrained path member?'
+  applicability: Verified effective multipath membership, actual direction, flow attribution and
+    per-member counters.
+  confounders:
+  - Useful directional service is limited by effective link capacity
+  - Verified route or protection transition briefly interrupts service
+  - Forward and reverse transport paths have materially different qualified behavior
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_ecmp_member_skew_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_ecmp_member_skew_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.link-utilization-saturation
+- net.path.path-failover-gap
+- net.path.asymmetric-route
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified members show disparate active load and service quality for mapped traffic.
+  required: true
+  condition:
+    metric: path_ecmp_member_skew_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent path/member demand and queue/delivery observations corroborate member-local
+    pressure.
+  required: true
+  condition:
+    metric: path_ecmp_member_skew_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended unequal capacity/weights, topology changes, sample bias and shared
+    downstream bottleneck.
+  required: true
+  condition:
+    metric: path_ecmp_member_skew_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare observed member assignment, eligible traffic and effective capacities;
+    no rehash or routing changes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare observed member assignment, eligible traffic and effective capacities; no rehash or
+    routing changes. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

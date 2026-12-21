@@ -1,0 +1,154 @@
+schema_version: '0.3'
+id: net.path.recovery-not-restored
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Control or transport state recovers before eligible customer service is confirmed restored
+hypothesis: Link-up, tunnel state or successful control procedure is not sufficient proof of usable
+  end-to-end service restoration.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: RFC5880
+  evidence_class: public_standard
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '29.281'
+  evidence_class: public_standard
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Link-up, tunnel state or successful control procedure is not sufficient proof of usable
+    end-to-end service restoration.
+  decision_question: 'Does matched evidence support this candidate: Control or transport state recovers
+    before eligible customer service is confirmed restored?'
+  applicability: Verified prior impairment, actual state recovery, mapped active service exposure
+    and relevant follow-up window.
+  confounders:
+  - Verified route or protection transition briefly interrupts service
+  - User-plane forwarding remains impaired during or after verified path switch
+  - Qualified ingress to a verified UPF is not reconciled with eligible egress delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_recovery_not_restored_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_recovery_not_restored_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.path-failover-gap
+- net.path.gtpu-path-switch-gap
+- net.path.upf-forwarding-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: State recovers but qualified delivery remains impaired or independently confirmed
+    restoration is absent.
+  required: true
+  condition:
+    metric: path_recovery_not_restored_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent paired boundary and service outcome evidence distinguishes residual impairments
+    from missing follow-up.
+  required: true
+  condition:
+    metric: path_recovery_not_restored_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional no demand, planned service transition, valid changed path, insufficient
+    coverage and confirmed independent restoration.
+  required: true
+  condition:
+    metric: path_recovery_not_restored_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track first state recovery and first confirmed useful service separately;
+    unknown follow-up remains unknown.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track first state recovery and first confirmed useful service separately; unknown follow-up
+    remains unknown. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

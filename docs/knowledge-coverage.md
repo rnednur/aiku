@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.12 adds the [QoS and latency collection](../knowledge/packs/qos-latency/README.md): 54 draft units, ten packs totaling 532 draft AIKUs. It adds class semantics and actual mapping, rate/admission and scheduling, flow lifecycle, scoped delay/loss and measurement investigations. The extended capability catalog adds a pinned QoS recipe while retaining prior versions. Next: transport and core, with broader service-path boundary and cross-domain attribution.
+v0.13 adds the [transport and core service-path collection](../knowledge/packs/transport-core/README.md): 66 drafts, eleven packs totaling 598 draft AIKUs. Distinguish physical/timing, queue/path, GTP-U lifecycle, core/UPF forwarding, slice membership, DNS/application boundary and concurrent domain contributions. Two new evidence plans reuse versioned session-to-path, transport, service and core capabilities. Next: FWA/customer experience and geospatial/service-cohort investigations; independent coverage and field evaluation remain outstanding.
+
+v0.12 adds the [QoS and latency collection](../knowledge/packs/qos-latency/README.md): 54 draft units, ten packs totaling 532 draft AIKUs. It adds class semantics and actual mapping, rate/admission and scheduling, flow lifecycle, scoped delay/loss and measurement investigations. The extended capability catalog adds a pinned QoS recipe while retaining prior versions. Transport and core are addressed in v0.13.
 
 v0.11 adds the [IMS voice collection](../knowledge/packs/ims-voice/README.md): 54 draft units, nine packs totaling 478 draft AIKUs. Distinguish IMS registration and dialog, actual media resources, voice continuity and RTP/quality measurement. The [data capability metadata catalog](data-capabilities.md) introduces reusable primitive and composite contracts. Broader QoS and latency is addressed in v0.12.
 

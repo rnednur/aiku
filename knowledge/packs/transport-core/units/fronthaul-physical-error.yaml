@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: net.path.fronthaul-physical-error
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Physical transport errors coincide with impaired radio service
+hypothesis: An impaired physical segment can corrupt or interrupt transport delivery; correlation
+  with cell symptoms alone does not localize the cause.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: Y.1731
+  evidence_class: public_standard
+  scope: Applicable Ethernet user-plane OAM scope, continuity and performance mechanisms; no inference
+    beyond configured maintenance entity. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: Logical NG-RAN CU/DU, CU-CP/CU-UP, F1/NG/Xn roles and boundaries; not actual physical transport
+    topology. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: An impaired physical segment can corrupt or interrupt transport delivery; correlation
+    with cell symptoms alone does not localize the cause.
+  decision_question: 'Does matched evidence support this candidate: Physical transport errors coincide
+    with impaired radio service?'
+  applicability: Verified physical dependency from actual radio equipment to affected link, interface
+    and direction.
+  confounders:
+  - Repeated transport oper-state transitions disrupt matched service
+  - Open fronthaul sequence or section delivery is incomplete
+  - Multiple affected sites or services share an impaired transport dependency
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_fronthaul_physical_error_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_fronthaul_physical_error_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.link-flap
+- net.path.fronthaul-sequence-gap
+- net.path.shared-link-dependency
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified errors, loss of signal or link-state changes occur on the identified physical
+    segment.
+  required: true
+  condition:
+    metric: path_fronthaul_physical_error_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent adjacent interface and service continuity observations establish a corresponding
+    delivery defect.
+  required: true
+  condition:
+    metric: path_fronthaul_physical_error_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude administrative shutdown, collector reset, remote maintenance, unrelated links
+    and counter overlap.
+  required: true
+  condition:
+    metric: path_fronthaul_physical_error_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare both adjacent interface histories with impacted and unaffected dependent
+    radio services.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare both adjacent interface histories with impacted and unaffected dependent radio services.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

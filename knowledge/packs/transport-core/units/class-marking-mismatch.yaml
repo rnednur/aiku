@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: net.path.class-marking-mismatch
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applied transport class differs from verified service marking or treatment mapping
+hypothesis: DSCP and bearer characteristics do not alone guarantee per-hop behavior; encapsulation
+  and remarking can change effective classification.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2474
+  evidence_class: public_standard
+  scope: IP differentiated services marking and per-hop behavior context; DSCP alone does not establish
+    path treatment. Public technical mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: RFC2475
+  evidence_class: public_standard
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: DSCP and bearer characteristics do not alone guarantee per-hop behavior; encapsulation
+    and remarking can change effective classification.
+  decision_question: 'Does matched evidence support this candidate: Applied transport class differs
+    from verified service marking or treatment mapping?'
+  applicability: Actual inner/outer marking, operator policy, interface and direction, cohort mapping.
+  confounders:
+  - Applicable transport policer constrains class delivery under active demand
+  - Several slice cohorts experience pressure on a verified shared resource
+  - Qualified interface or class-queue congestion discards service traffic
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_class_marking_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_class_marking_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-policer
+- net.path.slice-shared-pressure
+- net.path.transport-queue-drop
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed marking or class selection differs from the independently established expected
+    treatment.
+  required: true
+  condition:
+    metric: path_class_marking_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched authorized classification/config metadata and queue/service observations
+    identify actual treatment.
+  required: true
+  condition:
+    metric: path_class_marking_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended remarking, legitimate encapsulation policy, unrelated path and unsupported
+    QCI/5QI-to-DSCP assumptions.
+  required: true
+  condition:
+    metric: path_class_marking_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report effective marking and verified treatment at each observed boundary;
+    avoid guessed QoS mappings.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report effective marking and verified treatment at each observed boundary; avoid guessed QoS
+    mappings. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and
+    independent evidence.

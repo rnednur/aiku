@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: net.path.dns-negative-response
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Actual DNS final response fails the expected qualified resolution outcome
+hypothesis: A negative DNS response or server failure differs from no response; intended NXDOMAIN
+  and negative caching need separate classification.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC1035
+  evidence_class: public_standard
+  scope: DNS query and response categories and protocol context; verify applicable extension and
+    actual resolver behavior. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC2308
+  evidence_class: public_standard
+  scope: Applicable DNS negative responses and negative caching context; not actual resolver policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A negative DNS response or server failure differs from no response; intended NXDOMAIN
+    and negative caching need separate classification.
+  decision_question: 'Does matched evidence support this candidate: Actual DNS final response fails
+    the expected qualified resolution outcome?'
+  applicability: Qualified expected service resolution, pseudonymous query context, actual response
+    type and cache state where available.
+  confounders:
+  - Qualified DNS transaction has no timely confirmed response despite eligible request
+  - Qualified DNS resolution delay rises within comparable query and cache populations
+  - Verified HTTP intermediary or upstream response stage impairs application service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_dns_negative_response_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_dns_negative_response_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.dns-timeout
+- net.path.dns-delay-cohort
+- net.path.application-gateway-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known final DNS response is inconsistent with independently verified expected resolution.
+  required: true
+  condition:
+    metric: path_dns_negative_response_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched resolver/client metadata corroborates negative or server failure response
+    and expected resolution scope.
+  required: true
+  condition:
+    metric: path_dns_negative_response_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended NXDOMAIN/NODATA, valid negative cache, valid redirect or alias resolution,
+    retries later succeeding and missing final response.
+  required: true
+  condition:
+    metric: path_dns_negative_response_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate confirmed response class from absence and identify whether application
+    service was affected; no raw query names.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate confirmed response class from absence and identify whether application service was
+    affected; no raw query names. Preserve qualifying exposure, known and unresolved outcomes, boundary
+    provenance and independent evidence.

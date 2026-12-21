@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: net.path.pfcp-session-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applicable N4/PFCP session lifecycle fails or remains unconfirmed
+hypothesis: A session establishment/modification/release request and its result are distinct from
+  node association and user-plane delivery.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '29.244'
+  evidence_class: public_standard
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A session establishment/modification/release request and its result are distinct from
+    node association and user-plane delivery.
+  decision_question: 'Does matched evidence support this candidate: Applicable N4/PFCP session lifecycle
+    fails or remains unconfirmed?'
+  applicability: Actual N4 deployment, procedure identity, qualified request and relevant response
+    coverage.
+  confounders:
+  - PFCP node association or heartbeat context is impaired for a verified service dependency
+  - Applied UPF forwarding or enforcement state differs from approved session intent
+  - 5GC control service transaction exceeds applicable qualified completion interval
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_pfcp_session_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_pfcp_session_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.pfcp-association-gap
+- net.path.upf-rule-application
+- net.path.core-control-timeout
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Explicit failure or unconfirmed required session transition occurs in matched history.
+  required: true
+  condition:
+    metric: path_pfcp_session_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent procedure response and applied resource/path state establish confirmed
+    failure or unresolved step.
+  required: true
+  condition:
+    metric: path_pfcp_session_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude missing request, retransmission duplicates, valid partial outcome, planned
+    release and later completion.
+  required: true
+  condition:
+    metric: path_pfcp_session_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report procedure stage, final qualified result and actual resource state with
+    missingness explicit.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report procedure stage, final qualified result and actual resource state with missingness explicit.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

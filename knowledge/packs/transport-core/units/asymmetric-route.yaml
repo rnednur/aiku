@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: net.path.asymmetric-route
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Forward and reverse transport paths have materially different qualified behavior
+hypothesis: Directional routing can expose different hops and impairments; round-trip measurements
+  do not identify the affected half.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC5357
+  evidence_class: public_standard
+  scope: TWAMP measurement scope, timestamps and directional/two-way interpretation; only existing
+    authorized observations. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC8762
+  evidence_class: public_standard
+  scope: STAMP one-way and round-trip measurement scope and quality context; existing observations
+    only. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC2992
+  evidence_class: public_standard
+  scope: ECMP selection and distribution context; informational algorithm analysis, not actual vendor
+    hashing behavior. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Directional routing can expose different hops and impairments; round-trip measurements
+    do not identify the affected half.
+  decision_question: 'Does matched evidence support this candidate: Forward and reverse transport
+    paths have materially different qualified behavior?'
+  applicability: Actual forward/reverse path and comparable directional observations, clock quality
+    and active exposure.
+  confounders:
+  - Existing TWAMP or STAMP result is not representative of the investigated service path
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  - Qualified packet loss is localized between verified transport boundaries
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_asymmetric_route_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_asymmetric_route_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.probe-scope-mismatch
+- net.path.measurement-clock-gap
+- net.path.transport-boundary-loss
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known directional loss or delay differs across verified distinct paths.
+  required: true
+  condition:
+    metric: path_asymmetric_route_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent topology and directional boundary telemetry corroborate affected direction.
+  required: true
+  condition:
+    metric: path_asymmetric_route_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude RTT-only inference, unequal class/demand, clock error and stale route records.
+  required: true
+  condition:
+    metric: path_asymmetric_route_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Keep directional topology and one-way outcomes separate; avoid dividing RTT
+    by two.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Keep directional topology and one-way outcomes separate; avoid dividing RTT by two. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.

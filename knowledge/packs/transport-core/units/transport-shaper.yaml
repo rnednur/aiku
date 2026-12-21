@@ -1,0 +1,139 @@
+schema_version: '0.3'
+id: net.path.transport-shaper
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Transport shaping contributes to service delay or rate ceiling
+hypothesis: Intentional traffic shaping may defer delivery to meet a service profile despite spare
+  capacity elsewhere.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2475
+  evidence_class: public_standard
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Intentional traffic shaping may defer delivery to meet a service profile despite spare
+    capacity elsewhere.
+  decision_question: 'Does matched evidence support this candidate: Transport shaping contributes
+    to service delay or rate ceiling?'
+  applicability: Effective class/rate/burst configuration, directional eligible demand and observed
+    queue/egress.
+  confounders:
+  - Applicable transport policer constrains class delivery under active demand
+  - Transport queue residence contributes to scoped directional delay
+  - Useful directional service is limited by effective link capacity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_transport_shaper_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_transport_shaper_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-policer
+- net.path.transport-queue-delay
+- net.path.link-utilization-saturation
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched output rate or delay aligns with applicable shaping under qualifying offered
+    load.
+  required: true
+  condition:
+    metric: path_transport_shaper_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent shaping-queue and ingress/egress history corroborate delayed service.
+  required: true
+  condition:
+    metric: path_transport_shaper_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude policing drop, unrelated bottleneck, inactive demand, window mismatch and
+    unknown policy.
+  required: true
+  condition:
+    metric: path_transport_shaper_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare offered and delivered profiles, distinguishing intended shaping from
+    incorrectly applied policy.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare offered and delivered profiles, distinguishing intended shaping from incorrectly applied
+    policy. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and
+    independent evidence.

@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: net.path.outcome-denominator
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Cross-domain service loss or availability estimate merges incompatible populations
+hypothesis: Independent layers count packets, resource events, alarms or sessions at different grains;
+  incompatible sums obscure unique service outcomes.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Independent layers count packets, resource events, alarms or sessions at different
+    grains; incompatible sums obscure unique service outcomes.
+  decision_question: 'Does matched evidence support this candidate: Cross-domain service loss or
+    availability estimate merges incompatible populations?'
+  applicability: Actual measurement grain and endpoints, eligible exposure, event identity and coverage
+    across domains.
+  confounders:
+  - GTP-U forwarding observations overcount unique delivered user packets
+  - Reported transport loss merges incompatible interface error and discard populations
+  - Reported slice KPI conflates requested, selected or unrelated slice populations
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_outcome_denominator_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_outcome_denominator_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.gtpu-duplicate-delivery
+- net.path.transport-error-discard-mix
+- net.path.slice-mapping-artifact
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Headline loss or availability cannot be reconciled using compatible unique scoped
+    population.
+  required: true
+  condition:
+    metric: path_outcome_denominator_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent definitions and boundary outcome accounting corroborate incompatible
+    numerator/denominator or overlap.
+  required: true
+  condition:
+    metric: path_outcome_denominator_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid unique reduction across linked observations, true service shift, changed
+    exposure and missing identity linkage.
+  required: true
+  condition:
+    metric: path_outcome_denominator_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Preserve eligible denominator and known delivered/lost/late/unresolved outcomes
+    by boundary and grain.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Preserve eligible denominator and known delivered/lost/late/unresolved outcomes by boundary
+    and grain. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

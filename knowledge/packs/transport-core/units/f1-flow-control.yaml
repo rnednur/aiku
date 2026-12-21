@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: net.path.f1-flow-control
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified F1-U flow control limits CU-to-DU forwarding
+hypothesis: Applicable NR user-plane delivery status and flow control can constrain forwarding while
+  transport connectivity remains.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.425'
+  evidence_class: public_standard
+  scope: Applicable NR user-plane delivery status, flow control and data transport context; actual
+    interface/profile required. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.401'
+  evidence_class: public_standard
+  scope: Logical NG-RAN CU/DU, CU-CP/CU-UP, F1/NG/Xn roles and boundaries; not actual physical transport
+    topology. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable NR user-plane delivery status and flow control can constrain forwarding
+    while transport connectivity remains.
+  decision_question: 'Does matched evidence support this candidate: Verified F1-U flow control limits
+    CU-to-DU forwarding?'
+  applicability: Applicable CU-UP/DU protocol and feedback configuration, actual bearer, DL demand
+    and reported status.
+  confounders:
+  - F1-U service is constrained between verified CU and DU endpoints
+  - Qualified radio service boundary limits end-to-end useful delivery while mapped transport/core
+    service remains qualified
+  - Transport queue residence contributes to scoped directional delay
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_f1_flow_control_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_f1_flow_control_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.f1-delivery-gap
+- net.path.ran-service-limitation
+- net.path.transport-queue-delay
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: CU forwarding slows despite eligible backlog around verified DU delivery-status or
+    buffer context.
+  required: true
+  condition:
+    metric: path_f1_flow_control_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched feedback/forwarding and DU radio service observations corroborate the flow-control
+    state and contributing shortage.
+  required: true
+  condition:
+    metric: path_f1_flow_control_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle demand, transport loss, unrelated bearer, missing status and intended
+    transient behavior.
+  required: true
+  condition:
+    metric: path_f1_flow_control_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate applied flow control from transport impairment and radio backlog;
+    preserve unknown feedback.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate applied flow control from transport impairment and radio backlog; preserve unknown
+    feedback. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and
+    independent evidence.

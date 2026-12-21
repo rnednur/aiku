@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: net.path.slice-shared-pressure
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Several slice cohorts experience pressure on a verified shared resource
+hypothesis: Network slice logical separation does not necessarily imply dedicated physical or compute
+  resources; observed sharing needs validation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.554'
+  evidence_class: public_standard
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC2475
+  evidence_class: public_standard
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Network slice logical separation does not necessarily imply dedicated physical or compute
+    resources; observed sharing needs validation.
+  decision_question: 'Does matched evidence support this candidate: Several slice cohorts experience
+    pressure on a verified shared resource?'
+  applicability: Verified actual slice membership and shared resource dependency, eligible offered
+    traffic and control cohorts.
+  confounders:
+  - Configured slice-specific admission or service policy constrains eligible service
+  - Several service cohorts share an impaired effective core dependency
+  - Useful directional service is limited by effective link capacity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_slice_shared_pressure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_slice_shared_pressure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.slice-policy-limit
+- net.path.core-shared-dependency
+- net.path.link-utilization-saturation
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched slice service degrades during qualified shared resource pressure.
+  required: true
+  condition:
+    metric: path_slice_shared_pressure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent resource and unique delivery telemetry supports common constrained service
+    and membership.
+  required: true
+  condition:
+    metric: path_slice_shared_pressure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude isolated slice-specific policy limit, independent failures, changed traffic
+    mix and unsupported isolation assumption.
+  required: true
+  condition:
+    metric: path_slice_shared_pressure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare shared-resource membership, actual service and unaffected controls;
+    avoid inferring contractual isolation.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare shared-resource membership, actual service and unaffected controls; avoid inferring
+    contractual isolation. Preserve qualifying exposure, known and unresolved outcomes, boundary
+    provenance and independent evidence.

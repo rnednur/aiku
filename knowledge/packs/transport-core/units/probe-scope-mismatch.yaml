@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: net.path.probe-scope-mismatch
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Existing TWAMP or STAMP result is not representative of the investigated service path
+hypothesis: Probe measurements can differ from real service in endpoints, direction, route, marking,
+  size or time.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC5357
+  evidence_class: public_standard
+  scope: TWAMP measurement scope, timestamps and directional/two-way interpretation; only existing
+    authorized observations. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC8762
+  evidence_class: public_standard
+  scope: STAMP one-way and round-trip measurement scope and quality context; existing observations
+    only. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Probe measurements can differ from real service in endpoints, direction, route, marking,
+    size or time.
+  decision_question: 'Does matched evidence support this candidate: Existing TWAMP or STAMP result
+    is not representative of the investigated service path?'
+  applicability: Actual existing probe session mode/endpoints and qualified service path/class/time;
+    no probe generation.
+  confounders:
+  - Forward and reverse transport paths have materially different qualified behavior
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  - Ethernet OAM continuity or performance defect matches dependent service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_probe_scope_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_probe_scope_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.asymmetric-route
+- net.path.measurement-clock-gap
+- net.path.ethernet-oam-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Probe and service observations use incompatible scope or exhibit a documented representativeness
+    gap.
+  required: true
+  condition:
+    metric: path_probe_scope_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent route/class and measurement metadata establish the scope difference.
+  required: true
+  condition:
+    metric: path_probe_scope_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude genuinely representative probes with validated clocks and path mapping, and
+    unverified route guesses.
+  required: true
+  condition:
+    metric: path_probe_scope_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Document applicable probe measurement type and limits; do not equate an OAM
+    result to customer experience.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Document applicable probe measurement type and limits; do not equate an OAM result to customer
+    experience. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

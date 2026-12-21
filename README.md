@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.12)
+## Public research packs (v0.3–v0.13)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -64,6 +64,8 @@ The [NR SA/NSA, multi-connectivity and carrier aggregation collection](knowledge
 The [IMS voice, VoLTE/VoNR and audio quality collection](knowledge/packs/ims-voice/README.md) adds 54 draft hypotheses, 166 composite flags and 27 public technical references for registration, call setup, EPS bearers and 5GS flows, RTP delivery/quality, mobility and retainability. Nine public research packs contain **478 draft AIKUs**. No audio, payload, subscriber identifiers or real traces are included. Standards document mechanisms, not authored diagnostic accuracy.
 
 The [LTE/EPS and NR/5GS QoS and latency collection](knowledge/packs/qos-latency/README.md) adds 54 draft hypotheses, 166 evidence/control flags and 32 public mechanism references. Ten public research packs now contain **532 draft AIKUs**. It separates class identity and effective profile, admission and rate guarantees, scheduling, packet loss and qualified scoped delay, transport attribution and reporting artifacts. Operator-specific 5QI mappings require actual authorized configuration; PDB is not application latency or RTT.
+
+The [transport, core and service-path collection](knowledge/packs/transport-core/README.md) adds 66 draft hypotheses, 202 evidence/control flags, 39 pinned technical references and 32 synthetic examples. Eleven public research packs now contain **598 draft AIKUs**. It separates physical/fronthaul timing, midhaul and packet transport, routing/OAM, GTP-U lifecycle, core forwarding, slicing, DNS/application boundaries and multi-domain service evidence. The actual effective-time dependency and direction must be established independently.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -96,6 +98,9 @@ aiku assess knowledge/packs/ims-voice --observation knowledge/packs/ims-voice/ex
 aiku validate knowledge/packs/qos-latency
 aiku search knowledge/packs/qos-latency --observation knowledge/packs/qos-latency/example-observation.yaml --top-k 5
 aiku assess knowledge/packs/qos-latency --observation knowledge/packs/qos-latency/example-observation.yaml --unit qos.lat.pdb-exceedance
+aiku validate knowledge/packs/transport-core
+aiku search knowledge/packs/transport-core --observation knowledge/packs/transport-core/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/transport-core --observation knowledge/packs/transport-core/example-observation.yaml --unit net.path.transport-boundary-loss
 ```
 
 ## Experimental evidence-to-recipe planning
@@ -108,16 +113,21 @@ aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/e
 
 ## Reusable data capability metadata (experimental)
 
-The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). Earlier pinned overlays still use the retained v0.1.0 file. No real connector or production result contract is implemented.
+The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). The v0.3.0 catalog extends these to 30 primitive and 10 composite contracts (40) with four new service-path, interface and core primitives and two additional pinned recipes. Prior catalog versions remain available for exact pins. No real connector or production result contract is implemented.
 
 ```sh
 aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
 aiku evidence-plan knowledge/packs/ims-voice --observation examples/evidence-bindings/voice-incomplete-observation.yaml --unit ims.voice.media-one-way --bindings examples/evidence-bindings/ims-voice-catalog.yaml --capabilities examples/capabilities/telecom.yaml
 aiku validate-capabilities --catalog examples/capabilities/telecom-v0.2.yaml
 aiku evidence-plan knowledge/packs/qos-latency --observation examples/evidence-bindings/qos-incomplete-observation.yaml --unit qos.lat.pdb-exceedance --bindings examples/evidence-bindings/qos-latency-catalog.yaml --capabilities examples/capabilities/telecom-v0.2.yaml
+aiku validate-capabilities --catalog examples/capabilities/telecom-v0.3.yaml
+aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/transport-boundary-loss-incomplete.yaml --unit net.path.transport-boundary-loss --bindings examples/evidence-bindings/transport-boundary-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
+aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/upf-forwarding-gap-incomplete.yaml --unit net.path.upf-forwarding-gap --bindings examples/evidence-bindings/upf-forwarding-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
 ```
 
 ## Current maturity
+
+v0.13 adds public research for transport/core and scoped cross-domain attribution, with 32 synthetic examples, two additional version-pinned recipe demonstrations and an effective-time session-to-path capability. Actual data connectors, path joins, fault classifiers, production evaluation and network execution remain external.
 
 v0.12 adds 19 synthetic QoS examples and a third version-pinned evidence recipe. The QoS recipe reuses bearer inventory, demand, scheduler and delivery capabilities, and requests actual effective profile and qualified packet timing metadata. No field diagnostic validation or actual connector is included.
 

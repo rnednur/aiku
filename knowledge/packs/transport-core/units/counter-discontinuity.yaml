@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: net.path.counter-discontinuity
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Transport performance alarm is caused by invalid counter delta across discontinuity
+hypothesis: Interface resets, wrap or collection changes can distort inferred rate or loss; actual
+  discontinuity metadata matters.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Interface resets, wrap or collection changes can distort inferred rate or loss; actual
+    discontinuity metadata matters.
+  decision_question: 'Does matched evidence support this candidate: Transport performance alarm
+    is caused by invalid counter delta across discontinuity?'
+  applicability: Actual counter width, identity, reset/discontinuity indicators and ordered snapshots.
+  confounders:
+  - Reported transport loss merges incompatible interface error and discard populations
+  - Short transport offered-load bursts cause intermittent queue pressure despite modest average
+    use
+  - Reported transport or core fault has no independently demonstrated impact on scoped service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_counter_discontinuity_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_counter_discontinuity_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-error-discard-mix
+- net.path.microburst-pressure
+- net.path.alarm-without-impact
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported rate or loss spike is inconsistent with valid counter progression.
+  required: true
+  condition:
+    metric: path_counter_discontinuity_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent interface and collection history corroborate discontinuity or unsupported
+    delta.
+  required: true
+  condition:
+    metric: path_counter_discontinuity_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude actual traffic burst, valid wrap handling, independent delivery loss and
+    stale snapshots.
+  required: true
+  condition:
+    metric: path_counter_discontinuity_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Mark invalid intervals unknown rather than forcing a zero or negative rate.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Mark invalid intervals unknown rather than forcing a zero or negative rate. Preserve qualifying
+    exposure, known and unresolved outcomes, boundary provenance and independent evidence.

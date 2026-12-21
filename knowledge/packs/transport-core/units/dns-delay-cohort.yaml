@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: net.path.dns-delay-cohort
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified DNS resolution delay rises within comparable query and cache populations
+hypothesis: Cache misses, upstream resolution path and response processing can change latency; mixed
+  cache populations are not directly comparable.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC1035
+  evidence_class: public_standard
+  scope: DNS query and response categories and protocol context; verify applicable extension and
+    actual resolver behavior. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC2308
+  evidence_class: public_standard
+  scope: Applicable DNS negative responses and negative caching context; not actual resolver policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Cache misses, upstream resolution path and response processing can change latency;
+    mixed cache populations are not directly comparable.
+  decision_question: 'Does matched evidence support this candidate: Qualified DNS resolution delay
+    rises within comparable query and cache populations?'
+  applicability: Actual resolver path, cache-status cohort where known, qualified operation and
+    compatible timing definition.
+  confounders:
+  - Qualified DNS transaction has no timely confirmed response despite eligible request
+  - Actual DNS final response fails the expected qualified resolution outcome
+  - Service impairment occurs beyond the verified mobile-core user-plane boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_dns_delay_cohort_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_dns_delay_cohort_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.dns-timeout
+- net.path.dns-negative-response
+- net.path.external-path-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable known resolution latency increases under matched request exposure.
+  required: true
+  condition:
+    metric: path_dns_delay_cohort_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent resolver stage and client timing corroborate local or upstream contribution
+    with unresolved timings explicit.
+  required: true
+  condition:
+    metric: path_dns_delay_cohort_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude cache-mix shift alone, repeated-query bias, unrelated application delay and
+    incompatible measurement clocks.
+  required: true
+  condition:
+    metric: path_dns_delay_cohort_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare known cache/cohort and resolver-stage latency separately from mobile
+    packet delay.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare known cache/cohort and resolver-stage latency separately from mobile packet delay. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.

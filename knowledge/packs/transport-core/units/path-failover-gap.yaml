@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: net.path.path-failover-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified route or protection transition briefly interrupts service
+hypothesis: Changing forwarding paths may involve transient loss or reordering; route change alone
+  does not prove service impact.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC5880
+  evidence_class: public_standard
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC2992
+  evidence_class: public_standard
+  scope: ECMP selection and distribution context; informational algorithm analysis, not actual vendor
+    hashing behavior. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '29.281'
+  evidence_class: public_standard
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Changing forwarding paths may involve transient loss or reordering; route change alone
+    does not prove service impact.
+  decision_question: 'Does matched evidence support this candidate: Verified route or protection
+    transition briefly interrupts service?'
+  applicability: Actual forwarding before/after, qualifying transition, direction and active service
+    exposure.
+  confounders:
+  - Repeated transport oper-state transitions disrupt matched service
+  - User-plane forwarding remains impaired during or after verified path switch
+  - Forward and reverse transport paths have materially different qualified behavior
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_path_failover_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_path_failover_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.link-flap
+- net.path.gtpu-path-switch-gap
+- net.path.asymmetric-route
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known delivery gap or reorder appears during matched route/protection transition.
+  required: true
+  condition:
+    metric: path_path_failover_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent route-state, boundary and unique delivery history corroborate the affected
+    interval.
+  required: true
+  condition:
+    metric: path_path_failover_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle traffic, unrelated path, collector blackout, normal mobility and multiple
+    overlapping events.
+  required: true
+  condition:
+    metric: path_path_failover_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track last known old path, first confirmed new path and service recovery with
+    uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track last known old path, first confirmed new path and service recovery with uncertainty. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.

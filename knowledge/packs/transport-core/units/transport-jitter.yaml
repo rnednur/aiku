@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: net.path.transport-jitter
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified packet delay variation increases along matched transport path
+hypothesis: Variable service time can disturb delivery timing without changing mean delay; measurement
+  definitions are essential.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC3393
+  evidence_class: public_standard
+  scope: Qualified IP packet delay variation with explicit sample and selection semantics. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC8762
+  evidence_class: public_standard
+  scope: STAMP one-way and round-trip measurement scope and quality context; existing observations
+    only. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Variable service time can disturb delivery timing without changing mean delay; measurement
+    definitions are essential.
+  decision_question: 'Does matched evidence support this candidate: Qualified packet delay variation
+    increases along matched transport path?'
+  applicability: Verified same direction, path, traffic class, timing and delay variation metric
+    definition.
+  confounders:
+  - Transport queue residence contributes to scoped directional delay
+  - Existing TWAMP or STAMP result is not representative of the investigated service path
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_transport_jitter_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_transport_jitter_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-queue-delay
+- net.path.probe-scope-mismatch
+- net.path.measurement-clock-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Comparable delay variation rises during eligible observations.
+  required: true
+  condition:
+    metric: path_transport_jitter_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent boundary timing and service history corroborate variation under consistent
+    sampling.
+  required: true
+  condition:
+    metric: path_transport_jitter_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude RTT/one-way conflation, RTP jitter equivalence, mixed paths, clock drift
+    and sampling changes.
+  required: true
+  condition:
+    metric: path_transport_jitter_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Preserve metric definition and sample distributions, not a generic jitter
+    threshold.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Preserve metric definition and sample distributions, not a generic jitter threshold. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.

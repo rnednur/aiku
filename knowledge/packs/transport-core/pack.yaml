@@ -1,0 +1,2468 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.transport.core
+version: 0.13.0
+publisher: AIKU public research draft
+description: Vendor-neutral read-only draft LTE/EPS and NR/5GS fronthaul/midhaul/backhaul, packet
+  transport, GTP-U, user-plane/core, slice and cross-domain service-path investigations.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: LTE
+- technology: NR
+generic_symptom_metric: path_anomaly_observed
+sources:
+- id: '103859'
+  title: ETSI TS 103 859 — O-RAN Fronthaul Control, User and Synchronization Plane Specification
+  version: 17.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/103800_103899/103859/17.01.00_60/ts_103859v170100p.pdf
+  scope: Applicable O-RAN lower-layer split 7-2x C/U/S-plane transport, messages and configured
+    timing windows; verify actual deployed profile.
+- id: '23.203'
+  title: 3GPP TS 23.203 — Policy and charging control architecture
+  version: 16.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/123200_123299/123203/16.02.00_60/ts_123203v160200p.pdf
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+- id: '23.401'
+  title: 3GPP TS 23.401 — EPS / E-UTRAN access architecture and procedures
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/17.11.00_60/ts_123401v171100p.pdf
+  scope: EPS access/session/bearer architecture and LTE mobility procedures.
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 18.9.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+- id: '23.502'
+  title: 3GPP TS 23.502 — Procedures for the 5G System
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/17.13.00_60/ts_123502v171300p.pdf
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable.
+- id: '23.503'
+  title: 3GPP TS 23.503 — Policy and charging control framework for the 5G System
+  version: 18.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123503/18.10.00_60/ts_123503v181000p.pdf
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration.
+- id: '24.501'
+  title: 3GPP TS 24.501 — NAS protocol for 5GS
+  version: 18.6.0
+  url: https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.06.00_60/ts_124501v180600p.pdf
+  scope: 5GS NAS registration and session management, authorized outcome metadata only.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established.
+- id: '28.554'
+  title: 3GPP TS 28.554 — 5G end-to-end key performance indicators
+  version: 15.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128554/15.07.00_60/ts_128554v150700p.pdf
+  scope: Applicable 5G and network slice KPI scope, outcome and denominator definitions; implementation
+    and effective revision require verification.
+- id: '29.244'
+  title: 3GPP TS 29.244 — Interface between control plane and user plane nodes
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/17.10.00_60/ts_129244v171000p.pdf
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required.
+- id: '29.281'
+  title: 3GPP TS 29.281 — GTPv1-U user-plane protocol
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/129200_129299/129281/17.05.00_60/ts_129281v170500p.pdf
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior.
+- id: '29.500'
+  title: 3GPP TS 29.500 — 5GS technical realization of service-based architecture
+  version: 17.14.0
+  url: https://www.etsi.org/deliver/etsi_ts/129500_129599/129500/17.14.00_60/ts_129500v171400p.pdf
+  scope: 5GC service-based architecture service operations, requests/responses and applicable status
+    handling; actual deployment and procedure context required.
+- id: '29.502'
+  title: 3GPP TS 29.502 — 5GS Session Management Services
+  version: 17.12.0
+  url: https://www.etsi.org/deliver/etsi_ts/129500_129599/129502/17.12.00_60/ts_129502v171200p.pdf
+  scope: Applicable Nsmf session management services and operation outcomes; actual procedure and
+    state required.
+- id: '29.518'
+  title: 3GPP TS 29.518 — 5GS Access and Mobility Management Services
+  version: 17.12.0
+  url: https://www.etsi.org/deliver/etsi_ts/129500_129599/129518/17.12.00_60/ts_129518v171200p.pdf
+  scope: Applicable Namf access and mobility service operations and procedure context; actual roles
+    and stage required.
+- id: '32.425'
+  title: 3GPP TS 32.425 — Performance measurements E-UTRAN
+  version: 15.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/132400_132499/132425/15.03.00_60/ts_132425v150300p.pdf
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+- id: '36.314'
+  title: 3GPP TS 36.314 — E-UTRA layer 2 measurements
+  version: 13.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136314/13.01.00_60/ts_136314v130100p.pdf
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release.
+- id: '36.413'
+  title: 3GPP TS 36.413 — S1AP
+  version: 17.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/17.03.00_60/ts_136413v170300p.pdf
+  scope: S1AP including applicable EPS E-RAB and context management.
+- id: '38.314'
+  title: 3GPP TS 38.314 — NR layer 2 measurements
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138314/17.04.00_60/ts_138314v170400p.pdf
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics.
+- id: '38.401'
+  title: 3GPP TS 38.401 — NG-RAN architecture description
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138401/17.10.00_60/ts_138401v171000p.pdf
+  scope: Logical NG-RAN CU/DU, CU-CP/CU-UP, F1/NG/Xn roles and boundaries; not actual physical transport
+    topology.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: NGAP applicable PDU session resource and context procedures.
+- id: '38.425'
+  title: 3GPP TS 38.425 — NR user plane protocol
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138425/17.00.00_60/ts_138425v170000p.pdf
+  scope: Applicable NR user-plane delivery status, flow control and data transport context; actual
+    interface/profile required.
+- id: G.8275.1
+  title: ITU-T G.8275.1 — Precision time protocol telecom profile for phase/time synchronization
+    with full timing support
+  version: 2026-02
+  url: https://www.itu.int/ITU-T/recommendations/rec.aspx?id=16547
+  scope: Telecom PTP full timing support profile and time/phase distribution context; deployment
+    profile, tolerances and equipment behavior must be verified.
+- id: RFC1035
+  title: Domain Names - Implementation and Specification
+  version: 1987-11
+  url: https://www.rfc-editor.org/rfc/rfc1035.html
+  scope: DNS query and response categories and protocol context; verify applicable extension and
+    actual resolver behavior.
+- id: RFC1191
+  title: Path MTU Discovery
+  version: 1990-11
+  url: https://www.rfc-editor.org/rfc/rfc1191.html
+  scope: IPv4 path MTU discovery and fragmentation-needed feedback; applicable path and encapsulation
+    context required.
+- id: RFC2308
+  title: Negative Caching of DNS Queries
+  version: 1998-03
+  url: https://www.rfc-editor.org/rfc/rfc2308.html
+  scope: Applicable DNS negative responses and negative caching context; not actual resolver policy.
+- id: RFC2474
+  title: Definition of the Differentiated Services Field
+  version: 1998-12
+  url: https://www.rfc-editor.org/rfc/rfc2474.html
+  scope: IP differentiated services marking and per-hop behavior context; DSCP alone does not establish
+    path treatment.
+- id: RFC2475
+  title: An Architecture for Differentiated Services
+  version: 1998-12
+  url: https://www.rfc-editor.org/rfc/rfc2475.html
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+- id: RFC2863
+  title: The Interfaces Group MIB
+  version: 2000-06
+  url: https://www.rfc-editor.org/rfc/rfc2863.html
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition.
+- id: RFC2992
+  title: Analysis of an Equal-Cost Multi-Path Algorithm
+  version: 2000-11
+  url: https://www.rfc-editor.org/rfc/rfc2992.html
+  scope: ECMP selection and distribution context; informational algorithm analysis, not actual vendor
+    hashing behavior.
+- id: RFC3393
+  title: IP Packet Delay Variation Metric for IP Performance Metrics
+  version: 2002-11
+  url: https://www.rfc-editor.org/rfc/rfc3393.html
+  scope: Qualified IP packet delay variation with explicit sample and selection semantics.
+- id: RFC5357
+  title: A Two-Way Active Measurement Protocol (TWAMP)
+  version: 2008-10
+  url: https://www.rfc-editor.org/rfc/rfc5357.html
+  scope: TWAMP measurement scope, timestamps and directional/two-way interpretation; only existing
+    authorized observations.
+- id: RFC5880
+  title: Bidirectional Forwarding Detection (BFD)
+  version: 2010-06
+  url: https://www.rfc-editor.org/rfc/rfc5880.html
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+- id: RFC7679
+  title: A One-Way Delay Metric for IP Performance Metrics
+  version: 2016-01
+  url: https://www.rfc-editor.org/rfc/rfc7679.html
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT.
+- id: RFC7680
+  title: A One-Way Loss Metric for IP Performance Metrics
+  version: 2016-01
+  url: https://www.rfc-editor.org/rfc/rfc7680.html
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+- id: RFC8201
+  title: Path MTU Discovery for IP version 6
+  version: 2017-07
+  url: https://www.rfc-editor.org/rfc/rfc8201.html
+  scope: IPv6 path MTU and Packet Too Big handling; actual path and encapsulation matter.
+- id: RFC8762
+  title: Simple Two-Way Active Measurement Protocol
+  version: 2020-03
+  url: https://www.rfc-editor.org/rfc/rfc8762.html
+  scope: STAMP one-way and round-trip measurement scope and quality context; existing observations
+    only.
+- id: RFC8899
+  title: Packetization Layer Path MTU Discovery for Datagram Transports
+  version: 2020-09
+  url: https://www.rfc-editor.org/rfc/rfc8899.html
+  scope: Datagram PLPMTUD and size-dependent delivery context; not instructions to generate probes.
+- id: RFC9110
+  title: HTTP Semantics
+  version: 2022-06
+  url: https://www.rfc-editor.org/rfc/rfc9110.html
+  scope: HTTP response semantics and intermediary/gateway status context; status alone does not
+    establish backend root cause.
+- id: Y.1731
+  title: ITU-T G.8013/Y.1731 — OAM functions and mechanisms for Ethernet-based networks
+  version: 2023-06
+  url: https://www.itu.int/itu-t/recommendations/rec.aspx?rec=15553
+  scope: Applicable Ethernet user-plane OAM scope, continuity and performance mechanisms; no inference
+    beyond configured maintenance entity.
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: path_anomaly_observed
+  unit: flag
+  definition: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_alarm_without_impact_corroboration
+  unit: flag
+  definition: Matched topology, fault state and service outcomes confirm alarm/impact distinction.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_alarm_without_impact_discriminator
+  unit: flag
+  definition: Exclude missing demand, invisible affected cohort, short observation window, unknown
+    path and incomplete telemetry.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_alarm_without_impact_observation
+  unit: flag
+  definition: Verified alarm exists but independently observed mapped service remains within qualified
+    baseline or unaffected path is established.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_amf_smf_stage_gap_corroboration
+  unit: flag
+  definition: Independent AMF/SMF response categories, session resource and subsequent state corroborate
+    the delayed, rejected or incomplete step.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_amf_smf_stage_gap_discriminator
+  unit: flag
+  definition: Exclude valid pending asynchronous stage, later success, intended cancellation, unsupported
+    operation and incomplete collection.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_amf_smf_stage_gap_observation
+  unit: flag
+  definition: Matched initiated transaction has unsuccessful or overdue required final stage under
+    declared semantics.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_anchor_relocation_gap_corroboration
+  unit: flag
+  definition: Matched control, effective old/new user-plane path and delivery outcomes corroborate
+    affected transition.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_anchor_relocation_gap_discriminator
+  unit: flag
+  definition: Exclude intended session discontinuity under effective mode, unrelated app restart,
+    radio loss, duplicates and unknown path.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_anchor_relocation_gap_observation
+  unit: flag
+  definition: Known interruption or delay overlaps with qualified anchor/branch relocation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_application_gateway_gap_corroboration
+  unit: flag
+  definition: Independent intermediary/upstream metadata and mobile boundary delivery corroborate
+    the affected stage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_application_gateway_gap_discriminator
+  unit: flag
+  definition: Exclude expected client cancellation, explicit policy denial, unrelated transactions,
+    DNS failure and missing observation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_application_gateway_gap_observation
+  unit: flag
+  definition: Qualified application transaction receives applicable unsuccessful gateway response
+    or verified overdue upstream outcome.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_asymmetric_route_corroboration
+  unit: flag
+  definition: Independent topology and directional boundary telemetry corroborate affected direction.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_asymmetric_route_discriminator
+  unit: flag
+  definition: Exclude RTT-only inference, unequal class/demand, clock error and stale route records.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_asymmetric_route_observation
+  unit: flag
+  definition: Known directional loss or delay differs across verified distinct paths.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_bfd_connectivity_gap_corroboration
+  unit: flag
+  definition: Independent path state and eligible forwarding outcomes corroborate real continuity
+    impact.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_bfd_connectivity_gap_discriminator
+  unit: flag
+  definition: Exclude BFD-only control processing, wrong session, admin changes, unrelated service
+    and incomplete telemetry.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_bfd_connectivity_gap_observation
+  unit: flag
+  definition: Qualified BFD down transition aligns with affected forwarding context.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_class_marking_mismatch_corroboration
+  unit: flag
+  definition: Matched authorized classification/config metadata and queue/service observations identify
+    actual treatment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_class_marking_mismatch_discriminator
+  unit: flag
+  definition: Exclude intended remarking, legitimate encapsulation policy, unrelated path and unsupported
+    QCI/5QI-to-DSCP assumptions.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_class_marking_mismatch_observation
+  unit: flag
+  definition: Observed marking or class selection differs from the independently established expected
+    treatment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_control_timeout_corroboration
+  unit: flag
+  definition: Independent sender/receiver procedure and response state localizes delayed step or
+    unknown dependency.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_control_timeout_discriminator
+  unit: flag
+  definition: Exclude intentional cancellation, retries later succeeding, incomplete collection,
+    different timeout semantics and unrelated transactions.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_control_timeout_observation
+  unit: flag
+  definition: Qualified initiated operation has an explicitly timed-out or overdue outcome according
+    to declared semantics.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_service_reject_corroboration
+  unit: flag
+  definition: Independent service context and dependency or policy outcome corroborate classification
+    and scope.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_service_reject_discriminator
+  unit: flag
+  definition: Exclude transient response followed by success, unrelated operation, valid denial
+    and unknown cause mapping.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_service_reject_observation
+  unit: flag
+  definition: A qualified request has confirmed unsuccessful final response in the matched stage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_shared_dependency_corroboration
+  unit: flag
+  definition: Independent dependency health and matched cohorts without that dependency corroborate
+    shared impairment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_shared_dependency_discriminator
+  unit: flag
+  definition: Exclude common transport dependency, broad traffic shift, common software rollout
+    and stale mapping.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_core_shared_dependency_observation
+  unit: flag
+  definition: Eligible service deterioration co-occurs across cohorts that share dependency.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_counter_discontinuity_corroboration
+  unit: flag
+  definition: Independent interface and collection history corroborate discontinuity or unsupported
+    delta.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_counter_discontinuity_discriminator
+  unit: flag
+  definition: Exclude actual traffic burst, valid wrap handling, independent delivery loss and stale
+    snapshots.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_counter_discontinuity_observation
+  unit: flag
+  definition: Reported rate or loss spike is inconsistent with valid counter progression.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_delay_cohort_corroboration
+  unit: flag
+  definition: Independent resolver stage and client timing corroborate local or upstream contribution
+    with unresolved timings explicit.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_delay_cohort_discriminator
+  unit: flag
+  definition: Exclude cache-mix shift alone, repeated-query bias, unrelated application delay and
+    incompatible measurement clocks.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_delay_cohort_observation
+  unit: flag
+  definition: Comparable known resolution latency increases under matched request exposure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_negative_response_corroboration
+  unit: flag
+  definition: Matched resolver/client metadata corroborates negative or server failure response
+    and expected resolution scope.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_negative_response_discriminator
+  unit: flag
+  definition: Exclude intended NXDOMAIN/NODATA, valid negative cache, valid redirect or alias resolution,
+    retries later succeeding and missing final response.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_negative_response_observation
+  unit: flag
+  definition: Known final DNS response is inconsistent with independently verified expected resolution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_timeout_corroboration
+  unit: flag
+  definition: Independent client/resolver boundary outcome and mapped service-path telemetry localize
+    request or response gap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_timeout_discriminator
+  unit: flag
+  definition: Exclude valid cache hit/no query, retry followed by success, explicit negative response,
+    collection gap and unrelated transport path.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_dns_timeout_observation
+  unit: flag
+  definition: Known DNS request exceeds applicable confirmed response interval.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ecmp_member_skew_corroboration
+  unit: flag
+  definition: Independent path/member demand and queue/delivery observations corroborate member-local
+    pressure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ecmp_member_skew_discriminator
+  unit: flag
+  definition: Exclude intended unequal capacity/weights, topology changes, sample bias and shared
+    downstream bottleneck.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ecmp_member_skew_observation
+  unit: flag
+  definition: Qualified members show disparate active load and service quality for mapped traffic.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ethernet_oam_gap_corroboration
+  unit: flag
+  definition: Independent interface or customer data boundary evidence corroborates impairment on
+    that maintenance path.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ethernet_oam_gap_discriminator
+  unit: flag
+  definition: Exclude misconfigured OAM scope, administrative state, probe-only treatment and unrelated
+    physical segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ethernet_oam_gap_observation
+  unit: flag
+  definition: Qualified OAM continuity or delay/loss defect occurs in the mapped service interval.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_external_path_gap_corroboration
+  unit: flag
+  definition: Independent core egress and external-boundary observations corroborate the downstream
+    discrepancy.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_external_path_gap_discriminator
+  unit: flag
+  definition: Exclude upstream hidden loss, application idle demand, incorrect endpoint mapping
+    and incomplete external observation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_external_path_gap_observation
+  unit: flag
+  definition: Known delivery or delay beyond core egress diverges from matched intact access/core
+    portion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_delivery_gap_corroboration
+  unit: flag
+  definition: Matched CU/DU user-plane and radio delivery accounting identifies the affected boundary
+    and known completeness.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_delivery_gap_discriminator
+  unit: flag
+  definition: Exclude wrong CU/DU pairing, intended flow control, release/change, duplication and
+    incomplete sequence capture.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_delivery_gap_observation
+  unit: flag
+  definition: Unique qualified F1-U transfer is delayed or unconfirmed beyond a declared eligible
+    interval.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_flow_control_corroboration
+  unit: flag
+  definition: Matched feedback/forwarding and DU radio service observations corroborate the flow-control
+    state and contributing shortage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_flow_control_discriminator
+  unit: flag
+  definition: Exclude idle demand, transport loss, unrelated bearer, missing status and intended
+    transient behavior.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_f1_flow_control_observation
+  unit: flag
+  definition: CU forwarding slows despite eligible backlog around verified DU delivery-status or
+    buffer context.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_capacity_corroboration
+  unit: flag
+  definition: Independent ingress/egress service and queue accounting confirm constrained usable
+    capacity during affected intervals.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_capacity_discriminator
+  unit: flag
+  definition: Exclude timing-window mismatch, intentional compression/traffic variation, physical
+    errors and unknown utilization basis.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_capacity_observation
+  unit: flag
+  definition: Correlated eligible traffic and observed queueing or discard appear near constrained
+    fronthaul service.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_physical_error_corroboration
+  unit: flag
+  definition: Independent adjacent interface and service continuity observations establish a corresponding
+    delivery defect.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_physical_error_discriminator
+  unit: flag
+  definition: Exclude administrative shutdown, collector reset, remote maintenance, unrelated links
+    and counter overlap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_physical_error_observation
+  unit: flag
+  definition: Qualified errors, loss of signal or link-state changes occur on the identified physical
+    segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_sequence_gap_corroboration
+  unit: flag
+  definition: Independent send/receive counts and processing outcomes localize missing or unusable
+    data to the applicable boundary.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_sequence_gap_discriminator
+  unit: flag
+  definition: Exclude legitimate absent sections, stream resets, wrapping, duplicate observations
+    and late arrival.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_sequence_gap_observation
+  unit: flag
+  definition: Qualified expected message population has confirmed receive gaps or invalid delivery.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_window_corroboration
+  unit: flag
+  definition: Matched sequence/window and independent radio processing outcomes corroborate a timing-related
+    discard or unavailable processing opportunity.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_window_discriminator
+  unit: flag
+  definition: Exclude incompatible split, clock offset, planned conditions, missing capture and
+    independent RF impairment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_fronthaul_window_observation
+  unit: flag
+  definition: Qualified fronthaul messages arrive outside the applicable window during affected
+    radio opportunities.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_context_mismatch_corroboration
+  unit: flag
+  definition: Independent control/resource and user-plane endpoint evidence corroborates mismatched
+    or unavailable receiving context.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_context_mismatch_discriminator
+  unit: flag
+  definition: Exclude legitimate TEID reuse in distinct contexts, changed path, delayed old packets
+    and unlinked captures.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_context_mismatch_observation
+  unit: flag
+  definition: Qualified user-plane outcomes or error indications align with inconsistent actual
+    tunnel association.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_duplicate_delivery_corroboration
+  unit: flag
+  definition: Independent boundary correlation and actual replication/forwarding history corroborate
+    double-counting.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_duplicate_delivery_discriminator
+  unit: flag
+  definition: Exclude distinct packets with similar attributes, true duplicate received at relevant
+    endpoint, and unresolved identity.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_duplicate_delivery_observation
+  unit: flag
+  definition: Reported unique delivery includes repeated matched packet observations.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_encapsulation_gap_corroboration
+  unit: flag
+  definition: Independent receiver disposition and effective peer/profile metadata corroborate handling
+    mismatch.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_encapsulation_gap_discriminator
+  unit: flag
+  definition: Exclude MTU constraints, wrong tunnel context, intentional policy discard and missing
+    header metadata.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_encapsulation_gap_observation
+  unit: flag
+  definition: Qualified packets with specific verified encapsulation context exhibit delivery gap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_end_marker_gap_corroboration
+  unit: flag
+  definition: Matched old/new path delivery, control and end-marker observations corroborate residual
+    transition gap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_end_marker_gap_discriminator
+  unit: flag
+  definition: Exclude procedures not using marker, valid late/reordered traffic, duplicate observation
+    and missing capture.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_end_marker_gap_observation
+  unit: flag
+  definition: Actual applicable marker/forwarding sequence differs from expected qualified transition
+    and service outcome.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_error_indication_corroboration
+  unit: flag
+  definition: Matched control and receiver context show the relevant missing or inconsistent tunnel
+    state.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_error_indication_discriminator
+  unit: flag
+  definition: Exclude expected delayed traffic after release, stale identifiers, unrelated peer,
+    unsupported interpretation and missing event coverage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_error_indication_observation
+  unit: flag
+  definition: Verified Error Indication is linked to affected qualified user-plane traffic.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_path_switch_gap_corroboration
+  unit: flag
+  definition: Matched control, old/new tunnel state and boundary delivery corroborate incomplete
+    transition or recovery.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_path_switch_gap_discriminator
+  unit: flag
+  definition: Exclude expected no demand, old-path duplicate forwarding, unrelated radio failure,
+    and missing follow-up.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_path_switch_gap_observation
+  unit: flag
+  definition: Known unique delivery gap overlaps with verified path switch.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_peer_path_gap_corroboration
+  unit: flag
+  definition: Independent path/tunnel and actual delivery evidence corroborates peer-path or data-specific
+    issue.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_peer_path_gap_discriminator
+  unit: flag
+  definition: Exclude unsupported echo usage, different class, peer processing, unobserved session
+    demand and capture absence.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_peer_path_gap_observation
+  unit: flag
+  definition: Qualified echo/path outcome and data service behavior disagree or show a mapped loss.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_release_stale_corroboration
+  unit: flag
+  definition: Independent control/tunnel and active-path delivery confirms the affected lifecycle.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_release_stale_discriminator
+  unit: flag
+  definition: Exclude valid retained forwarding, ongoing handover, clock uncertainty, and unknown
+    release completion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_gtpu_release_stale_observation
+  unit: flag
+  definition: Qualified stale-context observations follow release or revision change.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_flap_corroboration
+  unit: flag
+  definition: Independent peer/interface and service evidence confirms true transitions and repeated
+    exposure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_flap_discriminator
+  unit: flag
+  definition: Exclude duplicate alarms, administrative maintenance, unrelated standby link and stale
+    state.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_flap_observation
+  unit: flag
+  definition: Operational transitions repeat and time-align with loss of eligible delivery.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_utilization_saturation_corroboration
+  unit: flag
+  definition: Independent ingress/egress and queue measurements establish the affected resource
+    and service deficit.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_utilization_saturation_discriminator
+  unit: flag
+  definition: Exclude nominal rate ambiguity, idle averaging, shaping, member imbalance and missing
+    counters.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_link_utilization_saturation_observation
+  unit: flag
+  definition: Qualified traffic approaches available service while queue or delivery impairment
+    occurs.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_measurement_clock_gap_corroboration
+  unit: flag
+  definition: Independent clock quality and qualified timing observations bound uncertainty or corroborate
+    misalignment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_measurement_clock_gap_discriminator
+  unit: flag
+  definition: Exclude valid packet reordering, corrected offsets, unrelated packets and missing
+    timestamp basis.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_measurement_clock_gap_observation
+  unit: flag
+  definition: Reconstructed delay conflicts with measured clock offsets or expected ordering.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_microburst_pressure_corroboration
+  unit: flag
+  definition: Independent egress service and queue outcome evidence corroborate short-lived pressure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_microburst_pressure_discriminator
+  unit: flag
+  definition: Exclude counter sampling artifact, intentional policing, sustained saturation and
+    unobserved burst exposure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_microburst_pressure_observation
+  unit: flag
+  definition: High-resolution demand and qualified queue/discard episodes coincide within eligible
+    bursts.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_multi_domain_overlap_corroboration
+  unit: flag
+  definition: Independent boundary localization and nonoverlapping accounting establish distinct
+    contributions or unresolved overlap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_multi_domain_overlap_discriminator
+  unit: flag
+  definition: Exclude duplicate observations of same event, shared upstream dependency, clock errors
+    and inferred causes from correlation alone.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_multi_domain_overlap_observation
+  unit: flag
+  definition: Separate verified service defects overlap among affected eligible traffic.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_n3_n9_segment_gap_corroboration
+  unit: flag
+  definition: Independent tunnel context and synchronized segment/boundary evidence corroborate
+    affected portion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_n3_n9_segment_gap_discriminator
+  unit: flag
+  definition: Exclude assumed N9 presence, changed anchor/branch, radio delivery failure, unknown
+    direction and missing boundary.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_n3_n9_segment_gap_observation
+  unit: flag
+  definition: Qualified delivery or delay degrades across a known N3 or applicable N9 segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_outcome_denominator_corroboration
+  unit: flag
+  definition: Independent definitions and boundary outcome accounting corroborate incompatible numerator/denominator
+    or overlap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_outcome_denominator_discriminator
+  unit: flag
+  definition: Exclude valid unique reduction across linked observations, true service shift, changed
+    exposure and missing identity linkage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_outcome_denominator_observation
+  unit: flag
+  definition: Headline loss or availability cannot be reconciled using compatible unique scoped
+    population.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_failover_gap_corroboration
+  unit: flag
+  definition: Independent route-state, boundary and unique delivery history corroborate the affected
+    interval.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_failover_gap_discriminator
+  unit: flag
+  definition: Exclude idle traffic, unrelated path, collector blackout, normal mobility and multiple
+    overlapping events.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_failover_gap_observation
+  unit: flag
+  definition: Known delivery gap or reorder appears during matched route/protection transition.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_map_stale_corroboration
+  unit: flag
+  definition: Independent applied forwarding/bearer and effective-time inventory corroborate mismatch.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_map_stale_discriminator
+  unit: flag
+  definition: Exclude valid parallel paths, expected multipath, intended transition and unresolved
+    identity linkage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_map_stale_observation
+  unit: flag
+  definition: Reported attribution joins service to a path inconsistent with historical effective
+    mapping.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_mtu_mismatch_corroboration
+  unit: flag
+  definition: Independent path MTU, existing authorized size/outcome and relevant error metadata
+    corroborate the constraint.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_mtu_mismatch_discriminator
+  unit: flag
+  definition: Exclude class-dependent treatment, demand differences, application size limit, unknown
+    headers and unrelated loss.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_path_mtu_mismatch_observation
+  unit: flag
+  definition: Qualified large packets show specific delivery failure while matched smaller packets
+    succeed.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_association_gap_corroboration
+  unit: flag
+  definition: Independent state and session/control outcomes corroborate which services are impacted
+    or remain operational.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_association_gap_discriminator
+  unit: flag
+  definition: Exclude planned maintenance, transient heartbeat-only issue, unrelated association
+    and unknown coverage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_association_gap_observation
+  unit: flag
+  definition: Qualified association or heartbeat issue occurs for the identified dependency.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_session_gap_corroboration
+  unit: flag
+  definition: Independent procedure response and applied resource/path state establish confirmed
+    failure or unresolved step.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_session_gap_discriminator
+  unit: flag
+  definition: Exclude missing request, retransmission duplicates, valid partial outcome, planned
+    release and later completion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_pfcp_session_gap_observation
+  unit: flag
+  definition: Explicit failure or unconfirmed required session transition occurs in matched history.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_probe_scope_mismatch_corroboration
+  unit: flag
+  definition: Independent route/class and measurement metadata establish the scope difference.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_probe_scope_mismatch_discriminator
+  unit: flag
+  definition: Exclude genuinely representative probes with validated clocks and path mapping, and
+    unverified route guesses.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_probe_scope_mismatch_observation
+  unit: flag
+  definition: Probe and service observations use incompatible scope or exhibit a documented representativeness
+    gap.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ptp_phase_gap_corroboration
+  unit: flag
+  definition: Independent timing-source, path and receiver evidence aligns with affected synchronization-dependent
+    operation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ptp_phase_gap_discriminator
+  unit: flag
+  definition: Exclude measurement clock artifact, intended time-source switch, nondependent feature,
+    frequency-only issue and missing receiver state.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ptp_phase_gap_observation
+  unit: flag
+  definition: Qualified receiver timing or synchronization quality departs from the applicable tolerance.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ran_service_limitation_corroboration
+  unit: flag
+  definition: Independent grants, radio outcomes and unique directional boundary evidence corroborate
+    a local radio contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ran_service_limitation_discriminator
+  unit: flag
+  definition: Exclude transport/core limitation, idle demand, ambiguous mapping, simultaneous faults
+    and unobserved boundaries.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_ran_service_limitation_observation
+  unit: flag
+  definition: Radio delivery deteriorates while matched upstream/downstream observed nonradio boundaries
+    remain within qualified service.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_recovery_not_restored_corroboration
+  unit: flag
+  definition: Independent paired boundary and service outcome evidence distinguishes residual impairments
+    from missing follow-up.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_recovery_not_restored_discriminator
+  unit: flag
+  definition: Exclude intentional no demand, planned service transition, valid changed path, insufficient
+    coverage and confirmed independent restoration.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_recovery_not_restored_observation
+  unit: flag
+  definition: State recovers but qualified delivery remains impaired or independently confirmed
+    restoration is absent.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_s1u_s5s8_segment_gap_corroboration
+  unit: flag
+  definition: Independent bearer/tunnel and scoped segment evidence corroborate affected portion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_s1u_s5s8_segment_gap_discriminator
+  unit: flag
+  definition: Exclude non-GTP variant, changed gateway, radio failure, unknown roaming path and
+    missing data.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_s1u_s5s8_segment_gap_observation
+  unit: flag
+  definition: Known delivery or delay degrades on a verified S1-U or relevant S5/S8 segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_shared_link_dependency_corroboration
+  unit: flag
+  definition: Independent path/link telemetry and matched nondependent controls support a shared
+    boundary impairment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_shared_link_dependency_discriminator
+  unit: flag
+  definition: Exclude common RF configuration, common core node, demand composition, topology staleness
+    and unrelated alarms.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_shared_link_dependency_observation
+  unit: flag
+  definition: Delivery impairment co-occurs among services traversing the same identified dependency.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_mapping_artifact_corroboration
+  unit: flag
+  definition: Independent session/resource and PM definitions corroborate population mismatch.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_mapping_artifact_discriminator
+  unit: flag
+  definition: Exclude valid mapped slice across applicable contexts, real service change and unresolved
+    session linkage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_mapping_artifact_observation
+  unit: flag
+  definition: Reported slice cohort conflicts with actual effective selection or mapping.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_policy_limit_corroboration
+  unit: flag
+  definition: Independent decision/enforcement and actual service context corroborate policy contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_policy_limit_discriminator
+  unit: flag
+  definition: Exclude shared resource exhaustion, incorrect slice mapping, unrelated QoS policy
+    and unknown configured limit.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_policy_limit_observation
+  unit: flag
+  definition: Qualified request or demand meets observed policy-bound outcome under the effective
+    profile.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_selection_gap_corroboration
+  unit: flag
+  definition: Independent NAS and core policy/resource outcomes corroborate effective slice selection
+    discrepancy.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_selection_gap_discriminator
+  unit: flag
+  definition: Exclude intended fallback/mapping, unsupported requested slice, allowed rejection
+    and unknown subscription/profile.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_selection_gap_observation
+  unit: flag
+  definition: Matched request and final allowed/selected or session context show unexpected outcome.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_session_gap_corroboration
+  unit: flag
+  definition: Independent control/resource and service delivery outcomes corroborate affected stage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_session_gap_discriminator
+  unit: flag
+  definition: Exclude unknown selection, changes in eligible demand, intended release, partial success
+    and unrelated service.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_session_gap_observation
+  unit: flag
+  definition: Known unsuccessful session or service outcome worsens in matched slice cohort.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_shared_pressure_corroboration
+  unit: flag
+  definition: Independent resource and unique delivery telemetry supports common constrained service
+    and membership.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_shared_pressure_discriminator
+  unit: flag
+  definition: Exclude isolated slice-specific policy limit, independent failures, changed traffic
+    mix and unsupported isolation assumption.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_slice_shared_pressure_observation
+  unit: flag
+  definition: Matched slice service degrades during qualified shared resource pressure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_timing_holdover_corroboration
+  unit: flag
+  definition: Matched loss-of-reference, receiver state and dependent-service timing evidence corroborate
+    degradation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_timing_holdover_discriminator
+  unit: flag
+  definition: Exclude source switch without performance impact, misleading status, clock measurement
+    artifact and unrelated RF issue.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_timing_holdover_observation
+  unit: flag
+  definition: Receiver enters verified holdover and qualified timing quality degrades.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_boundary_loss_corroboration
+  unit: flag
+  definition: Independent transport interface or path evidence and reconciled unique boundary outcomes
+    corroborate loss in that segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_boundary_loss_discriminator
+  unit: flag
+  definition: Exclude incomplete observation, late arrival, intentional policy discard, path change
+    and misattribution of radio/core loss to the measured segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_boundary_loss_observation
+  unit: flag
+  definition: Qualified sent packets are confirmed not delivered across the identified segment using
+    valid timeout/coverage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_error_discard_mix_corroboration
+  unit: flag
+  definition: Independent interface definitions and packet-boundary evidence identify overlap or
+    incompatible exposure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_error_discard_mix_discriminator
+  unit: flag
+  definition: Exclude genuinely disjoint counts with validated normalization, discontinuities and
+    missing samples.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_error_discard_mix_observation
+  unit: flag
+  definition: Reported loss cannot reconcile with qualified unique traffic using declared definitions.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_jitter_corroboration
+  unit: flag
+  definition: Independent boundary timing and service history corroborate variation under consistent
+    sampling.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_jitter_discriminator
+  unit: flag
+  definition: Exclude RTT/one-way conflation, RTP jitter equivalence, mixed paths, clock drift and
+    sampling changes.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_jitter_observation
+  unit: flag
+  definition: Comparable delay variation rises during eligible observations.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_policer_corroboration
+  unit: flag
+  definition: Matched policy, meter/decision and boundary outcomes corroborate the enforcement contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_policer_discriminator
+  unit: flag
+  definition: Exclude queue congestion, physical corruption, invalid policy interpretation and mismatched
+    averaging/burst basis.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_policer_observation
+  unit: flag
+  definition: Qualified marking or discard aligns with independently confirmed enforcement state.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_delay_corroboration
+  unit: flag
+  definition: Independent boundary timing and actual service/arrival history confirm the queue contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_delay_discriminator
+  unit: flag
+  definition: Exclude clock error, class mismatch, unrelated queue, downstream delay and mere utilization
+    correlation.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_delay_observation
+  unit: flag
+  definition: Known directional delay rises alongside queue residence or buildup on the matched
+    segment.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_drop_corroboration
+  unit: flag
+  definition: Independent queue/arrival/egress and delivery evidence corroborates queue-related
+    loss.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_drop_discriminator
+  unit: flag
+  definition: Exclude physical errors, policy policing, planned block, overlapping counters and
+    unknown class mapping.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_queue_drop_observation
+  unit: flag
+  definition: Known queue discards rise among eligible traffic during qualified pressure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_shaper_corroboration
+  unit: flag
+  definition: Independent shaping-queue and ingress/egress history corroborate delayed service.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_shaper_discriminator
+  unit: flag
+  definition: Exclude policing drop, unrelated bottleneck, inactive demand, window mismatch and
+    unknown policy.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_transport_shaper_observation
+  unit: flag
+  definition: Matched output rate or delay aligns with applicable shaping under qualifying offered
+    load.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_forwarding_gap_corroboration
+  unit: flag
+  definition: Independent applied rule/disposition, core resource context and synchronized unique
+    outcomes corroborate the UPF boundary contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_forwarding_gap_discriminator
+  unit: flag
+  definition: Exclude intended gate or QoS enforcement, route/anchor change, incomplete egress coverage,
+    misattribution of radio/transport loss to the UPF and unresolved packet linkage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_forwarding_gap_observation
+  unit: flag
+  definition: Matched qualified packets are confirmed received upstream of the observed UPF boundary
+    but expected eligible egress is impaired.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_processing_pressure_corroboration
+  unit: flag
+  definition: Matched resource/queue and unique boundary outcomes establish a local contribution
+    while other boundaries retain service.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_processing_pressure_discriminator
+  unit: flag
+  definition: Exclude intended enforcement, link saturation, unrelated workload, shared resource
+    attribution ambiguity and inadequate coverage.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_processing_pressure_observation
+  unit: flag
+  definition: Qualified service deficit or increased processing residence aligns with independently
+    established resource pressure.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_rule_application_corroboration
+  unit: flag
+  definition: Matched PFCP procedure, applied rule metadata and known ingress/egress outcome corroborate
+    mismatch.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_rule_application_discriminator
+  unit: flag
+  definition: Exclude intended gate/marking, legitimate precedence, new policy revision, wrong session
+    and unknown effective state.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_rule_application_observation
+  unit: flag
+  definition: Effective rule or observed disposition differs from independently established policy
+    intent.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_scoped_delay_corroboration
+  unit: flag
+  definition: Independent processing/queue/service metadata and unique timing pairs corroborate
+    local delay contribution.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_scoped_delay_discriminator
+  unit: flag
+  definition: Exclude external segment delay, unmatched packet identity, clock uncertainty, intended
+    buffering/enforcement and incomparable percentiles.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+- id: path_upf_scoped_delay_observation
+  unit: flag
+  definition: Known qualified UPF-local delay distribution increases against applicable matched
+    baseline or approved criterion.
+  derivation: Supply 1 only with authorized independent, matched and sufficiently complete evidence
+    supporting the proposition; 0 only if explicitly refuted; omit unresolved, stale, absent, ambiguous
+    or inapplicable evidence. Verify actual topology/architecture, effective-time path and endpoint
+    roles, direction, eligible population, protocol/release, measurement semantics and clock/identity
+    linkage. Do not include packet payload, credentials, real endpoint addresses or direct subscriber
+    identifiers. These are case-scoped assertions, not raw KPIs or implemented classifiers.
+  kind: operator_derived
+units:
+- units/fronthaul-window.yaml
+- units/fronthaul-sequence-gap.yaml
+- units/fronthaul-capacity.yaml
+- units/fronthaul-physical-error.yaml
+- units/ptp-phase-gap.yaml
+- units/timing-holdover.yaml
+- units/f1-delivery-gap.yaml
+- units/f1-flow-control.yaml
+- units/link-flap.yaml
+- units/shared-link-dependency.yaml
+- units/link-utilization-saturation.yaml
+- units/transport-queue-delay.yaml
+- units/transport-boundary-loss.yaml
+- units/transport-queue-drop.yaml
+- units/transport-policer.yaml
+- units/transport-shaper.yaml
+- units/class-marking-mismatch.yaml
+- units/transport-jitter.yaml
+- units/transport-error-discard-mix.yaml
+- units/microburst-pressure.yaml
+- units/ecmp-member-skew.yaml
+- units/path-failover-gap.yaml
+- units/asymmetric-route.yaml
+- units/path-mtu-mismatch.yaml
+- units/bfd-connectivity-gap.yaml
+- units/ethernet-oam-gap.yaml
+- units/probe-scope-mismatch.yaml
+- units/measurement-clock-gap.yaml
+- units/counter-discontinuity.yaml
+- units/path-map-stale.yaml
+- units/gtpu-context-mismatch.yaml
+- units/gtpu-error-indication.yaml
+- units/gtpu-peer-path-gap.yaml
+- units/gtpu-path-switch-gap.yaml
+- units/gtpu-end-marker-gap.yaml
+- units/gtpu-duplicate-delivery.yaml
+- units/gtpu-release-stale.yaml
+- units/gtpu-encapsulation-gap.yaml
+- units/n3-n9-segment-gap.yaml
+- units/s1u-s5s8-segment-gap.yaml
+- units/upf-forwarding-gap.yaml
+- units/upf-rule-application.yaml
+- units/pfcp-session-gap.yaml
+- units/pfcp-association-gap.yaml
+- units/upf-processing-pressure.yaml
+- units/core-control-timeout.yaml
+- units/core-service-reject.yaml
+- units/core-shared-dependency.yaml
+- units/anchor-relocation-gap.yaml
+- units/external-path-gap.yaml
+- units/slice-selection-gap.yaml
+- units/slice-session-gap.yaml
+- units/slice-shared-pressure.yaml
+- units/slice-policy-limit.yaml
+- units/slice-mapping-artifact.yaml
+- units/ran-service-limitation.yaml
+- units/multi-domain-overlap.yaml
+- units/alarm-without-impact.yaml
+- units/outcome-denominator.yaml
+- units/recovery-not-restored.yaml
+- units/dns-timeout.yaml
+- units/dns-negative-response.yaml
+- units/dns-delay-cohort.yaml
+- units/application-gateway-gap.yaml
+- units/amf-smf-stage-gap.yaml
+- units/upf-scoped-delay.yaml

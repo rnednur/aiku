@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: net.path.path-mtu-mismatch
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Packet size and encapsulation exceed applicable path MTU
+hypothesis: Added headers or a lower path MTU can affect larger packets differently; actual IP version
+  and fragmentation semantics matter.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC1191
+  evidence_class: public_standard
+  scope: IPv4 path MTU discovery and fragmentation-needed feedback; applicable path and encapsulation
+    context required. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: RFC8201
+  evidence_class: public_standard
+  scope: IPv6 path MTU and Packet Too Big handling; actual path and encapsulation matter. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: RFC8899
+  evidence_class: public_standard
+  scope: Datagram PLPMTUD and size-dependent delivery context; not instructions to generate probes.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '29.281'
+  evidence_class: public_standard
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Added headers or a lower path MTU can affect larger packets differently; actual IP
+    version and fragmentation semantics matter.
+  decision_question: 'Does matched evidence support this candidate: Packet size and encapsulation
+    exceed applicable path MTU?'
+  applicability: Verified effective path, inner/outer IP versions and packet size, encapsulation
+    and MTU context.
+  confounders:
+  - Qualified packet loss is localized between verified transport boundaries
+  - Actual GTP-U encapsulation or extension handling contributes to scoped delivery discrepancy
+  - Service impairment occurs beyond the verified mobile-core user-plane boundary
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_path_mtu_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_path_mtu_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-boundary-loss
+- net.path.gtpu-encapsulation-gap
+- net.path.external-path-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified large packets show specific delivery failure while matched smaller packets
+    succeed.
+  required: true
+  condition:
+    metric: path_path_mtu_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent path MTU, existing authorized size/outcome and relevant error metadata
+    corroborate the constraint.
+  required: true
+  condition:
+    metric: path_path_mtu_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude class-dependent treatment, demand differences, application size limit, unknown
+    headers and unrelated loss.
+  required: true
+  condition:
+    metric: path_path_mtu_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review observed packet sizes and effective path MTU using existing evidence;
+    no active probe.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review observed packet sizes and effective path MTU using existing evidence; no active probe.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

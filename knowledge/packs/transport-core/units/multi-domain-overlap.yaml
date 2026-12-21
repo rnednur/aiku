@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: net.path.multi-domain-overlap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Independent concurrent RAN and nonradio impairments contribute to observed service degradation
+hypothesis: Overlapping failure domains may cause different or common service deficits; single-cause
+  simplification can misattribute effects.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Overlapping failure domains may cause different or common service deficits; single-cause
+    simplification can misattribute effects.
+  decision_question: 'Does matched evidence support this candidate: Independent concurrent RAN and
+    nonradio impairments contribute to observed service degradation?'
+  applicability: Matched actual directional service path, separately qualified domain observations
+    and common time population.
+  confounders:
+  - Qualified radio service boundary limits end-to-end useful delivery while mapped transport/core
+    service remains qualified
+  - Multiple affected sites or services share an impaired transport dependency
+  - Several service cohorts share an impaired effective core dependency
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_multi_domain_overlap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_multi_domain_overlap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.ran-service-limitation
+- net.path.shared-link-dependency
+- net.path.core-shared-dependency
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Separate verified service defects overlap among affected eligible traffic.
+  required: true
+  condition:
+    metric: path_multi_domain_overlap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent boundary localization and nonoverlapping accounting establish distinct
+    contributions or unresolved overlap.
+  required: true
+  condition:
+    metric: path_multi_domain_overlap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude duplicate observations of same event, shared upstream dependency, clock errors
+    and inferred causes from correlation alone.
+  required: true
+  condition:
+    metric: path_multi_domain_overlap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Record separate contributions, overlap and unresolved attribution without
+    summing losses or percentiles.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record separate contributions, overlap and unresolved attribution without summing losses or
+    percentiles. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

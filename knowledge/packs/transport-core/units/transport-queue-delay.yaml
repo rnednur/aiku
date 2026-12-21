@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: net.path.transport-queue-delay
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Transport queue residence contributes to scoped directional delay
+hypothesis: Queueing may add delay on a loaded hop even when packets ultimately arrive.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC2475
+  evidence_class: public_standard
+  scope: DiffServ domain, per-hop behavior, classifiers and traffic conditioning; not operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3393
+  evidence_class: public_standard
+  scope: Qualified IP packet delay variation with explicit sample and selection semantics. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Queueing may add delay on a loaded hop even when packets ultimately arrive.
+  decision_question: 'Does matched evidence support this candidate: Transport queue residence contributes
+    to scoped directional delay?'
+  applicability: Verified path segment, traffic class, actual queue, synchronized endpoints and
+    eligible exposure.
+  confounders:
+  - Useful directional service is limited by effective link capacity
+  - Cross-boundary delay inference is confounded by clock-domain mismatch
+  - Qualified packet loss is localized between verified transport boundaries
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_transport_queue_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_transport_queue_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.link-utilization-saturation
+- net.path.measurement-clock-gap
+- net.path.transport-boundary-loss
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known directional delay rises alongside queue residence or buildup on the matched
+    segment.
+  required: true
+  condition:
+    metric: path_transport_queue_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent boundary timing and actual service/arrival history confirm the queue
+    contribution.
+  required: true
+  condition:
+    metric: path_transport_queue_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude clock error, class mismatch, unrelated queue, downstream delay and mere utilization
+    correlation.
+  required: true
+  condition:
+    metric: path_transport_queue_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Quantify qualified scoped delay and queue contribution without adding independent
+    percentile values.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Quantify qualified scoped delay and queue contribution without adding independent percentile
+    values. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and
+    independent evidence.

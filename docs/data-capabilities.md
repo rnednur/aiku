@@ -140,3 +140,44 @@ aiku evidence-plan knowledge/packs/qos-latency \
 
 The incomplete observation retains missing e2/e3 as unknown and returns the
 two dependency graphs. It never acquires data or grants collection/execution.
+
+
+## v0.13: catalog revision 0.3.0 and service-path attribution
+
+[Catalog revision 0.3.0](../examples/capabilities/telecom-v0.3.yaml) preserves all
+32 earlier capability definitions and 26 logical sources. Four new primitives
+and four new composites extend the catalog to 40 capabilities (30 primitive,
+10 composite) and 30 logical sources. Older catalog files remain available
+for exact version-pinned bindings.
+
+| New primitive | Required semantics |
+| --- | --- |
+| `synthetic.session_path_binding` | Effective-time pseudonymous session-to-directional path linkage with observed endpoint and applicability context |
+| `synthetic.path_interface_inventory` | Effective hop/interface, logical/physical dependency and class/queue mapping |
+| `synthetic.interface_traffic_events` | Qualified interface/queue outcome, utilization, counter and discontinuity context |
+| `synthetic.core_user_plane_events` | Effective scoped core user-plane state, disposition and qualified boundary outcome context |
+
+Both recipes require typed session and path tokens, direction and time window.
+The binding of a session to a path is an independent semantic prerequisite;
+token name/type matching alone does not validate real joins or authorize data.
+The two composite pairs request independently corroborated and discriminating
+evidence for `net.path.transport-boundary-loss` and
+`net.path.upf-forwarding-gap`. They reuse seven primitives, including earlier
+transport quality, demand, bearer inventory, packet timing and unique delivery.
+The transport recipe additionally needs interface and radio delivery outcomes;
+the UPF recipe additionally needs scoped core events, QoS and session resources.
+
+- [Transport boundary loss recipe](../examples/recipes/transport-boundary-loss.md)
+  and [overlay](../examples/evidence-bindings/transport-boundary-catalog.yaml).
+- [UPF forwarding gap recipe](../examples/recipes/upf-forwarding-gap.md)
+  and [overlay](../examples/evidence-bindings/upf-forwarding-catalog.yaml).
+
+```sh
+aiku validate-capabilities --catalog examples/capabilities/telecom-v0.3.yaml
+aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/transport-boundary-loss-incomplete.yaml --unit net.path.transport-boundary-loss --bindings examples/evidence-bindings/transport-boundary-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
+aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/upf-forwarding-gap-incomplete.yaml --unit net.path.upf-forwarding-gap --bindings examples/evidence-bindings/upf-forwarding-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
+```
+
+The two plans preserve missing corroboration/discrimination as unknown and emit
+inert dependency metadata. Provenance, actual effective joins, query logic and
+scope authorization must still be implemented in a private harness.

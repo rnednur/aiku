@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: net.path.gtpu-peer-path-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: GTP-U path-management state differs from actual eligible data delivery
+hypothesis: Path-management echo evidence is scoped to peer/path connectivity and does not prove
+  every user-plane tunnel works.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '29.281'
+  evidence_class: public_standard
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC5880
+  evidence_class: public_standard
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Path-management echo evidence is scoped to peer/path connectivity and does not prove
+    every user-plane tunnel works.
+  decision_question: 'Does matched evidence support this candidate: GTP-U path-management state
+    differs from actual eligible data delivery?'
+  applicability: Configured GTP-U peer/path management context and actual user-traffic paths.
+  confounders:
+  - Scoped BFD session declares forwarding continuity unavailable
+  - Actual tunnel endpoint context differs from the applicable bearer or session path
+  - Existing TWAMP or STAMP result is not representative of the investigated service path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_gtpu_peer_path_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_gtpu_peer_path_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.bfd-connectivity-gap
+- net.path.gtpu-context-mismatch
+- net.path.probe-scope-mismatch
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified echo/path outcome and data service behavior disagree or show a mapped loss.
+  required: true
+  condition:
+    metric: path_gtpu_peer_path_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent path/tunnel and actual delivery evidence corroborates peer-path or data-specific
+    issue.
+  required: true
+  condition:
+    metric: path_gtpu_peer_path_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unsupported echo usage, different class, peer processing, unobserved session
+    demand and capture absence.
+  required: true
+  condition:
+    metric: path_gtpu_peer_path_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Distinguish peer path reachability from per-tunnel traffic forwarding.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish peer path reachability from per-tunnel traffic forwarding. Preserve qualifying exposure,
+    known and unresolved outcomes, boundary provenance and independent evidence.

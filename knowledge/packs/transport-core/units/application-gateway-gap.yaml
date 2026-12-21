@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: net.path.application-gateway-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified HTTP intermediary or upstream response stage impairs application service
+hypothesis: HTTP gateway failure categories can reflect upstream response or gateway processing
+  rather than a mobile RAN or core outage.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC9110
+  evidence_class: public_standard
+  scope: HTTP response semantics and intermediary/gateway status context; status alone does not
+    establish backend root cause. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: HTTP gateway failure categories can reflect upstream response or gateway processing
+    rather than a mobile RAN or core outage.
+  decision_question: 'Does matched evidence support this candidate: Verified HTTP intermediary or
+    upstream response stage impairs application service?'
+  applicability: Actual HTTP service/intermediary path and authorized status/timing categories;
+    no headers, URLs, payloads or credentials.
+  confounders:
+  - Qualified DNS transaction has no timely confirmed response despite eligible request
+  - Service impairment occurs beyond the verified mobile-core user-plane boundary
+  - Qualified ingress to a verified UPF is not reconciled with eligible egress delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_application_gateway_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_application_gateway_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.dns-timeout
+- net.path.external-path-gap
+- net.path.upf-forwarding-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified application transaction receives applicable unsuccessful gateway response
+    or verified overdue upstream outcome.
+  required: true
+  condition:
+    metric: path_application_gateway_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent intermediary/upstream metadata and mobile boundary delivery corroborate
+    the affected stage.
+  required: true
+  condition:
+    metric: path_application_gateway_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude expected client cancellation, explicit policy denial, unrelated transactions,
+    DNS failure and missing observation.
+  required: true
+  condition:
+    metric: path_application_gateway_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate gateway and upstream response outcome from transport and core delivery;
+    preserve unknown backend cause.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate gateway and upstream response outcome from transport and core delivery; preserve unknown
+    backend cause. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: net.path.gtpu-encapsulation-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Actual GTP-U encapsulation or extension handling contributes to scoped delivery discrepancy
+hypothesis: Applicable encapsulation and extension support depend on path and feature context; unsupported
+  or invalid handling can affect traffic.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '29.281'
+  evidence_class: public_standard
+  scope: Applicable GTP-U header, tunnel/endpoint and path management, Error Indication and End
+    Marker semantics; no assertion of deployed behavior. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC8201
+  evidence_class: public_standard
+  scope: IPv6 path MTU and Packet Too Big handling; actual path and encapsulation matter. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Applicable encapsulation and extension support depend on path and feature context;
+    unsupported or invalid handling can affect traffic.
+  decision_question: 'Does matched evidence support this candidate: Actual GTP-U encapsulation or
+    extension handling contributes to scoped delivery discrepancy?'
+  applicability: Actual applicable GTP-U version and extensions, peer capability/context, approved
+    metadata-only outcome.
+  confounders:
+  - Packet size and encapsulation exceed applicable path MTU
+  - Actual tunnel endpoint context differs from the applicable bearer or session path
+  - Applied UPF forwarding or enforcement state differs from approved session intent
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_gtpu_encapsulation_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_gtpu_encapsulation_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.path-mtu-mismatch
+- net.path.gtpu-context-mismatch
+- net.path.upf-rule-application
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified packets with specific verified encapsulation context exhibit delivery gap.
+  required: true
+  condition:
+    metric: path_gtpu_encapsulation_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent receiver disposition and effective peer/profile metadata corroborate
+    handling mismatch.
+  required: true
+  condition:
+    metric: path_gtpu_encapsulation_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude MTU constraints, wrong tunnel context, intentional policy discard and missing
+    header metadata.
+  required: true
+  condition:
+    metric: path_gtpu_encapsulation_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review only approved normalized protocol outcomes and profile, no raw payload
+    or addresses.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review only approved normalized protocol outcomes and profile, no raw payload or addresses.
+    Preserve qualifying exposure, known and unresolved outcomes, boundary provenance and independent
+    evidence.

@@ -1,0 +1,51 @@
+schema_version: '0.1'
+binding_id: synthetic.transport_boundary_loss.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.transport.core
+pack_version: 0.13.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.3.0
+bindings:
+- unit_id: net.path.transport-boundary-loss
+  unit_revision: 0.13.0
+  evidence_id: e2
+  metric: path_transport_boundary_loss_corroboration
+  unit: flag
+  recipe_id: synthetic.transport_boundary_loss
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_transport_boundary
+  capability_version: 0.1.0
+  source_refs: &id001
+  - synthetic.session_path_inventory
+  - synthetic.path_interface_inventory
+  - synthetic.transport_measurements
+  - synthetic.delivery_outcomes
+  - synthetic.packet_timing
+  - synthetic.bearer_inventory
+  - synthetic.demand
+  - synthetic.interface_traffic
+  - synthetic.radio_delivery
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction
+  - path_token
+- unit_id: net.path.transport-boundary-loss
+  unit_revision: 0.13.0
+  evidence_id: e3
+  metric: path_transport_boundary_loss_discriminator
+  unit: flag
+  recipe_id: synthetic.transport_boundary_loss
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_transport_boundary
+  capability_version: 0.1.0
+  source_refs: *id001
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction
+  - path_token

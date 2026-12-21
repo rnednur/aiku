@@ -1,0 +1,156 @@
+schema_version: '0.3'
+id: net.path.ran-service-limitation
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified radio service boundary limits end-to-end useful delivery while mapped transport/core
+  service remains qualified
+hypothesis: Radio scheduling and recovery constraints may cause service loss or latency, but nonradio
+  domains need independent matched evidence.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.425'
+  evidence_class: public_standard
+  scope: Applicable NR user-plane delivery status, flow control and data transport context; actual
+    interface/profile required. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Radio scheduling and recovery constraints may cause service loss or latency, but nonradio
+    domains need independent matched evidence.
+  decision_question: 'Does matched evidence support this candidate: Qualified radio service boundary
+    limits end-to-end useful delivery while mapped transport/core service remains qualified?'
+  applicability: Actual service path, qualified radio demand, bearer/flow attribution and direction
+    with aligned boundary coverage.
+  confounders:
+  - Qualified packet loss is localized between verified transport boundaries
+  - Qualified ingress to a verified UPF is not reconciled with eligible egress delivery
+  - F1-U service is constrained between verified CU and DU endpoints
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_ran_service_limitation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_ran_service_limitation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.transport-boundary-loss
+- net.path.upf-forwarding-gap
+- net.path.f1-delivery-gap
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Radio delivery deteriorates while matched upstream/downstream observed nonradio boundaries
+    remain within qualified service.
+  required: true
+  condition:
+    metric: path_ran_service_limitation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent grants, radio outcomes and unique directional boundary evidence corroborate
+    a local radio contribution.
+  required: true
+  condition:
+    metric: path_ran_service_limitation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude transport/core limitation, idle demand, ambiguous mapping, simultaneous faults
+    and unobserved boundaries.
+  required: true
+  condition:
+    metric: path_ran_service_limitation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Localize radio contribution only within verified scope; do not assume normal
+    transport from missing alarms.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize radio contribution only within verified scope; do not assume normal transport from
+    missing alarms. Preserve qualifying exposure, known and unresolved outcomes, boundary provenance
+    and independent evidence.

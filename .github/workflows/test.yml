@@ -54,3 +54,9 @@ jobs:
       - run: aiku assess knowledge/packs/qos-latency --observation knowledge/packs/qos-latency/example-observation.yaml --unit qos.lat.pdb-exceedance
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.2.yaml
       - run: aiku evidence-plan knowledge/packs/qos-latency --observation examples/evidence-bindings/qos-incomplete-observation.yaml --unit qos.lat.pdb-exceedance --bindings examples/evidence-bindings/qos-latency-catalog.yaml --capabilities examples/capabilities/telecom-v0.2.yaml
+      - run: aiku validate knowledge/packs/transport-core
+      - run: aiku search knowledge/packs/transport-core --observation knowledge/packs/transport-core/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/transport-core --observation knowledge/packs/transport-core/example-observation.yaml --unit net.path.transport-boundary-loss
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.3.yaml
+      - run: aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/transport-boundary-loss-incomplete.yaml --unit net.path.transport-boundary-loss --bindings examples/evidence-bindings/transport-boundary-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
+      - run: aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/upf-forwarding-gap-incomplete.yaml --unit net.path.upf-forwarding-gap --bindings examples/evidence-bindings/upf-forwarding-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml

@@ -1,0 +1,137 @@
+schema_version: '0.3'
+id: net.path.bfd-connectivity-gap
+revision: 0.13.0
+status: draft
+domain: CROSS_DOMAIN
+title: Scoped BFD session declares forwarding continuity unavailable
+hypothesis: BFD monitors continuity for its configured forwarding path; it is not itself a user
+  service quality test.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC5880
+  evidence_class: public_standard
+  scope: BFD scoped forwarding continuity and session state; not direct proof of user-service delivery.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: BFD monitors continuity for its configured forwarding path; it is not itself a user
+    service quality test.
+  decision_question: 'Does matched evidence support this candidate: Scoped BFD session declares
+    forwarding continuity unavailable?'
+  applicability: Actual BFD mode/session scope, monitored dependency, event history and applicable
+    forwarding traffic.
+  confounders:
+  - Repeated transport oper-state transitions disrupt matched service
+  - Verified route or protection transition briefly interrupts service
+  - Reported transport or core fault has no independently demonstrated impact on scoped service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: path_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: path_bfd_connectivity_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: path_bfd_connectivity_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- net.path.link-flap
+- net.path.path-failover-gap
+- net.path.alarm-without-impact
+evidence:
+- id: symptom
+  description: Independently established transport, tunnel, core, slice or cross-domain service/measurement
+    discrepancy in a qualified comparable actual service path; not alone evidence of network failure.
+  required: true
+  condition:
+    metric: path_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified BFD down transition aligns with affected forwarding context.
+  required: true
+  condition:
+    metric: path_bfd_connectivity_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent path state and eligible forwarding outcomes corroborate real continuity
+    impact.
+  required: true
+  condition:
+    metric: path_bfd_connectivity_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude BFD-only control processing, wrong session, admin changes, unrelated service
+    and incomplete telemetry.
+  required: true
+  condition:
+    metric: path_bfd_connectivity_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate BFD state from confirmed data delivery; report known affected dependencies.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate BFD state from confirmed data delivery; report known affected dependencies. Preserve
+    qualifying exposure, known and unresolved outcomes, boundary provenance and independent evidence.
