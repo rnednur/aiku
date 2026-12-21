@@ -6,6 +6,8 @@ from .core import PackError, load_pack, load_observation, search, assess
 from .catalog import load_catalog, resolve_parameter, traverse, ontology
 from .evidence_bindings import evidence_plan
 from .data_capabilities import load_capabilities
+from .coverage import audit_coverage, load_corpus
+from .evaluation import score_files
 
 
 def main(argv=None):
@@ -45,8 +47,26 @@ def main(argv=None):
     graph.add_argument('--start', required=True)
     graph.add_argument('--depth', type=int, default=2)
     graph.add_argument('--direction', choices=['in','out','both'], default='both')
+    coverage = commands.add_parser('coverage-audit', help='Validate and summarize a qualitative draft use-case audit')
+    coverage.add_argument('--register', required=True)
+    coverage.add_argument('--packs-root', required=True)
+    coverage.add_argument('--bindings-root', required=True)
+    coverage.add_argument('--catalog-root', required=True)
+    evaluation = commands.add_parser('evaluate-reviewed', help='Score paired independently reviewed benchmark labels (no LLM invocation)')
+    evaluation.add_argument('--tasks', required=True)
+    evaluation.add_argument('--rubric', required=True)
+    evaluation.add_argument('--arm-a', required=True)
+    evaluation.add_argument('--arm-b', required=True)
+    evaluation.add_argument('--packs-root', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'coverage-audit':
+            print(json.dumps(audit_coverage(args.register,args.packs_root,args.bindings_root,args.catalog_root),indent=2,allow_nan=False))
+            return 0
+        if args.command == 'evaluate-reviewed':
+            _,units=load_corpus(args.packs_root)
+            print(json.dumps(score_files(args.tasks,args.rubric,args.arm_a,args.arm_b,units),indent=2,allow_nan=False))
+            return 0
         if args.command == 'ontology':
             print(json.dumps(ontology(), indent=2))
             return 0

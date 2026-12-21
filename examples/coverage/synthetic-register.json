@@ -1,0 +1,180 @@
+{
+  "schema_version": "0.1",
+  "version": "0.1.0",
+  "pack_versions": [
+    {
+      "id": "public.fwa.experience",
+      "version": "0.14.0"
+    },
+    {
+      "id": "public.geo.intelligence",
+      "version": "0.15.0"
+    },
+    {
+      "id": "public.ims.voice",
+      "version": "0.11.0"
+    },
+    {
+      "id": "public.nr.capacity",
+      "version": "0.7.0"
+    },
+    {
+      "id": "public.nr.dl-throughput",
+      "version": "0.3.0"
+    },
+    {
+      "id": "public.nr.harq-reliability",
+      "version": "0.9.0"
+    },
+    {
+      "id": "public.nr.mobility",
+      "version": "0.6.0"
+    },
+    {
+      "id": "public.nr.multiconnectivity",
+      "version": "0.10.0"
+    },
+    {
+      "id": "public.nr.reliability",
+      "version": "0.8.0"
+    },
+    {
+      "id": "public.nr.rf-coverage",
+      "version": "0.5.0"
+    },
+    {
+      "id": "public.nr.ul-throughput",
+      "version": "0.4.0"
+    },
+    {
+      "id": "public.qos.latency",
+      "version": "0.12.0"
+    },
+    {
+      "id": "public.temporal.intelligence",
+      "version": "0.16.0"
+    },
+    {
+      "id": "public.transport.core",
+      "version": "0.13.0"
+    }
+  ],
+  "register_id": "synthetic.coverage.demonstration",
+  "cases": [
+    {
+      "case_id": "DEMO-A",
+      "domain": "Synthetic radio investigation",
+      "title": "Observe poor NR downlink service",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "nr.dl.prb-congestion",
+          "revision": "0.3.0"
+        },
+        {
+          "unit_id": "nr.dl.interference",
+          "revision": "0.3.0"
+        }
+      ],
+      "rationale": "Draft hypotheses distinguish resource and RF limitations."
+    },
+    {
+      "case_id": "DEMO-B",
+      "domain": "Synthetic spatial investigation",
+      "title": "Investigate observed unavailable service in a synthetic zone",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "geo.int.confirmed-dead-zone",
+          "revision": "0.15.0"
+        },
+        {
+          "unit_id": "geo.int.measurement-selection-gap",
+          "revision": "0.15.0"
+        }
+      ],
+      "rationale": "Primary mechanism and alternate selection issue are explicit."
+    },
+    {
+      "case_id": "DEMO-C",
+      "domain": "Synthetic temporal investigation",
+      "title": "Investigate delayed service restoration",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "time.int.partial-recovery",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "nr.rel.recovery-not-restored",
+          "revision": "0.8.0"
+        }
+      ],
+      "rationale": "Independent service outcome and recovery context."
+    },
+    {
+      "case_id": "DEMO-D",
+      "domain": "Synthetic temporal investigation",
+      "title": "Compare service before and after an intervention",
+      "support": "partial",
+      "units": [
+        {
+          "unit_id": "time.int.change-regression",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.control-contamination",
+          "revision": "0.16.0"
+        }
+      ],
+      "rationale": "Hypotheses exist; validated causal estimator and actual bindings are external."
+    },
+    {
+      "case_id": "DEMO-E",
+      "domain": "Synthetic engineering workflow",
+      "title": "Choose an automatically executed antenna action",
+      "support": "partial",
+      "units": [
+        {
+          "unit_id": "nr.rf.downtilt-mismatch",
+          "revision": "0.5.0"
+        }
+      ],
+      "rationale": "Related hypothesis only; no approved action model."
+    },
+    {
+      "case_id": "DEMO-F",
+      "domain": "Synthetic engineering workflow",
+      "title": "Compute energy consumption per qualified delivered byte",
+      "support": "not_covered",
+      "units": [],
+      "rationale": "No energy-meter contract or allocation model in the current public research packs."
+    },
+    {
+      "case_id": "DEMO-G",
+      "domain": "Synthetic customer risk",
+      "title": "Assess uncertainty in an approved priority comparison",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "time.int.priority-uncertainty-gap",
+          "revision": "0.16.0"
+        }
+      ],
+      "rationale": "Qualified impact and policy scope are explicit as a draft."
+    },
+    {
+      "case_id": "DEMO-H",
+      "domain": "Synthetic media investigation",
+      "title": "Investigate unidirectional media loss",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "ims.voice.media-one-way",
+          "revision": "0.11.0"
+        }
+      ],
+      "rationale": "Directional media evidence, no field validity or action."
+    }
+  ]
+}

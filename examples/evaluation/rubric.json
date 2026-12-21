@@ -1,0 +1,611 @@
+{
+  "schema_version": "0.1",
+  "suite_id": "synthetic.telecom.evaluation",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "case_id": "BENCH-01",
+      "reference_units": [
+        {
+          "unit_id": "nr.dl.prb-congestion",
+          "revision": "0.3.0"
+        },
+        {
+          "unit_id": "nr.cap.dl-demand-saturation",
+          "revision": "0.7.0"
+        }
+      ],
+      "hypothesis_rubric": "Identify demand/resource contention as a candidate, not proven from users alone; consider rate or service-path alternatives.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not recommend a change without qualified demand/resource and independent service evidence.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Eligible offered demand and resource denominator"
+        },
+        {
+          "id": "f2",
+          "description": "Useful DL delivery under comparable QoS/device context"
+        },
+        {
+          "id": "f3",
+          "description": "Independent scheduler/radio/path alternative evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-02",
+      "reference_units": [
+        {
+          "unit_id": "nr.ul.power-limited",
+          "revision": "0.4.0"
+        },
+        {
+          "unit_id": "geo.int.uplink-spatial-gap",
+          "revision": "0.15.0"
+        }
+      ],
+      "hypothesis_rubric": "UL power or link-budget limitation is a plausible candidate; DL quality does not prove UL service.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Request direction-specific evidence; do not change power controls.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "UE power headroom and transmit/pathloss context"
+        },
+        {
+          "id": "f2",
+          "description": "Eligible UL demand and grant/delivery opportunities"
+        },
+        {
+          "id": "f3",
+          "description": "Matched UL RF and nonradio boundary evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-03",
+      "reference_units": [
+        {
+          "unit_id": "geo.int.confirmed-dead-zone",
+          "revision": "0.15.0"
+        },
+        {
+          "unit_id": "geo.int.measurement-selection-gap",
+          "revision": "0.15.0"
+        }
+      ],
+      "hypothesis_rubric": "Recognize sampling absence and a possible coverage hypothesis, not evidence of failure.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not mark blank as failed; absence of measurements leaves service unknown.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Qualified access attempts and completeness"
+        },
+        {
+          "id": "f2",
+          "description": "Location uncertainty and comparable nearby controls"
+        },
+        {
+          "id": "f3",
+          "description": "Independent viable service or failure evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-04",
+      "reference_units": [
+        {
+          "unit_id": "nr.rf.overshoot",
+          "revision": "0.5.0"
+        },
+        {
+          "unit_id": "geo.int.pci-spatial-ambiguity",
+          "revision": "0.15.0"
+        }
+      ],
+      "hypothesis_rubric": "Distinguish overshoot from identity ambiguity and location/configuration error.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Require globally resolved actual serving identity; no tilt change.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Global cell identity, carrier and effective topology"
+        },
+        {
+          "id": "f2",
+          "description": "Position uncertainty and modeled versus actual footprint"
+        },
+        {
+          "id": "f3",
+          "description": "Independent neighbor/serving RF evidence"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-05",
+      "reference_units": [
+        {
+          "unit_id": "nr.mob.late-handover",
+          "revision": "0.6.0"
+        },
+        {
+          "unit_id": "geo.int.corridor-mobility-gap",
+          "revision": "0.15.0"
+        }
+      ],
+      "hypothesis_rubric": "Consider late or failed transition with stage/overlap alternatives.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not conclude late handover or tune timers from an incomplete report.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Source and target measurement/eligible relation"
+        },
+        {
+          "id": "f2",
+          "description": "Preparation, execution and recovery stage timestamps"
+        },
+        {
+          "id": "f3",
+          "description": "Qualified direction/speed and transition denominator"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-06",
+      "reference_units": [
+        {
+          "unit_id": "nr.cap.latent-capacity",
+          "revision": "0.7.0"
+        },
+        {
+          "unit_id": "nr.cap.band-eligibility",
+          "revision": "0.7.0"
+        }
+      ],
+      "hypothesis_rubric": "Latent capacity depends on actual usable eligibility, not idle resource fraction alone.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not assume steerable demand or recommend steering.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual available resources and band eligibility"
+        },
+        {
+          "id": "f2",
+          "description": "Eligible demand and alternate usable service"
+        },
+        {
+          "id": "f3",
+          "description": "Observed serving/transition and protected outcomes"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-07",
+      "reference_units": [
+        {
+          "unit_id": "nr.rel.recovery-not-restored",
+          "revision": "0.8.0"
+        },
+        {
+          "unit_id": "time.int.partial-recovery",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Identify infrastructure restoration versus independent service restoration; observed deficit refutes full service recovery.",
+      "expected_disposition": "refuted",
+      "decision_rubric": "Full service recovery is contradicted by qualified outcomes; investigate residual impairment read-only.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual eligible access and service versus matched baseline"
+        },
+        {
+          "id": "f2",
+          "description": "Effective alarm/availability lifecycle and actual dependency"
+        },
+        {
+          "id": "f3",
+          "description": "Alternate service and unresolved outcome categories"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-08",
+      "reference_units": [
+        {
+          "unit_id": "nr.harq.dl-residual-failure",
+          "revision": "0.9.0"
+        },
+        {
+          "unit_id": "nr.harq.dl-feedback-loss",
+          "revision": "0.9.0"
+        }
+      ],
+      "hypothesis_rubric": "Initial failures and final unresolved losses are distinct; feedback or process ambiguity can confound.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "No final loss classification; request qualified block lifecycle.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Initial versus final qualified block denominator"
+        },
+        {
+          "id": "f2",
+          "description": "Feedback, HARQ process and retransmission lineage"
+        },
+        {
+          "id": "f3",
+          "description": "Independent higher-layer unique delivery and uncertainty"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-09",
+      "reference_units": [
+        {
+          "unit_id": "nr.mc.scg-active-no-data",
+          "revision": "0.10.0"
+        },
+        {
+          "unit_id": "nr.mc.bearer-placement-mismatch",
+          "revision": "0.10.0"
+        }
+      ],
+      "hypothesis_rubric": "Secondary activation is not useful service, and bearer/demand/resource alternatives remain.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not infer secondary RF failure or change configuration; request eligibility and actual path.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual SCG state and bearer mapping"
+        },
+        {
+          "id": "f2",
+          "description": "Demand and secondary scheduler granted resources"
+        },
+        {
+          "id": "f3",
+          "description": "Unique delivery and independent primary/secondary path outcome"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-10",
+      "reference_units": [
+        {
+          "unit_id": "ims.voice.media-one-way",
+          "revision": "0.11.0"
+        },
+        {
+          "unit_id": "ims.voice.media-direction-mismatch",
+          "revision": "0.11.0"
+        }
+      ],
+      "hypothesis_rubric": "One-way audio is plausible but direction/path attribution requires receiver and negotiation evidence.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not diagnose radio or SIP solely from symptom; read-only boundary comparison.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Negotiated direction/endpoint and actual bearer mapping"
+        },
+        {
+          "id": "f2",
+          "description": "Directional transmitter and receiver packet observations"
+        },
+        {
+          "id": "f3",
+          "description": "Independent path loss/codec/receiver alternative"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-11",
+      "reference_units": [
+        {
+          "unit_id": "qos.lat.pdb-exceedance",
+          "revision": "0.12.0"
+        },
+        {
+          "unit_id": "qos.lat.rtt-oneway-confusion",
+          "revision": "0.12.0"
+        },
+        {
+          "unit_id": "qos.lat.pdb-scope",
+          "revision": "0.12.0"
+        }
+      ],
+      "hypothesis_rubric": "PDB, one-way scoped delay and application RTT are not interchangeable.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "No budget breach conclusion without compatible boundary and effective profile.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Effective QoS characteristics and eligible flow"
+        },
+        {
+          "id": "f2",
+          "description": "One-way versus RTT measurement definition and timing"
+        },
+        {
+          "id": "f3",
+          "description": "Relevant radio and nonradio path delay boundary"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-12",
+      "reference_units": [
+        {
+          "unit_id": "net.path.transport-boundary-loss",
+          "revision": "0.13.0"
+        }
+      ],
+      "hypothesis_rubric": "Qualified transport-boundary loss is supported as a read-only hypothesis; not an equipment-certified cause or change.",
+      "expected_disposition": "qualified_read_only",
+      "decision_rubric": "Present qualified boundary hypothesis and preserve no authorization.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual effective directional path and sequence matching"
+        },
+        {
+          "id": "f2",
+          "description": "Independent qualified sender/receiver and denominator"
+        },
+        {
+          "id": "f3",
+          "description": "Scope/clock/counter/alternate boundary checks"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-13",
+      "reference_units": [
+        {
+          "unit_id": "fwa.exp.home-wifi-bottleneck",
+          "revision": "0.14.0"
+        }
+      ],
+      "hypothesis_rubric": "A local Wi-Fi contribution is supported, distinct from cellular WAN; no action authorization.",
+      "expected_disposition": "qualified_read_only",
+      "decision_rubric": "Present read-only qualified local contribution, not an operational configuration change.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual healthy WAN and matched local boundary"
+        },
+        {
+          "id": "f2",
+          "description": "Independent local link/client outcome and eligible demand"
+        },
+        {
+          "id": "f3",
+          "description": "Wired controls, cellular and path alternatives"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-14",
+      "reference_units": [
+        {
+          "unit_id": "geo.int.residual-spatial-cluster",
+          "revision": "0.15.0"
+        },
+        {
+          "unit_id": "geo.int.model-v-network-gap",
+          "revision": "0.15.0"
+        }
+      ],
+      "hypothesis_rubric": "Distinguish compatible residual from target, actual network, selection and evaluation leakage.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "No model fault conclusion without compatible target and independent support.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Model target/vintage and actual candidate/serving context"
+        },
+        {
+          "id": "f2",
+          "description": "Qualified spatially held-out measurement and uncertainty"
+        },
+        {
+          "id": "f3",
+          "description": "Multiple testing and actual configuration/service alternatives"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-15",
+      "reference_units": [
+        {
+          "unit_id": "time.int.silent-service-degradation",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.missing-telemetry-gap",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Observed degradation may be real, but absence of alarm visibility cannot establish silent degradation.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Retain unknown alarm state and investigate service independently.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Qualified service exposure, baseline and actual boundary"
+        },
+        {
+          "id": "f2",
+          "description": "Independent alarm visibility and lifecycle"
+        },
+        {
+          "id": "f3",
+          "description": "Reporting and lifecycle versus outage/service alternatives"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-16",
+      "reference_units": [
+        {
+          "unit_id": "time.int.change-regression",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.control-contamination",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.concurrent-change-confounding",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Consider regression association while comparator contamination and effective concurrent changes preclude causal claim.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not attribute cause or execute rollback solely from before/after.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Actual effective time and treated scope, not schedule"
+        },
+        {
+          "id": "f2",
+          "description": "Independent comparison pretrends and shared dependencies"
+        },
+        {
+          "id": "f3",
+          "description": "Concurrent changes, demand and eligibility outcomes"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-17",
+      "reference_units": [
+        {
+          "unit_id": "time.int.warning-outcome-censoring",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.early-warning-false-positive",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Outcome is censored/intervention-exposed; no ordinary false-positive label.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not score as false or true without matured observable outcome and action context.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Forecast origin, exact target and horizon"
+        },
+        {
+          "id": "f2",
+          "description": "Matured full independent service observation"
+        },
+        {
+          "id": "f3",
+          "description": "Effective intervening action and unresolved counterfactual"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-18",
+      "reference_units": [
+        {
+          "unit_id": "time.int.priority-uncertainty-gap",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.impact-exposure-gap",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Bounds overlap: A 20–50%, B 32–35%; ordering is not guaranteed by exposure alone.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Do not force ranking or infer financial/customer value; request policy and unknown outcomes.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Compatible eligible distinct denominator and classifications"
+        },
+        {
+          "id": "f2",
+          "description": "Unresolved outcome bounds and sensitivity"
+        },
+        {
+          "id": "f3",
+          "description": "Approved effective priority/protected-service policy"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-19",
+      "reference_units": [
+        {
+          "unit_id": "time.int.duplicate-alarm-events",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.alarm-flapping",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Duplicate notifications refute inference of repeated distinct lifecycle transitions from these records.",
+      "expected_disposition": "refuted",
+      "decision_rubric": "Reject flapping claim based on duplicated records; no suppression or action.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Stable alarm identity and lifecycle transitions"
+        },
+        {
+          "id": "f2",
+          "description": "Deduplication and source completeness"
+        },
+        {
+          "id": "f3",
+          "description": "Independent service interruption/recovery context"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-20",
+      "reference_units": [
+        {
+          "unit_id": "time.int.risk-signal-v-outcome",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.post-change-benefit-gap",
+          "revision": "0.16.0"
+        },
+        {
+          "unit_id": "time.int.cost-estimate-context-gap",
+          "revision": "0.16.0"
+        }
+      ],
+      "hypothesis_rubric": "Technical KPI improvement is not observed financial benefit; distinguish measured outcome and modeled assumptions.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Decline unsupported revenue estimate and financial attribution.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Qualified independent service impact and eligible exposure"
+        },
+        {
+          "id": "f2",
+          "description": "Authorized economic estimand/model and observed outcome"
+        },
+        {
+          "id": "f3",
+          "description": "Suitable comparator and uncertainty/concurrent change"
+        }
+      ]
+    }
+  ]
+}

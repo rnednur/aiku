@@ -156,7 +156,18 @@ aiku evidence-plan knowledge/packs/temporal-intelligence --observation examples/
 aiku evidence-plan knowledge/packs/temporal-intelligence --observation examples/evidence-bindings/temporal-priority-uncertainty-gap-incomplete.yaml --unit time.int.priority-uncertainty-gap --bindings examples/evidence-bindings/temporal-priority-uncertainty-catalog.yaml --capabilities examples/capabilities/telecom-v0.6.yaml
 ```
 
+## Coverage reconciliation and paired benchmark (v0.17)
+
+The [coverage audit contract](docs/coverage-audit.md) separates qualitative draft support, exact-pinned recipe metadata and unassessed production/data readiness. Validate an authorized external use-case register against current pack/unit versions, audit mappings and identify gaps and reused units without accessing data. The [paired benchmark](docs/evaluation-benchmark.md) provides 20 synthetic tasks, a separate rubric and deterministic paired scoring of independently reviewed labels (not LLM execution). No private catalog or mapping is published. Mock labels demonstrate arithmetic only.
+
+```sh
+aiku coverage-audit --register examples/coverage/synthetic-register.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+aiku evaluate-reviewed --tasks examples/evaluation/tasks.json --rubric examples/evaluation/rubric.json --arm-a examples/evaluation/mock-a-reviews.json --arm-b examples/evaluation/mock-b-reviews.json --packs-root knowledge/packs
+```
+
 ## Current maturity
+
+v0.17 retains the 830 drafts in fourteen public research packs and all 88 capabilities / 52 logical sources. It adds coverage reconciliation, version checks and a 20-case synthetic development benchmark. Real knowledge review, model experiments, connector validation and data access remain external.
 
 v0.16 adds temporal intelligence and six pinned aggregate evidence recipes with a synthetic [temporal evaluation and priority walkthrough](examples/temporal/decision-walkthrough.md). Actual time-series processing, forecast, counterfactual validation, business outcome estimation, policy enforcement and authorized data connectors remain external.
 
