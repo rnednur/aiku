@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mob.load-steering-ineffective
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Successful moves do not relieve source load or persist on target
+hypothesis: Traffic redistribution can be ineffective when eligible moved users return
+  or have little offered demand.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and scopes; stage-specific counts and aggregation
+    require actual release and implementation mapping. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Traffic redistribution can be ineffective when eligible moved users return
+    or have little offered demand.
+  decision_question: Successful moves do not relieve source load or persist on target —
+    does the matched evidence support this explanation?
+  applicability: Known steering intent, pair traffic volumes, dwell and comparable offered
+    demand.
+  confounders:
+  - Repeated bidirectional handovers with short residence indicate potential ping-pong
+  - Load-directed mobility fails due to target admission or suitability
+  - Time-varying relative cell quality destabilizes target suitability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_load_steering_ineffective_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_load_steering_ineffective_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.ping-pong
+- nr.mob.load-steering-rejected
+- nr.mob.dominance-oscillation
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Confirmed steering moves do not yield sustained source load relief.
+  required: true
+  condition:
+    metric: mobility_load_steering_ineffective_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-flow volume and residence show insufficient retained transferred demand.
+  required: true
+  condition:
+    metric: mobility_load_steering_ineffective_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude changing overall demand, accounting changes and target-side service
+    deterioration.
+  required: true
+  condition:
+    metric: mobility_load_steering_ineffective_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare source/target offered and served volumes plus UE dwell before and after
+    moves.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Assess true retained demand shift and target experience; not a causal intervention
+    claim.

@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.load-steering-rejected
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Load-directed mobility fails due to target admission or suitability
+hypothesis: A load-balancing move can be unsuccessful when the selected eligible alternative
+  lacks admission capacity or usable link margin.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and scopes; stage-specific counts and aggregation
+    require actual release and implementation mapping. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A load-balancing move can be unsuccessful when the selected eligible alternative
+    lacks admission capacity or usable link margin.
+  decision_question: Load-directed mobility fails due to target admission or suitability
+    — does the matched evidence support this explanation?
+  applicability: Verified steering intent, eligible target, target resource and radio context.
+  confounders:
+  - Target resource admission prevents prepared handover
+  - Target downlink is usable but uplink access is constrained
+  - Target UE context or capability is not supported
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_load_steering_rejected_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_load_steering_rejected_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.target-admission
+- nr.mob.target-ul-limited
+- nr.mob.context-incompatibility
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Load-directed attempts to an alternate cell show elevated rejection or execution
+    failures.
+  required: true
+  condition:
+    metric: mobility_load_steering_rejected_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Target stage, radio and admission evidence constrain the specific failure.
+  required: true
+  condition:
+    metric: mobility_load_steering_rejected_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate ordinary coverage handovers, intended refusal and stale load data.
+  required: true
+  condition:
+    metric: mobility_load_steering_rejected_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare target capacity and link eligibility at move time across matched attempts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Evaluate load movement feasibility without automatically changing steering weights.

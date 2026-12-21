@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mob.source-command-loss
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Prepared handover command fails to reach the UE
+hypothesis: The source radio may fail after preparation before the UE decodes the mobility
+  reconfiguration.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: The source radio may fail after preparation before the UE decodes the mobility
+    reconfiguration.
+  decision_question: Prepared handover command fails to reach the UE — does the matched
+    evidence support this explanation?
+  applicability: Prepared connected-mode attempt with source and UE trace correlation.
+  confounders:
+  - Measurement report generated but not delivered to decision point
+  - Failure before or during delayed mobility is consistent with too-late handover
+  - UE cannot acquire intended target synchronization
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_source_command_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_source_command_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.report-delivery
+- nr.mob.late-handover
+- nr.mob.target-sync-failure
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Target preparation completed but UE receipt of corresponding handover command
+    is absent or late.
+  required: true
+  condition:
+    metric: mobility_source_command_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Source signaling attempts and link evidence support command delivery impairment.
+  required: true
+  condition:
+    metric: mobility_source_command_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Confirm trace completeness and distinguish no command sent from failure
+    after UE receipt.
+  required: true
+  condition:
+    metric: mobility_source_command_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Match preparation acknowledgment, command transmission and UE receipt against
+    radio trajectory.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize failure between preparation and execution rather than counting it as target
+    access failure.

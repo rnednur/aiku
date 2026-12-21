@@ -61,3 +61,15 @@ aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-c
 ```
 
 Seven synthetic fixtures test conformance only. All investigated actions are read-only and draft status blocks even fully supported synthetic assessments.
+
+## v0.6 mobility expansion
+
+The NR mobility pack maintains the same schema and evidence/assessment contract. Connected
+handover, idle/inactive reselection, inter-system procedures, conditional handover and
+MR-DC secondary-leg changes are scoped separately. Normalize full source/target/recovery
+identities, time alignment, actual procedure stages and eligible attempt denominators
+before deriving a case flag. A UE-specific procedure trace may be unavailable to an
+operator; absence of a collected event does not establish nonoccurrence. Neither a
+handover success counter nor a short target dwell proves continuous service or an MRO
+failure class. The pack does not implement trace parsing, procedural classification, or
+automatic parameter optimization. Synthetic fixtures only establish conformance.

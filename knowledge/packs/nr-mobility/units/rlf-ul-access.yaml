@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.mob.rlf-ul-access
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Random access or uplink signaling failure contributes to RLF
+hypothesis: Applicable MAC random access problem or persistent uplink delivery failure
+  can contribute to radio link failure.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: Applicable NR MAC random access, beam failure recovery and MAC problem indication
+    procedures. Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable MAC random access problem or persistent uplink delivery failure
+    can contribute to radio link failure.
+  decision_question: Random access or uplink signaling failure contributes to RLF — does
+    the matched evidence support this explanation?
+  applicability: UE and network failure records with relevant MCG/SCG, access and RLC context.
+  confounders:
+  - Downlink radio-link monitoring failure precedes service loss
+  - Target downlink is usable but uplink access is constrained
+  - Beam recovery impairment precedes radio connection failure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_rlf_ul_access_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_rlf_ul_access_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.rlf-downlink
+- nr.mob.target-ul-limited
+- nr.mob.rlf-beam
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An applicable access problem or UL delivery failure is recorded before RLF.
+  required: true
+  condition:
+    metric: mobility_rlf_ul_access_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: MAC/RLC trace and link or access resource evidence corroborate the reported
+    trigger.
+  required: true
+  condition:
+    metric: mobility_rlf_ul_access_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate DL RLM and mobility timer expiry; no inference from aggregate UL
+    throughput alone.
+  required: true
+  condition:
+    metric: mobility_rlf_ul_access_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace actual failure indication to prior access or RLC delivery events.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify trigger and available physical/access discriminators; avoid inferring universal
+    RLF thresholds.

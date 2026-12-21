@@ -27,3 +27,6 @@ jobs:
       - run: aiku validate knowledge/packs/nr-rf-coverage
       - run: aiku search knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --top-k 10
       - run: aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --unit nr.rf.overshoot
+      - run: aiku validate knowledge/packs/nr-mobility
+      - run: aiku search knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --unit nr.mob.late-handover

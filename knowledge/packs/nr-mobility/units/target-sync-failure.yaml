@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.target-sync-failure
+revision: 0.6.0
+status: draft
+domain: RAN
+title: UE cannot acquire intended target synchronization
+hypothesis: Target synchronization or beam acquisition may fail after a valid command.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM performance requirements for applicable cell measurements, mobility interruption,
+    radio link monitoring and beam procedures; not field thresholds. Public mechanism context
+    only; the authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: Applicable NR MAC random access, beam failure recovery and MAC problem indication
+    procedures. Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: Target synchronization or beam acquisition may fail after a valid command.
+  decision_question: UE cannot acquire intended target synchronization — does the matched
+    evidence support this explanation?
+  applicability: Matched reconfiguration and target acquisition traces for applicable intra-NR
+    mobility.
+  confounders:
+  - Target random access fails during handover execution
+  - Failure after a target choice with recovery on a different cell supports wrong-cell
+    handover hypothesis
+  - Prepared handover command fails to reach the UE
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_target_sync_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_target_sync_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.target-rach-failure
+- nr.mob.wrong-target
+- nr.mob.source-command-loss
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE receives command but fails to acquire usable target synchronization.
+  required: true
+  condition:
+    metric: mobility_target_sync_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Target measurement and acquisition evidence support failure before target
+    access.
+  required: true
+  condition:
+    metric: mobility_target_sync_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Confirm identity and exclude random access failure after synchronization.
+  required: true
+  condition:
+    metric: mobility_target_sync_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare target synchronization, reference signals and access progression with
+    successful attempts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish failure stage with no guessed RF threshold.

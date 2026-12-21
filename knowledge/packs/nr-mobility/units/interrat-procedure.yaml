@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mob.interrat-procedure
+revision: 0.6.0
+status: draft
+domain: RAN
+title: NR to LTE mobility procedure fails despite eligible target
+hypothesis: Inter-system handover or redirection can fail for distinct preparation, access
+  or core-interworking reasons.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS Xn- and N2-based handover, user-plane path handling and inter-system
+    mobility procedures. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Inter-system handover or redirection can fail for distinct preparation, access
+    or core-interworking reasons.
+  decision_question: NR to LTE mobility procedure fails despite eligible target — does
+    the matched evidence support this explanation?
+  applicability: Actual procedure type, source and target RAT, applicable interworking
+    and UE trace.
+  confounders:
+  - Inter-system candidate reporting is absent or late
+  - NG-based handover preparation fails before radio execution
+  - Radio transition succeeds but user-plane path establishment fails
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_interrat_procedure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_interrat_procedure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.interrat-measurement
+- nr.mob.ng-prep-reject
+- nr.mob.path-switch-failure
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An eligible NR-to-E-UTRA transition is attempted but target service is not
+    restored.
+  required: true
+  condition:
+    metric: mobility_interrat_procedure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched signaling identifies procedure-specific failure stage or explicit
+    rejection.
+  required: true
+  condition:
+    metric: mobility_interrat_procedure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate redirection, handover, fallback and idle reselection rather than
+    combining denominators.
+  required: true
+  condition:
+    metric: mobility_interrat_procedure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Classify procedure type and correlate source, target and core progression.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify observed inter-system stage; LTE-side detailed diagnosis requires additional
+    knowledge.

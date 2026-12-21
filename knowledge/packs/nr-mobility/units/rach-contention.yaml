@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mob.rach-contention
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Contention or access-resource pressure affects mobility attempts
+hypothesis: Shared target access resources can cause access delay or failure under pressure,
+  where contention-based access applies.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: Applicable NR MAC random access, beam failure recovery and MAC problem indication
+    procedures. Public mechanism context only; the authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Shared target access resources can cause access delay or failure under pressure,
+    where contention-based access applies.
+  decision_question: Contention or access-resource pressure affects mobility attempts —
+    does the matched evidence support this explanation?
+  applicability: Actual contention-based mobility access or confirmed relevant resource
+    pressure; not contention-free presumed.
+  confounders:
+  - Target random access fails during handover execution
+  - Target downlink is usable but uplink access is constrained
+  - Target resource admission prevents prepared handover
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_rach_contention_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_rach_contention_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.target-rach-failure
+- nr.mob.target-ul-limited
+- nr.mob.target-admission
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Target mobility access failures rise with independently measured access-resource
+    pressure.
+  required: true
+  condition:
+    metric: mobility_rach_contention_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Access sequence/collision or repeated access evidence supports the contention/resource
+    hypothesis.
+  required: true
+  condition:
+    metric: mobility_rach_contention_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Target link and active access mode are verified; weak uplink and missing
+    responses are separated.
+  required: true
+  condition:
+    metric: mobility_rach_contention_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare access failure stage, resource occupancy and matched target RF/cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Support resource pressure without interpreting every retransmitted preamble as collision.

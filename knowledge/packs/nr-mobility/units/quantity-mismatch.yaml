@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mob.quantity-mismatch
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Inconsistent measurement quantity misrepresents the handover boundary
+hypothesis: Comparing SS and CSI quantities, power and quality, or different aggregation
+  scopes can misstate eligibility.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM performance requirements for applicable cell measurements, mobility interruption,
+    radio link monitoring and beam procedures; not field thresholds. Public mechanism context
+    only; the authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Comparing SS and CSI quantities, power and quality, or different aggregation
+    scopes can misstate eligibility.
+  decision_question: Inconsistent measurement quantity misrepresents the handover boundary
+    — does the matched evidence support this explanation?
+  applicability: Trace with exact configured reporting and measurement resources and comparable
+    units.
+  confounders:
+  - Measurement filtering masks a rapid radio transition
+  - Missing or incorrect measurement object suppresses a target
+  - Neighbor identity ambiguity sends selection toward an incorrect cell
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_quantity_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_quantity_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.filter-lag
+- nr.mob.measurement-object
+- nr.mob.identity-ambiguity
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Observed candidate ranking differs from reconstructed handover measurements.
+  required: true
+  condition:
+    metric: mobility_quantity_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual report config uses a different quantity or reference resource than
+    the analysis.
+  required: true
+  condition:
+    metric: mobility_quantity_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Reanalysis with like-for-like quantities reconciles the discrepancy.
+  required: true
+  condition:
+    metric: mobility_quantity_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Resolve measurement identities and normalize comparable quantities before estimating
+    event boundaries.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - The discrepancy disappears or is reduced without a network change.

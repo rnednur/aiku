@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mob.a3-offset
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Relative event configuration delays an otherwise viable candidate
+hypothesis: A relative serving-neighbor event boundary can delay reporting when offsets
+  favor the serving cell.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A relative serving-neighbor event boundary can delay reporting when offsets
+    favor the serving cell.
+  decision_question: Relative event configuration delays an otherwise viable candidate
+    — does the matched evidence support this explanation?
+  applicability: Same-frequency connected NR with applicable A3 configuration and time-aligned
+    filtered quantities.
+  confounders:
+  - Event persistence requirement exceeds usable transition time
+  - Inter-frequency measurement opportunity is inadequate
+  - Failure before or during delayed mobility is consistent with too-late handover
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_a3_offset_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_a3_offset_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.ttt-delay
+- nr.mob.measurement-gap
+- nr.mob.late-handover
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A viable neighbor remained better while the configured relative event had
+    not entered.
+  required: true
+  condition:
+    metric: mobility_a3_offset_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reconstruct the event inequality from actual offsets and filtered quantities.
+  required: true
+  condition:
+    metric: mobility_a3_offset_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: The reconstructed crossing and report timing agree; missing measurement
+    opportunity or report loss is excluded.
+  required: true
+  condition:
+    metric: mobility_a3_offset_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Replay event inequalities for matched trajectories; verify direction-specific
+    offsets against planned intent.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - A delayed crossing is reproducible without assuming a universal offset.

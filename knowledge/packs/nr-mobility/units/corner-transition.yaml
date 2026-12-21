@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: nr.mob.corner-transition
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Abrupt street-corner propagation transition leaves little mobility margin
+hypothesis: Obstruction or geometry may drive sudden source loss and candidate emergence
+  at a corner.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM performance requirements for applicable cell measurements, mobility interruption,
+    radio link monitoring and beam procedures; not field thresholds. Public mechanism context
+    only; the authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam
+    radio measurements; observations can be incomplete or selection-biased. Public mechanism
+    context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Obstruction or geometry may drive sudden source loss and candidate emergence
+    at a corner.
+  decision_question: Abrupt street-corner propagation transition leaves little mobility
+    margin — does the matched evidence support this explanation?
+  applicability: Verified repeated location trajectories with sufficient temporal and spatial
+    resolution.
+  confounders:
+  - Measurement filtering masks a rapid radio transition
+  - Radio link failure coincides with absent usable transition candidate
+  - High-speed cohort has inadequate time margin for transitions
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_corner_transition_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_corner_transition_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.filter-lag
+- nr.mob.rlf-no-viable-neighbor
+- nr.mob.fast-mobility
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Failure or interruption clusters near a corner with abrupt source-quality
+    decline.
+  required: true
+  condition:
+    metric: mobility_corner_transition_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched candidate trajectories show short or absent usable overlap there.
+  required: true
+  condition:
+    metric: mobility_corner_transition_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Location uncertainty, measurement filter lag and target execution issues
+    are assessed.
+  required: true
+  condition:
+    metric: mobility_corner_transition_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare repeated direction-specific traversals and physical coverage context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish reproducible geometry-related mobility constraint rather than inferring from
+    a map bin.

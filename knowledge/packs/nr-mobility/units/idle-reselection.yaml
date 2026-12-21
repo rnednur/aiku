@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.idle-reselection
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Idle-mode reselection retains a less suitable cell
+hypothesis: Applicable reselection priority, thresholds or timing may keep an idle UE on
+  an undesirable cell despite alternative availability.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Applicable reselection priority, thresholds or timing may keep an idle UE
+    on an undesirable cell despite alternative availability.
+  decision_question: Idle-mode reselection retains a less suitable cell — does the matched
+    evidence support this explanation?
+  applicability: Actual idle/inactive state and broadcast/dedicated reselection config,
+    not connected A3 traces.
+  confounders:
+  - Inter-frequency idle reselection is constrained by search or priority criteria
+  - UE capability or supported band context limits candidate availability
+  - Existing neighbor is barred or filtered from selection
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_idle_reselection_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_idle_reselection_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.idle-interfreq
+- nr.mob.capability-mismatch
+- nr.mob.neighbor-excluded
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Idle UE remains on a less suitable cell through a verified reselection opportunity.
+  required: true
+  condition:
+    metric: mobility_idle_reselection_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Reconstructed applicable ranking/priority/timing criteria explain persistence.
+  required: true
+  condition:
+    metric: mobility_idle_reselection_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude access restriction, unsupported band, intentional priority and state-transition
+    ambiguity.
+  required: true
+  condition:
+    metric: mobility_idle_reselection_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Reconstruct state-specific criteria from authorized broadcast and UE evidence.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Explain idle persistence only for applicable configuration; no connected-HO recommendations.

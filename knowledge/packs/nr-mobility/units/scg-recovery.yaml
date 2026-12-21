@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.mob.scg-recovery
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Repeated failure and recovery of secondary leg degrades continuity
+hypothesis: Secondary leg failure followed by re-addition/change may create recurrent NR
+  throughput or continuity loss.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master and secondary node roles, applicable secondary-node
+    change, release and failure recovery procedures. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Secondary leg failure followed by re-addition/change may create recurrent
+    NR throughput or continuity loss.
+  decision_question: Repeated failure and recovery of secondary leg degrades continuity
+    — does the matched evidence support this explanation?
+  applicability: Actual MR-DC mode with SCG failure/release/re-addition events and master-leg
+    state.
+  confounders:
+  - Secondary-node or PSCell mobility change fails without necessarily losing master connection
+  - Beam recovery impairment precedes radio connection failure
+  - Successful handover has excessive radio service interruption
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_scg_recovery_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_scg_recovery_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.scg-change-failure
+- nr.mob.rlf-beam
+- nr.mob.interruption-radio
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated SCG failure and restoration is associated with impaired data service.
+  required: true
+  condition:
+    metric: mobility_scg_recovery_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Per-leg outcome and user-plane activity confirm the secondary leg contribution.
+  required: true
+  condition:
+    metric: mobility_scg_recovery_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude deliberate energy/load policy release, inactivity and aggregate
+    master handover failures.
+  required: true
+  condition:
+    metric: mobility_scg_recovery_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Separate failure-driven release from intended release and compare eligible secondary
+    dwell.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Establish recurring secondary-leg impairment, not merely low NR usage.

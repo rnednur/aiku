@@ -43,13 +43,15 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.5)
+## Public research packs (v0.3–v0.6)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
 The [NR uplink throughput research collection](knowledge/packs/nr-ul-throughput/README.md) adds 48 draft hypotheses, 108 normalized evidence flags and 12 public standards editions without changing the v0.3 schema or eligibility rules. It distinguishes UE power and path loss, uplink-specific interference, PUSCH scheduling and HARQ, UE buffer and grant behavior, capability, mobility, protocol overhead and post-radio service paths. The two throughput collections contain 82 distinct draft AIKUs. These are proposed diagnostic mechanisms, not field-validated troubleshooting actions.
 
-The [NR RF coverage, interference and beam management collection](knowledge/packs/nr-rf-coverage/README.md) adds 62 draft hypotheses, 190 composite evidence-request flags and 15 public technical references. It covers propagation and indoor/outdoor coverage, antenna footprint, receiver/interference mechanisms, identity and dominance, beam recovery, and measurement/prediction discrepancies. Across three research packs there are **144 draft AIKUs**. No field validation or operational execution is claimed.
+The [NR RF coverage, interference and beam management collection](knowledge/packs/nr-rf-coverage/README.md) adds 62 draft hypotheses, 190 composite evidence-request flags and 15 public technical references. It covers propagation and indoor/outdoor coverage, antenna footprint, receiver/interference mechanisms, identity and dominance, beam recovery, and measurement/prediction discrepancies. Across the first three research packs there are 144 draft AIKUs. No field validation or operational execution is claimed.
+
+The [NR mobility and handover collection](knowledge/packs/nr-mobility/README.md) adds 60 draft hypotheses, 184 composite evidence/control flags and 13 public technical references. It separates measurement, directed neighbor eligibility, Xn/NG preparation, radio execution, user-plane continuity, MRO, idle/inter-system/conditional mobility, secondary-leg changes and evidence-quality alternatives. Four public research packs now contain **204 draft AIKUs**. All remain unvalidated.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -61,9 +63,14 @@ aiku assess knowledge/packs/nr-ul-throughput --observation knowledge/packs/nr-ul
 aiku validate knowledge/packs/nr-rf-coverage
 aiku search knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --top-k 10
 aiku assess knowledge/packs/nr-rf-coverage --observation knowledge/packs/nr-rf-coverage/example-observation.yaml --unit nr.rf.overshoot
+aiku validate knowledge/packs/nr-mobility
+aiku search knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --top-k 5
+aiku assess knowledge/packs/nr-mobility --observation knowledge/packs/nr-mobility/example-observation.yaml --unit nr.mob.late-handover
 ```
 
 ## Current maturity
+
+v0.6 expands the corpus with stage-aware mobility investigations. The draft v0.3 schema, conservative retrieval and assessment rules, and all previous units remain unchanged. Derived flags are requested engineer/connector assertions, not an automated procedure-trace parser or production MRO classifier.
 
 v0.5 expands the corpus with RF coverage, interference, beam and spatial-evidence hypotheses, including non-fault alternatives such as censored sampling and model mismatch. The public-research v0.3 schema and conservative assessment engine remain unchanged. Case-scoped composite evidence still requires a capable authorized human or future connector; search is not a raw RF measurement classifier.
 

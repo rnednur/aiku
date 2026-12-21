@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.idle-interfreq
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Inter-frequency idle reselection is constrained by search or priority criteria
+hypothesis: Priority and serving/neighbor search conditions may limit measurement and reselection
+  of another frequency.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Priority and serving/neighbor search conditions may limit measurement and
+    reselection of another frequency.
+  decision_question: Inter-frequency idle reselection is constrained by search or priority
+    criteria — does the matched evidence support this explanation?
+  applicability: Idle/inactive UE state with actual broadcast/dedicated settings and supported
+    frequencies.
+  confounders:
+  - Idle-mode reselection retains a less suitable cell
+  - Inter-frequency measurement opportunity is inadequate
+  - UE capability or supported band context limits candidate availability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_idle_interfreq_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_idle_interfreq_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.idle-reselection
+- nr.mob.measurement-gap
+- nr.mob.capability-mismatch
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: UE does not reselect an independently usable other-frequency layer as expected.
+  required: true
+  condition:
+    metric: mobility_idle_interfreq_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Applicable search and priority criteria explain delayed or absent target
+    observations.
+  required: true
+  condition:
+    metric: mobility_idle_interfreq_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate capability, target suitability and connected-mode measurement gaps.
+  required: true
+  condition:
+    metric: mobility_idle_interfreq_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Review actual state, priorities and observed target search progression.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish legitimate priority behavior from unintended camping imbalance.

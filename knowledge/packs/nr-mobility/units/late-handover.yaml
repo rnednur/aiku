@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: nr.mob.late-handover
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Failure before or during delayed mobility is consistent with too-late handover
+hypothesis: Source link may become unusable before transition to a viable neighbor; MRO
+  classification needs actual failure/recovery context.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Source link may become unusable before transition to a viable neighbor; MRO
+    classification needs actual failure/recovery context.
+  decision_question: Failure before or during delayed mobility is consistent with too-late
+    handover — does the matched evidence support this explanation?
+  applicability: RLF or HO failure report, source-target timeline and confirmed recovery
+    cell identity under applicable MRO semantics.
+  confounders:
+  - Event persistence requirement exceeds usable transition time
+  - Handover selection follows an eligible delivered report too late
+  - Prepared handover command fails to reach the UE
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_late_handover_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_late_handover_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.ttt-delay
+- nr.mob.decision-delay
+- nr.mob.source-command-loss
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Failure occurs on source or during transition with a viable alternative
+    before failure.
+  required: true
+  condition:
+    metric: mobility_late_handover_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Available report and recovery association support the applicable too-late
+    pattern.
+  required: true
+  condition:
+    metric: mobility_late_handover_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude target execution impairment and planned restrictions; compare event
+    and procedure timing.
+  required: true
+  condition:
+    metric: mobility_late_handover_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate MRO reports with source radio trajectory, candidate viability and stage
+    delays.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Classify a supported too-late candidate without prescribing an earlier trigger.

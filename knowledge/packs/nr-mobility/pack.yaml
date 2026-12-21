@@ -1,0 +1,1919 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.nr.mobility
+version: 0.6.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft NR mobility and handover investigations across measurements,
+  preparation, execution, continuity, MRO, idle/inter-system/MR-DC and evidence quality.
+  Unvalidated, read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: NR
+generic_symptom_metric: mobility_anomaly_observed
+sources:
+- id: '23.502'
+  title: 3GPP TS 23.502 — Procedures for the 5G System
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/17.13.00_60/ts_123502v171300p.pdf
+  scope: Applicable 5GS Xn- and N2-based handover, user-plane path handling and inter-system
+    mobility procedures.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions and scopes; stage-specific counts and aggregation
+    require actual release and implementation mapping.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests
+    (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam
+    radio measurements; observations can be incomplete or selection-biased.
+- id: '37.340'
+  title: 3GPP TS 37.340 — Multi-connectivity overall description
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137340/17.04.00_60/ts_137340v170400p.pdf
+  scope: MR-DC architecture, master and secondary node roles, applicable secondary-node
+    change, release and failure recovery procedures.
+- id: '38.133'
+  title: 3GPP TS 38.133 — NR requirements for support of radio resource management
+  version: 17.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138100_138199/138133/17.15.00_60/ts_138133v171500p.pdf
+  scope: NR RRM performance requirements for applicable cell measurements, mobility interruption,
+    radio link monitoring and beam procedures; not field thresholds.
+- id: '38.215'
+  title: 3GPP TS 38.215 — NR physical layer measurements
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138215/17.05.00_60/ts_138215v170500p.pdf
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts.'
+- id: '38.300'
+  title: 3GPP TS 38.300 — NR and NG-RAN overall description
+  version: 18.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138300/18.05.00_60/ts_138300v180500p.pdf
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding.
+- id: '38.304'
+  title: 3GPP TS 38.304 — NR UE procedures in idle mode and RRC inactive state
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138304/18.02.00_60/ts_138304v180200p.pdf
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement
+    and suitability criteria.
+- id: '38.306'
+  title: 3GPP TS 38.306 — NR UE radio access capabilities
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138306/17.10.00_60/ts_138306v171000p.pdf
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: Applicable NR MAC random access, beam failure recovery and MAC problem indication
+    procedures.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications.
+- id: '38.423'
+  title: 3GPP TS 38.423 — Xn Application Protocol (XnAP)
+  version: 18.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138423/18.03.00_60/ts_138423v180300p.pdf
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures.
+metric_registry:
+- id: mobility_a3_offset_corroboration
+  unit: flag
+  definition: Reconstruct the event inequality from actual offsets and filtered quantities.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_a3_offset_discriminator
+  unit: flag
+  definition: The reconstructed crossing and report timing agree; missing measurement opportunity
+    or report loss is excluded.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_a3_offset_observation
+  unit: flag
+  definition: A viable neighbor remained better while the configured relative event had
+    not entered.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_a5_threshold_corroboration
+  unit: flag
+  definition: Reconstructed filtered serving and target quantities show which threshold
+    was unmet.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_a5_threshold_discriminator
+  unit: flag
+  definition: Actual measurement identity and target eligibility rule out a gap or missing
+    measurement object.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_a5_threshold_observation
+  unit: flag
+  definition: The serving link degraded while a viable target did not generate the expected
+    A5 report.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_anomaly_observed
+  unit: flag
+  definition: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_boundary_residual_corroboration
+  unit: flag
+  definition: Reconstruction using actual measurement/eligibility and stage timing explains
+    or isolates residual.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_boundary_residual_discriminator
+  unit: flag
+  definition: Exclude uncalibrated RF model, differing traffic policy and location uncertainty.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_boundary_residual_observation
+  unit: flag
+  definition: Observed transition boundary deviates from the predicted boundary for matched
+    eligible cohorts.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_capability_mismatch_corroboration
+  unit: flag
+  definition: Decoded capability and target requirements show an incompatible or unavailable
+    combination.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_capability_mismatch_discriminator
+  unit: flag
+  definition: Matched device/traffic/radio cohorts rule out generalized target degradation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_capability_mismatch_observation
+  unit: flag
+  definition: Mobility failures or omissions cluster in a capability-defined cohort.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_completion_loss_corroboration
+  unit: flag
+  definition: UE and target logs localize missing completion or associated context failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_completion_loss_discriminator
+  unit: flag
+  definition: Exclude collector truncation and establish whether path switch was actually
+    reached.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_completion_loss_observation
+  unit: flag
+  definition: Target access is evidenced but expected completion is missing or late.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_execution_failure_corroboration
+  unit: flag
+  definition: Timing and target stage evidence localize execution failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_execution_failure_discriminator
+  unit: flag
+  definition: Exclude candidate never executed, changed candidate validity and unrelated
+    source failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_execution_failure_observation
+  unit: flag
+  definition: UE executes a stored candidate but target completion fails.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_no_execution_corroboration
+  unit: flag
+  definition: Applicable filtered measurements and condition history explain non-execution
+    or expiry/removal.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_no_execution_discriminator
+  unit: flag
+  definition: Distinguish candidate not prepared, candidate removed and condition satisfied
+    with failed execution.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_conditional_no_execution_observation
+  unit: flag
+  definition: A stored valid conditional candidate exists but execution is absent before
+    impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_context_incompatibility_corroboration
+  unit: flag
+  definition: Target response or diagnostics identify an unsupported context or configuration.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_context_incompatibility_discriminator
+  unit: flag
+  definition: Matched successful compatible cohorts exclude broad target overload and general
+    path failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_context_incompatibility_observation
+  unit: flag
+  definition: Rejections cluster by a particular feature, bearer or eligible device cohort.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corner_transition_corroboration
+  unit: flag
+  definition: Matched candidate trajectories show short or absent usable overlap there.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corner_transition_discriminator
+  unit: flag
+  definition: Location uncertainty, measurement filter lag and target execution issues
+    are assessed.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corner_transition_observation
+  unit: flag
+  definition: Failure or interruption clusters near a corner with abrupt source-quality
+    decline.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corridor_transition_corroboration
+  unit: flag
+  definition: Pair-level stage breakdown and spatial trajectory support recurring transition
+    impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corridor_transition_discriminator
+  unit: flag
+  definition: Exclude route mix, sparse reports, unrelated cell outages and duplicate failures.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_corridor_transition_observation
+  unit: flag
+  definition: Failure clusters repeat on the same directed source-target corridor segment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_decision_delay_corroboration
+  unit: flag
+  definition: Matched histories localize delay after report reception and before preparation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_decision_delay_discriminator
+  unit: flag
+  definition: Target eligibility and policy permit selection; preparation and command delivery
+    are not the delayed stages.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_decision_delay_observation
+  unit: flag
+  definition: A viable-target report reaches the source well before the source initiates
+    preparation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_denominator_mismatch_corroboration
+  unit: flag
+  definition: Recalculation with consistent eligible attempts and unique transactions explains
+    the difference.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_denominator_mismatch_discriminator
+  unit: flag
+  definition: Compare raw stage counts and distinguish missing data from zero attempts.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_denominator_mismatch_observation
+  unit: flag
+  definition: Reported failure-rate change coincides with differing stage or cohort denominator.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_dominance_oscillation_corroboration
+  unit: flag
+  definition: Multiple independent passes show ranking changes under matched location and
+    motion.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_dominance_oscillation_discriminator
+  unit: flag
+  definition: No measurement quantity mismatch or identity alias; distinguish report changes
+    from actual HOs.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_dominance_oscillation_observation
+  unit: flag
+  definition: Relative candidate quality repeatedly changes sign in a transition region.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_early_handover_corroboration
+  unit: flag
+  definition: Target radio and trajectory indicate the source remained viable.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_early_handover_discriminator
+  unit: flag
+  definition: Exclude target outage, access-resource pressure and unrelated later failures;
+    use configured MRO definition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_early_handover_observation
+  unit: flag
+  definition: Failure follows transition to target and recovery is on previous source in
+    applicable context.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_fast_mobility_corroboration
+  unit: flag
+  definition: Stage durations relative to measured overlap time support a deficient transition
+    margin.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_fast_mobility_discriminator
+  unit: flag
+  definition: Exclude speed estimation error, device mix, load and route-specific coverage
+    changes.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_fast_mobility_observation
+  unit: flag
+  definition: Mobility failures or interruptions rise with speed on matched paths.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_filter_lag_corroboration
+  unit: flag
+  definition: Applicable filtering and sampling replay reproduces the lag.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_filter_lag_discriminator
+  unit: flag
+  definition: Trace timing and measurement identity are verified; actual abrupt blockage
+    alone cannot explain the report disparity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_filter_lag_observation
+  unit: flag
+  definition: A sudden serving decline or neighbor rise is visible before the filtered
+    report follows.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_forwarding_gap_corroboration
+  unit: flag
+  definition: Forwarding path and sequence progression indicate the affected leg or buffered
+    packet gap.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_forwarding_gap_discriminator
+  unit: flag
+  definition: Separate normal reordering, application inactivity, radio loss and absent
+    forwarding applicability.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_forwarding_gap_observation
+  unit: flag
+  definition: Packet loss or reordering clusters around confirmed radio transition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_hysteresis_instability_corroboration
+  unit: flag
+  definition: The actual event hysteresis and variability reproduce the crossings.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_hysteresis_instability_discriminator
+  unit: flag
+  definition: Serving/target changes and direction of travel exclude an intentional return
+    trip.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_hysteresis_instability_observation
+  unit: flag
+  definition: Repeated enter and leave events cluster near the same radio boundary.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_identity_ambiguity_corroboration
+  unit: flag
+  definition: Multiple plausible co-frequency identities exist within the same observed
+    region.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_identity_ambiguity_discriminator
+  unit: flag
+  definition: Signaling and topology confirm misassociation, not merely equal PCI values.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_identity_ambiguity_observation
+  unit: flag
+  definition: Reports or preparation targets disagree with independently resolved cell
+    identity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_interfreq_corroboration
+  unit: flag
+  definition: Applicable search and priority criteria explain delayed or absent target
+    observations.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_interfreq_discriminator
+  unit: flag
+  definition: Separate capability, target suitability and connected-mode measurement gaps.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_interfreq_observation
+  unit: flag
+  definition: UE does not reselect an independently usable other-frequency layer as expected.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_reselection_corroboration
+  unit: flag
+  definition: Reconstructed applicable ranking/priority/timing criteria explain persistence.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_reselection_discriminator
+  unit: flag
+  definition: Exclude access restriction, unsupported band, intentional priority and state-transition
+    ambiguity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_idle_reselection_observation
+  unit: flag
+  definition: Idle UE remains on a less suitable cell through a verified reselection opportunity.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interfreq_execution_corroboration
+  unit: flag
+  definition: Trace localizes failure to target frequency acquisition, access or completion.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interfreq_execution_discriminator
+  unit: flag
+  definition: Exclude missing report, admission rejection and unsupported UE band combinations.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interfreq_execution_observation
+  unit: flag
+  definition: Other-frequency target selected and command received but execution fails.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_measurement_corroboration
+  unit: flag
+  definition: Actual configured inter-RAT reporting criteria and opportunities explain
+    the missed report.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_measurement_discriminator
+  unit: flag
+  definition: Exclude deliberate policy restriction and target RAT unavailability.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_measurement_observation
+  unit: flag
+  definition: A viable E-UTRA target is not reported in time during a qualifying transition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_procedure_corroboration
+  unit: flag
+  definition: Matched signaling identifies procedure-specific failure stage or explicit
+    rejection.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_procedure_discriminator
+  unit: flag
+  definition: Separate redirection, handover, fallback and idle reselection rather than
+    combining denominators.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interrat_procedure_observation
+  unit: flag
+  definition: An eligible NR-to-E-UTRA transition is attempted but target service is not
+    restored.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interruption_radio_corroboration
+  unit: flag
+  definition: Radio transition timing explains a substantial portion of the measured gap.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interruption_radio_discriminator
+  unit: flag
+  definition: Path switch/forwarding delay and traffic silence are independently considered.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_interruption_radio_observation
+  unit: flag
+  definition: Measured user-plane interruption is unusually long around successful mobility.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_late_handover_corroboration
+  unit: flag
+  definition: Available report and recovery association support the applicable too-late
+    pattern.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_late_handover_discriminator
+  unit: flag
+  definition: Exclude target execution impairment and planned restrictions; compare event
+    and procedure timing.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_late_handover_observation
+  unit: flag
+  definition: Failure occurs on source or during transition with a viable alternative before
+    failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_ineffective_corroboration
+  unit: flag
+  definition: Per-flow volume and residence show insufficient retained transferred demand.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_ineffective_discriminator
+  unit: flag
+  definition: Exclude changing overall demand, accounting changes and target-side service
+    deterioration.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_ineffective_observation
+  unit: flag
+  definition: Confirmed steering moves do not yield sustained source load relief.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_rejected_corroboration
+  unit: flag
+  definition: Target stage, radio and admission evidence constrain the specific failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_rejected_discriminator
+  unit: flag
+  definition: Separate ordinary coverage handovers, intended refusal and stale load data.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_load_steering_rejected_observation
+  unit: flag
+  definition: Load-directed attempts to an alternate cell show elevated rejection or execution
+    failures.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_gap_corroboration
+  unit: flag
+  definition: UE trace and configured opportunities indicate the intended target was not
+    observed in time.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_gap_discriminator
+  unit: flag
+  definition: Target is independently usable; reporting failure, eligibility and no-gap-capable
+    cohorts are separated.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_gap_observation
+  unit: flag
+  definition: An eligible other-frequency target is absent or measured too late during
+    failures.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_object_corroboration
+  unit: flag
+  definition: Decoded configuration lacks the expected eligible measurement object or binds
+    a different resource.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_object_discriminator
+  unit: flag
+  definition: Identity, capability and policy confirm that target measurement should be
+    available.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_measurement_object_observation
+  unit: flag
+  definition: Known viable target frequency is absent from affected UE reports.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_mobility_regression_corroboration
+  unit: flag
+  definition: Stage and config differences align with a plausible mechanism and matched
+    controls.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_mobility_regression_discriminator
+  unit: flag
+  definition: Exclude concurrent outages, seasonality, traffic/device shifts and reporting
+    changes.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_mobility_regression_observation
+  unit: flag
+  definition: Pair- or cohort-specific mobility outcomes deteriorate after a relevant recorded
+    change.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_excluded_corroboration
+  unit: flag
+  definition: Authorized configuration/policy evidence confirms exclusion for that cohort.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_excluded_discriminator
+  unit: flag
+  definition: The exclusion is not an intended restriction; target capability and availability
+    are confirmed.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_excluded_observation
+  unit: flag
+  definition: A reported target is repeatedly not selected despite suitable radio measurements.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_missing_corroboration
+  unit: flag
+  definition: Inventory and signaling show the relevant directed relation is unavailable.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_missing_discriminator
+  unit: flag
+  definition: Policy permits the target and target service/identity is verified independently.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_neighbor_missing_observation
+  unit: flag
+  definition: UEs report a viable target repeatedly but source does not attempt the expected
+    target.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ng_prep_reject_corroboration
+  unit: flag
+  definition: NGAP cause and involved node evidence localize the rejection before command
+    delivery.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ng_prep_reject_discriminator
+  unit: flag
+  definition: Separate missing core signaling from target rejection and post-attach path
+    switch.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ng_prep_reject_observation
+  unit: flag
+  definition: A matched NG handover preparation attempt receives failure or unsuccessful
+    resource allocation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_pair_concentration_corroboration
+  unit: flag
+  definition: Stage/cause mix and matched time cohorts confirm localized excess instead
+    of volume alone.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_pair_concentration_discriminator
+  unit: flag
+  definition: Exclude duplicate logs, low sample counts and shared target-wide effects.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_pair_concentration_observation
+  unit: flag
+  definition: Failures concentrate on particular directed edges after accounting for exposure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_path_switch_failure_corroboration
+  unit: flag
+  definition: NGAP/core/user-plane evidence identifies missing, unsuccessful or incomplete
+    applicable path transition.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_path_switch_failure_discriminator
+  unit: flag
+  definition: Separate transport delay and traffic inactivity from session path establishment
+    failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_path_switch_failure_observation
+  unit: flag
+  definition: Radio completion is confirmed but packets do not resume on the expected path.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ping_pong_corroboration
+  unit: flag
+  definition: Repeated short residence and trajectory context support avoidable transitions.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ping_pong_discriminator
+  unit: flag
+  definition: Exclude genuine reverse travel, deliberate load policy and failure-driven
+    re-establishment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ping_pong_observation
+  unit: flag
+  definition: An A-to-B-to-A successful sequence meets the locally defined potential ping-pong
+    criterion.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_preparation_timeout_corroboration
+  unit: flag
+  definition: Transport and target processing timestamps localize delayed or missing response.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_preparation_timeout_discriminator
+  unit: flag
+  definition: Clock alignment and transaction completeness exclude explicit rejection or
+    missed collector events.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_preparation_timeout_observation
+  unit: flag
+  definition: Preparation is initiated but no timely response is observed before abort
+    or source link loss.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_quantity_mismatch_corroboration
+  unit: flag
+  definition: Actual report config uses a different quantity or reference resource than
+    the analysis.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_quantity_mismatch_discriminator
+  unit: flag
+  definition: Reanalysis with like-for-like quantities reconciles the discrepancy.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_quantity_mismatch_observation
+  unit: flag
+  definition: Observed candidate ranking differs from reconstructed handover measurements.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rach_contention_corroboration
+  unit: flag
+  definition: Access sequence/collision or repeated access evidence supports the contention/resource
+    hypothesis.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rach_contention_discriminator
+  unit: flag
+  definition: Target link and active access mode are verified; weak uplink and missing
+    responses are separated.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rach_contention_observation
+  unit: flag
+  definition: Target mobility access failures rise with independently measured access-resource
+    pressure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_reestablishment_failure_corroboration
+  unit: flag
+  definition: Recovery access or RRC context evidence identifies an unsuccessful stage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_reestablishment_failure_discriminator
+  unit: flag
+  definition: Separate no eligible cell, security/context rejection and access failure;
+    exclude absent trace coverage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_reestablishment_failure_observation
+  unit: flag
+  definition: UE initiates applicable recovery but fails to resume service within observed
+    window.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_relation_asymmetry_corroboration
+  unit: flag
+  definition: Directed relation and configuration differences correspond to the failing
+    direction.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_relation_asymmetry_discriminator
+  unit: flag
+  definition: Travel direction, coverage slope and load are matched or independently controlled.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_relation_asymmetry_observation
+  unit: flag
+  definition: Failures predominantly affect one direction on the same verified pair.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_report_delivery_corroboration
+  unit: flag
+  definition: Uplink control/data delivery or RRC transport evidence localizes the report
+    delay.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_report_delivery_discriminator
+  unit: flag
+  definition: Correct event identity, clock alignment and absent decoding distinguish loss
+    from no event trigger.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_report_delivery_observation
+  unit: flag
+  definition: A UE-side report precedes a missing or late corresponding network-side report.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_beam_corroboration
+  unit: flag
+  definition: Candidate beam and recovery attempt outcomes corroborate a persistent link
+    impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_beam_discriminator
+  unit: flag
+  definition: Separate beam-specific event, actual RLF trigger and mobility execution failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_beam_observation
+  unit: flag
+  definition: Beam failure/recovery issue precedes reported connection failure on the affected
+    link.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_downlink_corroboration
+  unit: flag
+  definition: Applicable timer/counter trace and independent DL impairment agree.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_downlink_discriminator
+  unit: flag
+  definition: Separate beam recovery, random access problems and mobility timer expiry.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_downlink_observation
+  unit: flag
+  definition: Radio-link monitoring indications and failure record are consistent with
+    a DL-linked failure trigger.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_no_viable_neighbor_corroboration
+  unit: flag
+  definition: Independent coverage samples with adequate measurement opportunities corroborate
+    absence of usable overlap.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_no_viable_neighbor_discriminator
+  unit: flag
+  definition: Exclude unmeasured targets, missing relations and restricted alternatives;
+    missing data is not absence.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_no_viable_neighbor_observation
+  unit: flag
+  definition: Source link fails with no observed viable eligible candidate in transition
+    region.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_ul_access_corroboration
+  unit: flag
+  definition: MAC/RLC trace and link or access resource evidence corroborate the reported
+    trigger.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_ul_access_discriminator
+  unit: flag
+  definition: Separate DL RLM and mobility timer expiry; no inference from aggregate UL
+    throughput alone.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_rlf_ul_access_observation
+  unit: flag
+  definition: An applicable access problem or UL delivery failure is recorded before RLF.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_change_failure_corroboration
+  unit: flag
+  definition: Secondary-leg signaling/access outcome identifies affected stage while master
+    state is verified.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_change_failure_discriminator
+  unit: flag
+  definition: Exclude primary-cell handover failure and intentional secondary release.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_change_failure_observation
+  unit: flag
+  definition: An attempted secondary-leg change is unsuccessful or followed by indicated
+    SCG failure.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_recovery_corroboration
+  unit: flag
+  definition: Per-leg outcome and user-plane activity confirm the secondary leg contribution.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_recovery_discriminator
+  unit: flag
+  definition: Exclude deliberate energy/load policy release, inactivity and aggregate master
+    handover failures.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_scg_recovery_observation
+  unit: flag
+  definition: Repeated SCG failure and restoration is associated with impaired data service.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_source_command_loss_corroboration
+  unit: flag
+  definition: Source signaling attempts and link evidence support command delivery impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_source_command_loss_discriminator
+  unit: flag
+  definition: Confirm trace completeness and distinguish no command sent from failure after
+    UE receipt.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_source_command_loss_observation
+  unit: flag
+  definition: Target preparation completed but UE receipt of corresponding handover command
+    is absent or late.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_t304_expiry_corroboration
+  unit: flag
+  definition: Command and execution stage trace show completion was not achieved within
+    the configured timer.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_t304_expiry_discriminator
+  unit: flag
+  definition: Differentiate synchronization, random access and command/complete delivery
+    evidence; missing stages remain unknown.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_t304_expiry_observation
+  unit: flag
+  definition: The UE reports or logs T304 expiry associated with attempted handover.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_admission_corroboration
+  unit: flag
+  definition: Cause evidence and time-aligned target capacity/admission state support resource
+    rejection.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_admission_discriminator
+  unit: flag
+  definition: RF candidate remains viable; protocol incompatibility and path failure are
+    excluded.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_admission_observation
+  unit: flag
+  definition: Handover preparation rejection is concentrated on a target or resource class.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_rach_failure_corroboration
+  unit: flag
+  definition: PRACH/response and subsequent access-step evidence localizes where access
+    stopped.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_rach_failure_discriminator
+  unit: flag
+  definition: Separate lack of synchronization, unavailable resources and later RRC completion
+    loss.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_rach_failure_observation
+  unit: flag
+  definition: Target synchronization occurs but target random access does not complete.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_sync_failure_corroboration
+  unit: flag
+  definition: Target measurement and acquisition evidence support failure before target
+    access.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_sync_failure_discriminator
+  unit: flag
+  definition: Confirm identity and exclude random access failure after synchronization.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_sync_failure_observation
+  unit: flag
+  definition: UE receives command but fails to acquire usable target synchronization.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_ul_limited_corroboration
+  unit: flag
+  definition: Power/headroom or target receive evidence independently supports insufficient
+    uplink margin.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_ul_limited_discriminator
+  unit: flag
+  definition: Access resource validity and receiver interference are examined; DL power
+    alone is not used.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_target_ul_limited_observation
+  unit: flag
+  definition: Target is measurable and synchronized but uplink access repeatedly fails.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_trace_censoring_corroboration
+  unit: flag
+  definition: Independent inventory shows trace gaps or incompatible timestamps/correlation
+    keys.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_trace_censoring_discriminator
+  unit: flag
+  definition: An actual absent network event cannot be inferred where collection is incomplete.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_trace_censoring_observation
+  unit: flag
+  definition: Failures lack required downstream or recovery events disproportionately in
+    some data slices.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ttt_delay_corroboration
+  unit: flag
+  definition: Time-aligned filtered samples reproduce entry/reset intervals relative to
+    the available overlap.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ttt_delay_discriminator
+  unit: flag
+  definition: A valid earlier reporting opportunity is demonstrated and execution delay
+    is separated.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_ttt_delay_observation
+  unit: flag
+  definition: An event condition entered but did not persist for the configured duration
+    before impairment.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_wrong_target_corroboration
+  unit: flag
+  definition: The third cell was independently eligible/viable in the transition region.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_wrong_target_discriminator
+  unit: flag
+  definition: Exclude identity ambiguity, later unrelated movement and target outage.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_wrong_target_observation
+  unit: flag
+  definition: Target-related failure is followed by recovery on a different cell from source
+    and selected target.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_prep_reject_corroboration
+  unit: flag
+  definition: Cause and target context establish rejection during target preparation.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_prep_reject_discriminator
+  unit: flag
+  definition: No command/target random access occurred for that attempt; cause is not inferred
+    from aggregate ratio.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_prep_reject_observation
+  unit: flag
+  definition: Matching preparation request receives explicit unsuccessful outcome.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_unavailable_corroboration
+  unit: flag
+  definition: Association state and signaling traces identify an unavailable or failed
+    Xn path.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_unavailable_discriminator
+  unit: flag
+  definition: Target radio remains usable; NG path availability and approved routing policy
+    are verified.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: mobility_xn_unavailable_observation
+  unit: flag
+  definition: Expected Xn preparation is missing or unsuccessful along affected directed
+    node pairs.
+  derivation: Supply 1 only when the proposition is supported by authorized, synchronized,
+    matched and independently corroborated evidence; 0 only when explicitly refuted; omit
+    when absent, stale, ambiguous, unsupported or inapplicable. Actual feature, state,
+    release, eligible attempt denominator, time window and thresholds require local validation.
+    Composite evidence requests are not raw KPIs or a validated classifier.
+  kind: operator_derived
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous,
+    unsupported or inapplicable. Underlying observation windows, sample representativeness,
+    thresholds and proxies need local validation. Case-scoped composite evidence requests
+    are not raw KPIs or validated classifiers.
+  kind: research_control
+units:
+- units/a3-offset.yaml
+- units/a5-threshold.yaml
+- units/ttt-delay.yaml
+- units/filter-lag.yaml
+- units/hysteresis-instability.yaml
+- units/measurement-gap.yaml
+- units/measurement-object.yaml
+- units/quantity-mismatch.yaml
+- units/report-delivery.yaml
+- units/decision-delay.yaml
+- units/neighbor-missing.yaml
+- units/neighbor-excluded.yaml
+- units/identity-ambiguity.yaml
+- units/xn-unavailable.yaml
+- units/xn-prep-reject.yaml
+- units/ng-prep-reject.yaml
+- units/target-admission.yaml
+- units/context-incompatibility.yaml
+- units/preparation-timeout.yaml
+- units/relation-asymmetry.yaml
+- units/source-command-loss.yaml
+- units/target-sync-failure.yaml
+- units/target-rach-failure.yaml
+- units/rach-contention.yaml
+- units/target-ul-limited.yaml
+- units/t304-expiry.yaml
+- units/completion-loss.yaml
+- units/path-switch-failure.yaml
+- units/forwarding-gap.yaml
+- units/interruption-radio.yaml
+- units/late-handover.yaml
+- units/early-handover.yaml
+- units/wrong-target.yaml
+- units/ping-pong.yaml
+- units/dominance-oscillation.yaml
+- units/rlf-downlink.yaml
+- units/rlf-ul-access.yaml
+- units/rlf-beam.yaml
+- units/reestablishment-failure.yaml
+- units/rlf-no-viable-neighbor.yaml
+- units/idle-reselection.yaml
+- units/idle-interfreq.yaml
+- units/interfreq-execution.yaml
+- units/interrat-measurement.yaml
+- units/interrat-procedure.yaml
+- units/capability-mismatch.yaml
+- units/conditional-no-execution.yaml
+- units/conditional-execution-failure.yaml
+- units/scg-change-failure.yaml
+- units/scg-recovery.yaml
+- units/fast-mobility.yaml
+- units/corner-transition.yaml
+- units/corridor-transition.yaml
+- units/load-steering-rejected.yaml
+- units/load-steering-ineffective.yaml
+- units/boundary-residual.yaml
+- units/denominator-mismatch.yaml
+- units/trace-censoring.yaml
+- units/pair-concentration.yaml
+- units/mobility-regression.yaml

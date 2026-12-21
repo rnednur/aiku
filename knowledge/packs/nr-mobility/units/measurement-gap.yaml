@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mob.measurement-gap
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Inter-frequency measurement opportunity is inadequate
+hypothesis: A UE needing configured gaps may not have enough usable target-frequency observation
+  opportunities.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.133'
+  evidence_class: public_standard
+  scope: NR RRM performance requirements for applicable cell measurements, mobility interruption,
+    radio link monitoring and beam procedures; not field thresholds. Public mechanism context
+    only; the authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: A UE needing configured gaps may not have enough usable target-frequency observation
+    opportunities.
+  decision_question: Inter-frequency measurement opportunity is inadequate — does the matched
+    evidence support this explanation?
+  applicability: Connected NR, actual UE capability, gap configuration, SSB measurement
+    timing and target frequency.
+  confounders:
+  - Missing or incorrect measurement object suppresses a target
+  - Inter-frequency connected mobility fails despite candidate reporting
+  - UE capability or supported band context limits candidate availability
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_measurement_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_measurement_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.measurement-object
+- nr.mob.interfreq-execution
+- nr.mob.capability-mismatch
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An eligible other-frequency target is absent or measured too late during
+    failures.
+  required: true
+  condition:
+    metric: mobility_measurement_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: UE trace and configured opportunities indicate the intended target was not
+    observed in time.
+  required: true
+  condition:
+    metric: mobility_measurement_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Target is independently usable; reporting failure, eligibility and no-gap-capable
+    cohorts are separated.
+  required: true
+  condition:
+    metric: mobility_measurement_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare measurement opportunity timelines to required target observations and
+    successful cohorts.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Attribute missing observations to an actual gap/timing constraint, not frequency alone.

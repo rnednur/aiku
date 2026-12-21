@@ -1,0 +1,143 @@
+schema_version: '0.3'
+id: nr.mob.target-admission
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Target resource admission prevents prepared handover
+hypothesis: A target may reject a requested context or resource because it cannot admit
+  the relevant load or bearer requirements.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A target may reject a requested context or resource because it cannot admit
+    the relevant load or bearer requirements.
+  decision_question: Target resource admission prevents prepared handover — does the matched
+    evidence support this explanation?
+  applicability: Explicit preparation response and target resource context at attempted
+    time.
+  confounders:
+  - Xn handover preparation explicitly rejected
+  - NG-based handover preparation fails before radio execution
+  - Target UE context or capability is not supported
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_target_admission_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_target_admission_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.xn-prep-reject
+- nr.mob.ng-prep-reject
+- nr.mob.context-incompatibility
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Handover preparation rejection is concentrated on a target or resource class.
+  required: true
+  condition:
+    metric: mobility_target_admission_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Cause evidence and time-aligned target capacity/admission state support
+    resource rejection.
+  required: true
+  condition:
+    metric: mobility_target_admission_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: RF candidate remains viable; protocol incompatibility and path failure are
+    excluded.
+  required: true
+  condition:
+    metric: mobility_target_admission_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare admission outcomes for matching target load, QoS and requested context.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm resource-specific denial rather than prescribing admission thresholds.

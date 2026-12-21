@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mob.hysteresis-instability
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Small event hysteresis permits repeated boundary crossings
+hypothesis: An event exit/entry margin may be inadequate for the measured variation at
+  a boundary.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement
+    contexts. Public mechanism context only; the authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An event exit/entry margin may be inadequate for the measured variation at
+    a boundary.
+  decision_question: Small event hysteresis permits repeated boundary crossings — does
+    the matched evidence support this explanation?
+  applicability: Repeated report events for the same eligible NR pair, with actual event
+    configuration.
+  confounders:
+  - Repeated bidirectional handovers with short residence indicate potential ping-pong
+  - Time-varying relative cell quality destabilizes target suitability
+  - Relative event configuration delays an otherwise viable candidate
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_hysteresis_instability_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_hysteresis_instability_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.ping-pong
+- nr.mob.dominance-oscillation
+- nr.mob.a3-offset
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated enter and leave events cluster near the same radio boundary.
+  required: true
+  condition:
+    metric: mobility_hysteresis_instability_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: The actual event hysteresis and variability reproduce the crossings.
+  required: true
+  condition:
+    metric: mobility_hysteresis_instability_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Serving/target changes and direction of travel exclude an intentional return
+    trip.
+  required: true
+  condition:
+    metric: mobility_hysteresis_instability_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Replay measured variation and event boundaries; assess residence time separately.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Confirm report instability is not necessarily handover ping-pong.

@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.ng-prep-reject
+revision: 0.6.0
+status: draft
+domain: RAN
+title: NG-based handover preparation fails before radio execution
+hypothesis: Core-mediated preparation can fail even if target RF is acceptable.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: Core-mediated mobility signaling, handover preparation and resource allocation,
+    path switch and failure indications. Public mechanism context only; the authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS Xn- and N2-based handover, user-plane path handling and inter-system
+    mobility procedures. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Core-mediated preparation can fail even if target RF is acceptable.
+  decision_question: NG-based handover preparation fails before radio execution — does
+    the matched evidence support this explanation?
+  applicability: NG-based inter-node or applicable inter-system mobility, identified NGAP
+    transaction.
+  confounders:
+  - Xn handover preparation explicitly rejected
+  - Target resource admission prevents prepared handover
+  - Preparation response takes longer than the available procedure budget
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_ng_prep_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_ng_prep_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.xn-prep-reject
+- nr.mob.target-admission
+- nr.mob.preparation-timeout
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A matched NG handover preparation attempt receives failure or unsuccessful
+    resource allocation.
+  required: true
+  condition:
+    metric: mobility_ng_prep_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: NGAP cause and involved node evidence localize the rejection before command
+    delivery.
+  required: true
+  condition:
+    metric: mobility_ng_prep_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate missing core signaling from target rejection and post-attach path
+    switch.
+  required: true
+  condition:
+    metric: mobility_ng_prep_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Correlate source, AMF and target preparation outcomes in authorized traces.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify the unsuccessful procedure and affected resource scope.

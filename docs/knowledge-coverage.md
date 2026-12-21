@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.5 adds the [RF coverage, interference and beam management collection](../knowledge/packs/nr-rf-coverage/README.md): 62 new draft hypotheses, bringing three public research packs to 144 drafts. All remain unreviewed and unvalidated. NR mobility and handover investigations are the next proposed expansion.
+v0.6 adds the [NR mobility and handover collection](../knowledge/packs/nr-mobility/README.md): 60 draft hypotheses across six groups, bringing the four public research packs to 204 draft AIKUs. Distinguish reporting, preparation, execution, recovery and continuity, and abstain on incomplete failure histories. The next proposed expansion is capacity, congestion and scheduler investigations.
+
+v0.5 adds the [RF coverage, interference and beam management collection](../knowledge/packs/nr-rf-coverage/README.md): 62 new draft hypotheses, bringing three public research packs to 144 drafts. All remain unreviewed and unvalidated. NR mobility and handover investigations were subsequently addressed by v0.6.
 
 v0.4 adds a second [public research collection](../knowledge/packs/nr-ul-throughput/README.md) with 48 draft uplink-throughput hypotheses. The two throughput packs contain 82 draft hypotheses (not reviewed or production validated). RF coverage has since been addressed by v0.5.
 

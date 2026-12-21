@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: nr.mob.forwarding-gap
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Mobility data-forwarding transition produces packet loss or reordering
+hypothesis: Where data forwarding is used, a gap or misalignment can impair delivery despite
+  successful control signaling.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: Applicable 5GS Xn- and N2-based handover, user-plane path handling and inter-system
+    mobility procedures. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Where data forwarding is used, a gap or misalignment can impair delivery despite
+    successful control signaling.
+  decision_question: Mobility data-forwarding transition produces packet loss or reordering
+    — does the matched evidence support this explanation?
+  applicability: Applicable forwarding configuration, bearer and correlated packet/sequence
+    observations.
+  confounders:
+  - Radio transition succeeds but user-plane path establishment fails
+  - Successful handover has excessive radio service interruption
+  - Target access succeeds but radio reconfiguration completion is not confirmed
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_forwarding_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_forwarding_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.path-switch-failure
+- nr.mob.interruption-radio
+- nr.mob.completion-loss
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Packet loss or reordering clusters around confirmed radio transition.
+  required: true
+  condition:
+    metric: mobility_forwarding_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Forwarding path and sequence progression indicate the affected leg or buffered
+    packet gap.
+  required: true
+  condition:
+    metric: mobility_forwarding_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Separate normal reordering, application inactivity, radio loss and absent
+    forwarding applicability.
+  required: true
+  condition:
+    metric: mobility_forwarding_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Inspect authorized per-bearer packet timing and relevant forwarding status before/after
+    transition.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Show actual packet consequence and implicated stage rather than treating any interruption
+    as loss.

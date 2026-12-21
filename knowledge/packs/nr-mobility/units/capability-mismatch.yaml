@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: nr.mob.capability-mismatch
+revision: 0.6.0
+status: draft
+domain: RAN
+title: UE capability or supported band context limits candidate availability
+hypothesis: Target frequency, feature, or combination may be unusable for a subset of UEs
+  even if radio coverage exists.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities including supported bands, feature sets and applicable radio combinations.
+    Public mechanism context only; the authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master and secondary node roles, applicable secondary-node
+    change, release and failure recovery procedures. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Target frequency, feature, or combination may be unusable for a subset of
+    UEs even if radio coverage exists.
+  decision_question: UE capability or supported band context limits candidate availability
+    — does the matched evidence support this explanation?
+  applicability: Actual UE capability exchange, target feature requirements and topology.
+  confounders:
+  - Target UE context or capability is not supported
+  - Missing or incorrect measurement object suppresses a target
+  - Inter-frequency idle reselection is constrained by search or priority criteria
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_capability_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_capability_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.context-incompatibility
+- nr.mob.measurement-object
+- nr.mob.idle-interfreq
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Mobility failures or omissions cluster in a capability-defined cohort.
+  required: true
+  condition:
+    metric: mobility_capability_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Decoded capability and target requirements show an incompatible or unavailable
+    combination.
+  required: true
+  condition:
+    metric: mobility_capability_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Matched device/traffic/radio cohorts rule out generalized target degradation.
+  required: true
+  condition:
+    metric: mobility_capability_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare actual capabilities and target configurations rather than device marketing
+    labels.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify eligible cohort and avoid treating unsupported targets as failed opportunities.

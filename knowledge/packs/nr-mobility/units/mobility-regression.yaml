@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: nr.mob.mobility-regression
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Mobility outcome degradation follows a documented configuration change
+hypothesis: A configuration revision may be associated with a shift in eligible transition
+  outcomes.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.300'
+  evidence_class: public_standard
+  scope: NR/NG-RAN overall architecture and connected mobility, mobility robustness and
+    load balancing, including applicable Xn/NG handover, failure reports, neighbor relations
+    and data forwarding. Public mechanism context only; the authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions and scopes; stage-specific counts and aggregation
+    require actual release and implementation mapping. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A configuration revision may be associated with a shift in eligible transition
+    outcomes.
+  decision_question: Mobility outcome degradation follows a documented configuration change
+    — does the matched evidence support this explanation?
+  applicability: Authorized change history, precise effective time, scope and matched baseline/control.
+  confounders:
+  - Relative event configuration delays an otherwise viable candidate
+  - Directed neighbor behavior is asymmetric in a bidirectional corridor
+  - Mobility KPI discrepancy arises from mismatched procedure denominator
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_mobility_regression_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_mobility_regression_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.a3-offset
+- nr.mob.relation-asymmetry
+- nr.mob.denominator-mismatch
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Pair- or cohort-specific mobility outcomes deteriorate after a relevant
+    recorded change.
+  required: true
+  condition:
+    metric: mobility_mobility_regression_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Stage and config differences align with a plausible mechanism and matched
+    controls.
+  required: true
+  condition:
+    metric: mobility_mobility_regression_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude concurrent outages, seasonality, traffic/device shifts and reporting
+    changes.
+  required: true
+  condition:
+    metric: mobility_mobility_regression_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Compare pre/post change outcomes and unaffected matched pairs; document remaining
+    confounding.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Treat as candidate regression, not proof or permission to revert configuration.

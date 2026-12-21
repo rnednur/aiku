@@ -1,0 +1,142 @@
+schema_version: '0.3'
+id: nr.mob.scg-change-failure
+revision: 0.6.0
+status: draft
+domain: RAN
+title: Secondary-node or PSCell mobility change fails without necessarily losing master
+  connection
+hypothesis: An MR-DC secondary-leg change can fail while the master leg remains connected.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master and secondary node roles, applicable secondary-node
+    change, release and failure recovery procedures. Public mechanism context only; the
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC measurement configuration and events, filtering, conditional reconfiguration,
+    mobility reconfiguration, failure/re-establishment and applicable timers. Feature support
+    and configured values are deployment-specific. Public mechanism context only; the authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.423'
+  evidence_class: public_standard
+  scope: Applicable Xn procedures, target preparation and unsuccessful outcome, mobility
+    and failure-report signaling, context transfer and secondary-node procedures. Public
+    mechanism context only; the authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: An MR-DC secondary-leg change can fail while the master leg remains connected.
+  decision_question: Secondary-node or PSCell mobility change fails without necessarily
+    losing master connection — does the matched evidence support this explanation?
+  applicability: Actual MR-DC mode and applicable SN/PSCell procedure and MCG/SCG context.
+  confounders:
+  - Repeated failure and recovery of secondary leg degrades continuity
+  - Target UE context or capability is not supported
+  - Target random access fails during handover execution
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: mobility_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: mobility_scg_change_failure_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: mobility_scg_change_failure_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- nr.mob.scg-recovery
+- nr.mob.context-incompatibility
+- nr.mob.target-rach-failure
+evidence:
+- id: symptom
+  description: An independently established mobility, connection recovery, service continuity
+    or procedure-evidence discrepancy exists for a defined eligible cohort and matched
+    comparison. This is not a declaration of a network fault.
+  required: true
+  condition:
+    metric: mobility_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An attempted secondary-leg change is unsuccessful or followed by indicated
+    SCG failure.
+  required: true
+  condition:
+    metric: mobility_scg_change_failure_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Secondary-leg signaling/access outcome identifies affected stage while master
+    state is verified.
+  required: true
+  condition:
+    metric: mobility_scg_change_failure_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude primary-cell handover failure and intentional secondary release.
+  required: true
+  condition:
+    metric: mobility_scg_change_failure_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: Trace master and secondary node outcomes separately and correlate NR radio service.
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard
+      unapproved collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Identify secondary-leg mobility failure and data-path impact without counting it as
+    all-service RLF.
