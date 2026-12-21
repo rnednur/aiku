@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-reboot-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified gateway or modem restart interrupts qualified FWA service
+hypothesis: A gateway reboot may terminate local and WAN service; uptime decrease alone does not
+  identify reboot cause.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A gateway reboot may terminate local and WAN service; uptime decrease alone does not
+    identify reboot cause.
+  decision_question: 'Does matched evidence support this candidate: Verified gateway or modem restart
+    interrupts qualified FWA service?'
+  applicability: Actual scoped gateway identity/lifecycle, boot/uplink and independently qualified
+    active service chronology.
+  confounders:
+  - Verified gateway power loss or instability interrupts service
+  - Gateway software or configuration change is temporally associated with changed service behavior
+  - FWA CPE lacks confirmed successful applicable cellular registration
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_reboot_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_reboot_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-power-gap
+- fwa.exp.cpe-software-change
+- fwa.exp.access-registration-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Confirmed reboot/restart overlaps known service interruption.
+  required: true
+  condition:
+    metric: fwa_cpe_reboot_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent gateway event and session/local service recovery corroborate interruption.
+  required: true
+  condition:
+    metric: fwa_cpe_reboot_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude counter reset, collector restart, normal planned operation, unrelated device
+    and missing follow-up.
+  required: true
+  condition:
+    metric: fwa_cpe_reboot_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track verified lifecycle and first confirmed useful service, not infer reboot
+    cause or restart equipment.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track verified lifecycle and first confirmed useful service, not infer reboot cause or restart
+    equipment. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

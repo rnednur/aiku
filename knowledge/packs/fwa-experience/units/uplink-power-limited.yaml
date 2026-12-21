@@ -1,0 +1,165 @@
+schema_version: '0.3'
+id: fwa.exp.uplink-power-limited
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: FWA uplink service is constrained by verified transmit-power headroom or effective power
+  limits
+hypothesis: An uplink-limited fixed terminal can have acceptable DL measurements; headroom semantics,
+  active grants and power control context matter.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: 38.101-1
+  evidence_class: public_standard
+  scope: 'Clause 6.2: maximum output power, applicable MPR/A-MPR and configured maximum power; FR1
+    standalone and specified configurations only. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.'
+- source_id: 38.101-2
+  evidence_class: public_standard
+  scope: Applicable FR2 standalone radio transmission and reception requirements; actual band, capability,
+    config and release required. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.101'
+  evidence_class: public_standard
+  scope: Applicable LTE UE transmit power and radio transmission/reception requirements; verify
+    device and deployment applicability. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: Applicable physical layer data procedures, DL/UL allocations, layers, MCS/TBS, feedback
+    and sounding context; verify configured applicability. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+research_notes:
+  mechanism: An uplink-limited fixed terminal can have acceptable DL measurements; headroom semantics,
+    active grants and power control context matter.
+  decision_question: 'Does matched evidence support this candidate: FWA uplink service is constrained
+    by verified transmit-power headroom or effective power limits?'
+  applicability: Actual RAT, band/power class, PHR type, applicable configured power and eligible
+    active UL demand.
+  confounders:
+  - Active FWA uplink demand receives inadequate eligible grant service
+  - Actual FWA cellular reference signal is persistently weak under qualified comparable context
+  - Repeated radio recovery or retransmission reduces qualified FWA useful delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_uplink_power_limited_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_uplink_power_limited_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.ul-resource-starvation
+- fwa.exp.radio-coverage-gap
+- fwa.exp.radio-recovery-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified UL service deficit accompanies actual power-limited condition during eligible
+    allocations.
+  required: true
+  condition:
+    metric: fwa_uplink_power_limited_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent UL grants, power/headroom and delivery/recovery evidence corroborate
+    limitation.
+  required: true
+  condition:
+    metric: fwa_uplink_power_limited_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle demand, low UL allocation, missing power report, configured-grant behavior
+    and nonradio limitation.
+  required: true
+  condition:
+    metric: fwa_uplink_power_limited_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate active UL service, headroom, applicable limits and observed throughput;
+    no transmit-power change.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate active UL service, headroom, applicable limits and observed throughput; no transmit-power
+    change. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

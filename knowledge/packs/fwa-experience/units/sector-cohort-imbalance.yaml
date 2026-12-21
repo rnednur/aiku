@@ -1,0 +1,162 @@
+schema_version: '0.3'
+id: fwa.exp.sector-cohort-imbalance
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: FWA cohort experiences constrained service on one resource group while alternatives have
+  qualified spare capacity
+hypothesis: Sector/band imbalance can coexist with coverage and capability constraints; spare nominal
+  capacity elsewhere does not imply eligibility.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+research_notes:
+  mechanism: Sector/band imbalance can coexist with coverage and capability constraints; spare nominal
+    capacity elsewhere does not imply eligibility.
+  decision_question: 'Does matched evidence support this candidate: FWA cohort experiences constrained
+    service on one resource group while alternatives have qualified spare capacity?'
+  applicability: Matched effective cohort, actual candidate resource group capability, available
+    capacity and verified alternate eligibility.
+  confounders:
+  - Actual CPE serving cell or band differs from the qualified candidate
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  - RF-feasible FWA candidate lacks verified usable busy-hour service capacity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_sector_cohort_imbalance_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_sector_cohort_imbalance_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.candidate-serving-mismatch
+- fwa.exp.busy-hour-capacity
+- fwa.exp.qualification-capacity-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified constrained group has persistent demand/service pressure while independently
+    observed eligible alternatives have useful spare service.
+  required: true
+  condition:
+    metric: fwa_sector_cohort_imbalance_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent resource/demand/measurement and candidate-context data establish imbalance
+    and feasible exposure.
+  required: true
+  condition:
+    metric: fwa_sector_cohort_imbalance_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unreachable or unsupported alternatives, differing bandwidth/load, policy
+    constraints and correlation without actual service deficit.
+  required: true
+  condition:
+    metric: fwa_sector_cohort_imbalance_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report observed imbalance and uncertain feasible candidates; no load-balancing
+    action.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report observed imbalance and uncertain feasible candidates; no load-balancing action. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

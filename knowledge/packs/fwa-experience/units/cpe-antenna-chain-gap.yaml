@@ -1,0 +1,153 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-antenna-chain-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified CPE antenna branch or receive-chain condition reduces useful radio performance
+hypothesis: Applicable receive diversity or antenna configuration may reduce effective link performance
+  independently of field strength.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: Applicable physical layer data procedures, DL/UL allocations, layers, MCS/TBS, feedback
+    and sounding context; verify configured applicability. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable receive diversity or antenna configuration may reduce effective link performance
+    independently of field strength.
+  decision_question: 'Does matched evidence support this candidate: Verified CPE antenna branch
+    or receive-chain condition reduces useful radio performance?'
+  applicability: Actual CPE antenna/port configuration and capability, qualified per-branch telemetry
+    if available, matched channel and carrier.
+  confounders:
+  - Qualified fixed CPE placement or orientation is associated with poorer cellular radio quality
+  - Available spatial-layer service is lower than qualified comparable radio expectation
+  - Radio quality degrades despite comparable reference signal strength
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_antenna_chain_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_antenna_chain_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-placement-gap
+- fwa.exp.cpe-rank-limited
+- fwa.exp.radio-interference-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Branch/chain condition or imbalance coincides with qualified reduced rank or useful
+    service.
+  required: true
+  condition:
+    metric: fwa_cpe_antenna_chain_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent authorized device state and radio allocation/delivery corroborate an
+    affected receive configuration.
+  required: true
+  condition:
+    metric: fwa_cpe_antenna_chain_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude expected polarization/beam effects, rank-limited channel, unsupported per-chain
+    metrics and incomparable device models.
+  required: true
+  condition:
+    metric: fwa_cpe_antenna_chain_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare device-specific qualified chain and active rank evidence; no physical
+    disconnection or configuration change.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare device-specific qualified chain and active rank evidence; no physical disconnection
+    or configuration change. Preserve qualifying exposure, known and unresolved outcomes, model
+    and boundary provenance, and independent evidence.

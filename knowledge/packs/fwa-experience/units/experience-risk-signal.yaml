@@ -1,0 +1,158 @@
+schema_version: '0.3'
+id: fwa.exp.experience-risk-signal
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Repeated independently qualified service impairment is a potential experience-risk signal,
+  not a churn prediction
+hypothesis: Network outcomes can indicate technical exposure; customer perception, contractual satisfaction
+  and churn require independent business evidence.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Network outcomes can indicate technical exposure; customer perception, contractual
+    satisfaction and churn require independent business evidence.
+  decision_question: 'Does matched evidence support this candidate: Repeated independently qualified
+    service impairment is a potential experience-risk signal, not a churn prediction?'
+  applicability: Pseudonymized premise-level qualified service cohort and approved experience criterion;
+    no personal profile or sensitive account attribute.
+  confounders:
+  - Qualified FWA premise experiences repeated service shortfall across comparable windows
+  - Qualified FWA service worsens without corresponding validated fault notification
+  - FWA experience trend is confounded by changing eligible observation population or grain
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_experience_risk_signal_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_experience_risk_signal_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.chronic-service-degradation
+- fwa.exp.silent-service-degradation
+- fwa.exp.cohort-denominator-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Multiple confirmed service deficits or sustained adverse service exposure occur against
+    qualified reference.
+  required: true
+  condition:
+    metric: fwa_experience_risk_signal_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent delivery, radio/local/path and exposure accounting corroborate technical
+    risk signal.
+  required: true
+  condition:
+    metric: fwa_experience_risk_signal_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude observation bias, mismatched service criteria, idle demand, account-level
+    causal inference and unknown service intervals.
+  required: true
+  condition:
+    metric: fwa_experience_risk_signal_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report technical exposure and uncertainty only; business outcomes and prioritization
+    remain external policy.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report technical exposure and uncertainty only; business outcomes and prioritization remain
+    external policy. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

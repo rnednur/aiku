@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: fwa.exp.household-association-change
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Customer fingerprint mixes sessions or device observations across changed gateway or premise
+  association
+hypothesis: Device replacement, reassignment and shared gateway can invalidate historical joins;
+  identity is effective-time rather than a permanent inference.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF507
+  evidence_class: public_standard
+  scope: Applicable multi-dwelling multi-tenant 5G FWA architecture and service boundaries; no inference
+    that a deployment uses shared gateway architecture. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Device replacement, reassignment and shared gateway can invalidate historical joins;
+    identity is effective-time rather than a permanent inference.
+  decision_question: 'Does matched evidence support this candidate: Customer fingerprint mixes sessions
+    or device observations across changed gateway or premise association?'
+  applicability: Approved pseudonymized premise/gateway/session relationship with validity and known
+    lineage.
+  confounders:
+  - Qualification location uncertainty changes plausible serving candidates or predictions
+  - Gateway software or configuration change is temporally associated with changed service behavior
+  - FWA experience trend is confounded by changing eligible observation population or grain
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_household_association_change_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_household_association_change_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.address-location-uncertain
+- fwa.exp.cpe-software-change
+- fwa.exp.cohort-denominator-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Historical service record includes mismatched effective gateway or premise association.
+  required: true
+  condition:
+    metric: fwa_household_association_change_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent inventory/service relationship records corroborate change or ambiguity.
+  required: true
+  condition:
+    metric: fwa_household_association_change_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude legitimate same-premise replacement joined with valid lineage, shared architecture,
+    unknown mapping and duplicate record artifacts.
+  required: true
+  condition:
+    metric: fwa_household_association_change_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Retain effective-time identity and provenance; unresolved observations stay
+    unclassified.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Retain effective-time identity and provenance; unresolved observations stay unclassified. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

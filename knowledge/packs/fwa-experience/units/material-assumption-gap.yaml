@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: fwa.exp.material-assumption-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Predicted FWA penetration depends on unsupported building material assumptions
+hypothesis: Material and structure properties alter propagation; a building age/category or footprint
+  is not a measured material composition.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.2040
+  evidence_class: public_standard
+  scope: Material/structure propagation context across specified frequency range; does not establish
+    actual material or measured attenuation. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: P.2109
+  evidence_class: public_standard
+  scope: Statistical building entry loss prediction; not a measured loss or a model of every building.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+research_notes:
+  mechanism: Material and structure properties alter propagation; a building age/category or footprint
+    is not a measured material composition.
+  decision_question: 'Does matched evidence support this candidate: Predicted FWA penetration depends
+    on unsupported building material assumptions?'
+  applicability: Actual authorized material provenance or plausible model classes, frequency and
+    construction uncertainty.
+  confounders:
+  - Qualified building entry loss contributes to poor indoor cellular radio coverage
+  - Qualification geometry omits relevant height, footprint or obstruction context
+  - Observed eligible FWA service differs from a qualified prequalification prediction
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_material_assumption_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_material_assumption_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.building-entry-loss
+- fwa.exp.building-geometry-gap
+- fwa.exp.qualification-calibration-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Forecast changes substantially across plausible material/loss scenarios or conflicts
+    with independently established material category.
+  required: true
+  condition:
+    metric: fwa_material_assumption_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent building metadata and calibrated scenario evidence corroborate the assumption
+    discrepancy.
+  required: true
+  condition:
+    metric: fwa_material_assumption_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude verified material or model robust across scenarios, other obstruction, unknown
+    install position and unqualified loss model.
+  required: true
+  condition:
+    metric: fwa_material_assumption_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Retain material as unknown when absent; provide model sensitivity ranges and
+    actual validation requirements.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Retain material as unknown when absent; provide model sensitivity ranges and actual validation
+    requirements. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

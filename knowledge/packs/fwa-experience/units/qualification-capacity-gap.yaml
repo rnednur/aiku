@@ -1,0 +1,159 @@
+schema_version: '0.3'
+id: fwa.exp.qualification-capacity-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: RF-feasible FWA candidate lacks verified usable busy-hour service capacity
+hypothesis: Strong radio feasibility does not establish sustainable aggregate service; eligibility
+  depends on approved demand, capacity, concurrency and uncertainty assumptions.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: Applicable physical layer data procedures, DL/UL allocations, layers, MCS/TBS, feedback
+    and sounding context; verify configured applicability. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Strong radio feasibility does not establish sustainable aggregate service; eligibility
+    depends on approved demand, capacity, concurrency and uncertainty assumptions.
+  decision_question: 'Does matched evidence support this candidate: RF-feasible FWA candidate lacks
+    verified usable busy-hour service capacity?'
+  applicability: Actual candidate sector/band, effective resource/capacity policy, forecast load
+    scenario and eligible service target.
+  confounders:
+  - Observed eligible FWA service differs from a qualified prequalification prediction
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  - Actual CPE serving cell or band differs from the qualified candidate
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_qualification_capacity_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_qualification_capacity_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.qualification-calibration-gap
+- fwa.exp.busy-hour-capacity
+- fwa.exp.candidate-serving-mismatch
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Approved model or matched active demand indicates insufficient usable service headroom
+    for the scenario.
+  required: true
+  condition:
+    metric: fwa_qualification_capacity_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent current resource/demand and delivery evidence corroborate the capacity
+    risk or bound uncertainty; distinguish observed from forecast.
+  required: true
+  condition:
+    metric: fwa_qualification_capacity_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude inactive demand, wrong candidate, unused but inaccessible resources, stale
+    policy and assumed guaranteed per-user speed.
+  required: true
+  condition:
+    metric: fwa_qualification_capacity_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report RF feasibility separately from demand/capacity scenario and policy;
+    no admission decision or universal threshold.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report RF feasibility separately from demand/capacity scenario and policy; no admission decision
+    or universal threshold. Preserve qualifying exposure, known and unresolved outcomes, model and
+    boundary provenance, and independent evidence.

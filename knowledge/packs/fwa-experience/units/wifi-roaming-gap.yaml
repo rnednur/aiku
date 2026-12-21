@@ -1,0 +1,138 @@
+schema_version: '0.3'
+id: fwa.exp.wifi-roaming-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified client AP transition coincides with local service interruption
+hypothesis: Client roaming may briefly interrupt service; transition count alone does not show impact.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF398
+  evidence_class: public_standard
+  scope: Controlled laboratory Wi-Fi test context and measurement conditions; not an in-field guarantee
+    or operator-specific threshold. No testing is initiated. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Client roaming may briefly interrupt service; transition count alone does not show
+    impact.
+  decision_question: 'Does matched evidence support this candidate: Qualified client AP transition
+    coincides with local service interruption?'
+  applicability: Actual multi-AP local network, verified client association transition and eligible
+    service exposure.
+  confounders:
+  - Actual local client band or AP differs from verified expected eligible association
+  - Qualified mesh or extender backhaul constrains downstream local delivery
+  - Qualified FWA useful service repeatedly drops and returns during active eligible exposure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_wifi_roaming_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_wifi_roaming_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.wifi-band-association
+- fwa.exp.mesh-backhaul-gap
+- fwa.exp.intermittent-outage
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known local delivery gap aligns with verified AP transition.
+  required: true
+  condition:
+    metric: fwa_wifi_roaming_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent association/outcome and stable WAN history corroborate local continuity
+    gap.
+  required: true
+  condition:
+    metric: fwa_wifi_roaming_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle movement, intentionally disconnected client, WAN outage, duplicate records
+    and missing follow-up.
+  required: true
+  condition:
+    metric: fwa_wifi_roaming_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track association transition and actual delivery recovery independently.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track association transition and actual delivery recovery independently. Preserve qualifying
+    exposure, known and unresolved outcomes, model and boundary provenance, and independent evidence.

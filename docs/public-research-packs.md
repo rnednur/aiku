@@ -173,3 +173,20 @@ timeout/cache cohort and application gateway status from access/core loss.
 Explicitly retain multiple contributions and unresolved boundaries. The 66
 draft units and 32 synthetic examples are not field-accuracy validation or
 implementation of network instrumentation. No probes or queries are sent.
+
+
+## v0.14 FWA qualification and experience expansion
+
+Separate candidate forecast and actual installation/traffic-bearing serving
+resource, compatible measured service and policy criterion. Propagation models
+require geometry, frequency, scenario, material/height uncertainty and local
+calibration; no exact premise prediction is provided. Distinguish actual
+eligible radio resources and power/quality from nominal rate, actual demand
+and profile enforcement. Local Wi-Fi/mesh/wired boundaries, gateway health,
+cellular WAN, transport/core and application delivery can independently differ.
+Test results require comparable scope and existing permitted measurements.
+Preserve independently qualified customer-service observations, exposure,
+pseudonymous effective-time relationships and coverage; absence of telemetry
+is not customer downtime, and technical risk is not churn prediction. The
+72 drafts and 43 synthetic examples do not provide a live qualification model,
+actual device diagnostics, production data integration or field-accuracy claim.

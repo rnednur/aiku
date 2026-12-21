@@ -181,3 +181,42 @@ aiku evidence-plan knowledge/packs/transport-core --observation examples/evidenc
 The two plans preserve missing corroboration/discrimination as unknown and emit
 inert dependency metadata. Provenance, actual effective joins, query logic and
 scope authorization must still be implemented in a private harness.
+
+
+## v0.14: catalog revision 0.4.0 and FWA premise service evidence
+
+[Catalog revision 0.4.0](../examples/capabilities/telecom-v0.4.yaml) preserves all
+40 earlier capability definitions and 30 logical sources. Six new primitives
+and six composites extend it to 52 capabilities (36 primitive, 16 composite)
+and 36 logical sources. Older versions are retained for exact pins.
+
+| New primitive | Required semantics |
+| --- | --- |
+| `synthetic.fwa_service_binding` | Effective-time premise/gateway to actual session, cell and directional path linkage with shared-resource and ambiguity context |
+| `synthetic.premises_geometry` | Qualified geometry, source/revision, horizontal/vertical reference, uncertainty and installation/obstruction context; missing material/height explicit |
+| `synthetic.qualification_forecast` | Candidate resource, model version, forecast distribution, capacity and effective abstract criterion; not measured service or eligibility decision |
+| `synthetic.gateway_health` | Existing authorized lifecycle/protection/resource state with completeness; no real identifiers or actions |
+| `synthetic.home_link_quality` | Actual local link, Wi-Fi/mesh/wired scope, association and qualified eligible delivery |
+| `synthetic.fwa_service_experience` | Existing observed premise-boundary service/test method, demand, outcome and coverage |
+
+The three recipe pairs separately request e2/e3 for post-install qualification
+calibration, local Wi-Fi boundary and busy-hour shared radio service. They share
+nine primitives, including the existing effective session-path binding,
+transport quality, radio quality, demand and unique delivery. All plans require
+pseudonymous premise, gateway, actual session, cell, path, local-link, direction
+and time; qualification also needs a distinct candidate-cell scope. Match
+effective-time relationships and actual boundaries independently. Scope
+field matching alone is not a join or validation of actual raw results.
+
+- [Qualification calibration](../examples/recipes/fwa-qualification-calibration.md)
+  and [overlay](../examples/evidence-bindings/fwa-qualification-catalog.yaml).
+- [Home Wi-Fi versus WAN](../examples/recipes/fwa-home-wifi-boundary.md)
+  and [overlay](../examples/evidence-bindings/fwa-home-wifi-catalog.yaml).
+- [Busy-hour capacity](../examples/recipes/fwa-busy-hour-capacity.md)
+  and [overlay](../examples/evidence-bindings/fwa-busy-hour-catalog.yaml).
+
+See the [FWA pack](../knowledge/packs/fwa-experience/README.md) for CLI calls
+and the [premise fingerprint walkthrough](../examples/fwa/fingerprint-walkthrough.md).
+The qualification recipe applies to installed comparable service, not
+pre-sale unknown service; missing input remains unknown. No queries, active
+tests, geometry calculations, policy decisions or customer models are invoked.

@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: fwa.exp.vegetation-seasonal-loss
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Seasonal or changed vegetation plausibly contributes to fixed-link attenuation
+hypothesis: Vegetation loss depends on frequency, path interaction and seasonal state; change requires
+  matched RF and environmental evidence.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.833
+  evidence_class: public_standard
+  scope: Vegetation attenuation prediction context; actual path, frequency and scenario applicability
+    required. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: P.1411
+  evidence_class: public_standard
+  scope: Applicable short-range outdoor propagation and prediction context; actual geometry and
+    scenario calibration required. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Vegetation loss depends on frequency, path interaction and seasonal state; change requires
+    matched RF and environmental evidence.
+  decision_question: 'Does matched evidence support this candidate: Seasonal or changed vegetation
+    plausibly contributes to fixed-link attenuation?'
+  applicability: Actual path/frequency and authorized coarse vegetation context with time validity,
+    fixed installation and comparable radio observations.
+  confounders:
+  - Terrain or built obstruction plausibly limits the actual cellular path
+  - FWA historical service comparison changes with environmental or usage-season cohort
+  - Qualified fixed CPE placement or orientation is associated with poorer cellular radio quality
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_vegetation_seasonal_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_vegetation_seasonal_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.terrain-obstruction
+- fwa.exp.seasonal-cohort-shift
+- fwa.exp.cpe-placement-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified recurring or changed RF attenuation aligns with verified vegetation condition.
+  required: true
+  condition:
+    metric: fwa_vegetation_seasonal_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent propagation context and matched controls corroborate plausible vegetation
+    contribution.
+  required: true
+  condition:
+    metric: fwa_vegetation_seasonal_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude changed serving beam/cell, moisture/other weather confounding, antenna movement,
+    coverage bias and incomplete observations.
+  required: true
+  condition:
+    metric: fwa_vegetation_seasonal_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare qualified seasonal strata and model uncertainty; avoid assuming a
+    tree or specific property condition.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare qualified seasonal strata and model uncertainty; avoid assuming a tree or specific property
+    condition. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

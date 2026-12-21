@@ -1,0 +1,159 @@
+schema_version: '0.3'
+id: fwa.exp.uplink-downlink-asymmetry
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified FWA service differs materially by direction under comparable eligible exposure
+hypothesis: UL and DL radio resource, power, local link and traffic demand differ; asymmetry alone
+  is not proof of impairment.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: UL and DL radio resource, power, local link and traffic demand differ; asymmetry alone
+    is not proof of impairment.
+  decision_question: 'Does matched evidence support this candidate: Qualified FWA service differs
+    materially by direction under comparable eligible exposure?'
+  applicability: Actual service profile by direction, qualified active demand and local/WAN/radio
+    boundary data.
+  confounders:
+  - FWA uplink service is constrained by verified transmit-power headroom or effective power limits
+  - Active FWA uplink demand receives inadequate eligible grant service
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_uplink_downlink_asymmetry_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_uplink_downlink_asymmetry_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.uplink-power-limited
+- fwa.exp.ul-resource-starvation
+- fwa.exp.home-wifi-bottleneck
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: One direction shows verified service deficit against its own qualified reference.
+  required: true
+  condition:
+    metric: fwa_uplink_downlink_asymmetry_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent directional radio/local/path observations corroborate affected portion.
+  required: true
+  condition:
+    metric: fwa_uplink_downlink_asymmetry_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude expected directional policy/traffic difference, mismatched test, UL/DL metric
+    conflation and unobserved demand.
+  required: true
+  condition:
+    metric: fwa_uplink_downlink_asymmetry_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track UL and DL service separately with approved directional criteria and
+    known exposure.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track UL and DL service separately with approved directional criteria and known exposure. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

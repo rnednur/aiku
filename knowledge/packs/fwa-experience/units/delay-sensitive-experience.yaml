@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: fwa.exp.delay-sensitive-experience
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified interactive FWA service suffers elevated delay or variation despite acceptable
+  throughput
+hypothesis: Interactive experience depends on timely delivery, jitter and loss as well as throughput;
+  app-specific criterion must be verified.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC3393
+  evidence_class: public_standard
+  scope: Qualified IP packet delay variation with explicit sample and selection semantics. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC7567
+  evidence_class: public_standard
+  scope: Best-current-practice queue management and load-dependent delay context, no recommendation
+    to modify deployed equipment. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Interactive experience depends on timely delivery, jitter and loss as well as throughput;
+    app-specific criterion must be verified.
+  decision_question: 'Does matched evidence support this candidate: Qualified interactive FWA service
+    suffers elevated delay or variation despite acceptable throughput?'
+  applicability: Actual approved abstract service type and directional or RTT measurement scope,
+    eligible traffic and baseline.
+  confounders:
+  - Gateway or access queue adds qualified load-dependent delay
+  - Qualified FWA delivery is impaired on verified transport or core portion of actual service path
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_delay_sensitive_experience_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_delay_sensitive_experience_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.local-wan-queue
+- fwa.exp.transport-service-gap
+- fwa.exp.home-wifi-bottleneck
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known service delay/variation worsens during qualifying interactions despite comparable
+    throughput.
+  required: true
+  condition:
+    metric: fwa_delay_sensitive_experience_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent measured delay/loss and boundary/service observations corroborate impact.
+  required: true
+  condition:
+    metric: fwa_delay_sensitive_experience_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude incomparable RTT/one-way/jitter metrics, changed app endpoint, missing demand
+    and unsupported universal threshold.
+  required: true
+  condition:
+    metric: fwa_delay_sensitive_experience_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report actual service criterion, measured latency/loss and uncertainty by
+    boundary.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report actual service criterion, measured latency/loss and uncertainty by boundary. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

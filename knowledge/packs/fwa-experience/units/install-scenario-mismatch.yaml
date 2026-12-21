@@ -1,0 +1,153 @@
+schema_version: '0.3'
+id: fwa.exp.install-scenario-mismatch
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Actual installation differs from the premise qualification scenario
+hypothesis: Indoor, window-side, outdoor or shared receiver scenarios can imply different radio
+  and local delivery conditions; prediction must match actual scenario.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.2109
+  evidence_class: public_standard
+  scope: Statistical building entry loss prediction; not a measured loss or a model of every building.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF507
+  evidence_class: public_standard
+  scope: Applicable multi-dwelling multi-tenant 5G FWA architecture and service boundaries; no inference
+    that a deployment uses shared gateway architecture. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Indoor, window-side, outdoor or shared receiver scenarios can imply different radio
+    and local delivery conditions; prediction must match actual scenario.
+  decision_question: 'Does matched evidence support this candidate: Actual installation differs
+    from the premise qualification scenario?'
+  applicability: Versioned approved qualification scenario and independently verified actual installed
+    CPE role/location category.
+  confounders:
+  - Observed eligible FWA service differs from a qualified prequalification prediction
+  - Qualified building entry loss contributes to poor indoor cellular radio coverage
+  - Qualification location uncertainty changes plausible serving candidates or predictions
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_install_scenario_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_install_scenario_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.qualification-calibration-gap
+- fwa.exp.building-entry-loss
+- fwa.exp.address-location-uncertain
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual installation categories or effective serving candidate differ from modeled
+    scenario.
+  required: true
+  condition:
+    metric: fwa_install_scenario_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched installation metadata and measured service or RF evidence corroborate the
+    mismatch.
+  required: true
+  condition:
+    metric: fwa_install_scenario_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentionally allowed scenario changes, stale installation record, identical
+    effective path and uncertain classification.
+  required: true
+  condition:
+    metric: fwa_install_scenario_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate approved scenario, observed installation and model re-evaluation;
+    no physical relocation instruction.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate approved scenario, observed installation and model re-evaluation; no physical relocation
+    instruction. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

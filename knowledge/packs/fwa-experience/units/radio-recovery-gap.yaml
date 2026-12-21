@@ -1,0 +1,154 @@
+schema_version: '0.3'
+id: fwa.exp.radio-recovery-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Repeated radio recovery or retransmission reduces qualified FWA useful delivery
+hypothesis: HARQ/RLC recovery can consume resources and delay useful SDU delivery; attempts and
+  final packet outcomes differ.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segment and recovery context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.322'
+  evidence_class: public_standard
+  scope: LTE RLC transfer modes and applicable recovery/reassembly context. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: HARQ/RLC recovery can consume resources and delay useful SDU delivery; attempts and
+    final packet outcomes differ.
+  decision_question: 'Does matched evidence support this candidate: Repeated radio recovery or retransmission
+    reduces qualified FWA useful delivery?'
+  applicability: Actual bearer, active demand, true transmission attempts, allocation and known
+    outcome boundaries.
+  confounders:
+  - Radio quality degrades despite comparable reference signal strength
+  - FWA uplink service is constrained by verified transmit-power headroom or effective power limits
+  - Qualified FWA delivery is impaired on verified transport or core portion of actual service path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_radio_recovery_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_radio_recovery_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.radio-interference-gap
+- fwa.exp.uplink-power-limited
+- fwa.exp.transport-service-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified repeated recovery rises while useful delivery or delay worsens.
+  required: true
+  condition:
+    metric: fwa_radio_recovery_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched HARQ/RLC and delivered service evidence corroborate useful-resource loss
+    or delay.
+  required: true
+  condition:
+    metric: fwa_radio_recovery_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude deliberate repetitions, successful recovery without service impact, missing
+    feedback, nonradio loss and count duplication.
+  required: true
+  condition:
+    metric: fwa_radio_recovery_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track first/final outcomes and unique delivery, not sum overlapped attempts.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track first/final outcomes and unique delivery, not sum overlapped attempts. Preserve qualifying
+    exposure, known and unresolved outcomes, model and boundary provenance, and independent evidence.

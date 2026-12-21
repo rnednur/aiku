@@ -1,0 +1,153 @@
+schema_version: '0.3'
+id: fwa.exp.serving-cell-instability
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Fixed CPE experiences repeated verified serving changes alongside service impairment
+hypothesis: A fixed premise can still reselect or hand over because of radio or network state; changes
+  alone are not abnormal.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.304'
+  evidence_class: public_standard
+  scope: NR idle/inactive cell selection and reselection, frequency priorities, measurement and
+    suitability criteria. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A fixed premise can still reselect or hand over because of radio or network state;
+    changes alone are not abnormal.
+  decision_question: 'Does matched evidence support this candidate: Fixed CPE experiences repeated
+    verified serving changes alongside service impairment?'
+  applicability: Actual fixed installation, serving identity history, applicable connected/idle
+    procedure and eligible demand.
+  confounders:
+  - Actual CPE serving cell or band differs from the qualified candidate
+  - Actual FWA cellular reference signal is persistently weak under qualified comparable context
+  - Qualified FWA useful service repeatedly drops and returns during active eligible exposure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_serving_cell_instability_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_serving_cell_instability_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.candidate-serving-mismatch
+- fwa.exp.radio-coverage-gap
+- fwa.exp.intermittent-outage
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated qualified serving transitions align with confirmed interruption or service
+    degradation.
+  required: true
+  condition:
+    metric: fwa_serving_cell_instability_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent mobility/procedure and delivered service histories corroborate the affected
+    stage.
+  required: true
+  condition:
+    metric: fwa_serving_cell_instability_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended mobility/load policy, idle reselection without impact, identity
+    reuse, wrong CPE and censored histories.
+  required: true
+  condition:
+    metric: fwa_serving_cell_instability_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Track transitions and known useful service gaps by actual role and interval.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Track transitions and known useful service gaps by actual role and interval. Preserve qualifying
+    exposure, known and unresolved outcomes, model and boundary provenance, and independent evidence.

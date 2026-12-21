@@ -1,0 +1,61 @@
+schema_version: '0.1'
+binding_id: synthetic.fwa_home_wifi_boundary.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.fwa.experience
+pack_version: 0.14.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.4.0
+bindings:
+- unit_id: fwa.exp.home-wifi-bottleneck
+  unit_revision: 0.14.0
+  evidence_id: e2
+  metric: fwa_home_wifi_bottleneck_corroboration
+  unit: flag
+  recipe_id: synthetic.fwa_home_wifi_boundary
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_fwa_home_wifi
+  capability_version: 0.1.0
+  source_refs: &id001
+  - synthetic.fwa_service_inventory
+  - synthetic.fwa_service_observations
+  - synthetic.radio_measurements
+  - synthetic.demand
+  - synthetic.delivery_outcomes
+  - synthetic.gateway_health_events
+  - synthetic.home_link_observations
+  - synthetic.session_path_inventory
+  - synthetic.transport_measurements
+  - synthetic.radio_delivery
+  - synthetic.bearer_inventory
+  scope_fields:
+  - premise_token
+  - gateway_token
+  - window_start
+  - window_end
+  - session_token
+  - cell_token
+  - path_token
+  - direction
+  - local_link_token
+- unit_id: fwa.exp.home-wifi-bottleneck
+  unit_revision: 0.14.0
+  evidence_id: e3
+  metric: fwa_home_wifi_bottleneck_discriminator
+  unit: flag
+  recipe_id: synthetic.fwa_home_wifi_boundary
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_fwa_home_wifi
+  capability_version: 0.1.0
+  source_refs: *id001
+  scope_fields:
+  - premise_token
+  - gateway_token
+  - window_start
+  - window_end
+  - session_token
+  - cell_token
+  - path_token
+  - direction
+  - local_link_token

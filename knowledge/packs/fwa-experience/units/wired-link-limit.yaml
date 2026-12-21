@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: fwa.exp.wired-link-limit
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified local Ethernet link capability limits useful service
+hypothesis: Negotiated link speed, errors or duplex context may constrain wired delivery; nominal
+  device port capability is insufficient.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Negotiated link speed, errors or duplex context may constrain wired delivery; nominal
+    device port capability is insufficient.
+  decision_question: 'Does matched evidence support this candidate: Verified local Ethernet link
+    capability limits useful service?'
+  applicability: Actual wired link roles, negotiated state/capability and qualified traffic/endpoints.
+  confounders:
+  - Qualified gateway processing resource constrains forwarding across verified boundaries
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  - Qualified mesh or extender backhaul constrains downstream local delivery
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_wired_link_limit_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_wired_link_limit_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-processing-gap
+- fwa.exp.home-wifi-bottleneck
+- fwa.exp.mesh-backhaul-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known wired delivery limit or error/discard aligns with verified link condition.
+  required: true
+  condition:
+    metric: fwa_wired_link_limit_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent adjacent interface and useful local delivery evidence corroborate wired
+    constraint.
+  required: true
+  condition:
+    metric: fwa_wired_link_limit_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude WAN rate policy, client processing, queue/traffic mix and missing interface
+    state.
+  required: true
+  condition:
+    metric: fwa_wired_link_limit_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report negotiated versus configured/advertised link and unique useful service;
+    no cable/power handling.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report negotiated versus configured/advertised link and unique useful service; no cable/power
+    handling. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

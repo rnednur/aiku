@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: fwa.exp.short-test-burst-bias
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Short FWA test reports burst performance unrepresentative of sustained service
+hypothesis: Ramp-up, buffering, burst caps and short measurement intervals can bias throughput versus
+  sustained active delivery.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC6349
+  evidence_class: public_standard
+  scope: Informational framework for managed IP TCP throughput measurement and relevant path, RTT,
+    buffering and flow context; existing results only. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Ramp-up, buffering, burst caps and short measurement intervals can bias throughput
+    versus sustained active delivery.
+  decision_question: 'Does matched evidence support this candidate: Short FWA test reports burst
+    performance unrepresentative of sustained service?'
+  applicability: Authorized existing test duration, protocol, traffic direction, effective service
+    profile and valid endpoint.
+  confounders:
+  - FWA service aligns with independently verified applied per-session or aggregate rate limit
+  - FWA throughput tests with different endpoints or protocols are not directly comparable
+  - FWA experience trend is confounded by changing eligible observation population or grain
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_short_test_burst_bias_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_short_test_burst_bias_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.service-profile-cap
+- fwa.exp.test-endpoint-mismatch
+- fwa.exp.cohort-denominator-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified test result materially changes with comparable duration/ramp or observation
+    interval.
+  required: true
+  condition:
+    metric: fwa_short_test_burst_bias_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent test metadata and sustained unique delivery confirm interval/burst bias.
+  required: true
+  condition:
+    metric: fwa_short_test_burst_bias_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude genuine sustained service change, different endpoint/protocol, radio/load
+    shift and incomplete samples.
+  required: true
+  condition:
+    metric: fwa_short_test_burst_bias_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report duration and sustained versus transient rates; do not launch traffic
+    tests.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report duration and sustained versus transient rates; do not launch traffic tests. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

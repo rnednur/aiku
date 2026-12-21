@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-rank-limited
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Available spatial-layer service is lower than qualified comparable radio expectation
+hypothesis: Rank and actual transmitted layers depend on channel, UE capability and scheduling;
+  capability alone is not rank realization.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: Applicable physical layer data procedures, DL/UL allocations, layers, MCS/TBS, feedback
+    and sounding context; verify configured applicability. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Rank and actual transmitted layers depend on channel, UE capability and scheduling;
+    capability alone is not rank realization.
+  decision_question: 'Does matched evidence support this candidate: Available spatial-layer service
+    is lower than qualified comparable radio expectation?'
+  applicability: Actual supported combination, qualified channel/feedback, actual rank/layers and
+    comparable active resources.
+  confounders:
+  - Verified CPE antenna branch or receive-chain condition reduces useful radio performance
+  - Radio quality degrades despite comparable reference signal strength
+  - Expected FWA carrier aggregation or dual-connectivity service is not realized
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_rank_limited_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_rank_limited_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-antenna-chain-gap
+- fwa.exp.radio-interference-gap
+- fwa.exp.carrier-combination-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched active service shows reduced realized layers and lower useful delivery.
+  required: true
+  condition:
+    metric: fwa_cpe_rank_limited_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent configured capabilities, scheduler and radio context corroborate layer
+    limitation.
+  required: true
+  condition:
+    metric: fwa_cpe_rank_limited_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude changed bandwidth/load, device capability mismatch, poor channel rank, aggregation
+    and unsupported estimate.
+  required: true
+  condition:
+    metric: fwa_cpe_rank_limited_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare realized allocated layers and unique delivery within matched capability
+    and channel context.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare realized allocated layers and unique delivery within matched capability and channel
+    context. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-processing-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified gateway processing resource constrains forwarding across verified boundaries
+hypothesis: Device CPU/queue/memory constraints can affect forwarding without radio outage; aggregate
+  resource utilization alone does not establish causal bottleneck.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC7567
+  evidence_class: public_standard
+  scope: Best-current-practice queue management and load-dependent delay context, no recommendation
+    to modify deployed equipment. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Device CPU/queue/memory constraints can affect forwarding without radio outage; aggregate
+    resource utilization alone does not establish causal bottleneck.
+  decision_question: 'Does matched evidence support this candidate: Qualified gateway processing
+    resource constrains forwarding across verified boundaries?'
+  applicability: Actual gateway role, independently available device resource/queue metrics, eligible
+    local/WAN traffic and boundaries.
+  confounders:
+  - Qualified CPE thermal/resource protection state is associated with service degradation
+  - Gateway or access queue adds qualified load-dependent delay
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_processing_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_processing_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-thermal-limitation
+- fwa.exp.local-wan-queue
+- fwa.exp.home-wifi-bottleneck
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified forwarding service decreases with verified device resource pressure.
+  required: true
+  condition:
+    metric: fwa_cpe_processing_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent ingress/egress and resource service observations corroborate gateway-local
+    limitation.
+  required: true
+  condition:
+    metric: fwa_cpe_processing_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude local Wi-Fi, WAN congestion, rate policy, invalid telemetry and unrelated
+    workload.
+  required: true
+  condition:
+    metric: fwa_cpe_processing_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Localize observed forwarding constraint and known impact; no vendor-specific
+    resource threshold.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Localize observed forwarding constraint and known impact; no vendor-specific resource threshold.
+    Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

@@ -1,0 +1,153 @@
+schema_version: '0.3'
+id: fwa.exp.feature-negotiation-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Effective gateway or modem feature support differs from assumed service capability
+hypothesis: Advertised model capability, negotiated access configuration and actual use differ across
+  firmware and deployed combinations.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: '38.306'
+  evidence_class: public_standard
+  scope: UE capabilities and supported maximum rate, combinations, bandwidth and layers. Public
+    technical mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '37.340'
+  evidence_class: public_standard
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Advertised model capability, negotiated access configuration and actual use differ
+    across firmware and deployed combinations.
+  decision_question: 'Does matched evidence support this candidate: Effective gateway or modem feature
+    support differs from assumed service capability?'
+  applicability: Authorized device capability/revision, actual negotiated configuration and eligible
+    resource context.
+  confounders:
+  - Expected FWA carrier aggregation or dual-connectivity service is not realized
+  - Gateway software or configuration change is temporally associated with changed service behavior
+  - Available spatial-layer service is lower than qualified comparable radio expectation
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_feature_negotiation_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_feature_negotiation_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.carrier-combination-gap
+- fwa.exp.cpe-software-change
+- fwa.exp.cpe-rank-limited
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Effective feature or interface capability differs from qualified assumed configuration.
+  required: true
+  condition:
+    metric: fwa_feature_negotiation_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent device capability and network configuration/use observations corroborate
+    mismatch.
+  required: true
+  condition:
+    metric: fwa_feature_negotiation_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude expected fallback, unsupported deployment, idle unutilized feature, stale
+    inventory and unknown actual use.
+  required: true
+  condition:
+    metric: fwa_feature_negotiation_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Record supported, configured, active and realized service separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record supported, configured, active and realized service separately. Preserve qualifying exposure,
+    known and unresolved outcomes, model and boundary provenance, and independent evidence.

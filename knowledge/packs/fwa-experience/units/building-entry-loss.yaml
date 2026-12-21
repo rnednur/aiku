@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: fwa.exp.building-entry-loss
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified building entry loss contributes to poor indoor cellular radio coverage
+hypothesis: Outdoor-to-indoor attenuation depends on frequency, construction and geometry; statistical
+  model cannot assign actual building loss alone.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.2109
+  evidence_class: public_standard
+  scope: Statistical building entry loss prediction; not a measured loss or a model of every building.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: P.2040
+  evidence_class: public_standard
+  scope: Material/structure propagation context across specified frequency range; does not establish
+    actual material or measured attenuation. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Outdoor-to-indoor attenuation depends on frequency, construction and geometry; statistical
+    model cannot assign actual building loss alone.
+  decision_question: 'Does matched evidence support this candidate: Qualified building entry loss
+    contributes to poor indoor cellular radio coverage?'
+  applicability: Actual indoor CPE scenario, comparable reference signal outdoors or qualified calibrated
+    prediction, band, position and uncertainty.
+  confounders:
+  - Predicted FWA penetration depends on unsupported building material assumptions
+  - Qualified fixed CPE placement or orientation is associated with poorer cellular radio quality
+  - Terrain or built obstruction plausibly limits the actual cellular path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_building_entry_loss_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_building_entry_loss_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.material-assumption-gap
+- fwa.exp.cpe-placement-gap
+- fwa.exp.terrain-obstruction
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Matched indoor RF is weaker than qualified outdoor reference by a meaningful difference
+    under comparable context.
+  required: true
+  condition:
+    metric: fwa_building_entry_loss_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent building/scenario metadata and measured matched RF corroborate an entry-loss
+    contribution or bound uncertainty.
+  required: true
+  condition:
+    metric: fwa_building_entry_loss_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude different beam/cell, antenna gain/orientation, outdoor reference mismatch,
+    temporal load and missing actual placement.
+  required: true
+  condition:
+    metric: fwa_building_entry_loss_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare matched directional/band/reference-signal distributions; report measured
+    versus predicted loss separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare matched directional/band/reference-signal distributions; report measured versus predicted
+    loss separately. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: fwa.exp.ul-resource-starvation
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Active FWA uplink demand receives inadequate eligible grant service
+hypothesis: UL service may be limited by allocation opportunities independent of power limitation;
+  actual buffer/grant context required.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: Applicable physical layer data procedures, DL/UL allocations, layers, MCS/TBS, feedback
+    and sounding context; verify configured applicability. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: UL service may be limited by allocation opportunities independent of power limitation;
+    actual buffer/grant context required.
+  decision_question: 'Does matched evidence support this candidate: Active FWA uplink demand receives
+    inadequate eligible grant service?'
+  applicability: Actual UL demand, applicable grant mode, power/headroom and resource direction.
+  confounders:
+  - FWA uplink service is constrained by verified transmit-power headroom or effective power limits
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  - FWA service aligns with independently verified applied per-session or aggregate rate limit
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_ul_resource_starvation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_ul_resource_starvation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.uplink-power-limited
+- fwa.exp.busy-hour-capacity
+- fwa.exp.service-profile-cap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified UL backlog and service deficit align with limited actual eligible UL allocations.
+  required: true
+  condition:
+    metric: fwa_ul_resource_starvation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent scheduling/grant and useful receive delivery corroborate allocation constraint.
+  required: true
+  condition:
+    metric: fwa_ul_resource_starvation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude transmit-power cap, intended idle/skipped configured grants, rate policy,
+    missing BSR and local client bottleneck.
+  required: true
+  condition:
+    metric: fwa_ul_resource_starvation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare offered eligible UL demand, grant opportunities and delivered service.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare offered eligible UL demand, grant opportunities and delivered service. Preserve qualifying
+    exposure, known and unresolved outcomes, model and boundary provenance, and independent evidence.

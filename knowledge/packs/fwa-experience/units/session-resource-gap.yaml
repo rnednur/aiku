@@ -1,0 +1,156 @@
+schema_version: '0.3'
+id: fwa.exp.session-resource-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Registered FWA CPE lacks confirmed expected data-session or bearer resource service
+hypothesis: Registration does not prove PDN/PDU session and actual user-plane resource establishment.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and session management, authorized outcome metadata only. Public technical
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Registration does not prove PDN/PDU session and actual user-plane resource establishment.
+  decision_question: 'Does matched evidence support this candidate: Registered FWA CPE lacks confirmed
+    expected data-session or bearer resource service?'
+  applicability: Actual architecture, registered context, eligible resource request and observed
+    session/flow/bearer outcomes.
+  confounders:
+  - FWA CPE lacks confirmed successful applicable cellular registration
+  - Actual FWA applied service profile differs from independently approved effective entitlement
+  - Qualified FWA delivery is impaired on verified transport or core portion of actual service path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_session_resource_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_session_resource_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.access-registration-gap
+- fwa.exp.profile-activation-gap
+- fwa.exp.transport-service-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known session resource failure or unconfirmed necessary stage for active service.
+  required: true
+  condition:
+    metric: fwa_session_resource_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent control, applied resource and subsequent data boundary evidence corroborates
+    the affected stage.
+  required: true
+  condition:
+    metric: fwa_session_resource_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intentional no request, existing valid resource, incomplete capture, later
+    success and unrelated session.
+  required: true
+  condition:
+    metric: fwa_session_resource_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate registration, resource setup, path and confirmed delivery.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate registration, resource setup, path and confirmed delivery. Preserve qualifying exposure,
+    known and unresolved outcomes, model and boundary provenance, and independent evidence.

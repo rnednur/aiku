@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: fwa.exp.gateway-telemetry-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Gateway telemetry disappears without independent confirmation of customer service loss
+hypothesis: Management reachability and customer forwarding may use different dependencies and sampling;
+  absence is not proof of offline device.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC2863
+  evidence_class: public_standard
+  scope: Interface hierarchy and status, traffic, error/discard counters and discontinuity semantics;
+    verify actual counter definition. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Management reachability and customer forwarding may use different dependencies and
+    sampling; absence is not proof of offline device.
+  decision_question: 'Does matched evidence support this candidate: Gateway telemetry disappears
+    without independent confirmation of customer service loss?'
+  applicability: Actual management observation scope/cadence and independent eligible service evidence
+    with known coverage.
+  confounders:
+  - Verified gateway power loss or instability interrupts service
+  - Verified gateway or modem restart interrupts qualified FWA service
+  - FWA fingerprint contains missing service exposure that must remain unknown
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_gateway_telemetry_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_gateway_telemetry_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-power-gap
+- fwa.exp.cpe-reboot-gap
+- fwa.exp.unobserved-service-window
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Expected management samples are absent or delayed while service state differs or
+    remains unresolved.
+  required: true
+  condition:
+    metric: fwa_gateway_telemetry_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent management-path and service/boot state corroborate a collection gap or
+    bound uncertainty.
+  required: true
+  condition:
+    metric: fwa_gateway_telemetry_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude verified device power/reboot, known customer outage, intentional reporting
+    policy and stale scope.
+  required: true
+  condition:
+    metric: fwa_gateway_telemetry_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Keep management missingness separate from customer availability; no active
+    device polling.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Keep management missingness separate from customer availability; no active device polling. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

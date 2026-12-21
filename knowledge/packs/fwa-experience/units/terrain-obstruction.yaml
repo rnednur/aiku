@@ -1,0 +1,152 @@
+schema_version: '0.3'
+id: fwa.exp.terrain-obstruction
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Terrain or built obstruction plausibly limits the actual cellular path
+hypothesis: Line of sight and diffraction depend on actual geometry, frequency, terrain, clutter
+  and antenna placement; map visibility alone is not signal proof.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: P.1411
+  evidence_class: public_standard
+  scope: Applicable short-range outdoor propagation and prediction context; actual geometry and
+    scenario calibration required. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: P.2040
+  evidence_class: public_standard
+  scope: Material/structure propagation context across specified frequency range; does not establish
+    actual material or measured attenuation. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Line of sight and diffraction depend on actual geometry, frequency, terrain, clutter
+    and antenna placement; map visibility alone is not signal proof.
+  decision_question: 'Does matched evidence support this candidate: Terrain or built obstruction
+    plausibly limits the actual cellular path?'
+  applicability: Verified effective candidate/serving geometry, terrain resolution, height/datum
+    and actual CPE scenario.
+  confounders:
+  - Qualification geometry omits relevant height, footprint or obstruction context
+  - Seasonal or changed vegetation plausibly contributes to fixed-link attenuation
+  - Qualified building entry loss contributes to poor indoor cellular radio coverage
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_terrain_obstruction_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_terrain_obstruction_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.building-geometry-gap
+- fwa.exp.vegetation-seasonal-loss
+- fwa.exp.building-entry-loss
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified RF degradation aligns with independently supported obstruction or qualified
+    path model sensitivity.
+  required: true
+  condition:
+    metric: fwa_terrain_obstruction_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent comparable measurements and geometry corroborate obstruction contribution
+    rather than simple distance.
+  required: true
+  condition:
+    metric: fwa_terrain_obstruction_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude wrong cell/beam, indoor loss, model/height bias, vegetation or unmodeled
+    reflections without evidence.
+  required: true
+  condition:
+    metric: fwa_terrain_obstruction_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report modeled obstruction confidence and measured RF; no line-of-sight guarantee
+    or automatic exclusion.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report modeled obstruction confidence and measured RF; no line-of-sight guarantee or automatic
+    exclusion. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

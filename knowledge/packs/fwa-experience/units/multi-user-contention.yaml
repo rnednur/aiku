@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: fwa.exp.multi-user-contention
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Several active devices or sessions share constrained household or cellular service
+hypothesis: Concurrent household traffic competes for local or upstream service; attribution needs
+  per-boundary demand and delivery, not count of connected devices.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF398
+  evidence_class: public_standard
+  scope: Controlled laboratory Wi-Fi test context and measurement conditions; not an in-field guarantee
+    or operator-specific threshold. No testing is initiated. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC7567
+  evidence_class: public_standard
+  scope: Best-current-practice queue management and load-dependent delay context, no recommendation
+    to modify deployed equipment. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Concurrent household traffic competes for local or upstream service; attribution needs
+    per-boundary demand and delivery, not count of connected devices.
+  decision_question: 'Does matched evidence support this candidate: Several active devices or sessions
+    share constrained household or cellular service?'
+  applicability: Actual scoped gateway/local shared resource and qualified concurrent active demand,
+    mapped WAN service.
+  confounders:
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  - Gateway or access queue adds qualified load-dependent delay
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_multi_user_contention_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_multi_user_contention_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.home-wifi-bottleneck
+- fwa.exp.local-wan-queue
+- fwa.exp.busy-hour-capacity
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Useful service per active client/cohort drops during corroborated contention.
+  required: true
+  condition:
+    metric: fwa_multi_user_contention_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent local/WAN queue or allocation and unique delivery confirm shared boundary
+    contribution.
+  required: true
+  condition:
+    metric: fwa_multi_user_contention_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle connected clients, plan cap, changed test endpoint and independent radio
+    quality shift.
+  required: true
+  condition:
+    metric: fwa_multi_user_contention_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Distinguish active flow demand and shared boundary bottleneck from device
+    count.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Distinguish active flow demand and shared boundary bottleneck from device count. Preserve qualifying
+    exposure, known and unresolved outcomes, model and boundary provenance, and independent evidence.

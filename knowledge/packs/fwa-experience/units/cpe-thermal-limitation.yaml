@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-thermal-limitation
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified CPE thermal/resource protection state is associated with service degradation
+hypothesis: Device thermal protection may constrain processing or radio service; temperature by
+  itself does not prove throttling.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public technical mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Device thermal protection may constrain processing or radio service; temperature by
+    itself does not prove throttling.
+  decision_question: 'Does matched evidence support this candidate: Qualified CPE thermal/resource
+    protection state is associated with service degradation?'
+  applicability: Actual supported gateway telemetry, manufacturer-authorized normalized protection
+    state, active traffic and matched environment.
+  confounders:
+  - Qualified gateway processing resource constrains forwarding across verified boundaries
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  - Gateway software or configuration change is temporally associated with changed service behavior
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_thermal_limitation_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_thermal_limitation_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-processing-gap
+- fwa.exp.busy-hour-capacity
+- fwa.exp.cpe-software-change
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Verified protection or reduced effective resource service coincides with qualified
+    impairment.
+  required: true
+  condition:
+    metric: fwa_cpe_thermal_limitation_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent device state and boundary delivery corroborate a device-local contribution.
+  required: true
+  condition:
+    metric: fwa_cpe_thermal_limitation_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unrelated temperature association, changed RF/load, firmware/capability difference
+    and missing device state.
+  required: true
+  condition:
+    metric: fwa_cpe_thermal_limitation_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Review only authorized device health, protection state and comparable service;
+    no thermal threshold or hardware advice.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Review only authorized device health, protection state and comparable service; no thermal threshold
+    or hardware advice. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

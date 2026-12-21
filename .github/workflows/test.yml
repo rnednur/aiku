@@ -60,3 +60,10 @@ jobs:
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.3.yaml
       - run: aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/transport-boundary-loss-incomplete.yaml --unit net.path.transport-boundary-loss --bindings examples/evidence-bindings/transport-boundary-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
       - run: aiku evidence-plan knowledge/packs/transport-core --observation examples/evidence-bindings/upf-forwarding-gap-incomplete.yaml --unit net.path.upf-forwarding-gap --bindings examples/evidence-bindings/upf-forwarding-catalog.yaml --capabilities examples/capabilities/telecom-v0.3.yaml
+      - run: aiku validate knowledge/packs/fwa-experience
+      - run: aiku search knowledge/packs/fwa-experience --observation knowledge/packs/fwa-experience/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/fwa-experience --observation knowledge/packs/fwa-experience/example-observation.yaml --unit fwa.exp.home-wifi-bottleneck
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.4.yaml
+      - run: aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-qualification-calibration-gap-incomplete.yaml --unit fwa.exp.qualification-calibration-gap --bindings examples/evidence-bindings/fwa-qualification-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml
+      - run: aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-home-wifi-bottleneck-incomplete.yaml --unit fwa.exp.home-wifi-bottleneck --bindings examples/evidence-bindings/fwa-home-wifi-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml
+      - run: aiku evidence-plan knowledge/packs/fwa-experience --observation examples/evidence-bindings/fwa-busy-hour-capacity-incomplete.yaml --unit fwa.exp.busy-hour-capacity --bindings examples/evidence-bindings/fwa-busy-hour-catalog.yaml --capabilities examples/capabilities/telecom-v0.4.yaml

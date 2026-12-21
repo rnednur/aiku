@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: fwa.exp.test-endpoint-mismatch
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: FWA throughput tests with different endpoints or protocols are not directly comparable
+hypothesis: Server location/capacity, protocol, streams, direction and local/WAN access scope can
+  alter measured application throughput.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC6349
+  evidence_class: public_standard
+  scope: Informational framework for managed IP TCP throughput measurement and relevant path, RTT,
+    buffering and flow context; existing results only. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF398
+  evidence_class: public_standard
+  scope: Controlled laboratory Wi-Fi test context and measurement conditions; not an in-field guarantee
+    or operator-specific threshold. No testing is initiated. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Server location/capacity, protocol, streams, direction and local/WAN access scope can
+    alter measured application throughput.
+  decision_question: 'Does matched evidence support this candidate: FWA throughput tests with different
+    endpoints or protocols are not directly comparable?'
+  applicability: Existing authorized test metadata including endpoint role, protocol, duration,
+    direction and actual access boundary.
+  confounders:
+  - Short FWA test reports burst performance unrepresentative of sustained service
+  - FWA performance comparison conflates local link, CPE WAN and application measurements
+  - FWA application-side service degradation occurs beyond verified mobile core or gateway service
+    path
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_test_endpoint_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_test_endpoint_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.short-test-burst-bias
+- fwa.exp.lan-wan-metric-mix
+- fwa.exp.external-endpoint-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported performance discrepancy coincides with verified incompatible test context.
+  required: true
+  condition:
+    metric: fwa_test_endpoint_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent test records and matched service measurements corroborate scope or population
+    difference.
+  required: true
+  condition:
+    metric: fwa_test_endpoint_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude genuinely matched tests, actual network degradation, unsupported endpoint
+    identity and missing metadata.
+  required: true
+  condition:
+    metric: fwa_test_endpoint_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report test scope and compare only compatible observations; no active probes
+    or tests.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report test scope and compare only compatible observations; no active probes or tests. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

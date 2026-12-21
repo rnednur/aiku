@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: fwa.exp.wifi-contention
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified in-premises wireless airtime contention limits active local delivery
+hypothesis: Shared wireless-medium demand and interference can reduce service with strong client
+  signal; channel busy alone does not establish cause.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF398
+  evidence_class: public_standard
+  scope: Controlled laboratory Wi-Fi test context and measurement conditions; not an in-field guarantee
+    or operator-specific threshold. No testing is initiated. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: P.1238
+  evidence_class: public_standard
+  scope: Scenario-specific statistical indoor propagation and frequency applicability; not a measured
+    link or actual building model. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Shared wireless-medium demand and interference can reduce service with strong client
+    signal; channel busy alone does not establish cause.
+  decision_question: 'Does matched evidence support this candidate: Qualified in-premises wireless
+    airtime contention limits active local delivery?'
+  applicability: Actual AP/radio/channel context, qualified active local demand and known comparable
+    link characteristics.
+  confounders:
+  - Qualified in-premises wireless client link shows coverage-limited service
+  - Several active devices or sessions share constrained household or cellular service
+  - Qualified household Wi-Fi delivery is constrained while matched cellular WAN service remains
+    independently qualified
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_wifi_contention_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_wifi_contention_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.wifi-coverage-gap
+- fwa.exp.multi-user-contention
+- fwa.exp.home-wifi-bottleneck
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Active local throughput or delay worsens during verified shared-medium contention.
+  required: true
+  condition:
+    metric: fwa_wifi_contention_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent local airtime/service and delivery or retry context corroborate local
+    constraint.
+  required: true
+  condition:
+    metric: fwa_wifi_contention_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude weak signal, gateway/WAN bottleneck, unrelated channel, client capability
+    and idle exposure.
+  required: true
+  condition:
+    metric: fwa_wifi_contention_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report measured medium/service context and active clients separately; no channel
+    changes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report measured medium/service context and active clients separately; no channel changes. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

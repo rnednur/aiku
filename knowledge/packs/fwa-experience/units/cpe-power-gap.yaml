@@ -1,0 +1,141 @@
+schema_version: '0.3'
+id: fwa.exp.cpe-power-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified gateway power loss or instability interrupts service
+hypothesis: Power state can explain loss of device and all local access; missing telemetry alone
+  cannot prove power failure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Power state can explain loss of device and all local access; missing telemetry alone
+    cannot prove power failure.
+  decision_question: 'Does matched evidence support this candidate: Verified gateway power loss
+    or instability interrupts service?'
+  applicability: Actual authorized power/lifecycle metadata and independent local/service boundary
+    history.
+  confounders:
+  - Verified gateway or modem restart interrupts qualified FWA service
+  - Gateway telemetry disappears without independent confirmation of customer service loss
+  - Qualified FWA useful service repeatedly drops and returns during active eligible exposure
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_cpe_power_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_cpe_power_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.cpe-reboot-gap
+- fwa.exp.gateway-telemetry-gap
+- fwa.exp.intermittent-outage
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known power interruption or independently corroborated power event aligns with service
+    gap.
+  required: true
+  condition:
+    metric: fwa_cpe_power_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched boot/power and local/WAN outcome evidence corroborate affected period.
+  required: true
+  condition:
+    metric: fwa_cpe_power_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude transport/core loss, missing management telemetry, reboot without power loss
+    and unobserved status.
+  required: true
+  condition:
+    metric: fwa_cpe_power_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report verified power state and service exposure; no electrical troubleshooting
+    or hardware modification.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report verified power state and service exposure; no electrical troubleshooting or hardware
+    modification. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: fwa.exp.mesh-backhaul-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified mesh or extender backhaul constrains downstream local delivery
+hypothesis: Good client-to-AP signal does not imply good AP-to-gateway backhaul; actual backhaul
+  topology and medium are required.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF398
+  evidence_class: public_standard
+  scope: Controlled laboratory Wi-Fi test context and measurement conditions; not an in-field guarantee
+    or operator-specific threshold. No testing is initiated. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: P.1238
+  evidence_class: public_standard
+  scope: Scenario-specific statistical indoor propagation and frequency applicability; not a measured
+    link or actual building model. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Good client-to-AP signal does not imply good AP-to-gateway backhaul; actual backhaul
+    topology and medium are required.
+  decision_question: 'Does matched evidence support this candidate: Qualified mesh or extender backhaul
+    constrains downstream local delivery?'
+  applicability: Verified mesh/extender role and actual wired/wireless backhaul, client-to-node/gateway
+    paths.
+  confounders:
+  - Qualified in-premises wireless client link shows coverage-limited service
+  - Qualified in-premises wireless airtime contention limits active local delivery
+  - Verified local Ethernet link capability limits useful service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_mesh_backhaul_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_mesh_backhaul_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.wifi-coverage-gap
+- fwa.exp.wifi-contention
+- fwa.exp.wired-link-limit
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known local downstream service degrades across verified backhaul despite qualified
+    client-access link.
+  required: true
+  condition:
+    metric: fwa_mesh_backhaul_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent backhaul link/demand and gateway/client boundary outcomes corroborate
+    backhaul contribution.
+  required: true
+  condition:
+    metric: fwa_mesh_backhaul_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude weak client link, shared WAN bottleneck, unsupported topology, intentional
+    association transition and unknown boundaries.
+  required: true
+  condition:
+    metric: fwa_mesh_backhaul_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Map observed local paths and isolate backhaul from client Wi-Fi and cellular
+    service.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Map observed local paths and isolate backhaul from client Wi-Fi and cellular service. Preserve
+    qualifying exposure, known and unresolved outcomes, model and boundary provenance, and independent
+    evidence.

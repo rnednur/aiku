@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: fwa.exp.unobserved-service-window
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: FWA fingerprint contains missing service exposure that must remain unknown
+hypothesis: No observation may reflect idle, unavailable telemetry, inactive account or actual impairment;
+  missingness is distinct from verified availability.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.320'
+  evidence_class: public_standard
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: No observation may reflect idle, unavailable telemetry, inactive account or actual
+    impairment; missingness is distinct from verified availability.
+  decision_question: 'Does matched evidence support this candidate: FWA fingerprint contains missing
+    service exposure that must remain unknown?'
+  applicability: Actual eligible premise observation policy, expected collection coverage and independently
+    verified demand where available.
+  confounders:
+  - Gateway telemetry disappears without independent confirmation of customer service loss
+  - FWA experience trend is confounded by changing eligible observation population or grain
+  - Qualified FWA service worsens without corresponding validated fault notification
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_unobserved_service_window_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_unobserved_service_window_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.gateway-telemetry-gap
+- fwa.exp.cohort-denominator-gap
+- fwa.exp.silent-service-degradation
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known observation coverage gap prevents an otherwise attempted service classification.
+  required: true
+  condition:
+    metric: fwa_unobserved_service_window_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent collection and lifecycle data establish missing or censored window rather
+    than known good/bad delivery.
+  required: true
+  condition:
+    metric: fwa_unobserved_service_window_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude verified service outage, verified idle with valid scope, genuine complete
+    observation and stale identity mapping.
+  required: true
+  condition:
+    metric: fwa_unobserved_service_window_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Represent unknown intervals and reasons without imputing good/bad service
+    or customer satisfaction.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Represent unknown intervals and reasons without imputing good/bad service or customer satisfaction.
+    Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.

@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: fwa.exp.fr2-blockage-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified higher-frequency NR fixed access experiences dynamic path blockage or beam-service
+  loss
+hypothesis: Applicable FR2 link performance can be sensitive to blockage, reflection and beam geometry;
+  no specific obstacle can be identified from RF alone.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: 38.101-2
+  evidence_class: public_standard
+  scope: Applicable FR2 standalone radio transmission and reception requirements; actual band, capability,
+    config and release required. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public technical mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: P.1411
+  evidence_class: public_standard
+  scope: Applicable short-range outdoor propagation and prediction context; actual geometry and
+    scenario calibration required. Public technical mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable FR2 link performance can be sensitive to blockage, reflection and beam geometry;
+    no specific obstacle can be identified from RF alone.
+  decision_question: 'Does matched evidence support this candidate: Verified higher-frequency NR
+    fixed access experiences dynamic path blockage or beam-service loss?'
+  applicability: Actual qualified FR2 deployment and CPE installation, comparable beam/reference
+    context, authorized coarse obstruction history.
+  confounders:
+  - Fixed NR CPE experiences unstable qualified beam service and reduced useful delivery
+  - Terrain or built obstruction plausibly limits the actual cellular path
+  - Qualified fixed radio path degradation is consistent with independently verified rain attenuation
+    context
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_fr2_blockage_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_fr2_blockage_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.beam-instability
+- fwa.exp.terrain-obstruction
+- fwa.exp.rain-attenuation-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified abrupt RF or beam-service deterioration aligns with verified path condition
+    or independently supported blockage scenario.
+  required: true
+  condition:
+    metric: fwa_fr2_blockage_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent matched beam, delivery and environmental/path observations corroborate
+    a plausible blockage contribution.
+  required: true
+  condition:
+    metric: fwa_fr2_blockage_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude CPE movement, serving/configuration change, weather, interference, and unobserved
+    obstacle; a model alone is not proof.
+  required: true
+  condition:
+    metric: fwa_fr2_blockage_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report eligible high-frequency link and matched observations; preserve alternative
+    paths and uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report eligible high-frequency link and matched observations; preserve alternative paths and
+    uncertainty. Preserve qualifying exposure, known and unresolved outcomes, model and boundary
+    provenance, and independent evidence.

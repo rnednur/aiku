@@ -1,0 +1,159 @@
+schema_version: '0.3'
+id: fwa.exp.rain-attenuation-gap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: Qualified fixed radio path degradation is consistent with independently verified rain attenuation
+  context
+hypothesis: Specific rain attenuation depends on frequency, polarization and actual rain path; weather
+  coincidence alone does not establish causation.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: P.838
+  evidence_class: public_standard
+  scope: Rain specific attenuation model; actual rain rate, effective path, frequency and polarization
+    context required; no causal inference from weather alone. Public technical mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: P.833
+  evidence_class: public_standard
+  scope: Vegetation attenuation prediction context; actual path, frequency and scenario applicability
+    required. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.901'
+  evidence_class: public_standard
+  scope: 'Non-normative technical report: applicable scenario-specific propagation, antenna modeling,
+    large-scale loss, outdoor-to-indoor loss and blockage study models; not a calibrated site-specific
+    prediction. Public technical mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.'
+- source_id: '38.215'
+  evidence_class: public_standard
+  scope: 'Clause 5: defined SS and CSI reference-signal quantities and applicable measurement contexts.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.'
+- source_id: '36.214'
+  evidence_class: public_standard
+  scope: Applicable LTE reference-signal and radio measurement definitions; verify actual measurement
+    context. Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Specific rain attenuation depends on frequency, polarization and actual rain path;
+    weather coincidence alone does not establish causation.
+  decision_question: 'Does matched evidence support this candidate: Qualified fixed radio path degradation
+    is consistent with independently verified rain attenuation context?'
+  applicability: Actual applicable link frequency/path geometry, time-valid authorized coarse rain
+    evidence and comparable RF/delivery observations.
+  confounders:
+  - Seasonal or changed vegetation plausibly contributes to fixed-link attenuation
+  - Verified higher-frequency NR fixed access experiences dynamic path blockage or beam-service
+    loss
+  - Radio quality degrades despite comparable reference signal strength
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_rain_attenuation_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_rain_attenuation_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.vegetation-seasonal-loss
+- fwa.exp.fr2-blockage-gap
+- fwa.exp.radio-interference-gap
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified directional RF deterioration coincides with verified rain conditions and
+    a relevant model sensitivity range.
+  required: true
+  condition:
+    metric: fwa_rain_attenuation_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent comparable service and environmental/path evidence corroborate plausible
+    contribution or bounds uncertainty.
+  required: true
+  condition:
+    metric: fwa_rain_attenuation_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude wet foliage/material effects, shifted beam/cell, interference, demand and
+    model extrapolation beyond applicability.
+  required: true
+  condition:
+    metric: fwa_rain_attenuation_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare measured RF/service and applicable rain attenuation uncertainty; no
+    weather-derived automatic service verdict.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare measured RF/service and applicable rain attenuation uncertainty; no weather-derived
+    automatic service verdict. Preserve qualifying exposure, known and unresolved outcomes, model
+    and boundary provenance, and independent evidence.

@@ -1,0 +1,158 @@
+schema_version: '0.3'
+id: fwa.exp.service-profile-cap
+revision: 0.14.0
+status: draft
+domain: CROSS_DOMAIN
+title: FWA service aligns with independently verified applied per-session or aggregate rate limit
+hypothesis: Plan/profile enforcement or aggregate caps can constrain service despite spare radio
+  capacity; entitlement and applied state differ.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public technical mechanism context only; authored diagnostic inference
+    is not a standardized troubleshooting rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public technical mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: BBF181
+  evidence_class: public_standard
+  scope: Device and interface management data-model context, cellular and Wi-Fi objects, negotiated
+    link and diagnostic metadata where supported. No assertion of deployed parameters, vendor health
+    fields or access. Public technical mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+- source_id: BBF143
+  evidence_class: public_standard
+  scope: Applicable network throughput test/statistical monitoring metadata and measurement context.
+    Existing authorized results only; no test is launched. Public technical mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Plan/profile enforcement or aggregate caps can constrain service despite spare radio
+    capacity; entitlement and applied state differ.
+  decision_question: 'Does matched evidence support this candidate: FWA service aligns with independently
+    verified applied per-session or aggregate rate limit?'
+  applicability: Authorized abstract service entitlement/profile, actual applied effective policy,
+    rate semantics and active demand.
+  confounders:
+  - Qualified FWA service deteriorates when actual shared radio service is constrained
+  - Actual FWA applied service profile differs from independently approved effective entitlement
+  - Gateway or access queue adds qualified load-dependent delay
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: fwa_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: fwa_service_profile_cap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: fwa_service_profile_cap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- fwa.exp.busy-hour-capacity
+- fwa.exp.profile-activation-gap
+- fwa.exp.local-wan-queue
+evidence:
+- id: symptom
+  description: Independently established FWA service, forecast/qualification, installation, wireless/local-network,
+    device, service-path or measurement discrepancy in a qualified comparable context; not alone
+    proof of actual impairment or customer dissatisfaction.
+  required: true
+  condition:
+    metric: fwa_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified useful service plateaus near verified applicable limit under sufficient
+    eligible demand.
+  required: true
+  condition:
+    metric: fwa_service_profile_cap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent policy/enforcement and delivery evidence corroborate intended or unexpected
+    applied rate constraint.
+  required: true
+  condition:
+    metric: fwa_service_profile_cap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude radio/transport/local bottleneck, different averaging interval, idle/short
+    test and unverified plan labels.
+  required: true
+  condition:
+    metric: fwa_service_profile_cap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare intended versus applied cap and direction; no policy change or inference
+    from marketing plan name.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare intended versus applied cap and direction; no policy change or inference from marketing
+    plan name. Preserve qualifying exposure, known and unresolved outcomes, model and boundary provenance,
+    and independent evidence.
