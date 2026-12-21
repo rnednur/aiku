@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: qos.lat.interworking-class-map
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: EPS-to-5GS or 5GS-to-EPS class mapping changes apparent QoS treatment
+hypothesis: Interworking can alter bearer/flow identity and effective QoS characteristics; matching
+  numeric QCI and 5QI is insufficient.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and session management, authorized outcome metadata only. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Interworking can alter bearer/flow identity and effective QoS characteristics; matching
+    numeric QCI and 5QI is insufficient.
+  decision_question: 'Does matched evidence support this candidate: EPS-to-5GS or 5GS-to-EPS class
+    mapping changes apparent QoS treatment?'
+  applicability: Actual inter-system/context transitions, authorized mapping and service continuity
+    context.
+  confounders:
+  - QCI or 5QI population is misclassified in the reported QoS cohort
+  - Traffic from distinct PDU sessions is conflated by a reused QoS Flow Identifier
+  - Applicable bearer or flow modification does not result in expected effective QoS state
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_interworking_class_map_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_interworking_class_map_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.class-label-mix
+- qos.lat.qfi-scope
+- qos.lat.qos-modification-gap
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: A comparable service changes attributed class or treatment across a verified transition.
+  required: true
+  condition:
+    metric: qos_interworking_class_map_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched source and target bearer/flow definitions and effective policy corroborate
+    mapping or ambiguity.
+  required: true
+  condition:
+    metric: qos_interworking_class_map_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude display-only mode change, unrelated new session, changed application demand
+    and absent source/target linkage.
+  required: true
+  condition:
+    metric: qos_interworking_class_map_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Record actual transition, mapped characteristics and delivered service without
+    assuming one-to-one equivalence.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record actual transition, mapped characteristics and delivered service without assuming one-to-one
+    equivalence. Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

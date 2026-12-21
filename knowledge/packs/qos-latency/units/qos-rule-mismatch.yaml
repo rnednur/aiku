@@ -1,0 +1,152 @@
+schema_version: '0.3'
+id: qos.lat.qos-rule-mismatch
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Traffic classification rules do not produce expected eligible QoS bearer or flow mapping
+hypothesis: The applied NAS/policy traffic classification context determines media/data routing;
+  service names or addresses alone do not identify flows.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and session management, authorized outcome metadata only. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '37.324'
+  evidence_class: public_standard
+  scope: SDAP QoS flow to data radio bearer mapping and applicable reflective QoS behavior. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: The applied NAS/policy traffic classification context determines media/data routing;
+    service names or addresses alone do not identify flows.
+  decision_question: 'Does matched evidence support this candidate: Traffic classification rules
+    do not produce expected eligible QoS bearer or flow mapping?'
+  applicability: Verified EPS TFT or 5GS QoS rules and actual authorized classified traffic metadata,
+    no raw filter values.
+  confounders:
+  - Default and dedicated EPS bearer experience are incorrectly attributed to service class
+  - 5GS QoS flow is not confirmed on the intended data radio bearer
+  - Authorized QoS policy decision is not reflected in applied bearer/flow state
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_qos_rule_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_qos_rule_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.eps-default-bearer
+- qos.lat.sdap-mapping-gap
+- qos.lat.policy-activation-gap
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual attributed bearer/flow differs from independently approved expected mapping.
+  required: true
+  condition:
+    metric: qos_qos_rule_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Effective rule precedence, policy and matched flow/bearer evidence corroborate discrepancy
+    or permitted exception.
+  required: true
+  condition:
+    metric: qos_qos_rule_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid fallback/default path, changed rule precedence, shared traffic, and
+    missing classification details.
+  required: true
+  condition:
+    metric: qos_qos_rule_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report effective authorized rule categories and actual class attribution without
+    revealing subscriber filters.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report effective authorized rule categories and actual class attribution without revealing subscriber
+    filters. Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

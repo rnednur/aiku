@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: qos.lat.qci-voice-cohort
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified QCI 1 voice bearer has poor qualified timely delivery or continuity
+hypothesis: Standardized class characteristics guide bearer treatment but actual application identity
+  and voice experience need independent evidence.
+compatibility:
+- technology: LTE
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '26.114'
+  evidence_class: public_standard
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: Standardized class characteristics guide bearer treatment but actual application identity
+    and voice experience need independent evidence.
+  decision_question: 'Does matched evidence support this candidate: Verified QCI 1 voice bearer
+    has poor qualified timely delivery or continuity?'
+  applicability: Actual LTE/EPS QCI 1 bearer and independently verified attributable media activity,
+    eligible radio/path context.
+  confounders:
+  - Default and dedicated EPS bearer experience are incorrectly attributed to service class
+  - Persistent qualified QoS queue backlog is associated with delayed service
+  - Packets are delivered after qualified application or QoS deadline
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_qci_voice_cohort_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_qci_voice_cohort_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.eps-default-bearer
+- qos.lat.queue-backlog
+- qos.lat.late-delivery
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified QCI 1 cohort exhibits delay/loss/continuity degradation relative to matched
+    baseline.
+  required: true
+  condition:
+    metric: qos_qci_voice_cohort_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Actual voice bearer mapping, radio/service timing and authorized media outcome corroborate
+    affected service.
+  required: true
+  condition:
+    metric: qos_qci_voice_cohort_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude QCI 1 label without verified media, silent periods, normal teardown and nonradio
+    causes.
+  required: true
+  condition:
+    metric: qos_qci_voice_cohort_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report class-conditioned media delivery and continuity, not voice MOS from
+    bearer KPIs alone.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report class-conditioned media delivery and continuity, not voice MOS from bearer KPIs alone.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

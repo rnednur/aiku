@@ -107,3 +107,36 @@ item; cross-item query scheduling, caching and policy are not implemented.
 Before production use, define approved source mappings, typed input/output
 result schemas, actual OKF/API bindings, capability discovery and ACLs,
 measurement quality validation, independent evidence and field evaluation.
+
+
+## v0.12: catalog revision 0.2.0 and QoS recipe
+
+The [expanded catalog](../examples/capabilities/telecom-v0.2.yaml) preserves all
+28 v0.1.0 contract definitions and their logical sources without alteration.
+The earlier file remains available for exact version-pinned overlays.
+
+| Addition | Kind |
+| --- | --- |
+| `synthetic.qos_profile` | Primitive: effective configuration and characteristics |
+| `synthetic.packet_delay_observations` | Primitive: qualified directional timing and boundary metadata |
+| `synthetic.corroborate_qos_pdb` | Composite: scoped corroboration |
+| `synthetic.discriminate_qos_pdb` | Composite: distinguish applicability/measurement confounders |
+
+Total: 26 primitive and 6 composite capabilities (32), 26 logical sources.
+The composites reuse existing bearer inventory, demand, scheduler events and
+unique delivery contracts. All remain symbolic; the actual schema for raw
+operator queries, joins, classifiers, authorization and adapters is outside this
+prototype. See the [QoS recipe](../examples/recipes/qos-pdb-gap.md) and
+[pinned evidence overlay](../examples/evidence-bindings/qos-latency-catalog.yaml).
+
+```sh
+aiku validate-capabilities --catalog examples/capabilities/telecom-v0.2.yaml
+aiku evidence-plan knowledge/packs/qos-latency \
+  --observation examples/evidence-bindings/qos-incomplete-observation.yaml \
+  --unit qos.lat.pdb-exceedance \
+  --bindings examples/evidence-bindings/qos-latency-catalog.yaml \
+  --capabilities examples/capabilities/telecom-v0.2.yaml
+```
+
+The incomplete observation retains missing e2/e3 as unknown and returns the
+two dependency graphs. It never acquires data or grants collection/execution.

@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: qos.lat.pdb-scope
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Reported QoS packet delay is compared against an incompatible budget scope
+hypothesis: EPS and 5GS standardized access-side delay scopes differ from application RTT and general
+  server latency; actual profile and endpoints matter.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: EPS and 5GS standardized access-side delay scopes differ from application RTT and general
+    server latency; actual profile and endpoints matter.
+  decision_question: 'Does matched evidence support this candidate: Reported QoS packet delay is
+    compared against an incompatible budget scope?'
+  applicability: Actual effective QoS budget, direction, technology, endpoints and measurement definition.
+  confounders:
+  - Reported local 5QI lacks the verified effective QoS characteristics mapping
+  - Round-trip time is misinterpreted as a one-way QoS packet-delay metric
+  - Qualified packet-delay observation exceeds the applicable scoped QoS delay budget
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_pdb_scope_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_pdb_scope_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.custom-5qi-profile
+- qos.lat.rtt-oneway-confusion
+- qos.lat.pdb-exceedance
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Headline latency and cited PDB refer to different scope, direction, statistic or
+    measurement population.
+  required: true
+  condition:
+    metric: qos_pdb_scope_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Boundary/timestamp and approved profile mapping establish comparable measurement
+    or its absence.
+  required: true
+  condition:
+    metric: qos_pdb_scope_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid scoped delay, applicable first-packet treatment, operator SLA distinct
+    from standardized PDB and unverified offsets.
+  required: true
+  condition:
+    metric: qos_pdb_scope_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report actual endpoints, direction and definition before evaluating budget;
+    no assumed default threshold.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report actual endpoints, direction and definition before evaluating budget; no assumed default
+    threshold. Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: qos.lat.custom-5qi-profile
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Reported local 5QI lacks the verified effective QoS characteristics mapping
+hypothesis: A local/dynamically assigned 5QI requires actual configured or signaled characteristics;
+  a numeric label alone cannot determine delay, resource type or priority.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP applicable PDU session resource and context procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A local/dynamically assigned 5QI requires actual configured or signaled characteristics;
+    a numeric label alone cannot determine delay, resource type or priority.
+  decision_question: 'Does matched evidence support this candidate: Reported local 5QI lacks the
+    verified effective QoS characteristics mapping?'
+  applicability: Actual 5GS release, profile provenance, signaled characteristics and effective
+    configuration at observation time.
+  confounders:
+  - QCI or 5QI population is misclassified in the reported QoS cohort
+  - Delay-critical GBR outcome is affected by qualified burst volume or offered traffic context
+  - Reported QoS packet delay is compared against an incompatible budget scope
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_custom_5qi_profile_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_custom_5qi_profile_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.class-label-mix
+- qos.lat.delay-critical-burst
+- qos.lat.pdb-scope
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Service class is reported but its applicable characteristics are missing or inconsistent.
+  required: true
+  condition:
+    metric: qos_custom_5qi_profile_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Approved policy profile and applied NG-RAN/SMF mapping establish the actual resource
+    type, delay/error parameters and exceptions, and corroborate the discrepancy in the reported
+    mapping.
+  required: true
+  condition:
+    metric: qos_custom_5qi_profile_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude correctly reported standardized or locally configured profiles and documented
+    overrides; unresolved actual configuration must remain unknown. Never assume operator-specific
+    values.
+  required: true
+  condition:
+    metric: qos_custom_5qi_profile_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Expose unresolved profile semantics and avoid unsupported class-specific conclusions.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Expose unresolved profile semantics and avoid unsupported class-specific conclusions. Preserve
+    qualifying exposure, known and unresolved outcomes and independent evidence.

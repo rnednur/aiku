@@ -1,0 +1,2023 @@
+schema_version: '0.3'
+profile: public_research
+pack_id: public.qos.latency
+version: 0.12.0
+publisher: AIKU public research draft
+description: Vendor-neutral draft LTE/EPS and NR/5GS QoS classification, GBR and non-GBR service,
+  scheduling, bearer lifecycle, packet loss, scoped latency and measurement investigation; unvalidated,
+  read-only.
+access: public
+license: unspecified; source documents retain their respective copyright
+compatibility:
+- technology: LTE
+- technology: NR
+generic_symptom_metric: qos_anomaly_observed
+sources:
+- id: '23.203'
+  title: 3GPP TS 23.203 — Policy and charging control architecture
+  version: 16.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/123200_123299/123203/16.02.00_60/ts_123203v160200p.pdf
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+- id: '23.401'
+  title: 3GPP TS 23.401 — EPS / E-UTRAN access architecture and procedures
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/123400_123499/123401/17.11.00_60/ts_123401v171100p.pdf
+  scope: EPS access/session/bearer architecture and LTE mobility procedures.
+- id: '23.501'
+  title: 3GPP TS 23.501 — 5G system architecture
+  version: 18.9.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123501/18.09.00_60/ts_123501v180900p.pdf
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+- id: '23.502'
+  title: 3GPP TS 23.502 — Procedures for the 5G System
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123502/17.13.00_60/ts_123502v171300p.pdf
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable.
+- id: '23.503'
+  title: 3GPP TS 23.503 — Policy and charging control framework for the 5G System
+  version: 18.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/123500_123599/123503/18.10.00_60/ts_123503v181000p.pdf
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration.
+- id: '24.301'
+  title: 3GPP TS 24.301 — EPS NAS protocol
+  version: 17.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/124300_124399/124301/17.11.00_60/ts_124301v171100p.pdf
+  scope: EPS NAS mobility and session/bearer management.
+- id: '24.501'
+  title: 3GPP TS 24.501 — NAS protocol for 5GS
+  version: 18.6.0
+  url: https://www.etsi.org/deliver/etsi_ts/124500_124599/124501/18.06.00_60/ts_124501v180600p.pdf
+  scope: 5GS NAS registration and session management, authorized outcome metadata only.
+- id: '26.114'
+  title: 3GPP TS 26.114 — IMS multimedia telephony media handling
+  version: 17.8.0
+  url: https://www.etsi.org/deliver/etsi_ts/126100_126199/126114/17.08.00_60/ts_126114v170800p.pdf
+  scope: IMS multimedia telephony media handling, codec/media transport, jitter buffering and interworking
+    context.
+- id: '28.552'
+  title: 3GPP TS 28.552 — 5G performance measurements
+  version: 18.11.0
+  url: https://www.etsi.org/deliver/etsi_ts/128500_128599/128552/18.11.00_60/ts_128552v181100p.pdf
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established.
+- id: '29.244'
+  title: 3GPP TS 29.244 — Interface between control plane and user plane nodes
+  version: 17.10.0
+  url: https://www.etsi.org/deliver/etsi_ts/129200_129299/129244/17.10.00_60/ts_129244v171000p.pdf
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required.
+- id: '32.425'
+  title: 3GPP TS 32.425 — Performance measurements E-UTRAN
+  version: 15.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/132400_132499/132425/15.03.00_60/ts_132425v150300p.pdf
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+- id: '36.314'
+  title: 3GPP TS 36.314 — E-UTRA layer 2 measurements
+  version: 13.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136314/13.01.00_60/ts_136314v130100p.pdf
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release.
+- id: '36.321'
+  title: 3GPP TS 36.321 — E-UTRA MAC protocol
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136321/17.04.00_60/ts_136321v170400p.pdf
+  scope: LTE MAC including HARQ and resource/queue context.
+- id: '36.322'
+  title: 3GPP TS 36.322 — E-UTRA RLC protocol
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136322/17.00.00_60/ts_136322v170000p.pdf
+  scope: LTE RLC transfer modes and applicable recovery/reassembly context.
+- id: '36.323'
+  title: 3GPP TS 36.323 — E-UTRA Packet Data Convergence Protocol
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136323/17.00.00_60/ts_136323v170000p.pdf
+  scope: LTE PDCP delivery, discard, duplication and reordering where applicable.
+- id: '36.331'
+  title: 3GPP TS 36.331 — E-UTRA RRC protocol
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/136300_136399/136331/17.05.00_60/ts_136331v170500p.pdf
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures.
+- id: '36.413'
+  title: 3GPP TS 36.413 — S1AP
+  version: 17.3.0
+  url: https://www.etsi.org/deliver/etsi_ts/136400_136499/136413/17.03.00_60/ts_136413v170300p.pdf
+  scope: S1AP including applicable EPS E-RAB and context management.
+- id: '37.320'
+  title: 3GPP TS 37.320 — Radio measurement collection for minimization of drive tests (MDT)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137320/17.00.00_60/ts_137320v170000p.pdf
+  scope: MDT collection scope, available location/time association and applicable NR cell/beam radio
+    measurements; observations can be incomplete or selection-biased.
+- id: '37.324'
+  title: 3GPP TS 37.324 — Service Data Adaptation Protocol (SDAP)
+  version: 17.0.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137324/17.00.00_60/ts_137324v170000p.pdf
+  scope: SDAP QoS flow to data radio bearer mapping and applicable reflective QoS behavior.
+- id: '37.340'
+  title: 3GPP TS 37.340 — Multi-connectivity overall description
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/137300_137399/137340/17.04.00_60/ts_137340v170400p.pdf
+  scope: MR-DC architecture, master/secondary nodes and groups, bearer types, addition/change/release,
+    mobility and failure handling; actual variant matters.
+- id: '38.213'
+  title: 3GPP TS 38.213 — NR physical layer procedures for control
+  version: 17.7.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138213/17.07.00_60/ts_138213v170700p.pdf
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format procedures.'
+- id: '38.214'
+  title: 3GPP TS 38.214 — NR physical layer procedures for data
+  version: 16.15.0
+  url: https://www.etsi.org/deliver/etsi_ts/138200_138299/138214/16.15.00_60/ts_138214v161500p.pdf
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures.'
+- id: '38.314'
+  title: 3GPP TS 38.314 — NR layer 2 measurements
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138314/17.04.00_60/ts_138314v170400p.pdf
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics.
+- id: '38.321'
+  title: 3GPP TS 38.321 — NR MAC protocol specification
+  version: 17.13.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138321/17.13.00_60/ts_138321v171300p.pdf
+  scope: NR MAC delivery, HARQ and resource context.
+- id: '38.322'
+  title: 3GPP TS 38.322 — NR RLC protocol specification
+  version: 17.4.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138322/17.04.00_60/ts_138322v170400p.pdf
+  scope: NR RLC modes, segment and recovery context.
+- id: '38.323'
+  title: 3GPP TS 38.323 — NR PDCP protocol specification
+  version: 17.5.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138323/17.05.00_60/ts_138323v170500p.pdf
+  scope: PDCP TX/RX, discard, duplication and reordering.
+- id: '38.331'
+  title: 3GPP TS 38.331 — NR RRC protocol specification
+  version: 18.1.0
+  url: https://www.etsi.org/deliver/etsi_ts/138300_138399/138331/18.01.00_60/ts_138331v180100p.pdf
+  scope: NR RRC including DRB, mobility, radio failure and recovery context.
+- id: '38.413'
+  title: 3GPP TS 38.413 — NG Application Protocol (NGAP)
+  version: 18.2.0
+  url: https://www.etsi.org/deliver/etsi_ts/138400_138499/138413/18.02.00_60/ts_138413v180200p.pdf
+  scope: NGAP applicable PDU session resource and context procedures.
+- id: RFC2474
+  title: Definition of the Differentiated Services Field
+  version: 1998-12
+  url: https://www.rfc-editor.org/rfc/rfc2474.html
+  scope: IP differentiated services marking and per-hop behavior context; DSCP alone does not establish
+    path treatment.
+- id: RFC3393
+  title: IP Packet Delay Variation Metric for IP Performance Metrics
+  version: 2002-11
+  url: https://www.rfc-editor.org/rfc/rfc3393.html
+  scope: Qualified IP packet delay variation with explicit sample and selection semantics.
+- id: RFC7679
+  title: A One-Way Delay Metric for IP Performance Metrics
+  version: 2016-01
+  url: https://www.rfc-editor.org/rfc/rfc7679.html
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT.
+- id: RFC7680
+  title: A One-Way Loss Metric for IP Performance Metrics
+  version: 2016-01
+  url: https://www.rfc-editor.org/rfc/rfc7680.html
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+metric_registry:
+- id: research_critical_operation
+  unit: flag
+  definition: Collection is prohibited or could disrupt a critical operation.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_scope_approved
+  unit: flag
+  definition: Investigation is within approved scope and read-only methodology.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: research_trace_authorized
+  unit: flag
+  definition: Read-only evidence collection and review are explicitly authorized.
+  derivation: Supply 1 only when the defined proposition is supported with authorized independent
+    and matched evidence; 0 when explicitly refuted; omit when absent, stale, ambiguous, unsupported
+    or inapplicable. Underlying observation windows, sample representativeness, thresholds and proxies
+    need local validation. Case-scoped composite evidence requests are not raw KPIs or validated
+    classifiers.
+  kind: research_control
+- id: qos_anomaly_observed
+  unit: flag
+  definition: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_aggregate_rate_cap_corroboration
+  unit: flag
+  definition: Matched aggregate demand, eligible population and enforcement scope corroborate limit.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_aggregate_rate_cap_discriminator
+  unit: flag
+  definition: Exclude summing overlapping rates, GBR traffic incorrectly included, wrong aggregate
+    scope and radio saturation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_aggregate_rate_cap_observation
+  unit: flag
+  definition: Qualified aggregate unique service aligns with an independently verified applied rate
+    limit.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_arp_preemption_corroboration
+  unit: flag
+  definition: Matched resource decision and configured eligibility, policy and affected service
+    follow-up corroborate event.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_arp_preemption_discriminator
+  unit: flag
+  definition: Exclude packet scheduler priority inference, normal release, policy rejection and
+    unproven resource contention.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_arp_preemption_observation
+  unit: flag
+  definition: A verified admission or preemption/retention event affects the qualified bearer/flow.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_denominator_corroboration
+  unit: flag
+  definition: Independent definitions and matched observation reconcile count or identify mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_denominator_discriminator
+  unit: flag
+  definition: Exclude valid alternative KPI, class transition, shared bearer attribution, duplicate
+    counts and censored histories.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_denominator_observation
+  unit: flag
+  definition: Reported class KPI cannot be reconstructed from qualified compatible observed population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_geographic_gap_corroboration
+  unit: flag
+  definition: Independent radio/resource/path evidence and common-support controls support or refute
+    spatial association.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_geographic_gap_discriminator
+  unit: flag
+  definition: Exclude location sampling bias, insufficient active exposure, class/service composition
+    and unknown positions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_geographic_gap_observation
+  unit: flag
+  definition: Comparable class cohort has recurring qualified delivery or delay impairment in a
+    defined scope.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_label_mix_corroboration
+  unit: flag
+  definition: Matched policy, applied resource context and versioned mapping resolve the class or
+    expose ambiguous records.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_label_mix_discriminator
+  unit: flag
+  definition: Exclude intended mapping exceptions, interworking transitions, changed cohort and
+    missing effective configuration; never infer equivalence from a numeric label.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_label_mix_observation
+  unit: flag
+  definition: Reported class cohort disagrees with actual bearer/flow configuration or normalized
+    semantic definition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_mix_shift_corroboration
+  unit: flag
+  definition: Common-support stratification or standardized weighting isolates composition versus
+    within-class change.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_mix_shift_discriminator
+  unit: flag
+  definition: Exclude hidden profile change, true deterioration within classes, unsupported strata
+    and measurement definitions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_mix_shift_observation
+  unit: flag
+  definition: Aggregate outcome shifts alongside different service/traffic mix.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_treatment_mismatch_corroboration
+  unit: flag
+  definition: Matched policy/resource configuration and direction-specific service evidence isolate
+    discrepancy or valid override.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_treatment_mismatch_discriminator
+  unit: flag
+  definition: Exclude unsupported default thresholds, permitted local priority policy, insufficient
+    demand and class attribution errors.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_class_treatment_mismatch_observation
+  unit: flag
+  definition: Applicable configuration or treatment differs from qualified expected profile.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_clock_alignment_gap_corroboration
+  unit: flag
+  definition: Clock quality, capture alignment and validated timestamp semantics resolve or bound
+    error.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_clock_alignment_gap_discriminator
+  unit: flag
+  definition: Exclude real packet reorder, clock-domain offsets already corrected, RTT and incomplete
+    observation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_clock_alignment_gap_observation
+  unit: flag
+  definition: Delay reconstruction conflicts with ordering or independently known synchronization
+    uncertainty.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_control_opportunity_gap_corroboration
+  unit: flag
+  definition: Control opportunity and subsequent actual data grant/outcome history localize the
+    gap.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_control_opportunity_gap_discriminator
+  unit: flag
+  definition: Exclude intended DRX, no grant required, missing capture, RF decode issue and unavailable
+    directional opportunities.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_control_opportunity_gap_observation
+  unit: flag
+  definition: Eligible service demand waits while actual required control or grant progression is
+    incomplete.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_custom_5qi_profile_corroboration
+  unit: flag
+  definition: Approved policy profile and applied NG-RAN/SMF mapping establish the actual resource
+    type, delay/error parameters and exceptions, and corroborate the discrepancy in the reported
+    mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_custom_5qi_profile_discriminator
+  unit: flag
+  definition: Exclude correctly reported standardized or locally configured profiles and documented
+    overrides; unresolved actual configuration must remain unknown. Never assume operator-specific
+    values.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_custom_5qi_profile_observation
+  unit: flag
+  definition: Service class is reported but its applicable characteristics are missing or inconsistent.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_deadline_accounting_corroboration
+  unit: flag
+  definition: Independent packet outcome reconstruction and actual applicable profile explain accounting
+    mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_deadline_accounting_discriminator
+  unit: flag
+  definition: Exclude correctly defined delay-critical accounting, network loss and receiver discard;
+    never double count the same packet.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_deadline_accounting_observation
+  unit: flag
+  definition: Reported error/violation metric merges outcomes under incompatible definitions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_burst_corroboration
+  unit: flag
+  definition: Matched effective MDBV, GFBR and delay scope distinguish conforming versus exceeding
+    demand.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_burst_discriminator
+  unit: flag
+  definition: Do not infer resource type from an operator-local 5QI; exclude incomparable windows,
+    stale profile and generic congestion loss.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_burst_observation
+  unit: flag
+  definition: Deadline or qualified PER outcome degrades in a verified burst or offered-load context.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_service_gap_corroboration
+  unit: flag
+  definition: Matched profile, actual service exposure and boundary data establish qualified failure
+    component or unknown.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_service_gap_discriminator
+  unit: flag
+  definition: Exclude unverified local 5QI mapping, exceeding traffic limits, generic RTT, congestion
+    versus defined PER mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_critical_service_gap_observation
+  unit: flag
+  definition: Eligible delay-critical cohort has worsening deadline or error outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_variation_corroboration
+  unit: flag
+  definition: Matched distribution and valid timing context corroborate variation rather than mean
+    or clock artifact.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_variation_discriminator
+  unit: flag
+  definition: Exclude RTP jitter/one-way delay conflation, changed sampling and incomparable statistics.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_delay_variation_observation
+  unit: flag
+  definition: Comparable delay variation or tail increases under qualified service exposure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drb_aggregation_corroboration
+  unit: flag
+  definition: Matched mapping and granularity evidence show which part can or cannot be attributed.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drb_aggregation_discriminator
+  unit: flag
+  definition: Exclude verified single-flow bearer or independent flow-specific metrics; do not allocate
+    unknown counts proportionally without validation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drb_aggregation_observation
+  unit: flag
+  definition: Headline flow-specific KPI is derived from shared DRB/TB outcomes without qualified
+    allocation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drx_first_packet_corroboration
+  unit: flag
+  definition: Applicable monitoring/state restoration and subsequent scheduling/receive evidence
+    corroborate timing contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drx_first_packet_discriminator
+  unit: flag
+  definition: Exclude intentional no demand, normal permitted behavior, core/session setup delay
+    and clock mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_drx_first_packet_observation
+  unit: flag
+  definition: First-packet latency is worse than matched steady-state delivery around verified inactivity/state
+    transition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_duplication_overcount_corroboration
+  unit: flag
+  definition: Independent sequence/path and metric definition evidence establishes duplication or
+    overlap.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_duplication_overcount_discriminator
+  unit: flag
+  definition: Exclude genuinely different packets, retransmission when not same identity, resets
+    and collector duplication.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_duplication_overcount_observation
+  unit: flag
+  definition: Reported volume or loss cannot reconcile with unique matched delivery due to repeated
+    observations.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_eps_default_bearer_corroboration
+  unit: flag
+  definition: Matched NAS, bearer inventory and authorized service-flow metadata corroborate actual
+    mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_eps_default_bearer_discriminator
+  unit: flag
+  definition: Exclude valid default/dedicated policy variants, bearer change and unobserved packet
+    classification.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_eps_default_bearer_observation
+  unit: flag
+  definition: Observed application or class attribution disagrees with effective bearer classification.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_first_packet_service_gap_corroboration
+  unit: flag
+  definition: Matched access/resource and user-plane boundaries establish last confirmed state or
+    unknown stage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_first_packet_service_gap_discriminator
+  unit: flag
+  definition: Exclude no offered demand, valid DRX, expected app startup, stale session and censored
+    observation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_first_packet_service_gap_observation
+  unit: flag
+  definition: First packet is delayed or unconfirmed after applicable setup/restoration.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_admission_reject_corroboration
+  unit: flag
+  definition: Matched signaling cause and independent resource/policy context localize the decision
+    or unknown reason.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_admission_reject_discriminator
+  unit: flag
+  definition: Exclude missing request, already established resource, intent cancellation, invalid
+    profile and unsupported cause inference.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_admission_reject_observation
+  unit: flag
+  definition: An eligible resource attempt has explicit unsuccessful admission outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_averaging_window_corroboration
+  unit: flag
+  definition: Independent reconstruction under applicable averaging semantics confirms or refutes
+    mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_averaging_window_discriminator
+  unit: flag
+  definition: Exclude true persistent deficit, demand variation, incomplete intervals and overlapping
+    population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_averaging_window_observation
+  unit: flag
+  definition: Reported rate shortfall or excess changes when the qualified observation window is
+    aligned.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_rate_shortfall_corroboration
+  unit: flag
+  definition: Matched queue, grants, radio outcomes and path boundary evidence distinguish service
+    constraint from demand or shaping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_rate_shortfall_discriminator
+  unit: flag
+  definition: Exclude idle periods, traffic exceeding applicable profile, different measurement
+    endpoints, unrelated flows and accounting errors.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_gbr_rate_shortfall_observation
+  unit: flag
+  definition: Unique delivered rate is below qualified applicable guarantee with active eligible
+    demand.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_interworking_class_map_corroboration
+  unit: flag
+  definition: Matched source and target bearer/flow definitions and effective policy corroborate
+    mapping or ambiguity.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_interworking_class_map_discriminator
+  unit: flag
+  definition: Exclude display-only mode change, unrelated new session, changed application demand
+    and absent source/target linkage.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_interworking_class_map_observation
+  unit: flag
+  definition: A comparable service changes attributed class or treatment across a verified transition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_late_delivery_corroboration
+  unit: flag
+  definition: Matched send/receive context and applicable profile or application criterion establish
+    lateness.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_late_delivery_discriminator
+  unit: flag
+  definition: Do not double count delivered-late as missing without applicable definition; exclude
+    clock error, unknown endpoint and unsupported deadline.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_late_delivery_observation
+  unit: flag
+  definition: Known delivery arrives beyond qualified deadline for relevant population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_non_gbr_service_gap_corroboration
+  unit: flag
+  definition: Matched radio opportunity, allocation and applied policy localize service pressure
+    or other limits.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_non_gbr_service_gap_discriminator
+  unit: flag
+  definition: Do not infer a guaranteed rate from QCI/5QI; exclude demand shift, aggregate caps
+    and shared-bearer attribution errors.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_non_gbr_service_gap_observation
+  unit: flag
+  definition: Qualified non-GBR cohort shows persistent low useful delivery under active demand.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_path_delay_split_corroboration
+  unit: flag
+  definition: Boundary-specific timestamps and independent radio/resource/transport context isolate
+    a contribution or unresolved gap.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_path_delay_split_discriminator
+  unit: flag
+  definition: Exclude clock mismatch, changed route, RTT-to-one-way conversion assumption and unlinked/mixed
+    records.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_path_delay_split_observation
+  unit: flag
+  definition: Qualified delay rise is observed between identifiable boundaries.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_exceedance_corroboration
+  unit: flag
+  definition: Independent timing, boundaries and actual class mapping corroborate the qualified
+    delay result with known/unknown samples.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_exceedance_discriminator
+  unit: flag
+  definition: Exclude RTT, application delay, nonconforming bursts, permitted exceptions and incomparable
+    aggregate statistics.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_exceedance_observation
+  unit: flag
+  definition: Scoped packet delay distribution exceeds applicable budget criterion in established
+    eligible exposure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_scope_corroboration
+  unit: flag
+  definition: Boundary/timestamp and approved profile mapping establish comparable measurement or
+    its absence.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_scope_discriminator
+  unit: flag
+  definition: Exclude valid scoped delay, applicable first-packet treatment, operator SLA distinct
+    from standardized PDB and unverified offsets.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdb_scope_observation
+  unit: flag
+  definition: Headline latency and cited PDB refer to different scope, direction, statistic or measurement
+    population.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdcp_reorder_delay_corroboration
+  unit: flag
+  definition: Matched lower-layer arrivals and PDCP outcome identify reassembly/reordering delay
+    or unresolved boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdcp_reorder_delay_discriminator
+  unit: flag
+  definition: Exclude RLC wait, duplicate elimination, clock mismatch, other traffic and incomplete
+    sequence capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_pdcp_reorder_delay_observation
+  unit: flag
+  definition: Upper-layer delivery wait aligns with verified sequence gap or reordering context.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_policy_activation_gap_corroboration
+  unit: flag
+  definition: Matched control decisions, resource and enforcement outcomes localize missing or failed
+    transition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_policy_activation_gap_discriminator
+  unit: flag
+  definition: Exclude valid deferred activation, existing policy override, no eligible service and
+    missing policy history.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_policy_activation_gap_observation
+  unit: flag
+  definition: Actual resource profile is not confirmed after authorized policy activation or change.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_priority_inversion_corroboration
+  unit: flag
+  definition: Matched actual grants, queues, profile and resource restrictions corroborate service
+    disparity.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_priority_inversion_discriminator
+  unit: flag
+  definition: Do not infer packet priority from ARP or numerical class alone; exclude intended policy,
+    RF, demand and unsupported fairness benchmark.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_priority_inversion_observation
+  unit: flag
+  definition: Higher expected treatment cohort experiences persistent relative waiting or delivery
+    degradation under comparable eligibility.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_data_cohort_corroboration
+  unit: flag
+  definition: Matched actual bearer role, resource opportunity, traffic mix and applied aggregate
+    policy corroborate difference.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_data_cohort_discriminator
+  unit: flag
+  definition: Exclude assumed QCI 9 always default, equal-service assumption, absent traffic and
+    cohort or app variation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_data_cohort_observation
+  unit: flag
+  definition: QCI 8 or QCI 9 cohort exhibits reduced unique service or increased delay under qualified
+    demand.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_voice_cohort_corroboration
+  unit: flag
+  definition: Actual voice bearer mapping, radio/service timing and authorized media outcome corroborate
+    affected service.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_voice_cohort_discriminator
+  unit: flag
+  definition: Exclude QCI 1 label without verified media, silent periods, normal teardown and nonradio
+    causes.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qci_voice_cohort_observation
+  unit: flag
+  definition: Qualified QCI 1 cohort exhibits delay/loss/continuity degradation relative to matched
+    baseline.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qfi_scope_corroboration
+  unit: flag
+  definition: Session-scoped identity and applied profile reconcile or identify ambiguity in attribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qfi_scope_discriminator
+  unit: flag
+  definition: Exclude valid session transitions, unavailable identity linkage and QFI/5QI field
+    confusion.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qfi_scope_observation
+  unit: flag
+  definition: Records with the same QFI span incompatible session or class contexts.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_mobility_gap_corroboration
+  unit: flag
+  definition: Source/target resource, path and actual useful delivery evidence localize continuity
+    gap.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_mobility_gap_discriminator
+  unit: flag
+  definition: Exclude unrelated class transition, duplicate forwarding, intended inactivity, changed
+    workload and trace truncation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_mobility_gap_observation
+  unit: flag
+  definition: Scoped service delay/loss increases around a matched mobility event.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_modification_gap_corroboration
+  unit: flag
+  definition: Matched policy, signaling and applied radio/bearer context localize incomplete step.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_modification_gap_discriminator
+  unit: flag
+  definition: Exclude valid partial modification, unchanged profile, deferred applicability and
+    missing follow-up.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_modification_gap_observation
+  unit: flag
+  definition: Requested scoped modification has explicit failure or unconfirmed expected effective
+    state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_rule_mismatch_corroboration
+  unit: flag
+  definition: Effective rule precedence, policy and matched flow/bearer evidence corroborate discrepancy
+    or permitted exception.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_rule_mismatch_discriminator
+  unit: flag
+  definition: Exclude valid fallback/default path, changed rule precedence, shared traffic, and
+    missing classification details.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_qos_rule_mismatch_observation
+  unit: flag
+  definition: Actual attributed bearer/flow differs from independently approved expected mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_backlog_corroboration
+  unit: flag
+  definition: Matched scheduling and delivery accounting corroborate arrivals outpacing or intermittently
+    exceeding service.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_backlog_discriminator
+  unit: flag
+  definition: Exclude unrelated queues, app-limited demand, aggregation or stale telemetry, and
+    nonradio contributions.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_backlog_observation
+  unit: flag
+  definition: Qualified backlog and queue residence increase together for matched service.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_discard_corroboration
+  unit: flag
+  definition: Independent arrival, departure and queue/drop observations establish actual disposition.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_discard_discriminator
+  unit: flag
+  definition: Exclude lower-layer retry counts, policy policing, late packet delivery and unknown
+    counter semantics.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_queue_discard_observation
+  unit: flag
+  definition: Known discard rises in relevant queue/resource interval under qualified demand.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_packet_loss_corroboration
+  unit: flag
+  definition: Independent lower-layer outcome and segment/recovery history corroborate actual loss
+    classification.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_packet_loss_discriminator
+  unit: flag
+  definition: Exclude censored observations, successful late recovery, queue congestion, duplicate
+    packets and incompatible metric scope.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_packet_loss_observation
+  unit: flag
+  definition: Matched radio protocol data is confirmed not delivered at the applicable upper-layer
+    boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_recovery_delay_corroboration
+  unit: flag
+  definition: Matched radio attempts, RLC/PDCP delivery and receiver timing corroborate contribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_recovery_delay_discriminator
+  unit: flag
+  definition: Exclude unrelated TB sharing, configured repetitions, wrong RLC mode, late measurement
+    and nonradio delay.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_radio_recovery_delay_observation
+  unit: flag
+  definition: Repeated recovery is associated with delayed delivery for qualified flow or mapped
+    bearer.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_cap_enforcement_corroboration
+  unit: flag
+  definition: Matched ingress/egress or policy enforcement observations corroborate limiting boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_cap_enforcement_discriminator
+  unit: flag
+  definition: Exclude congestion, independent transport bottleneck, mismatched averaging periods
+    and uncertain attribution; separate intended compliant enforcement from incorrect enforcement.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_cap_enforcement_observation
+  unit: flag
+  definition: Qualified flow throughput aligns with verified applicable rate limit while demand
+    persists.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_denominator_corroboration
+  unit: flag
+  definition: Independent delivery accounting and interval definitions establish difference or true
+    service shift.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_denominator_discriminator
+  unit: flag
+  definition: Exclude actual rate cap or true service change as the explanation; explicitly verify
+    idle/active time, duplicate delivery and missing sample accounting.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rate_denominator_observation
+  unit: flag
+  definition: Reported class throughput changes when volume or time semantics are reconciled.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_setup_gap_corroboration
+  unit: flag
+  definition: Matched NAS, S1AP/NGAP and RRC resources distinguish explicit reject, incomplete mapping
+    and missing capture.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_setup_gap_discriminator
+  unit: flag
+  definition: Exclude valid existing resource, unrelated partial flow, intentional no request and
+    later successful completion.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_setup_gap_observation
+  unit: flag
+  definition: Requested resource is rejected or lacks confirmed necessary associated path.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_unexpected_release_corroboration
+  unit: flag
+  definition: Matched core/radio resource and delivery outcome corroborate affected state and recovery.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_unexpected_release_discriminator
+  unit: flag
+  definition: Exclude intentional release, valid mobility/transfer, ordinary idle and censoring.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_resource_unexpected_release_observation
+  unit: flag
+  definition: Qualified resource unexpectedly releases or loses usable mapping before service completion.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rtt_oneway_confusion_corroboration
+  unit: flag
+  definition: Independent measurement metadata and validated directional measurement clarify comparison
+    or unknown.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rtt_oneway_confusion_discriminator
+  unit: flag
+  definition: Exclude supported directional timing, declared estimate with uncertainty and symmetric-path
+    assumption without evidence.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_rtt_oneway_confusion_observation
+  unit: flag
+  definition: A reported directional QoS result uses RTT or incompatible delay semantics.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_scheduler_format_mix_corroboration
+  unit: flag
+  definition: Actual grant resource-time and unique delivery separate reduced efficiency from allocation
+    shortfall.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_scheduler_format_mix_discriminator
+  unit: flag
+  definition: Exclude inactive demand, shared TB attribution, profile caps and unvalidated format
+    comparisons.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_scheduler_format_mix_observation
+  unit: flag
+  definition: Class-specific delivery degrades alongside less efficient matched transmissions or
+    worsened RF mix.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_sdap_mapping_gap_corroboration
+  unit: flag
+  definition: Effective RRC/SDAP mapping and matched user-plane observation locate the actual or
+    unresolved bearer path.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_sdap_mapping_gap_discriminator
+  unit: flag
+  definition: Exclude valid reflective mapping or default DRB, reconfiguration, multiplexed flows
+    and absent attribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_sdap_mapping_gap_observation
+  unit: flag
+  definition: Qualified flow traffic or radio delivery is inconsistent with its expected mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_shared_resource_pressure_corroboration
+  unit: flag
+  definition: Independent available-resource and grant/delivery accounting supports shared bottleneck.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_shared_resource_pressure_discriminator
+  unit: flag
+  definition: Exclude nominal busy-resource ratio without demand, class policy, separate pools and
+    nonradio path degradation.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_shared_resource_pressure_observation
+  unit: flag
+  definition: Several matched active classes experience reduced useful delivery or queueing around
+    shared resource pressure.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_tail_statistic_mix_corroboration
+  unit: flag
+  definition: Independent definitions, sample counts and matched aggregation confirm discrepancy
+    or actual tail increase.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_tail_statistic_mix_discriminator
+  unit: flag
+  definition: Exclude true rare delay events, changed class composition, incompatible quantile estimators
+    and clock error.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_tail_statistic_mix_observation
+  unit: flag
+  definition: Headline tail differs after reconciling qualified individual or mergeable distribution
+    samples.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_transport_class_treatment_corroboration
+  unit: flag
+  definition: Matched boundary, queue/drop/delay and approved policy evidence corroborate treatment
+    difference.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_transport_class_treatment_discriminator
+  unit: flag
+  definition: Exclude intended remarking, other path, packet encapsulation context, unrelated marking
+    and unsupported mapping.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_transport_class_treatment_observation
+  unit: flag
+  definition: QoS degradation aligns with verified differing marking or forwarding-treatment context.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_ul_demand_grant_corroboration
+  unit: flag
+  definition: Matched request/BSR or applicable configured-grant, actual allocation and receiver
+    outcome distinguish stages.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_ul_demand_grant_discriminator
+  unit: flag
+  definition: Exclude no data, ineligible demand, configured skipped occasions, power constraint
+    and incomplete UE data.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_ul_demand_grant_observation
+  unit: flag
+  definition: Persistent eligible UL demand has delayed or absent corroborated actual grant/service.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_packet_discard_corroboration
+  unit: flag
+  definition: Independent policy/drop and boundary evidence differentiates known enforcement from
+    unresolved forwarding outcome.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_packet_discard_discriminator
+  unit: flag
+  definition: Exclude wrong path, route transition, duplicate packet, timing/counter mismatch and
+    radio or downstream loss.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_packet_discard_observation
+  unit: flag
+  definition: Matched qualified transfer has corroborated discard or non-delivery within verified
+    boundary.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_rule_mismatch_corroboration
+  unit: flag
+  definition: Matched SMF/UPF control outcome, rule category and directional traffic evidence corroborate
+    mismatch.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_rule_mismatch_discriminator
+  unit: flag
+  definition: Exclude intentionally closed gate, applicable change in policy, wrong QFI/session
+    and absent verified traffic attribution.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+- id: qos_upf_rule_mismatch_observation
+  unit: flag
+  definition: Relevant effective rule or observed treatment differs from approved policy or expected
+    state.
+  derivation: Supply 1 only when authorized, independently corroborated, matched evidence supports
+    the proposition; 0 only when explicitly refuted; omit if absent, stale, ambiguous, unsupported
+    or inapplicable. Verify actual release, effective profile, service conditions, direction, endpoint
+    scope, exposure, sample coverage and measurement semantics. Never include packet payload, credentials
+    or direct subscriber identifiers. These composite evidence requests are not raw KPIs or implemented
+    classifiers.
+  kind: operator_derived
+units:
+- units/class-label-mix.yaml
+- units/custom-5qi-profile.yaml
+- units/qfi-scope.yaml
+- units/sdap-mapping-gap.yaml
+- units/drb-aggregation.yaml
+- units/eps-default-bearer.yaml
+- units/qos-rule-mismatch.yaml
+- units/interworking-class-map.yaml
+- units/class-treatment-mismatch.yaml
+- units/gbr-admission-reject.yaml
+- units/gbr-rate-shortfall.yaml
+- units/non-gbr-service-gap.yaml
+- units/rate-cap-enforcement.yaml
+- units/aggregate-rate-cap.yaml
+- units/arp-preemption.yaml
+- units/policy-activation-gap.yaml
+- units/delay-critical-burst.yaml
+- units/gbr-averaging-window.yaml
+- units/queue-backlog.yaml
+- units/priority-inversion.yaml
+- units/shared-resource-pressure.yaml
+- units/control-opportunity-gap.yaml
+- units/ul-demand-grant.yaml
+- units/drx-first-packet.yaml
+- units/radio-recovery-delay.yaml
+- units/scheduler-format-mix.yaml
+- units/queue-discard.yaml
+- units/resource-setup-gap.yaml
+- units/qos-modification-gap.yaml
+- units/resource-unexpected-release.yaml
+- units/qos-mobility-gap.yaml
+- units/radio-packet-loss.yaml
+- units/late-delivery.yaml
+- units/pdcp-reorder-delay.yaml
+- units/duplication-overcount.yaml
+- units/first-packet-service-gap.yaml
+- units/pdb-scope.yaml
+- units/pdb-exceedance.yaml
+- units/path-delay-split.yaml
+- units/transport-class-treatment.yaml
+- units/upf-rule-mismatch.yaml
+- units/upf-packet-discard.yaml
+- units/rtt-oneway-confusion.yaml
+- units/clock-alignment-gap.yaml
+- units/delay-variation.yaml
+- units/qci-voice-cohort.yaml
+- units/qci-data-cohort.yaml
+- units/delay-critical-service-gap.yaml
+- units/class-geographic-gap.yaml
+- units/class-mix-shift.yaml
+- units/class-denominator.yaml
+- units/rate-denominator.yaml
+- units/tail-statistic-mix.yaml
+- units/deadline-accounting.yaml

@@ -1,0 +1,147 @@
+schema_version: '0.3'
+id: qos.lat.ul-demand-grant
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Uplink QoS demand remains unserved despite corroborated request or eligible configured opportunity
+hypothesis: UL queue, buffer state, request/grant and actual transmission are distinct; reported
+  backlog does not prove a grant failure.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.214'
+  evidence_class: public_standard
+  scope: 'Clause 6: PUSCH transmission, resource allocation, MCS/TBS and SRS procedures. Public
+    mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.'
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format procedures.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.'
+research_notes:
+  mechanism: UL queue, buffer state, request/grant and actual transmission are distinct; reported
+    backlog does not prove a grant failure.
+  decision_question: 'Does matched evidence support this candidate: Uplink QoS demand remains unserved
+    despite corroborated request or eligible configured opportunity?'
+  applicability: Actual qualified UL demand, logical channel/bearer attribution, grant and transmission
+    opportunity.
+  confounders:
+  - Control-channel or grant opportunity restricts timely QoS packet service
+  - Persistent qualified QoS queue backlog is associated with delayed service
+  - Radio HARQ or RLC recovery consumes time relevant to a qualified service deadline
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_ul_demand_grant_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_ul_demand_grant_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.control-opportunity-gap
+- qos.lat.queue-backlog
+- qos.lat.radio-recovery-delay
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Persistent eligible UL demand has delayed or absent corroborated actual grant/service.
+  required: true
+  condition:
+    metric: qos_ul_demand_grant_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched request/BSR or applicable configured-grant, actual allocation and receiver
+    outcome distinguish stages.
+  required: true
+  condition:
+    metric: qos_ul_demand_grant_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude no data, ineligible demand, configured skipped occasions, power constraint
+    and incomplete UE data.
+  required: true
+  condition:
+    metric: qos_ul_demand_grant_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report demand-to-actual-service timeline, with unknown grant and transmission
+    outcomes.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report demand-to-actual-service timeline, with unknown grant and transmission outcomes. Preserve
+    qualifying exposure, known and unresolved outcomes and independent evidence.

@@ -1,0 +1,152 @@
+schema_version: '0.3'
+id: qos.lat.qos-modification-gap
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applicable bearer or flow modification does not result in expected effective QoS state
+hypothesis: A successful control response need not establish effective resource mapping or delivery
+  after a profile change.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.301'
+  evidence_class: public_standard
+  scope: EPS NAS mobility and session/bearer management. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '24.501'
+  evidence_class: public_standard
+  scope: 5GS NAS registration and session management, authorized outcome metadata only. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.413'
+  evidence_class: public_standard
+  scope: S1AP including applicable EPS E-RAB and context management. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP applicable PDU session resource and context procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: A successful control response need not establish effective resource mapping or delivery
+    after a profile change.
+  decision_question: 'Does matched evidence support this candidate: Applicable bearer or flow modification
+    does not result in expected effective QoS state?'
+  applicability: Actual qualified EPS/5GS modification transaction and prior/new applied state.
+  confounders:
+  - Requested QoS bearer or flow is not confirmed on the required radio/core path
+  - Authorized QoS policy decision is not reflected in applied bearer/flow state
+  - EPS-to-5GS or 5GS-to-EPS class mapping changes apparent QoS treatment
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_qos_modification_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_qos_modification_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.resource-setup-gap
+- qos.lat.policy-activation-gap
+- qos.lat.interworking-class-map
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Requested scoped modification has explicit failure or unconfirmed expected effective
+    state.
+  required: true
+  condition:
+    metric: qos_qos_modification_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched policy, signaling and applied radio/bearer context localize incomplete step.
+  required: true
+  condition:
+    metric: qos_qos_modification_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid partial modification, unchanged profile, deferred applicability and
+    missing follow-up.
+  required: true
+  condition:
+    metric: qos_qos_modification_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Compare pre/post effective characteristics and delivery only with matched
+    scope.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Compare pre/post effective characteristics and delivery only with matched scope. Preserve qualifying
+    exposure, known and unresolved outcomes and independent evidence.

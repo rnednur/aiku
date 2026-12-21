@@ -1,0 +1,46 @@
+schema_version: '0.1'
+binding_id: synthetic.qos.pdb
+version: 0.1.0
+mode: synthetic
+pack_id: public.qos.latency
+pack_version: 0.12.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.2.0
+bindings:
+- unit_id: qos.lat.pdb-exceedance
+  unit_revision: 0.12.0
+  evidence_id: e2
+  metric: qos_pdb_exceedance_corroboration
+  unit: flag
+  recipe_id: synthetic.qos_pdb_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.corroborate_qos_pdb
+  capability_version: 0.1.0
+  source_refs: &id001
+  - synthetic.qos_profiles
+  - synthetic.packet_timing
+  - synthetic.bearer_inventory
+  - synthetic.demand
+  - synthetic.delivery_outcomes
+  - synthetic.scheduler_events
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction
+- unit_id: qos.lat.pdb-exceedance
+  unit_revision: 0.12.0
+  evidence_id: e3
+  metric: qos_pdb_exceedance_discriminator
+  unit: flag
+  recipe_id: synthetic.qos_pdb_gap
+  recipe_version: 0.1.0
+  capability_id: synthetic.discriminate_qos_pdb
+  capability_version: 0.1.0
+  source_refs: *id001
+  scope_fields:
+  - session_token
+  - window_start
+  - window_end
+  - direction

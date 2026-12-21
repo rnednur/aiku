@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: qos.lat.aggregate-rate-cap
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: An applicable aggregate bit-rate policy constrains more than one non-GBR flow
+hypothesis: AMBR applies to defined aggregate scope rather than an individual flow guarantee; scope
+  depends on EPS/5GS configuration.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+research_notes:
+  mechanism: AMBR applies to defined aggregate scope rather than an individual flow guarantee; scope
+    depends on EPS/5GS configuration.
+  decision_question: 'Does matched evidence support this candidate: An applicable aggregate bit-rate
+    policy constrains more than one non-GBR flow?'
+  applicability: Actual APN/UE/session aggregate policy where applicable, active non-GBR cohort
+    and direction.
+  confounders:
+  - Non-GBR service has low useful delivery despite eligible demand and competing traffic
+  - Actual per-bearer or flow rate enforcement constrains observed service
+  - Applied access-side QoS treatment differs from independently established class profile
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_aggregate_rate_cap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_aggregate_rate_cap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.non-gbr-service-gap
+- qos.lat.rate-cap-enforcement
+- qos.lat.class-treatment-mismatch
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified aggregate unique service aligns with an independently verified applied
+    rate limit.
+  required: true
+  condition:
+    metric: qos_aggregate_rate_cap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched aggregate demand, eligible population and enforcement scope corroborate limit.
+  required: true
+  condition:
+    metric: qos_aggregate_rate_cap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude summing overlapping rates, GBR traffic incorrectly included, wrong aggregate
+    scope and radio saturation.
+  required: true
+  condition:
+    metric: qos_aggregate_rate_cap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report aggregate qualified demand and delivery at actual cap scope, not per-flow
+    guaranteed rate.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report aggregate qualified demand and delivery at actual cap scope, not per-flow guaranteed
+    rate. Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

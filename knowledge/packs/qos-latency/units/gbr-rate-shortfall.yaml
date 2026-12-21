@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: qos.lat.gbr-rate-shortfall
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: An established GBR service delivers less than applicable requested guaranteed rate under
+  qualified demand
+hypothesis: An eligible GBR bearer/flow can show delivery shortfall when active conforming demand
+  exceeds actual service; absence of offered load is not a violation.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: An eligible GBR bearer/flow can show delivery shortfall when active conforming demand
+    exceeds actual service; absence of offered load is not a violation.
+  decision_question: 'Does matched evidence support this candidate: An established GBR service delivers
+    less than applicable requested guaranteed rate under qualified demand?'
+  applicability: Actual admitted resource type, effective GBR/GFBR, direction, averaging context
+    and attributable offered demand.
+  confounders:
+  - Non-GBR service has low useful delivery despite eligible demand and competing traffic
+  - Persistent qualified QoS queue backlog is associated with delayed service
+  - Actual per-bearer or flow rate enforcement constrains observed service
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_gbr_rate_shortfall_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_gbr_rate_shortfall_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.non-gbr-service-gap
+- qos.lat.queue-backlog
+- qos.lat.rate-cap-enforcement
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Unique delivered rate is below qualified applicable guarantee with active eligible
+    demand.
+  required: true
+  condition:
+    metric: qos_gbr_rate_shortfall_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched queue, grants, radio outcomes and path boundary evidence distinguish service
+    constraint from demand or shaping.
+  required: true
+  condition:
+    metric: qos_gbr_rate_shortfall_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude idle periods, traffic exceeding applicable profile, different measurement
+    endpoints, unrelated flows and accounting errors.
+  required: true
+  condition:
+    metric: qos_gbr_rate_shortfall_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report demand-qualified delivery deficit and verified limiting boundary with
+    actual profile context.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report demand-qualified delivery deficit and verified limiting boundary with actual profile
+    context. Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

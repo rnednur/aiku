@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: qos.lat.qci-data-cohort
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified QCI 8 or QCI 9 data cohort has qualified performance degradation
+hypothesis: Standardized non-GBR class labels do not define actual application, default bearer role
+  or guaranteed delivered rate.
+compatibility:
+- technology: LTE
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Standardized non-GBR class labels do not define actual application, default bearer
+    role or guaranteed delivered rate.
+  decision_question: 'Does matched evidence support this candidate: Verified QCI 8 or QCI 9 data
+    cohort has qualified performance degradation?'
+  applicability: Actual LTE/EPS class and bearer mapping, eligible demand, policy scope and matched
+    radio context.
+  confounders:
+  - Non-GBR service has low useful delivery despite eligible demand and competing traffic
+  - Default and dedicated EPS bearer experience are incorrectly attributed to service class
+  - Class-specific delivery or loss KPI has incompatible numerator and denominator
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_qci_data_cohort_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_qci_data_cohort_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.non-gbr-service-gap
+- qos.lat.eps-default-bearer
+- qos.lat.class-denominator
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: QCI 8 or QCI 9 cohort exhibits reduced unique service or increased delay under qualified
+    demand.
+  required: true
+  condition:
+    metric: qos_qci_data_cohort_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched actual bearer role, resource opportunity, traffic mix and applied aggregate
+    policy corroborate difference.
+  required: true
+  condition:
+    metric: qos_qci_data_cohort_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude assumed QCI 9 always default, equal-service assumption, absent traffic and
+    cohort or app variation.
+  required: true
+  condition:
+    metric: qos_qci_data_cohort_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report separate QCI populations and matched demand-conditioned delivery with
+    uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report separate QCI populations and matched demand-conditioned delivery with uncertainty. Preserve
+    qualifying exposure, known and unresolved outcomes and independent evidence.

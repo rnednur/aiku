@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: qos.lat.late-delivery
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Packets are delivered after qualified application or QoS deadline
+hypothesis: Late delivery can impair service even without missing packets; applicable QoS accounting
+  differs by resource type and deadline scope.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: RFC7680
+  evidence_class: public_standard
+  scope: Directional loss measurement and qualification of observation, timeout and missing samples.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+research_notes:
+  mechanism: Late delivery can impair service even without missing packets; applicable QoS accounting
+    differs by resource type and deadline scope.
+  decision_question: 'Does matched evidence support this candidate: Packets are delivered after
+    qualified application or QoS deadline?'
+  applicability: Actual matched packet delivery timestamp, effective deadline definition and conforming
+    exposure where applicable.
+  confounders:
+  - Qualified packet-delay observation exceeds the applicable scoped QoS delay budget
+  - Radio HARQ or RLC recovery consumes time relevant to a qualified service deadline
+  - Packet error, discard and late-delivery accounting are conflated in service-class reporting
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_late_delivery_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_late_delivery_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.pdb-exceedance
+- qos.lat.radio-recovery-delay
+- qos.lat.deadline-accounting
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Known delivery arrives beyond qualified deadline for relevant population.
+  required: true
+  condition:
+    metric: qos_late_delivery_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched send/receive context and applicable profile or application criterion establish
+    lateness.
+  required: true
+  condition:
+    metric: qos_late_delivery_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Do not double count delivered-late as missing without applicable definition; exclude
+    clock error, unknown endpoint and unsupported deadline.
+  required: true
+  condition:
+    metric: qos_late_delivery_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report on-time, late, known missing and unresolved outcomes with explicit
+    semantics.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report on-time, late, known missing and unresolved outcomes with explicit semantics. Preserve
+    qualifying exposure, known and unresolved outcomes and independent evidence.

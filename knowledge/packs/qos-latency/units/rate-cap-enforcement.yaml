@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: qos.lat.rate-cap-enforcement
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Actual per-bearer or flow rate enforcement constrains observed service
+hypothesis: Applicable maximum bit rate and enforcement can limit throughput even with available
+  radio resources.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '29.244'
+  evidence_class: public_standard
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Applicable maximum bit rate and enforcement can limit throughput even with available
+    radio resources.
+  decision_question: 'Does matched evidence support this candidate: Actual per-bearer or flow rate
+    enforcement constrains observed service?'
+  applicability: Actual authorized GBR/MBR or GFBR/MFBR characteristics, applied enforcement and
+    directional demand.
+  confounders:
+  - An applicable aggregate bit-rate policy constrains more than one non-GBR flow
+  - An established GBR service delivers less than applicable requested guaranteed rate under qualified
+    demand
+  - Actual UPF traffic classification or QoS enforcement is inconsistent with authorized effective
+    profile
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_rate_cap_enforcement_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_rate_cap_enforcement_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.aggregate-rate-cap
+- qos.lat.gbr-rate-shortfall
+- qos.lat.upf-rule-mismatch
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Qualified flow throughput aligns with verified applicable rate limit while demand
+    persists.
+  required: true
+  condition:
+    metric: qos_rate_cap_enforcement_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched ingress/egress or policy enforcement observations corroborate limiting boundary.
+  required: true
+  condition:
+    metric: qos_rate_cap_enforcement_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude congestion, independent transport bottleneck, mismatched averaging periods
+    and uncertain attribution; separate intended compliant enforcement from incorrect enforcement.
+  required: true
+  condition:
+    metric: qos_rate_cap_enforcement_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Differentiate intended cap, policy mismatch and unexplained service limit.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Differentiate intended cap, policy mismatch and unexplained service limit. Preserve qualifying
+    exposure, known and unresolved outcomes and independent evidence.

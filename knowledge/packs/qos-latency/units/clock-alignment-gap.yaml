@@ -1,0 +1,144 @@
+schema_version: '0.3'
+id: qos.lat.clock-alignment-gap
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Unverified timestamp synchronization makes cross-boundary delay attribution unreliable
+hypothesis: One-way measurements depend on clock/timebase error or supported measurement semantics;
+  negative or inconsistent intervals may be artifacts.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC7679
+  evidence_class: public_standard
+  scope: Directional packet-delay measurement, clock uncertainty and sampling boundaries; distinct
+    from RTT. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: One-way measurements depend on clock/timebase error or supported measurement semantics;
+    negative or inconsistent intervals may be artifacts.
+  decision_question: 'Does matched evidence support this candidate: Unverified timestamp synchronization
+    makes cross-boundary delay attribution unreliable?'
+  applicability: Actual endpoint clock context, timestamp definitions, transport path and authorized
+    aligned measurement records.
+  confounders:
+  - Round-trip time is misinterpreted as a one-way QoS packet-delay metric
+  - Observed QoS delay can be localized to a verified radio, transport, core or external boundary
+  - Class-level latency tail is distorted by aggregation or censoring differences
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_clock_alignment_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_clock_alignment_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.rtt-oneway-confusion
+- qos.lat.path-delay-split
+- qos.lat.tail-statistic-mix
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Delay reconstruction conflicts with ordering or independently known synchronization
+    uncertainty.
+  required: true
+  condition:
+    metric: qos_clock_alignment_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Clock quality, capture alignment and validated timestamp semantics resolve or bound
+    error.
+  required: true
+  condition:
+    metric: qos_clock_alignment_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude real packet reorder, clock-domain offsets already corrected, RTT and incomplete
+    observation.
+  required: true
+  condition:
+    metric: qos_clock_alignment_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report valid timing uncertainty and abstain when it prevents attribution.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report valid timing uncertainty and abstain when it prevents attribution. Preserve qualifying
+    exposure, known and unresolved outcomes and independent evidence.

@@ -1,0 +1,145 @@
+schema_version: '0.3'
+id: qos.lat.pdcp-reorder-delay
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Verified PDCP sequence or delivery context contributes to delayed useful service
+hypothesis: Reordering, missing sequence or duplication handling may affect upper-layer timing independently
+  of successful MAC transfer.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.323'
+  evidence_class: public_standard
+  scope: LTE PDCP delivery, discard, duplication and reordering where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.323'
+  evidence_class: public_standard
+  scope: PDCP TX/RX, discard, duplication and reordering. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segment and recovery context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Reordering, missing sequence or duplication handling may affect upper-layer timing
+    independently of successful MAC transfer.
+  decision_question: 'Does matched evidence support this candidate: Verified PDCP sequence or delivery
+    context contributes to delayed useful service?'
+  applicability: Actual applicable PDCP configuration and authorized per-bearer sequence/arrival/delivery
+    metadata.
+  confounders:
+  - Radio HARQ or RLC recovery consumes time relevant to a qualified service deadline
+  - Packets are delivered after qualified application or QoS deadline
+  - Repeated or duplicated delivery records inflate QoS volume or apparent loss
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_pdcp_reorder_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_pdcp_reorder_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.radio-recovery-delay
+- qos.lat.late-delivery
+- qos.lat.duplication-overcount
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Upper-layer delivery wait aligns with verified sequence gap or reordering context.
+  required: true
+  condition:
+    metric: qos_pdcp_reorder_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched lower-layer arrivals and PDCP outcome identify reassembly/reordering delay
+    or unresolved boundary.
+  required: true
+  condition:
+    metric: qos_pdcp_reorder_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude RLC wait, duplicate elimination, clock mismatch, other traffic and incomplete
+    sequence capture.
+  required: true
+  condition:
+    metric: qos_pdcp_reorder_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate receiver PDCP wait from radio transfer and actual service lateness.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate receiver PDCP wait from radio transfer and actual service lateness. Preserve qualifying
+    exposure, known and unresolved outcomes and independent evidence.

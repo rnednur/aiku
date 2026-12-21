@@ -142,3 +142,18 @@ no audio, payload, subscriber identifiers, raw signaling or credentials. The
 do not infer IMS deployment or validate free-text conditions. The separate
 [data capability metadata catalog](data-capabilities.md) only adds planning-time
 referential checks.
+
+
+## v0.12 QoS and latency expansion
+
+Scope the actual LTE/EPS and NR/5GS architecture, QCI/5QI namespace and effective
+profile. Distinguish local 5QI characteristics from numeric labels, session-scoped
+QFI and flow-to-radio-bearer mapping. Compare actual eligible demand and applicable
+rate/averaging/burst conditions; admission priority is not scheduling priority.
+PDB scope and applicable resource type matter; radio-only delay, RTT and
+end-to-end application latency are not interchangeable. Use qualified direction,
+endpoints, clock quality, exposure and sample accounting; separate late, lost,
+duplicate and unresolved delivery. The 54 draft mechanisms and 19 synthetic
+examples do not validate diagnosis in production. See the separate version-pinned
+[data capability and evidence contracts](data-capabilities.md); no raw data
+classifier, geo engine or operational changes are implemented.

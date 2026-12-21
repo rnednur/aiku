@@ -1,0 +1,148 @@
+schema_version: '0.3'
+id: qos.lat.class-denominator
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Class-specific delivery or loss KPI has incompatible numerator and denominator
+hypothesis: Flow, bearer, session, packet and allocation populations differ; missing records do
+  not imply successful outcomes.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '36.314'
+  evidence_class: public_standard
+  scope: E-UTRA layer 2 measurements, their scopes and qualifying populations; verify applicable
+    release. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: Flow, bearer, session, packet and allocation populations differ; missing records do
+    not imply successful outcomes.
+  decision_question: 'Does matched evidence support this candidate: Class-specific delivery or loss
+    KPI has incompatible numerator and denominator?'
+  applicability: Actual metric definition, scope, grain, eligible numerator and denominator with
+    known unknown coverage.
+  confounders:
+  - Multiple QoS flows sharing a DRB invalidate assumed class-specific radio KPIs
+  - Repeated or duplicated delivery records inflate QoS volume or apparent loss
+  - Aggregate QoS KPI change is driven by changes in service-class and traffic composition
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_class_denominator_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_class_denominator_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.drb-aggregation
+- qos.lat.duplication-overcount
+- qos.lat.class-mix-shift
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported class KPI cannot be reconstructed from qualified compatible observed population.
+  required: true
+  condition:
+    metric: qos_class_denominator_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent definitions and matched observation reconcile count or identify mismatch.
+  required: true
+  condition:
+    metric: qos_class_denominator_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid alternative KPI, class transition, shared bearer attribution, duplicate
+    counts and censored histories.
+  required: true
+  condition:
+    metric: qos_class_denominator_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Record count, eligible exposure, known coverage and compatible definition
+    before comparison.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Record count, eligible exposure, known coverage and compatible definition before comparison.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

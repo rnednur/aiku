@@ -1,0 +1,156 @@
+schema_version: '0.3'
+id: qos.lat.gbr-admission-reject
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Eligible GBR bearer or flow resource request is explicitly rejected
+hypothesis: Admission for an applicable guaranteed-bit-rate service differs from packet scheduling
+  after successful setup.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.401'
+  evidence_class: public_standard
+  scope: EPS access/session/bearer architecture and LTE mobility procedures. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '36.413'
+  evidence_class: public_standard
+  scope: S1AP including applicable EPS E-RAB and context management. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.413'
+  evidence_class: public_standard
+  scope: NGAP applicable PDU session resource and context procedures. Public mechanism context only;
+    authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Admission for an applicable guaranteed-bit-rate service differs from packet scheduling
+    after successful setup.
+  decision_question: 'Does matched evidence support this candidate: Eligible GBR bearer or flow
+    resource request is explicitly rejected?'
+  applicability: Actual qualified GBR resource request and EPS/5GS outcome with approved profile/context.
+  confounders:
+  - Requested QoS bearer or flow is not confirmed on the required radio/core path
+  - Admission or release outcome is associated with verified allocation and retention priority handling
+  - Authorized QoS policy decision is not reflected in applied bearer/flow state
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_gbr_admission_reject_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_gbr_admission_reject_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.resource-setup-gap
+- qos.lat.arp-preemption
+- qos.lat.policy-activation-gap
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: An eligible resource attempt has explicit unsuccessful admission outcome.
+  required: true
+  condition:
+    metric: qos_gbr_admission_reject_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched signaling cause and independent resource/policy context localize the decision
+    or unknown reason.
+  required: true
+  condition:
+    metric: qos_gbr_admission_reject_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude missing request, already established resource, intent cancellation, invalid
+    profile and unsupported cause inference.
+  required: true
+  condition:
+    metric: qos_gbr_admission_reject_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report requested, admitted, rejected and unresolved GBR resource attempts
+    and eligible denominator.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report requested, admitted, rejected and unresolved GBR resource attempts and eligible denominator.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

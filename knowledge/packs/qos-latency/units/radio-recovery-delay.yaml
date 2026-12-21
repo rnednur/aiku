@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: qos.lat.radio-recovery-delay
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Radio HARQ or RLC recovery consumes time relevant to a qualified service deadline
+hypothesis: A successfully recovered packet can arrive too late; transport-block attempts are not
+  independent QoS packet losses.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.322'
+  evidence_class: public_standard
+  scope: LTE RLC transfer modes and applicable recovery/reassembly context. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.322'
+  evidence_class: public_standard
+  scope: NR RLC modes, segment and recovery context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.314'
+  evidence_class: public_standard
+  scope: NR layer 2 measurement boundaries, delay, loss and throughput; verify deployment-specific
+    collection semantics. Public mechanism context only; authored diagnostic inference is not a
+    standardized troubleshooting rule.
+research_notes:
+  mechanism: A successfully recovered packet can arrive too late; transport-block attempts are not
+    independent QoS packet losses.
+  decision_question: 'Does matched evidence support this candidate: Radio HARQ or RLC recovery consumes
+    time relevant to a qualified service deadline?'
+  applicability: Actual bearer mode, radio outcome identity and authorized same-data delivery/arrival
+    context.
+  confounders:
+  - Persistent qualified QoS queue backlog is associated with delayed service
+  - Known radio-layer packet loss affects a qualified bearer or attributable QoS flow
+  - Packets are delivered after qualified application or QoS deadline
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_radio_recovery_delay_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_radio_recovery_delay_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.queue-backlog
+- qos.lat.radio-packet-loss
+- qos.lat.late-delivery
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Repeated recovery is associated with delayed delivery for qualified flow or mapped
+    bearer.
+  required: true
+  condition:
+    metric: qos_radio_recovery_delay_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched radio attempts, RLC/PDCP delivery and receiver timing corroborate contribution.
+  required: true
+  condition:
+    metric: qos_radio_recovery_delay_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unrelated TB sharing, configured repetitions, wrong RLC mode, late measurement
+    and nonradio delay.
+  required: true
+  condition:
+    metric: qos_radio_recovery_delay_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Trace known recovery contribution and delivered/late/lost outcomes separately.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Trace known recovery contribution and delivered/late/lost outcomes separately. Preserve qualifying
+    exposure, known and unresolved outcomes and independent evidence.

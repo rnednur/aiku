@@ -49,3 +49,8 @@ jobs:
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
       - run: aiku evidence-plan knowledge/packs/ims-voice --observation examples/evidence-bindings/voice-incomplete-observation.yaml --unit ims.voice.media-one-way --bindings examples/evidence-bindings/ims-voice-catalog.yaml --capabilities examples/capabilities/telecom.yaml
       - run: aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/evidence-bindings/incomplete-observation.yaml --unit nr.mc.scg-active-no-data --bindings examples/evidence-bindings/nr-multiconnectivity-catalog.yaml --capabilities examples/capabilities/telecom.yaml
+      - run: aiku validate knowledge/packs/qos-latency
+      - run: aiku search knowledge/packs/qos-latency --observation knowledge/packs/qos-latency/example-observation.yaml --top-k 5
+      - run: aiku assess knowledge/packs/qos-latency --observation knowledge/packs/qos-latency/example-observation.yaml --unit qos.lat.pdb-exceedance
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.2.yaml
+      - run: aiku evidence-plan knowledge/packs/qos-latency --observation examples/evidence-bindings/qos-incomplete-observation.yaml --unit qos.lat.pdb-exceedance --bindings examples/evidence-bindings/qos-latency-catalog.yaml --capabilities examples/capabilities/telecom-v0.2.yaml

@@ -1,0 +1,146 @@
+schema_version: '0.3'
+id: qos.lat.gbr-averaging-window
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: GFBR or MFBR comparison uses an incompatible averaging window
+hypothesis: The applicable averaging duration matters for bit-rate characteristics; instantaneous
+  or arbitrary interval rates do not establish a profile violation.
+compatibility:
+- technology: NR
+provenance:
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope
+    must be established. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+research_notes:
+  mechanism: The applicable averaging duration matters for bit-rate characteristics; instantaneous
+    or arbitrary interval rates do not establish a profile violation.
+  decision_question: 'Does matched evidence support this candidate: GFBR or MFBR comparison uses
+    an incompatible averaging window?'
+  applicability: Actual 5GS GBR effective averaging context and directional unique bytes, demand
+    and interval coverage.
+  confounders:
+  - An established GBR service delivers less than applicable requested guaranteed rate under qualified
+    demand
+  - Delay-critical GBR outcome is affected by qualified burst volume or offered traffic context
+  - QoS throughput or goodput difference is caused by inconsistent rate accounting
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_gbr_averaging_window_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_gbr_averaging_window_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.gbr-rate-shortfall
+- qos.lat.delay-critical-burst
+- qos.lat.rate-denominator
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reported rate shortfall or excess changes when the qualified observation window is
+    aligned.
+  required: true
+  condition:
+    metric: qos_gbr_averaging_window_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Independent reconstruction under applicable averaging semantics confirms or refutes
+    mismatch.
+  required: true
+  condition:
+    metric: qos_gbr_averaging_window_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude true persistent deficit, demand variation, incomplete intervals and overlapping
+    population.
+  required: true
+  condition:
+    metric: qos_gbr_averaging_window_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report qualified window, applied rate profile, eligible demand and measurement
+    uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report qualified window, applied rate profile, eligible demand and measurement uncertainty.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

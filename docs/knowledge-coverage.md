@@ -1,6 +1,8 @@
 # Decision-driven AIKU coverage plan
 
-v0.11 adds the [IMS voice collection](../knowledge/packs/ims-voice/README.md): 54 draft units, nine packs totaling 478 draft AIKUs. Distinguish IMS registration and dialog, actual media resources, voice continuity and RTP/quality measurement. The [data capability metadata catalog](data-capabilities.md) introduces reusable primitive and composite contracts. Next: broader QoS and latency, followed by transport/core.
+v0.12 adds the [QoS and latency collection](../knowledge/packs/qos-latency/README.md): 54 draft units, ten packs totaling 532 draft AIKUs. It adds class semantics and actual mapping, rate/admission and scheduling, flow lifecycle, scoped delay/loss and measurement investigations. The extended capability catalog adds a pinned QoS recipe while retaining prior versions. Next: transport and core, with broader service-path boundary and cross-domain attribution.
+
+v0.11 adds the [IMS voice collection](../knowledge/packs/ims-voice/README.md): 54 draft units, nine packs totaling 478 draft AIKUs. Distinguish IMS registration and dialog, actual media resources, voice continuity and RTP/quality measurement. The [data capability metadata catalog](data-capabilities.md) introduces reusable primitive and composite contracts. Broader QoS and latency is addressed in v0.12.
 
 v0.10 adds the [SA/NSA, multi-connectivity and CA collection](../knowledge/packs/nr-multiconnectivity/README.md): 54 draft units, bringing eight research packs to 424 draft AIKUs. Distinguish architecture, actual capability, SCG and SCell lifecycle, resource use and bearer delivery. The experimental [evidence recipe overlay](evidence-bindings.md) supports inert missing-evidence planning. VoLTE/VoNR was subsequently addressed in v0.11.
 

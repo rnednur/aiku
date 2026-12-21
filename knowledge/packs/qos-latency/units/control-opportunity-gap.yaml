@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: qos.lat.control-opportunity-gap
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Control-channel or grant opportunity restricts timely QoS packet service
+hypothesis: An available data resource does not establish usable scheduling control or eligible
+  transmission opportunity.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '36.321'
+  evidence_class: public_standard
+  scope: LTE MAC including HARQ and resource/queue context. Public mechanism context only; authored
+    diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.213'
+  evidence_class: public_standard
+  scope: 'Clauses 7, 9–11: uplink power control, UCI/control monitoring and slot format procedures.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.'
+- source_id: '38.321'
+  evidence_class: public_standard
+  scope: NR MAC delivery, HARQ and resource context. Public mechanism context only; authored diagnostic
+    inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: An available data resource does not establish usable scheduling control or eligible
+    transmission opportunity.
+  decision_question: 'Does matched evidence support this candidate: Control-channel or grant opportunity
+    restricts timely QoS packet service?'
+  applicability: Actual LTE/NR configured control context and qualified bearer demand with matched
+    grant/service metadata.
+  confounders:
+  - Persistent qualified QoS queue backlog is associated with delayed service
+  - First-packet delay is associated with applicable idle or DRX monitoring context
+  - Uplink QoS demand remains unserved despite corroborated request or eligible configured opportunity
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_control_opportunity_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_control_opportunity_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.queue-backlog
+- qos.lat.drx-first-packet
+- qos.lat.ul-demand-grant
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Eligible service demand waits while actual required control or grant progression
+    is incomplete.
+  required: true
+  condition:
+    metric: qos_control_opportunity_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Control opportunity and subsequent actual data grant/outcome history localize the
+    gap.
+  required: true
+  condition:
+    metric: qos_control_opportunity_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended DRX, no grant required, missing capture, RF decode issue and unavailable
+    directional opportunities.
+  required: true
+  condition:
+    metric: qos_control_opportunity_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Separate eligible control, grant and physical delivery stages without inferring
+    universal thresholds.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Separate eligible control, grant and physical delivery stages without inferring universal thresholds.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

@@ -1,0 +1,155 @@
+schema_version: '0.3'
+id: qos.lat.class-treatment-mismatch
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Applied access-side QoS treatment differs from independently established class profile
+hypothesis: Provisioned class characteristics and locally observed scheduling or delivery are different
+  evidence layers.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '36.331'
+  evidence_class: public_standard
+  scope: LTE RRC configuration, radio bearer, mobility and failure/recovery procedures. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '38.331'
+  evidence_class: public_standard
+  scope: NR RRC including DRB, mobility, radio failure and recovery context. Public mechanism context
+    only; authored diagnostic inference is not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Provisioned class characteristics and locally observed scheduling or delivery are different
+    evidence layers.
+  decision_question: 'Does matched evidence support this candidate: Applied access-side QoS treatment
+    differs from independently established class profile?'
+  applicability: Approved effective QoS characteristics, actual bearer/flow and observed resource/delivery
+    measurements.
+  confounders:
+  - QCI or 5QI population is misclassified in the reported QoS cohort
+  - Traffic classification rules do not produce expected eligible QoS bearer or flow mapping
+  - A qualified service cohort receives unexpectedly delayed service relative to eligible competing
+    traffic
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_class_treatment_mismatch_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_class_treatment_mismatch_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.class-label-mix
+- qos.lat.qos-rule-mismatch
+- qos.lat.priority-inversion
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Applicable configuration or treatment differs from qualified expected profile.
+  required: true
+  condition:
+    metric: qos_class_treatment_mismatch_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched policy/resource configuration and direction-specific service evidence isolate
+    discrepancy or valid override.
+  required: true
+  condition:
+    metric: qos_class_treatment_mismatch_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude unsupported default thresholds, permitted local priority policy, insufficient
+    demand and class attribution errors.
+  required: true
+  condition:
+    metric: qos_class_treatment_mismatch_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report verified profile-to-treatment mismatch and independent experience,
+    not vendor parameter recommendations.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report verified profile-to-treatment mismatch and independent experience, not vendor parameter
+    recommendations. Preserve qualifying exposure, known and unresolved outcomes and independent
+    evidence.

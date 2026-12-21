@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: qos.lat.policy-activation-gap
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Authorized QoS policy decision is not reflected in applied bearer/flow state
+hypothesis: Control-side authorization and user-plane/RAN enforcement are distinct; successful policy
+  decision does not ensure applied resources.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.503'
+  evidence_class: public_standard
+  scope: 5GS policy control, PCC rules, QoS parameters and applicable policy decisions; not actual
+    operator configuration. Public mechanism context only; authored diagnostic inference is not
+    a standardized troubleshooting rule.
+- source_id: '23.502'
+  evidence_class: public_standard
+  scope: 5GS procedures including sessions, mobility and EPS fallback where applicable. Public mechanism
+    context only; authored diagnostic inference is not a standardized troubleshooting rule.
+- source_id: '29.244'
+  evidence_class: public_standard
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: Control-side authorization and user-plane/RAN enforcement are distinct; successful
+    policy decision does not ensure applied resources.
+  decision_question: 'Does matched evidence support this candidate: Authorized QoS policy decision
+    is not reflected in applied bearer/flow state?'
+  applicability: Approved policy decision and effective revision, qualified bearer/flow and applicable
+    resource procedure.
+  confounders:
+  - Traffic classification rules do not produce expected eligible QoS bearer or flow mapping
+  - Eligible GBR bearer or flow resource request is explicitly rejected
+  - Actual UPF traffic classification or QoS enforcement is inconsistent with authorized effective
+    profile
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_policy_activation_gap_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_policy_activation_gap_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.qos-rule-mismatch
+- qos.lat.gbr-admission-reject
+- qos.lat.upf-rule-mismatch
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Actual resource profile is not confirmed after authorized policy activation or change.
+  required: true
+  condition:
+    metric: qos_policy_activation_gap_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched control decisions, resource and enforcement outcomes localize missing or
+    failed transition.
+  required: true
+  condition:
+    metric: qos_policy_activation_gap_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude valid deferred activation, existing policy override, no eligible service
+    and missing policy history.
+  required: true
+  condition:
+    metric: qos_policy_activation_gap_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report decision, applied state and actual delivery separately, without policy
+    modifications.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report decision, applied state and actual delivery separately, without policy modifications.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.

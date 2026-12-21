@@ -1,0 +1,964 @@
+schema_version: '0.1'
+catalog_id: synthetic.telecom.data-capabilities
+version: 0.2.0
+mode: synthetic
+sources:
+- id: synthetic.access_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read initial access and registration stage outcomes
+    only.'
+- id: synthetic.availability
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified availability independently of
+    traffic absence.'
+- id: synthetic.baseline_metrics
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read versioned matched historical cohort summaries.'
+- id: synthetic.bearer_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read actual media or data bearer path context.'
+- id: synthetic.capability_records
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized capability context, not model-based
+    assumptions.'
+- id: synthetic.cell_metrics
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped cell and carrier PM with semantic
+    revision and known collection coverage.'
+- id: synthetic.changes
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized history for temporal association.'
+- id: synthetic.configuration
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped effective configuration and deployment
+    context.'
+- id: synthetic.delivery_outcomes
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read unique service delivery accounting.'
+- id: synthetic.demand
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified active demand.'
+- id: synthetic.faults
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read normalized alarm episodes, not duplicated
+    notifications.'
+- id: synthetic.ims_registration
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read sanitized IMS registration outcomes.'
+- id: synthetic.media_boundary_reports
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped media boundary accounting.'
+- id: synthetic.media_negotiation
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read sanitized negotiated media context.'
+- id: synthetic.mobility_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read matched mobility transitions and failure/recovery
+    events.'
+- id: synthetic.quality_models
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read model-derived quality summaries with applicability.'
+- id: synthetic.radio_delivery
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved lower-layer outcomes without packet
+    content.'
+- id: synthetic.radio_measurements
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read context-aligned radio measurements.'
+- id: synthetic.rtp_receiver_reports
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read permitted receiver outcome summaries.'
+- id: synthetic.scheduler_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read normalized actual scheduling allocations.'
+- id: synthetic.session_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped core/radio session resource outcomes.'
+- id: synthetic.sip_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read permitted signaling stage metadata.'
+- id: synthetic.topology
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective-time cell/node relationships without
+    inferring physical path.'
+- id: synthetic.transport_measurements
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized existing transport measurements;
+    no active probe.'
+- id: synthetic.qos_profiles
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective authorized QoS profile/mapping
+    in the actual access and core architecture.'
+- id: synthetic.packet_timing
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified directional packet timing
+    and observation boundaries; no active probe or packet content.'
+capabilities:
+- id: synthetic.cell_pm
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped cell and carrier PM with semantic revision and known collection coverage.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: cell/carrier interval
+  sources:
+  - id: synthetic.cell_metrics
+    version: 0.1.0
+  outputs:
+  - id: cell_pm_records
+    unit: records
+    type: records
+    semantics: Metric identity, numerator, denominator, unit, eligible exposure, interval, coverage
+  depends_on: []
+- id: synthetic.network_topology
+  version: 0.1.0
+  kind: primitive
+  description: Read effective-time cell/node relationships without inferring physical path.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: effective relation
+  sources:
+  - id: synthetic.topology
+    version: 0.1.0
+  outputs:
+  - id: network_topology_records
+    unit: records
+    type: records
+    semantics: Typed source/target roles, relation validity and independently verified dependency;
+      unresolved identities explicit
+  depends_on: []
+- id: synthetic.serving_configuration
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped effective configuration and deployment context.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: cell/carrier effective interval
+  sources:
+  - id: synthetic.configuration
+    version: 0.1.0
+  outputs:
+  - id: serving_configuration_records
+    unit: records
+    type: records
+    semantics: Applicable RAT, band, carrier, resource and role state with effective timestamps;
+      no vendor parameter names
+  depends_on: []
+- id: synthetic.availability
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified availability independently of traffic absence.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: resource state interval
+  sources:
+  - id: synthetic.availability
+    version: 0.1.0
+  outputs:
+  - id: availability_records
+    unit: records
+    type: records
+    semantics: Verified state, eligible availability duration and missing intervals
+  depends_on: []
+- id: synthetic.fault_episodes
+  version: 0.1.0
+  kind: primitive
+  description: Read normalized alarm episodes, not duplicated notifications.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: distinct alarm episode
+  sources:
+  - id: synthetic.faults
+    version: 0.1.0
+  outputs:
+  - id: fault_episodes_records
+    unit: records
+    type: records
+    semantics: Pseudonymous event identity, lifecycle and severity category, time and collector
+      completeness
+  depends_on: []
+- id: synthetic.change_history
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized history for temporal association.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: effective configuration change
+  sources:
+  - id: synthetic.changes
+    version: 0.1.0
+  outputs:
+  - id: change_history_records
+    unit: records
+    type: records
+    semantics: Approved change category, effective time, relevant scope and known outcome; no executable
+      commands
+  depends_on: []
+- id: synthetic.radio_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read context-aligned radio measurements.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: directional resource/cohort sample
+  sources:
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  outputs:
+  - id: radio_quality_records
+    unit: records
+    type: records
+    semantics: Reference/measurement type, value, unit, resource context, timestamp and sample quality;
+      no inferred data-channel SINR
+  depends_on: []
+- id: synthetic.scheduler_events
+  version: 0.1.0
+  kind: primitive
+  description: Read normalized actual scheduling allocations.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/leg resource opportunity
+  sources:
+  - &id007
+    id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: scheduler_events_records
+    unit: records
+    type: records
+    semantics: Eligible opportunity, actual grant, scheduled carrier/resource time, direction and
+      timestamp; known vs missing
+  depends_on: []
+- id: synthetic.radio_delivery_attempts
+  version: 0.1.0
+  kind: primitive
+  description: Read approved lower-layer outcomes without packet content.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: scoped radio block or protocol event
+  sources:
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  outputs:
+  - id: radio_delivery_attempts_records
+    unit: records
+    type: records
+    semantics: Technology, block/bearer identity mapping, attempt/outcome, repeat type, timestamp
+      and confidence of linkage
+  depends_on: []
+- id: synthetic.access_outcomes
+  version: 0.1.0
+  kind: primitive
+  description: Read initial access and registration stage outcomes only.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible access attempt
+  sources:
+  - id: synthetic.access_events
+    version: 0.1.0
+  outputs:
+  - id: access_outcomes_records
+    unit: records
+    type: records
+    semantics: Actual RAT, stage, outcome, cause category, timestamps and censoring
+  depends_on: []
+- id: synthetic.bearer_inventory
+  version: 0.1.0
+  kind: primitive
+  description: Read actual media or data bearer path context.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/bearer effective interval
+  sources:
+  - &id005
+    id: synthetic.bearer_inventory
+    version: 0.1.0
+  outputs:
+  - id: bearer_inventory_records
+    unit: records
+    type: records
+    semantics: Bearer/flow type, eligible leg mapping, actual activation and effective interval;
+      unresolved attribution explicit
+  depends_on: []
+- id: synthetic.demand
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified active demand.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/bearer interval
+  sources:
+  - &id006
+    id: synthetic.demand
+    version: 0.1.0
+  outputs:
+  - id: demand_records
+    unit: records
+    type: records
+    semantics: Eligible backlog or traffic opportunity, observed units and coverage; absence is
+      not zero
+  depends_on: []
+- id: synthetic.delivery_outcomes
+  version: 0.1.0
+  kind: primitive
+  description: Read unique service delivery accounting.
+  scope:
+  - &id001
+    id: session_token
+    type: opaque_token
+  - &id002
+    id: window_start
+    type: timestamp
+  - &id003
+    id: window_end
+    type: timestamp
+  - &id004
+    id: direction
+    type: direction
+  grain: session/direction delivery interval
+  sources:
+  - &id008
+    id: synthetic.delivery_outcomes
+    version: 0.1.0
+  outputs:
+  - id: delivery_outcomes_records
+    unit: records
+    type: records
+    semantics: Unique delivered bytes/packets if identifiable, repeat/duplicate categories, exposure
+      and timestamp
+  depends_on: []
+- id: synthetic.ue_capabilities
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized capability context, not model-based assumptions.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: pseudonymized session capability snapshot
+  sources:
+  - id: synthetic.capability_records
+    version: 0.1.0
+  outputs:
+  - id: ue_capabilities_records
+    unit: records
+    type: records
+    semantics: Actual supported feature and combination context, release metadata and missing capabilities
+  depends_on: []
+- id: synthetic.session_resources
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped core/radio session resource outcomes.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible session/flow transition
+  sources:
+  - id: synthetic.session_events
+    version: 0.1.0
+  outputs:
+  - id: session_resources_records
+    unit: records
+    type: records
+    semantics: Actual PDU/PDN, flow/bearer stage, result, timestamp and applicable mode
+  depends_on: []
+- id: synthetic.mobility_events
+  version: 0.1.0
+  kind: primitive
+  description: Read matched mobility transitions and failure/recovery events.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible directed mobility attempt
+  sources:
+  - id: synthetic.mobility_events
+    version: 0.1.0
+  outputs:
+  - id: mobility_events_records
+    unit: records
+    type: records
+    semantics: Source/target roles, actual procedure stage, outcome and uncertainty
+  depends_on: []
+- id: synthetic.ims_registration
+  version: 0.1.0
+  kind: primitive
+  description: Read sanitized IMS registration outcomes.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible registration transaction
+  sources:
+  - id: synthetic.ims_registration
+    version: 0.1.0
+  outputs:
+  - id: ims_registration_records
+    unit: records
+    type: records
+    semantics: Initial/refresh, final outcome category, challenge progression status and stage timestamps;
+      no credentials
+  depends_on: []
+- id: synthetic.sip_dialog_events
+  version: 0.1.0
+  kind: primitive
+  description: Read permitted signaling stage metadata.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: pseudonymized call/dialog transaction
+  sources:
+  - &id014
+    id: synthetic.sip_events
+    version: 0.1.0
+  outputs:
+  - id: sip_dialog_events_records
+    unit: records
+    type: records
+    semantics: Transaction class, branch/status category, relative stage timestamps and outcome;
+      no raw headers or bodies
+  depends_on: []
+- id: synthetic.media_negotiation
+  version: 0.1.0
+  kind: primitive
+  description: Read sanitized negotiated media context.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/stream effective interval
+  sources:
+  - &id015
+    id: synthetic.media_negotiation
+    version: 0.1.0
+  outputs:
+  - id: media_negotiation_records
+    unit: records
+    type: records
+    semantics: Accepted codec/mode, expected direction and applicable state; no addresses or raw
+      SDP
+  depends_on: []
+- id: synthetic.rtp_receiver
+  version: 0.1.0
+  kind: primitive
+  description: Read permitted receiver outcome summaries.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: stream/report interval
+  sources:
+  - &id016
+    id: synthetic.rtp_receiver_reports
+    version: 0.1.0
+  outputs:
+  - id: rtp_receiver_records
+    unit: records
+    type: records
+    semantics: Receiver packet/sequence outcome, jitter unit/clock, loss/discard semantics, report
+      coverage; no payload
+  depends_on: []
+- id: synthetic.media_boundary
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped media boundary accounting.
+  scope:
+  - &id009
+    id: session_token
+    type: opaque_token
+  - &id012
+    id: stream_token
+    type: opaque_token
+  - &id010
+    id: window_start
+    type: timestamp
+  - &id011
+    id: window_end
+    type: timestamp
+  - &id013
+    id: direction
+    type: direction
+  grain: stream/direction/boundary interval
+  sources:
+  - &id017
+    id: synthetic.media_boundary_reports
+    version: 0.1.0
+  outputs:
+  - id: media_boundary_records
+    unit: records
+    type: records
+    semantics: Known generation, sent/received, boundary identity, interval and match coverage;
+      no packet payload or network addresses
+  depends_on: []
+- id: synthetic.transport_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized existing transport measurements; no active probe.
+  scope:
+  - id: path_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: verified path/direction interval
+  sources:
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  outputs:
+  - id: transport_quality_records
+    unit: records
+    type: records
+    semantics: Delay measurement type, unit, clock basis, loss/jitter/coverage and interval
+  depends_on: []
+- id: synthetic.quality_estimates
+  version: 0.1.0
+  kind: primitive
+  description: Read model-derived quality summaries with applicability.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: stream/model report interval
+  sources:
+  - id: synthetic.quality_models
+    version: 0.1.0
+  outputs:
+  - id: quality_estimates_records
+    unit: records
+    type: records
+    semantics: Estimate type, model revision, codec scope, inputs and uncertainty, no recorded audio
+  depends_on: []
+- id: synthetic.baseline_cohorts
+  version: 0.1.0
+  kind: primitive
+  description: Read versioned matched historical cohort summaries.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: qualified cohort/interval
+  sources:
+  - id: synthetic.baseline_metrics
+    version: 0.1.0
+  outputs:
+  - id: baseline_cohorts_records
+    unit: records
+    type: records
+    semantics: Metric semantics, cohort definition, eligible denominator, common support, missingness
+      and uncertainty
+  depends_on: []
+- id: synthetic.correlate_leg_service
+  version: 0.1.0
+  kind: composite
+  description: Corroborate routing versus radio service with qualified secondary-group bearer, demand,
+    real grants and delivery.
+  scope:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - id: cell_group_id
+    type: opaque_token
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  outputs:
+  - id: mc_scg_active_no_data_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if
+      unknown. Corroborate routing versus radio service with qualified secondary-group bearer, demand,
+      real grants and delivery.
+  depends_on:
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+- id: synthetic.discriminate_leg_service
+  version: 0.1.0
+  kind: composite
+  description: Exclude ineligible or MCG-only demand, intended scheduling, duplicates and unidentifiable
+    leg attribution.
+  scope:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - id: cell_group_id
+    type: opaque_token
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  outputs:
+  - id: mc_scg_active_no_data_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if
+      unknown. Exclude ineligible or MCG-only demand, intended scheduling, duplicates and unidentifiable
+      leg attribution.
+  depends_on:
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+- id: synthetic.correlate_voice_direction
+  version: 0.1.0
+  kind: composite
+  description: Use matched expected direction, generation, delivery and authorized boundary metadata
+    to delimit actual asymmetry.
+  scope:
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id014
+  - *id015
+  - *id005
+  - *id008
+  - *id016
+  - *id017
+  outputs:
+  - id: voice_media_one_way_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if
+      unknown. Use matched expected direction, generation, delivery and authorized boundary metadata
+      to delimit actual asymmetry.
+  depends_on:
+  - id: synthetic.sip_dialog_events
+    version: 0.1.0
+  - id: synthetic.media_negotiation
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.rtp_receiver
+    version: 0.1.0
+  - id: synthetic.media_boundary
+    version: 0.1.0
+- id: synthetic.discriminate_voice_direction
+  version: 0.1.0
+  kind: composite
+  description: Exclude negotiated unidirectional media, hold/mute/suppression if corroborated, early-media
+    branch and unknown collection.
+  scope:
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id014
+  - *id015
+  - *id005
+  - *id008
+  - *id016
+  - *id017
+  outputs:
+  - id: voice_media_one_way_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if
+      unknown. Exclude negotiated unidirectional media, hold/mute/suppression if corroborated, early-media
+      branch and unknown collection.
+  depends_on:
+  - id: synthetic.sip_dialog_events
+    version: 0.1.0
+  - id: synthetic.media_negotiation
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.rtp_receiver
+    version: 0.1.0
+  - id: synthetic.media_boundary
+    version: 0.1.0
+- id: synthetic.qos_profile
+  version: 0.1.0
+  kind: primitive
+  description: Read effective authorized QoS profile/mapping in the actual access and core architecture.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/bearer or flow effective interval
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  outputs:
+  - id: qos_profile_records
+    unit: records
+    type: records
+    semantics: Class namespace, effective class characteristics, resource type, budget/error criterion,
+      rate caps/guarantee, averaging window, burst condition, actual configuration revision and
+      applicability; unresolved mappings explicit.
+  depends_on: []
+- id: synthetic.packet_delay_observations
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified directional packet timing and observation boundaries; no
+    active probe or packet content.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: directional unique packet or qualified aggregate
+  sources:
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  outputs:
+  - id: packet_delay_observations_records
+    unit: records
+    type: records
+    semantics: Pseudonymized scoped packet/session linkage, boundary pair, one-way timing, clock
+      uncertainty, known delivery/late/lost/censored classification, sampling coverage and traffic
+      conditions; do not treat RTT or unknown as one-way delay.
+  depends_on: []
+- id: synthetic.corroborate_qos_pdb
+  version: 0.1.0
+  kind: composite
+  description: Match independent directional timing and known/unknown exposure to actual effective
+    class, boundary pair, eligible demand, scheduling and delivery; corroborate qualified scoped
+    budget exceedance without claiming a root cause.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: qos_pdb_exceedance_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent evidence; 0 only if explicitly refuted;
+      omitted if unknown. Match independent directional timing and known/unknown exposure to actual
+      effective class, boundary pair, eligible demand, scheduling and delivery; corroborate qualified
+      scoped budget exceedance without claiming a root cause.
+  depends_on:
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+- id: synthetic.discriminate_qos_pdb
+  version: 0.1.0
+  kind: composite
+  description: Exclude RTT, application delay, nonconforming bursts, permitted profile exceptions
+    and incomparable aggregate statistics with independent profile and timing context; unresolved
+    applicability remains unknown.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: qos_pdb_exceedance_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent evidence; 0 only if explicitly refuted;
+      omitted if unknown. Exclude RTT, application delay, nonconforming bursts, permitted profile
+      exceptions and incomparable aggregate statistics with independent profile and timing context;
+      unresolved applicability remains unknown.
+  depends_on:
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0

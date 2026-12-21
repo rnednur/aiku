@@ -1,0 +1,151 @@
+schema_version: '0.3'
+id: qos.lat.transport-class-treatment
+revision: 0.12.0
+status: draft
+domain: CROSS_DOMAIN
+title: Actual transport forwarding treatment differs for a verified QoS service path
+hypothesis: DSCP identifies forwarding behavior within applicable domain policy; no universal QCI/5QI-to-DSCP
+  equivalence can be assumed.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: RFC2474
+  evidence_class: public_standard
+  scope: IP differentiated services marking and per-hop behavior context; DSCP alone does not establish
+    path treatment. Public mechanism context only; authored diagnostic inference is not a standardized
+    troubleshooting rule.
+- source_id: '23.501'
+  evidence_class: public_standard
+  scope: 5GS QoS model, effective 5QI characteristics, resource types, QFI scope, PDB/PER, GFBR/MFBR,
+    delay-critical GBR and interworking; actual release/profile and conditions must be verified.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '23.203'
+  evidence_class: public_standard
+  scope: EPS policy and charging control and applicable QoS signaling, not actual operator policy.
+    Public mechanism context only; authored diagnostic inference is not a standardized troubleshooting
+    rule.
+- source_id: '29.244'
+  evidence_class: public_standard
+  scope: PFCP applicable user-plane rules, QoS enforcement and reporting; actual rule installation
+    and match context required. Public mechanism context only; authored diagnostic inference is
+    not a standardized troubleshooting rule.
+research_notes:
+  mechanism: DSCP identifies forwarding behavior within applicable domain policy; no universal QCI/5QI-to-DSCP
+    equivalence can be assumed.
+  decision_question: 'Does matched evidence support this candidate: Actual transport forwarding
+    treatment differs for a verified QoS service path?'
+  applicability: Verified path, directional class mapping and allowed packet-header summary with
+    applicable domain policy.
+  confounders:
+  - Observed QoS delay can be localized to a verified radio, transport, core or external boundary
+  - Traffic classification rules do not produce expected eligible QoS bearer or flow mapping
+  - Actual UPF traffic classification or QoS enforcement is inconsistent with authorized effective
+    profile
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: qos_anomaly_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: qos_transport_class_treatment_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: qos_transport_class_treatment_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- qos.lat.path-delay-split
+- qos.lat.qos-rule-mismatch
+- qos.lat.upf-rule-mismatch
+evidence:
+- id: symptom
+  description: Independently established QoS classification, resource, service delivery, loss, delay
+    or accounting discrepancy in a qualified comparable LTE/EPS or NR/5GS context; not alone evidence
+    of network failure.
+  required: true
+  condition:
+    metric: qos_anomaly_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: QoS degradation aligns with verified differing marking or forwarding-treatment context.
+  required: true
+  condition:
+    metric: qos_transport_class_treatment_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Matched boundary, queue/drop/delay and approved policy evidence corroborate treatment
+    difference.
+  required: true
+  condition:
+    metric: qos_transport_class_treatment_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude intended remarking, other path, packet encapsulation context, unrelated marking
+    and unsupported mapping.
+  required: true
+  condition:
+    metric: qos_transport_class_treatment_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only: Report actual domain-specific treatment and qualified service effect with
+    mapping uncertainty.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved
+      collection artifacts according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Report actual domain-specific treatment and qualified service effect with mapping uncertainty.
+    Preserve qualifying exposure, known and unresolved outcomes and independent evidence.
