@@ -105,6 +105,12 @@ def _field_value(value, kind):
         return isinstance(value, str) and value.startswith('synthetic-')
     if kind in ('hist','mcs_hist'):
         return isinstance(value,list) and len(value)==(16 if kind=='hist' else 32) and all(type(v) is int and 0<=v<=10**9 for v in value)
+    if kind == 'rank_hist':
+        return isinstance(value,list) and len(value)==8 and all(type(v) is int and 0<=v<=10**9 for v in value)
+    if kind == 'integer_vector':
+        return isinstance(value,list) and 0<len(value)<=32 and all(type(v) is int and 0<=v<=10**9 for v in value)
+    if kind == 'nonnegative_samples':
+        return isinstance(value,list) and 0<len(value)<=10000 and all(type(v) in (int,float) and 0<=v<=200 for v in value)
     if kind == 'mcs_indices':
         return (isinstance(value,list) and 0<len(value)<=32 and
                 all(type(v) is int and 0<=v<=31 for v in value) and sorted(set(value))==value)
@@ -179,9 +185,9 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
 
 class QualifiedBins:
     """Exact fixed closed comparison windows; bins are disjoint [start,end)."""
-    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS):
+    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot'):
         self.fields=fields
-        validate_data(snapshot,'calculation-snapshot')
+        validate_data(snapshot,snapshot_schema)
         if (snapshot['plan_digest']!=plan['plan_digest'] or snapshot['definition_digest']!=_digest(definition)
                 or snapshot['context']!=plan['context']):
             raise PackError('Snapshot plan, definition or equipment context mismatch')
@@ -421,6 +427,9 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.3.0':
+        from .calculation_v030 import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
     if isinstance(definition,dict) and definition.get('version')=='0.2.0':
         from .calculation_v029 import FAMILY
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
@@ -428,13 +437,13 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
 
 
 def _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,*,
-                      definition_version=VERSION,definition_schema='calculation-definition',
+                      definition_version=VERSION,definition_schema='calculation-definition',snapshot_schema='calculation-snapshot',
                       target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS):
     targets,declared=_validate_definition(definition,overlay,packs,routes,catalog,
         definition_version=definition_version,definition_schema=definition_schema,target_map=target_map,
         required_map=required_map,metrics=metrics,fields=fields)
     plan=compile_plan(overlay,request,packs,routes)
-    bins=QualifiedBins(snapshot,plan,definition,declared,fields)
+    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema)
     definition_digest=_digest(definition)
     snapshot_digest=_digest(snapshot)
     run_token='synthetic-calculation-'+_digest({'definition':definition_digest,'snapshot':snapshot_digest,'plan':plan['plan_digest']})
