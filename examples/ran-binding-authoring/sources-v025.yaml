@@ -1,0 +1,81 @@
+# Additional normalized comparison source requirements, not physical schemas.
+mclink:
+  title: Effective multiconnectivity architecture and carrier or leg state
+  fields:
+    architecture_state_records: Effective RAT/core attachment and architecture, actual master/secondary group and primary/secondary carrier identities, supported configuration and applicability; never equate registration, configured state, active use and service.
+    carrier_leg_state_records: Correlated addition, preparation, configuration, activation, dormancy, deactivation, change, release or recovery stage histories and eligible monitoring or control context, including actual scheduling-cell relation and state duration.
+    bearer_leg_context_records: Applied termination, split/duplicate/forwarding configuration, allowed and observed path or bearer-to-leg and carrier mapping, actual eligible demand and traffic accounting lineage; distinguish control and user plane.
+qclass:
+  title: Effective EPS and 5GS QoS class mapping and treatment
+  fields:
+    applied_class_mapping: Actual scoped session, EPS bearer/DRB and QFI/flow association, effective QCI/5QI and applied service classification or SDAP mapping context, transition history, and scope confidence; numeric identifiers alone do not establish equivalence.
+    applicable_profile_records: Verified standardized or operator-approved profile with provenance, resource type, delay budget scope/statistic, error accounting, GBR/non-GBR, applicable GFBR/MFBR or aggregate limits, averaging window/burst criterion, ARP, permitted overrides and actual direction.
+    applied_treatment_records: Matched authorized classification/rule precedence, admission or enforcement scope and resource decision, valid overrides, interworking mapping or changes and actual observed treatment; no customer-specific rules or inferred operator values.
+pkt:
+  title: Unique packet and boundary timing or delivery accounting
+  fields:
+    matched_packet_lineage: Approved non-identifying correlated packet token or qualified unique population per direction, scope and actual boundary, transmit and receipt disposition, duplicate/reorder/late outcomes, observation coverage and uncertainty; no packet contents.
+    delay_distribution_records: Qualified timing pairs or mergeable distributions, exact endpoint and direction, one-way versus RTT and clock lineage, sample counts, eligibility, tail estimator, censoring and baseline comparability; no inferred delay from unaligned timestamps.
+    outcome_accounting_records: Applicable defined delivery, loss, error, deadline or violation accounting and non-overlap handling of duplicate, late, discard, missing and unresolved observations; do not infer missing from observation gaps.
+queue:
+  title: Directional queue, discard and traffic enforcement accounting
+  fields:
+    queue_timeline_records: Effective queue or class context at an actual boundary, qualified arrivals, serviced/departed unique traffic, residence, occupancy, backlog and service opportunities with appropriate temporal resolution.
+    discard_and_pressure_records: Independently corroborated drop, buffer limit, processing or resource pressure, eligible traffic and queue/egress accounting, separating physical error, retry, policy discard and unknown.
+    traffic_conditioning_records: Actual applied meter, policing or shaping disposition and effective burst/window/rate parameters, authorized purpose/scope and independently matched outcomes; distinguish delayed from discarded traffic.
+iface:
+  title: Actual transport interfaces, link state and qualified continuity observations
+  fields:
+    interface_state_records: Effective path/interface/member/physical-segment identity, peer, operational and administrative state, capacity, physical errors, transitions and maintenance context with observation coverage.
+    interface_counter_records: Versioned counter definitions, sampling interval, discontinuity/wrap/reset, error/discard and unique eligible traffic accounting; never add overlapping counters without validation.
+    continuity_observation_records: Existing approved BFD/OAM/probe state or interval outcomes with actual session/maintenance scope, traffic class and treatment, independently mapped service exposure; no initiation or control.
+route:
+  title: Effective directional path, member and protection history
+  fields:
+    effective_path_records: Actual directional historical forwarding path, segment, interface/member mapping and encapsulation context, eligible service-path association and evidence lineage, not inferred from control topology.
+    path_transition_records: Applicable route/protection/failover, anchor, branch and old/new path state and effective timing, ECMP member capacity/weights and verified traffic association.
+    path_constraint_records: Independently qualified path MTU, class treatment, reachability and probe representativeness, actual boundary scope and uncertainty; no path probing or route changes.
+tunnel:
+  title: Effective scoped GTP user-plane tunnel and transition outcomes
+  fields:
+    tunnel_context_records: Actual applicable interface, directional peer and endpoint context, non-identifying scoped tunnel identity and effective lifecycle, associated bearer/session and path lineage, encapsulation and receiving disposition metadata.
+    tunnel_transition_records: Qualified old/new tunnel establishment/change/release, forwarding and marker sequence or peer-path observation, error indication and receiver context association, validity and capture coverage.
+    tunnel_transfer_records: Independently matched unique ingress/egress delivery, duplicates, late arrivals, sequence context, path transition and expected disposition; no header contents, credentials or physical endpoint identifiers.
+upf:
+  title: UPF forwarding, PFCP stage and applied policy disposition
+  fields:
+    pfcp_context_records: Authorized correlation of applicable PFCP association/session procedure request, response outcome, heartbeat/availability, revision, cause class and applied resource or path state; no session identifiers or message payload.
+    applied_rule_records: Effective scoped UPF rule category, precedence and actual action, direction, gate/marking/meter/forwarding disposition, authorized intent context and change lineage; no customer-specific values or control commands.
+    upf_processing_records: Qualified ingress and egress scope, unique accepted/discarded or unresolved transfer, local processing residence, queue/resource state and capture coverage; distinguish intentional enforcement from independent impairment.
+fronthaul:
+  title: Fronthaul split, transport sequence and radio processing lineage
+  fields:
+    fronthaul_mapping_records: Applicable deployment split, mapped physical/interface and processing stream context, effective service opportunity, timing/reference and expected message/section or sequence semantics, including slot/symbol lineage where relevant.
+    fronthaul_transfer_records: Qualified independent sender/receiver sequence or population accounting, permitted section absence, wrapping/reset and late/duplicate/lost/invalid delivery, observed usable capacity and congestion context.
+    fronthaul_processing_records: Applicable configured receive/processing timing-window semantics, qualified arrival and processing disposition, clock uncertainty and matched dependent radio opportunity, not a universal timing limit.
+dns:
+  title: Qualified DNS client and resolver transaction outcomes
+  fields:
+    resolver_transaction_records: Approved aggregate request or opaque correlation token, eligible resolver context and stage, cache hit/miss/negative cache status, response category, retry or final outcome and verified expected resolution scope; no query names, content or user identity.
+    resolver_timing_records: Matched permitted client/resolver/upstream stage timing and boundary availability, known versus missing final response, validated interval criteria and clock/observation coverage.
+appgw:
+  title: Qualified application intermediary and upstream transaction outcomes
+  fields:
+    gateway_transaction_records: Existing authorized aggregate or opaque transaction association, intermediary/upstream stage, valid response category, timeout/cancellation, policy disposition and expected outcome semantics; no payload, identifiers or secrets.
+    gateway_boundary_records: Independent client/intermediary/upstream timing and outcome alignment, actual mobile/external service boundary mapping and uncertain or missing observations.
+slice:
+  title: Effective network-slice selection, membership and resource scope
+  fields:
+    slice_selection_records: Effective approved requested/allowed/selected or mapped slice context, applicable registration/session/resource state and explicit outcome or restriction; use authorized non-identifying context only.
+    slice_membership_records: Effective session/resource membership, shared versus explicitly isolated resource scope, actual historical mapping, traffic exposure and reporting definitions.
+    slice_policy_context: Applicable approved slice policy or limit, effective decision/enforcement and eligibility, matched service or resource pressure and permitted fallback or partial outcome; no invented isolation or values.
+timing:
+  title: Network timing reference, receiver synchronization and holdover
+  fields:
+    timing_reference_records: Effective timing-source/service and receiver dependency, applicable clock/phase/frequency quality definitions and measured uncertainty, reference loss or source switch history.
+    timing_receiver_records: Qualified receiver state and measured timing/phase/frequency outcome against declared applicable tolerance, actual holdover/lock transition and dependent-operation evidence; distinguish event timestamp alignment from network synchronization.
+media:
+  title: Existing qualified real-time media and service continuity outcomes
+  fields:
+    media_mapping_records: Authorized non-identifying applicable media/service and bearer/flow association, expected active traffic exposure, timing direction, silence or teardown context and trace coverage.
+    media_outcome_records: Existing qualified media delivery, loss, continuity and variation observations at actual endpoints, measured or estimated definition and clock lineage; no media payload or conversation content.

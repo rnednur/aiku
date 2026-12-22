@@ -12,6 +12,8 @@ import yaml
 
 from aiku.core import PackError, load_pack, read_yaml, validate_data
 from aiku.integration import _digest
+from aiku.data_capabilities import load_capabilities, validate_capability_bindings
+from aiku.evidence_bindings import load_bindings
 
 ROOT=Path(__file__).resolve().parents[1]
 EX=ROOT/'examples'
@@ -55,7 +57,40 @@ def _dump(value):
     return yaml.safe_dump(value,sort_keys=False,allow_unicode=True,width=120)
 
 
-def compile_expansion(plan, definitions, directions, *, prior_profiles=None, release='023'):
+def _preserved_predicates(pack, files, base):
+    # Exact historical overlay and catalog pins, never infer a prior route.
+    seen=set()
+    if len(files)!=len(set(files)):
+        raise PackError('Duplicate preserved overlay path')
+    base_caps={c['id']:c for c in base['capabilities']}
+    base_sources={source['id']:source for source in base['sources']}
+    for name in files:
+        if name!=Path(name).name or not name.endswith('-catalog.yaml'):
+            raise PackError('Invalid preserved overlay path')
+        path=EX/'evidence-bindings'/name
+        overlay=load_bindings(path,pack)
+        pin=overlay.get('capability_catalog')
+        if not pin:
+            raise PackError('Preserved overlay is unpinned')
+        catalog_path=EX/'capabilities'/('telecom.yaml' if pin['version']=='0.1.0' else
+                                       f'telecom-v{pin["version"].rsplit(".",1)[0]}.yaml')
+        historical=load_capabilities(catalog_path)
+        validate_capability_bindings(overlay,historical)
+        if historical['catalog_id']!=base['catalog_id']:
+            raise PackError('Preserved catalog identity differs from base')
+        caps={c['id']:c for c in historical['capabilities']}
+        sources={s['id']:s for s in historical['sources']}
+        for row in overlay['bindings']:
+            key=(row['unit_id'],row['evidence_id'])
+            cap=caps[row['capability_id']]
+            if (key in seen or base_caps.get(cap['id'])!=cap
+                    or any(base_sources.get(ref['id'])!=sources[ref['id']] for ref in cap['sources'])):
+                raise PackError('Preserved predicate conflicts or contract changed')
+            seen.add(key)
+    return seen
+
+
+def compile_expansion(plan, definitions, directions, *, prior_profiles=None, release='023', profile_version=None):
     # Prior profiles are immutable; introduce only new source definitions.
     if plan['schema_version']!='0.1' or plan['mode']!='synthetic' or set(plan['packs'])!=directions.keys():
         raise PackError('Unexpected RAN authoring scope')
@@ -114,6 +149,8 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
         by_name={uid.rsplit('.',1)[-1]:u for uid,u in pack.units.items()}
         if by_name.keys()!=auth['units'].keys():
             raise PackError('Authoring must cover exact pack unit inventory')
+        preserved=_preserved_predicates(pack,auth.get('preserve_overlays',[]),base)
+        encountered=set()
         for slug,groups in sorted(auth['units'].items()):
             unit=by_name[slug]
             evidence=unit['evidence']
@@ -124,6 +161,14 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
                 condition=e['condition']
                 if not e['required'] or (condition['unit'],condition['op'],condition['value'])!=('flag','eq',1):
                     raise PackError('Only required affirmative flag predicates supported')
+                key=(unit['id'],e['id'])
+                if group is None:
+                    if key not in preserved:
+                        raise PackError('Null authoring group lacks exact preserved predicate')
+                    encountered.add(key)
+                    continue
+                if key in preserved:
+                    raise PackError('Authoring would replace an existing pinned predicate')
                 codes=tuple(sorted({'ctx',*group.split()}))
                 if not set(codes)<=allowed_codes or len(codes)<2:
                     raise PackError('Unknown or empty authored evidence source group')
@@ -131,6 +176,8 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
                 family=(directions[name],codes)
                 semantics[(family,condition['metric'])].add(e['description'])
                 rows.append((name,unit,e,family))
+        if encountered!=preserved:
+            raise PackError('Preserved predicates not matched by plan')
     if not definitions.keys()<=used or (prior_profiles is None and used!=allowed_codes):
         raise PackError('Unused source definitions')
     composite={}; overlays={}
@@ -168,7 +215,7 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
     for cid,cap in sorted(composite.items()):
         catalog['capabilities'].append({**cap,'outputs':[f for _,f in sorted(cap['outputs'].items())]})
     profiles_doc={'schema_version':'0.1','mode':'synthetic','library_id':'synthetic.ran.comparison.source-profiles',
-        'version':VERSION if prior_profiles is None else '0.2.0','capability_catalog':{'id':catalog['catalog_id'],'version':catalog['version']},
+        'version':profile_version or (VERSION if prior_profiles is None else '0.2.0'),'capability_catalog':{'id':catalog['catalog_id'],'version':catalog['version']},
         'scope':scope,'profiles':profiles}
     validate_data(catalog,'data-capabilities')
     validate_data(profiles_doc,'source-profile-library')
