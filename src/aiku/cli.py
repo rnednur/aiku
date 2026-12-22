@@ -13,6 +13,7 @@ from .evaluation import score_files
 from .investigation import plan_files
 from .integration import integration_files
 from .onboarding import onboarding_files
+from .discovery import discovery_files
 
 
 def main(argv=None):
@@ -98,8 +99,31 @@ def main(argv=None):
             intake_parser.add_argument('--bindings-root', required=True)
             intake_parser.add_argument('--catalog-root', required=True)
             intake_parser.add_argument('--synthetic-overlay-output', help='Optional synthetic-only v0.20 overlay export')
+    for name, description in (
+        ('discover-sources', 'Discover candidate local metadata-only data bindings'),
+        ('review-source-discovery', 'Select candidate data bindings for an offline reviewed draft'),
+    ):
+        discover_parser = commands.add_parser(name, help=description)
+        discover_parser.add_argument('--inventory', required=True)
+        discover_parser.add_argument('--request', required=True)
+        discover_parser.add_argument('--output', required=True)
+        discover_parser.add_argument('--packs-root', required=True)
+        discover_parser.add_argument('--bindings-root', required=True)
+        discover_parser.add_argument('--catalog-root', required=True)
+        discover_parser.add_argument('--vendor-draft', help='Optional exact-pinned v0.21 reviewed draft')
+        if name == 'review-source-discovery':
+            discover_parser.add_argument('--review', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in ('discover-sources', 'review-source-discovery'):
+            try:
+                summary = discovery_files(args.inventory,args.request,args.output,args.packs_root,
+                    args.bindings_root,args.catalog_root,args.vendor_draft,getattr(args,'review',None))
+            except (PackError, ValueError, OSError, TypeError, KeyError):
+                print('AIKU: local metadata discovery failed; check schemas, pins, exact scope, joins, review and output paths. Input values withheld.',file=sys.stderr)
+                return 2
+            print(json.dumps(summary,indent=2))
+            return 0
         if args.command in ('vendor-intake', 'review-vendor-intake'):
             # Do not print errors that may include real document text, names or paths.
             try:

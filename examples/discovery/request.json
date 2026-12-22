@@ -1,0 +1,657 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "request_id": "synthetic.discovery.pilot",
+  "inventory_digest": "71d43e0fa287a43ac21d2859f0ca235d3375203482b0fe390b00486913f6d351",
+  "as_of": "2026-12-21T12:05:00Z",
+  "max_metadata_age_seconds": 3600,
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "vendor_draft_digest": "b3b1c9b4300819481d6e006d7d89b12b3a56ff4feed77b77c51b7c9b6ab447b2",
+  "profiles": [
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "source_contract_digest": "3ddf55e328de72e27e183e7ff8b30eede849cbce1b35194d5b7032dc2e50689c",
+      "description": "Invented engineer-authored exact source profile.",
+      "grain_roles": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "time_basis": "closed_interval",
+      "fields": [
+        {
+          "role": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Opaque eligible session token.",
+          "aliases": [
+            "session_token"
+          ]
+        },
+        {
+          "role": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable_allowed": false,
+          "description": "Start of closed common measurement window.",
+          "aliases": [
+            "window_start"
+          ]
+        },
+        {
+          "role": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable_allowed": false,
+          "description": "End of closed common measurement window.",
+          "aliases": [
+            "window_end"
+          ]
+        },
+        {
+          "role": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Qualified traffic direction.",
+          "aliases": [
+            "direction"
+          ]
+        },
+        {
+          "role": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Effective cell group token.",
+          "aliases": [
+            "cell_group_id"
+          ]
+        },
+        {
+          "role": "bearer_leg_role",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "enum",
+          "nullable_allowed": false,
+          "description": "Effective bearer placement and eligibility.",
+          "aliases": [
+            "bearer_leg_role"
+          ],
+          "native_id": "synthetic.bearer.leg_role"
+        }
+      ],
+      "scope_bindings": [
+        {
+          "scope_field": "session_token",
+          "role": "session_token"
+        },
+        {
+          "scope_field": "window_start",
+          "role": "window_start"
+        },
+        {
+          "scope_field": "window_end",
+          "role": "window_end"
+        },
+        {
+          "scope_field": "direction",
+          "role": "direction"
+        },
+        {
+          "scope_field": "cell_group_id",
+          "role": "cell_group_id"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "source_contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe",
+      "description": "Invented engineer-authored exact source profile.",
+      "grain_roles": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "time_basis": "closed_interval",
+      "fields": [
+        {
+          "role": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Opaque eligible session token.",
+          "aliases": [
+            "session_token"
+          ]
+        },
+        {
+          "role": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable_allowed": false,
+          "description": "Start of closed common measurement window.",
+          "aliases": [
+            "window_start"
+          ]
+        },
+        {
+          "role": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable_allowed": false,
+          "description": "End of closed common measurement window.",
+          "aliases": [
+            "window_end"
+          ]
+        },
+        {
+          "role": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Qualified traffic direction.",
+          "aliases": [
+            "direction"
+          ]
+        },
+        {
+          "role": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Effective cell group token.",
+          "aliases": [
+            "cell_group_id"
+          ]
+        },
+        {
+          "role": "eligible_backlog",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "gauge",
+          "nullable_allowed": false,
+          "description": "Eligible secondary-leg backlog.",
+          "aliases": [
+            "eligible_backlog"
+          ],
+          "native_id": "synthetic.eligible.backlog"
+        }
+      ],
+      "scope_bindings": [
+        {
+          "scope_field": "session_token",
+          "role": "session_token"
+        },
+        {
+          "scope_field": "window_start",
+          "role": "window_start"
+        },
+        {
+          "scope_field": "window_end",
+          "role": "window_end"
+        },
+        {
+          "scope_field": "direction",
+          "role": "direction"
+        },
+        {
+          "scope_field": "cell_group_id",
+          "role": "cell_group_id"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "source_contract_digest": "524439522715592a82bfa4be8790f50484c981bd95792198133d67f91660f698",
+      "description": "Invented engineer-authored exact source profile.",
+      "grain_roles": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "time_basis": "closed_interval",
+      "fields": [
+        {
+          "role": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Opaque eligible session token.",
+          "aliases": [
+            "session_token"
+          ]
+        },
+        {
+          "role": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable_allowed": false,
+          "description": "Start of closed common measurement window.",
+          "aliases": [
+            "window_start"
+          ]
+        },
+        {
+          "role": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable_allowed": false,
+          "description": "End of closed common measurement window.",
+          "aliases": [
+            "window_end"
+          ]
+        },
+        {
+          "role": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Qualified traffic direction.",
+          "aliases": [
+            "direction"
+          ]
+        },
+        {
+          "role": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Effective cell group token.",
+          "aliases": [
+            "cell_group_id"
+          ]
+        },
+        {
+          "role": "grant_outcome",
+          "type": "record",
+          "unit": "record",
+          "aggregation": "record",
+          "nullable_allowed": false,
+          "description": "Actual qualified grants.",
+          "aliases": [
+            "grant_outcome"
+          ],
+          "native_id": "synthetic.grant.outcome"
+        }
+      ],
+      "scope_bindings": [
+        {
+          "scope_field": "session_token",
+          "role": "session_token"
+        },
+        {
+          "scope_field": "window_start",
+          "role": "window_start"
+        },
+        {
+          "scope_field": "window_end",
+          "role": "window_end"
+        },
+        {
+          "scope_field": "direction",
+          "role": "direction"
+        },
+        {
+          "scope_field": "cell_group_id",
+          "role": "cell_group_id"
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "source_contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528",
+      "description": "Invented engineer-authored exact source profile.",
+      "grain_roles": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "time_basis": "closed_interval",
+      "fields": [
+        {
+          "role": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Opaque eligible session token.",
+          "aliases": [
+            "session_token"
+          ]
+        },
+        {
+          "role": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable_allowed": false,
+          "description": "Start of closed common measurement window.",
+          "aliases": [
+            "window_start"
+          ]
+        },
+        {
+          "role": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable_allowed": false,
+          "description": "End of closed common measurement window.",
+          "aliases": [
+            "window_end"
+          ]
+        },
+        {
+          "role": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Qualified traffic direction.",
+          "aliases": [
+            "direction"
+          ]
+        },
+        {
+          "role": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Effective cell group token.",
+          "aliases": [
+            "cell_group_id"
+          ]
+        },
+        {
+          "role": "delivered_bytes",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "delta",
+          "nullable_allowed": false,
+          "description": "Unique useful payload; duplicates excluded.",
+          "aliases": [
+            "delivered_bytes"
+          ],
+          "native_id": "synthetic.delivery.unique"
+        },
+        {
+          "role": "delivery_qualified",
+          "type": "boolean",
+          "unit": "flag",
+          "aggregation": "identity",
+          "nullable_allowed": false,
+          "description": "Invented independent completeness metadata; not a diagnosis.",
+          "aliases": [
+            "delivery_qualified"
+          ]
+        }
+      ],
+      "scope_bindings": [
+        {
+          "scope_field": "session_token",
+          "role": "session_token"
+        },
+        {
+          "scope_field": "window_start",
+          "role": "window_start"
+        },
+        {
+          "scope_field": "window_end",
+          "role": "window_end"
+        },
+        {
+          "scope_field": "direction",
+          "role": "direction"
+        },
+        {
+          "scope_field": "cell_group_id",
+          "role": "cell_group_id"
+        }
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "symptom",
+      "route": null
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e1",
+      "route": null
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.correlate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_corroboration",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.discriminate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_discriminator",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.site_energy_energy_per_gb",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.site_energy_assert_energy_per_gb",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.7.0",
+        "binding_id": "synthetic.site_energy_energy_per_gb.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "site_energy_anomaly_observed",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "boundary_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "service_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.site_energy_meter_intervals",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_asset_meter_hierarchy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_unique_delivery_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_resource_demand_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_protected_service_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_energy_comparators",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    }
+  ]
+}

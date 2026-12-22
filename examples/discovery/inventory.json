@@ -1,0 +1,898 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "inventory_id": "synthetic.metadata.pilot",
+  "version": "0.1.0",
+  "captured_at": "2026-12-21T12:04:00Z",
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "tables": [
+    {
+      "id": "synthetic.table.bearer",
+      "version": "1.0.0",
+      "name": "Invented bearer table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "bearer_leg_role",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "enum",
+          "nullable": false,
+          "description": "Effective bearer placement and eligibility.",
+          "semantic_role": "bearer_leg_role",
+          "native_id": "synthetic.bearer.leg_role"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.demand",
+      "version": "1.0.0",
+      "name": "Invented demand table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "eligible_backlog",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "gauge",
+          "nullable": false,
+          "description": "Eligible secondary-leg backlog.",
+          "semantic_role": "eligible_backlog",
+          "native_id": "synthetic.eligible.backlog"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.scheduler",
+      "version": "1.0.0",
+      "name": "Invented scheduler table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "grant_outcome",
+          "type": "record",
+          "unit": "record",
+          "aggregation": "record",
+          "nullable": false,
+          "description": "Actual qualified grants.",
+          "semantic_role": "grant_outcome",
+          "native_id": "synthetic.grant.outcome"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.delivery_quality",
+      "version": "1.0.0",
+      "name": "Invented delivery_quality table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "delivery_qualified",
+          "type": "boolean",
+          "unit": "flag",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Invented independent completeness metadata; not a diagnosis.",
+          "semantic_role": "delivery_qualified"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.delivery_bytes",
+      "version": "1.0.0",
+      "name": "Invented delivery_bytes table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "delivered_bytes",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "delta",
+          "nullable": false,
+          "description": "Unique useful payload; duplicates excluded.",
+          "semantic_role": "delivered_bytes",
+          "native_id": "synthetic.delivery.unique"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.wrong_unit",
+      "version": "1.0.0",
+      "name": "Invented wrong_unit table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "delivered_bytes",
+          "type": "integer",
+          "unit": "bit",
+          "aggregation": "delta",
+          "nullable": false,
+          "description": "Unique useful payload; duplicates excluded.",
+          "semantic_role": "delivered_bytes",
+          "native_id": "synthetic.delivery.unique"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.stale_backlog",
+      "version": "1.0.0",
+      "name": "Invented stale_backlog table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-20T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "eligible_backlog",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "gauge",
+          "nullable": false,
+          "description": "Eligible secondary-leg backlog.",
+          "semantic_role": "eligible_backlog",
+          "native_id": "synthetic.eligible.backlog"
+        }
+      ]
+    },
+    {
+      "id": "synthetic.table.name_only",
+      "version": "1.0.0",
+      "name": "Invented name_only table",
+      "description": "Fabricated metadata; no actual rows or source access.",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      },
+      "observed_at": "2026-12-21T12:03:00Z",
+      "state": "active",
+      "time_basis": "closed_interval",
+      "grain_columns": [
+        "session_token",
+        "window_start",
+        "window_end",
+        "direction",
+        "cell_group_id"
+      ],
+      "unique_grain_declared": true,
+      "columns": [
+        {
+          "name": "session_token",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Opaque eligible session token.",
+          "semantic_role": "session_token"
+        },
+        {
+          "name": "window_start",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_start",
+          "nullable": false,
+          "description": "Start of closed common measurement window.",
+          "semantic_role": "window_start"
+        },
+        {
+          "name": "window_end",
+          "type": "timestamp",
+          "unit": "timestamp",
+          "aggregation": "interval_end",
+          "nullable": false,
+          "description": "End of closed common measurement window.",
+          "semantic_role": "window_end"
+        },
+        {
+          "name": "direction",
+          "type": "string",
+          "unit": "enum",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Qualified traffic direction.",
+          "semantic_role": "direction"
+        },
+        {
+          "name": "cell_group_id",
+          "type": "string",
+          "unit": "token",
+          "aggregation": "identity",
+          "nullable": false,
+          "description": "Effective cell group token.",
+          "semantic_role": "cell_group_id"
+        },
+        {
+          "name": "eligible_backlog",
+          "type": "integer",
+          "unit": "byte",
+          "aggregation": "gauge",
+          "nullable": false,
+          "description": "Eligible secondary-leg backlog.",
+          "native_id": "synthetic.eligible.backlog"
+        }
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "id": "synthetic.join.bearer_demand",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.bearer",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.demand",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.demand_scheduler",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.demand",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.scheduler",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.scheduler_quality",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.scheduler",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.delivery_quality",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.delivery_split",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.delivery_quality",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.delivery_bytes",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.unsafe_many",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.demand",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.wrong_unit",
+        "version": "1.0.0"
+      },
+      "cardinality": "many_to_many",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.inferred_name",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.bearer",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.name_only",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        },
+        {
+          "left_column": "window_start",
+          "right_column": "window_start"
+        },
+        {
+          "left_column": "window_end",
+          "right_column": "window_end"
+        },
+        {
+          "left_column": "direction",
+          "right_column": "direction"
+        },
+        {
+          "left_column": "cell_group_id",
+          "right_column": "cell_group_id"
+        }
+      ],
+      "basis": "name_inferred",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    },
+    {
+      "id": "synthetic.join.wrong_partial",
+      "version": "1.0.0",
+      "left": {
+        "id": "synthetic.table.scheduler",
+        "version": "1.0.0"
+      },
+      "right": {
+        "id": "synthetic.table.delivery_bytes",
+        "version": "1.0.0"
+      },
+      "cardinality": "one_to_one",
+      "key_pairs": [
+        {
+          "left_column": "session_token",
+          "right_column": "session_token"
+        }
+      ],
+      "basis": "declared_relationship",
+      "description": "Fabricated relationship metadata; uniqueness is not tested on rows."
+    }
+  ]
+}
