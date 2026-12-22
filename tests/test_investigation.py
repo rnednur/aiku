@@ -59,7 +59,8 @@ class InvestigationKnowledgeTests(unittest.TestCase):
             self.assertEqual(old,{k:new[k] for k in old})
 
     def test_10_predicate_complete_route_overlays(self):
-        paths = sorted((EX/'evidence-bindings').glob('investigation-*-catalog.yaml'))
+        paths = sorted(p for p in (EX/'evidence-bindings').glob('investigation-*-catalog.yaml')
+                       if p.with_name(p.name.replace('-catalog.yaml','-unresolved.yaml')).is_file())
         self.assertEqual(len(paths),10)
         for path in paths:
             slug = path.name.removeprefix('investigation-').removesuffix('-catalog.yaml')
@@ -113,7 +114,7 @@ class InvestigationPlannerTests(unittest.TestCase):
         self.assertEqual(decisions, {
             'a-plan':'propose_evidence_review','b-duplicate':'defer_exact_duplicate',
             'c-protected':'escalate_protection','d-wait':'defer_not_before',
-            'e-budget':'defer_budget','f-unbound':'review_unbound_evidence',
+            'e-budget':'defer_budget','f-unbound':'defer_budget',
             'g-supported':'review_supported_candidates','h-refuted':'review_listed_candidates_refuted',
             'i-active':'already_active','j-expired':'escalate_deadline',
             'k-attempts':'escalate_attempts','l-unknown-policy':'escalate_policy',
@@ -128,6 +129,17 @@ class InvestigationPlannerTests(unittest.TestCase):
             self.assertTrue(row['route']['source_contracts'])
             self.assertIn('case_token',{f['id'] for f in row['route']['scope_fields']})
         self.assertTrue(all(not c['evidence_requests'] for c in r['cases'] if c['decision']!='propose_evidence_review'))
+
+    def test_partial_catalog_retains_unbound_review(self):
+        d=self.only('f-unbound')
+        uid='invest.int.feedback-promotion-gap'
+        routes=copy.deepcopy(self.routes)
+        routes.pop(uid)
+        result=plan_investigations(d,self.packs,self.units,routes)
+        self.assertEqual(result['cases'][0]['decision'],'review_unbound_evidence')
+        self.assertEqual(result['proposed_assertion_requests'],0)
+        self.assertFalse(result['collection_authorized'])
+        self.assertFalse(result['execution_authorized'])
 
     def test_order_independent_and_no_budget_overrun(self):
         data=copy.deepcopy(self.data)
@@ -209,8 +221,11 @@ class InvestigationPlannerTests(unittest.TestCase):
             {'unit_id':'site.en.energy-per-gb','revision':'0.18.0'},
             {'unit_id':'time.int.silent-service-degradation','revision':'0.16.0'}]
         r=self.plan(d)['cases'][0]
-        pins={x['unit_id']:x['route']['catalog_version'] for x in r['evidence_requests']}
-        self.assertEqual(pins,{'site.en.energy-per-gb':'0.7.0','time.int.silent-service-degradation':'0.6.0'})
+        pins={(x['unit_id'],x['evidence_id']):x['route']['catalog_version'] for x in r['evidence_requests']}
+        self.assertEqual({uid for uid,_ in pins},{'site.en.energy-per-gb','time.int.silent-service-degradation'})
+        for (uid,eid), version in pins.items():
+            self.assertEqual(version,'0.7.0' if uid=='site.en.energy-per-gb' else
+                             ('0.6.0' if eid in ('e2','e3') else '0.13.0'))
         self.assertEqual(r['decision'],'propose_evidence_review')
 
     def test_reject_invalid_and_unpinned_inputs(self):

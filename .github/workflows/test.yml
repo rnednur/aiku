@@ -104,6 +104,7 @@ jobs:
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.8.yaml
       - run: |
           for binding in examples/evidence-bindings/investigation-*-catalog.yaml; do
+            test -f "${binding%-catalog.yaml}-unresolved.yaml" || continue
             slug="$(basename "$binding" -catalog.yaml)"
             unit="invest.int.${slug#investigation-}"
             aiku evidence-plan knowledge/packs/investigation-intelligence --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.8.yaml
@@ -131,4 +132,6 @@ jobs:
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.11.yaml
       - run: python scripts/build_ran_evidence_v026.py --check
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.12.yaml
-      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.26.json /tmp/aiku-logical-coverage.json
+      - run: python scripts/build_ran_evidence_v027.py --check
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.13.yaml
+      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.27.json /tmp/aiku-logical-coverage.json

@@ -1,0 +1,190 @@
+# Curated logical evidence groups; null retains the exact historical pin.
+schema_version: "0.1"
+mode: "synthetic"
+catalog_base: "0.12.0"
+catalog_version: "0.13.0"
+packs:
+  temporal-intelligence:
+    version: 0.16.0
+    symptom: temporal service
+    preserve_overlays:
+      - temporal-alarm-flapping-catalog.yaml
+      - temporal-change-regression-catalog.yaml
+      - temporal-cohort-degradation-catalog.yaml
+      - temporal-priority-uncertainty-catalog.yaml
+      - temporal-service-forecast-catalog.yaml
+      - temporal-silent-degradation-catalog.yaml
+    symptom_overrides:
+      alarm-flapping: temporal alarms
+      benefit-risk-gap: temporal policy business
+      business-criticality-gap: temporal policy business
+      capacity-breach-forecast: temporal forecast
+      clock-jump-gap: temporal measurement
+      contract-context-gap: temporal policy business
+      cost-estimate-context-gap: temporal policy business
+      counter-reset-gap: temporal measurement
+      duplicate-alarm-events: temporal alarms
+      early-warning-false-negative: temporal forecast
+      early-warning-false-positive: temporal forecast
+      event-time-gap: temporal measurement
+      exposure-time-denominator: temporal measurement
+      false-flap-reporting: temporal alarms
+      forecast-baseline-skill-gap: temporal forecast
+      forecast-calibration-gap: temporal forecast
+      forecast-drift: temporal forecast
+      forecast-horizon-gap: temporal forecast
+      forecast-leakage: temporal forecast
+      impact-exposure-gap: temporal policy business
+      late-window-gap: temporal measurement
+      metric-revision-gap: temporal measurement
+      missing-telemetry-gap: temporal measurement
+      priority-uncertainty-gap: temporal policy business
+      ratio-aggregation-gap: temporal measurement
+      risk-signal-v-outcome: temporal forecast
+      service-risk-forecast: temporal forecast
+      sla-window-gap: temporal policy business
+      timezone-calendar-gap: temporal measurement
+      warning-outcome-censoring: temporal forecast
+    units:
+      aggregation-window-gap: [temporal measurement, service temporal, temporal measurement]
+      alarm-flapping: [alarms temporal, null, null]
+      alarm-service-divergence: [alarms service temporal, alarms service, sync measurement dep]
+      availability-censoring: [availability exposure measurement, alarms access exposure, demand measurement service]
+      baseline-contamination: [comparison temporal model, comparison service temporal, change measurement temporal]
+      benefit-risk-gap: [investment comparison, investment model change, policy exposure comparison]
+      burst-degradation: [temporal service, service budget paths temporal, temporal measurement]
+      business-criticality-gap: [business policy exposure, policy service exposure, policy measurement business]
+      business-residential-shift: [geoqual exposure demand, exposure budget demand, geoqual alarms measurement]
+      busy-hour-capacity-gap: [temporal budget demand service, rf budget flow, demand qclass paths wifi measurement]
+      capacity-breach-forecast: [forecast budget demand, forecast comparison budget demand, forecast measurement]
+      capacity-headroom-erosion: [budget demand temporal, budget sched flow, budget conf policy measurement]
+      causal-lag-gap: [change temporal service, dep change comparison, sync change comparison]
+      change-improvement: [change comparison service, change exposure service, comparison temporal change dep]
+      change-regression: [change comparison service, null, null]
+      chronic-access-degradation: [access temporal, access conf rf, measurement access policy]
+      chronic-cohort-degradation: [exposure temporal service, null, null]
+      chronic-latency-degradation: [pkt temporal, queue paths pkt, pkt sync measurement]
+      chronic-mobility-degradation: [mob temporal, mob proc rf conf, mob exposure measurement]
+      chronic-retainability-degradation: [core rlm temporal, rlm core paths service, mob core measurement]
+      chronic-throughput-degradation: [rate temporal demand, budget rf paths flow, demand app qclass measurement]
+      clock-jump-gap: [sync temporal, sync measurement, sync temporal measurement]
+      cohort-mix-shift: [exposure temporal service, comparison exposure measurement, exposure measurement service]
+      commercial-context-confounding: [business service change, business exposure service, business exposure comparison]
+      complaint-lag-association: [business temporal service, business service exposure, business temporal measurement]
+      concurrent-change-confounding: [change comparison service, change exposure sync, change dep measurement]
+      contract-context-gap: [business policy service, policy business measurement, policy exposure measurement]
+      control-contamination: [comparison change dep, dep service change, comparison change temporal]
+      cost-estimate-context-gap: [investment comparison, investment policy exposure, investment measurement]
+      counter-reset-gap: [temporal measurement, measurement asset, measurement sync]
+      decision-feedback-gap: [trace feedback change, trace change service, feedback change temporal]
+      dependency-lag-gap: [dep temporal service, dep alarms budget service, sync change comparison]
+      diurnal-demand-shift: [temporal demand, budget exposure demand, temporal change alarms]
+      duplicate-alarm-events: [alarms temporal, alarms measurement, alarms dep]
+      early-warning-false-negative: [trigger forecast service, trigger service temporal, trigger forecast exposure]
+      early-warning-false-positive: [trigger forecast service, trigger temporal service, feedback change exposure]
+      event-demand-surge: [temporal demand budget, exposure budget demand, temporal change alarms]
+      event-time-gap: [temporal sync measurement, sync measurement, sync service temporal]
+      exposure-time-denominator: [exposure temporal measurement, exposure measurement, exposure temporal measurement]
+      false-flap-reporting: [alarms temporal measurement, alarms measurement, alarms service measurement]
+      forecast-baseline-skill-gap: [forecast comparison, forecast comparison temporal, forecast measurement]
+      forecast-calibration-gap: [forecast comparison, forecast comparison exposure, forecast measurement]
+      forecast-drift: [forecast temporal, forecast comparison measurement, forecast temporal measurement]
+      forecast-horizon-gap: [forecast temporal, forecast temporal measurement, forecast sync measurement]
+      forecast-leakage: [forecast comparison, forecast comparison trace, forecast measurement]
+      fwa-home-time-degradation: [fwa temporal service, fwa wifi paths service, fwa demand exposure measurement]
+      gradual-degradation: [temporal service comparison, service dep comparison, temporal exposure measurement]
+      impact-exposure-gap: [business exposure service, exposure dep service, exposure business measurement]
+      late-window-gap: [temporal measurement, temporal measurement, temporal sync measurement]
+      load-displacement: [demand temporal exposure, dep mob service, temporal exposure measurement]
+      metric-revision-gap: [measurement temporal change, measurement comparison, measurement change]
+      missing-telemetry-gap: [measurement temporal, measurement service, measurement demand]
+      multi-service-burden: [service exposure temporal, paths dep service, exposure measurement]
+      outage-duration-gap: [alarms temporal exposure, service dep temporal, alarms exposure measurement]
+      partial-recovery: [availability service temporal, service dep paths, demand exposure measurement]
+      periodic-interruption: [temporal service, change dep sync, temporal measurement demand]
+      persistent-service-step: [comparison temporal service, paths conf service, comparison exposure measurement]
+      post-change-benefit-gap: [change comparison service, service exposure comparison, change comparison temporal]
+      priority-uncertainty-gap: [policy business comparison, null, null]
+      quiet-hour-degradation: [temporal demand service, alarms conf paths access, demand temporal measurement]
+      ratio-aggregation-gap: [measurement exposure temporal, exposure measurement, measurement exposure]
+      recovery-customer-experience-gap: [service business temporal, service exposure, temporal demand exposure measurement]
+      recovery-lag-gap: [dep service temporal, access core service, sync temporal measurement]
+      recurrent-service-interruption: [service temporal, service dep alarms, temporal measurement]
+      regression-to-mean: [comparison temporal, comparison service, comparison change measurement]
+      repeated-burden-gap: [exposure temporal, exposure measurement, exposure alarms measurement]
+      risk-signal-v-outcome: [forecast business service, business feedback exposure, forecast comparison measurement]
+      rollback-validation-gap: [change conf service, conf dep service, change demand temporal]
+      scheduled-maintenance-gap: [change temporal service, change dep service, alarms temporal measurement]
+      seasonal-baseline-drift: [temporal comparison, temporal demand service, change comparison measurement]
+      selective-cohort-loss: [exposure temporal, exposure availability service, exposure demand measurement]
+      service-risk-forecast: [forecast service comparison, null, null]
+      silent-service-degradation: [service alarms temporal, null, null]
+      sla-window-gap: [policy service exposure, policy business exposure measurement, policy temporal measurement]
+      spillover-regression: [change comparison service, dep mob paths service, comparison exposure alarms]
+      tail-experience-degradation: [temporal pkt measurement, pkt service measurement, exposure measurement]
+      timezone-calendar-gap: [temporal sync, temporal measurement, temporal sync service]
+      traffic-mix-shift: [exposure qclass service, qclass exposure service, exposure measurement qclass]
+      warning-outcome-censoring: [trigger forecast feedback, change temporal measurement, forecast feedback measurement]
+      weekday-weekend-shift: [temporal comparison service, exposure temporal service, temporal change measurement]
+  investigation-intelligence:
+    version: 0.19.0
+    symptom: case evidence
+    preserve_overlays:
+      - investigation-budget-exhaustion-catalog.yaml
+      - investigation-contradictory-evidence-catalog.yaml
+      - investigation-duplicate-investigation-catalog.yaml
+      - investigation-feedback-trace-gap-catalog.yaml
+      - investigation-priority-uncertainty-catalog.yaml
+      - investigation-protected-scope-catalog.yaml
+      - investigation-review-escalation-catalog.yaml
+      - investigation-route-access-gap-catalog.yaml
+      - investigation-silent-trigger-gap-catalog.yaml
+      - investigation-stop-premature-catalog.yaml
+    symptom_overrides:
+      budget-exhaustion: null
+      contradictory-evidence: null
+      duplicate-investigation: null
+      feedback-trace-gap: null
+      priority-uncertainty: null
+      protected-scope: null
+      review-escalation: null
+      route-access-gap: null
+      silent-trigger-gap: null
+      stop-premature: null
+    units:
+      budget-exhaustion: [null, null, null]
+      case-reopen: [case trigger, case trigger exposure feedback, case trigger feedback]
+      compound-hypothesis: [hypothesis evidence, hypothesis evidence dep, hypothesis evidence]
+      contradictory-evidence: [null, null, null]
+      cooldown-conflict: [case policy temporal, trace case feedback, case policy trigger]
+      deadline-conflict: [case policy temporal, policy case evidence, policy sync trace]
+      dependency-ambiguity: [dep evidence temporal, dep paths sync, dep evidence measurement]
+      duplicate-investigation: [null, null, null]
+      evidence-value-gap: [hypothesis evidence, hypothesis evidence trace, evidence policy hypothesis]
+      feedback-label-gap: [feedback trace, feedback trace temporal, feedback comparison measurement]
+      feedback-outcome-gap: [feedback change service, service change comparison, change dep comparison]
+      feedback-promotion-gap: [feedback trace policy, feedback trace evidence policy, feedback policy]
+      feedback-selection-bias: [feedback case exposure, case policy exposure feedback, feedback comparison exposure]
+      feedback-trace-gap: [null, null, null]
+      feedback-version-drift: [feedback trace evidence, trace evidence, trace feedback policy]
+      forecast-trigger: [trigger forecast, forecast exposure demand policy, forecast evidence measurement]
+      insufficient-scope: [evidence hypothesis, evidence hypothesis cap, evidence measurement hypothesis]
+      lineage-overlap: [evidence trace, evidence dep trace, evidence measurement]
+      priority-uncertainty: [null, null, null]
+      protected-scope: [null, null, null]
+      refuted-candidate: [hypothesis evidence, hypothesis evidence, evidence measurement]
+      repeat-trigger: [trigger temporal, trigger service exposure, trigger alarms change measurement]
+      review-escalation: [null, null, null]
+      route-access-gap: [null, null, null]
+      scope-expansion: [case exposure dep, dep mob exposure, case dep exposure]
+      shared-dependency: [dep evidence service, dep paths service, dep evidence temporal]
+      silent-trigger-gap: [null, null, null]
+      stale-evidence: [evidence temporal, evidence measurement, evidence temporal]
+      starvation-risk: [case policy temporal, case policy trace, case policy evidence]
+      stop-all-refuted: [hypothesis evidence, hypothesis evidence, hypothesis evidence measurement]
+      stop-premature: [null, null, null]
+      stop-recovery-gap: [case feedback service, service exposure feedback temporal, feedback exposure trigger]
+      transient-trigger: [trigger temporal service, service exposure feedback, trigger feedback policy]
+      trigger-data-gap: [trigger measurement temporal, measurement sync service, measurement service]
+      trigger-threshold-drift: [trigger forecast feedback, trigger feedback exposure, trigger measurement policy]
+      wait-for-evidence: [case evidence temporal, evidence temporal policy, case policy evidence]

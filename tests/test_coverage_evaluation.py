@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from aiku.core import PackError, read_yaml
-from aiku.coverage import load_corpus, pinned_bindings, reconcile
+from aiku.coverage import load_corpus, pinned_bindings, reconcile, logical_coverage
 from aiku.evaluation import score_paired, validate_suite
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -26,19 +26,34 @@ class CoverageEvaluationTests(unittest.TestCase):
     def score(self,a=None,b=None,tasks=None,rubric=None):
         return score_paired(tasks or self.tasks,rubric or self.rubric,a or self.a,b or self.b,self.units)
 
+    def test_all_existing_required_predicates_logically_bound_only(self):
+        report=logical_coverage(self.packs,self.units,self.routes)
+        self.assertEqual(report,read_yaml(EX/'coverage/logical-v0.27.json'))
+        totals=report['totals']
+        self.assertEqual(totals['units'],914)
+        self.assertEqual(totals['fully_bound_units'],914)
+        self.assertEqual(totals['required_predicates'],3671)
+        self.assertEqual(totals['unbound_required_predicates'],0)
+        self.assertEqual(len(report['packs']),16)
+        self.assertTrue(all(p['fully_bound_units']==p['units'] and
+                            p['unbound_required_predicates']==0 for p in report['packs']))
+        self.assertEqual(report['physical_data_readiness'],'not_assessed')
+        self.assertFalse(report['collection_authorized'])
+        self.assertFalse(report['execution_authorized'])
+
     def test_public_fixture_reconciles_and_preserves_unknown_readiness(self):
         r=self.audit()
         self.assertEqual(r['corpus_units'],914)
         self.assertEqual(len(self.packs),16)
-        self.assertEqual(r['pinned_route_units'],814)
-        self.assertEqual(r['pinned_predicates'],3259)
+        self.assertEqual(r['pinned_route_units'],914)
+        self.assertEqual(r['pinned_predicates'],3671)
         self.assertEqual(r['summary']['cases'],13)
         self.assertEqual(r['summary']['direct'],8)
         self.assertEqual(r['summary']['partial'],4)
         self.assertEqual(r['summary']['not_covered'],1)
         self.assertEqual(r['summary']['some_support_fraction'],12/13)
         self.assertEqual(r['summary']['cases_with_pinned_route'],12)
-        self.assertEqual(r['summary']['cases_with_fully_bound_unit'],10)
+        self.assertEqual(r['summary']['cases_with_fully_bound_unit'],12)
         self.assertEqual(r['summary']['cases'],sum(v['cases'] for v in r['domains'].values()))
         self.assertTrue(all(c['live_data_readiness']=='not_assessed' and not c['production_validated'] for c in r['cases']))
         self.assertFalse(r['collection_authorized'])

@@ -884,7 +884,78 @@
       "unit_id": "time.int.aggregation-window-gap",
       "unit_revision": "0.16.0",
       "evidence_id": "symptom",
-      "route": null
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.temporal",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.temporal.ctx_service_temporal",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.13.0",
+        "binding_id": "synthetic.ran.temporal.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "temporal_anomaly_observed",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.service",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.temporal",
+            "version": "0.1.0"
+          }
+        ]
+      }
     }
   ]
 }
