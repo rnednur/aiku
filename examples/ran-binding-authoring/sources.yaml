@@ -1,0 +1,159 @@
+# Reusable normalized source families: comparison-key grain, no live tables.
+# Each field is a qualified record group (not an opaque diagnosis Boolean).
+ctx:
+  title: Comparison context and eligibility
+  fields:
+    comparison_manifest: Current/baseline observation identities, eligible population, matched cohorts, windows, direction and measurement boundary.
+    comparison_quality: Sample exposure, coverage, missingness, uncertainty, comparator provenance and applicability; unknown is not zero.
+rate:
+  title: Unique useful payload and throughput
+  fields:
+    delivered_payload: Directional distinct new payload bytes by observation boundary, including duplicates/retries exclusion and loss accounting.
+    active_time_exposure: Eligible duration and eligible sample counts with definition, boundaries and nonoverlap.
+    rate_comparison: Matched current and reference delivered-rate distributions, denominator and sample scope, including independently existing observations.
+demand:
+  title: Application and eligible buffer demand
+  fields:
+    offered_queue: Eligible new-payload offered rate and queue occupancy/age at the applicable UE, bearer or network boundary.
+    backlog_qualification: Buffer/LCG identity, sampling timing, sustained active demand and independent evidence provenance; not inferred from throughput.
+app:
+  title: Existing authorized transfer and application observations
+  fields:
+    endpoint_workload: Matched sender/receiver offered traffic, pacing and application-limited behavior at defined endpoints.
+    transfer_outcome: Existing authorized comparable transfer outcome, path/radio context and measurement boundary; never initiates transfers.
+sched:
+  title: Grants and usable time-frequency resources
+  fields:
+    allocation_records: Actual directional grant occasions, allocated PRBs/symbols/layers/MCS/TBS, eligibility and usable opportunities by carrier and cohort.
+    utilization_records: Qualified resource utilization, available-resource denominator, overhead/repetition treatment and scheduling demand association.
+    scheduling_wait: Backlog-to-eligible-grant timing and peer allocation comparisons with actual grant identity.
+harq:
+  title: HARQ and decoding outcomes
+  fields:
+    initial_tx_outcomes: Directional first-transmission decode success/failure/DTX, eligible denominator, format and feedback association.
+    harq_resource_records: Process occupancy, new/retransmission/repetition classification, resource share and actual delivery lineage.
+rf:
+  title: Desired signal and radio-quality observations
+  fields:
+    signal_observations: Actual direction-qualified reference or data-channel power, quality, resource/beam identity and calibrated measurement semantics.
+    link_quality_comparison: Comparable CSI/CQI/RI or receive-quality distributions, channel variability, measurement timestamps and matched context.
+beam:
+  title: Beam state and measurement associations
+  fields:
+    beam_state_events: Actual monitored/serving/eligible beam and resource state transitions, failure detection and recovery events with event lineage.
+    beam_resource_association: SSB/CSI-RS/sounding versus actual control/data resource associations, eligible candidates and observed quality.
+cap:
+  title: UE and network feature eligibility
+  fields:
+    supported_feature_context: Qualified UE/network capability and negotiated band combinations, modulation/layers, measurement and RF concurrency eligibility.
+    cohort_capability_mapping: Effective capability/device cohort, intended supported reference and relevant deployment applicability.
+conf:
+  title: Effective radio configuration and approved comparison
+  fields:
+    effective_resource_configuration: Effective-time carrier/BWP, slot, layer, monitoring, gap, bearer and feature configuration applicable to the cohort.
+    approved_reference_context: Versioned planned/approved comparison, effective change history and documented applicability; not recommended values.
+ctrl:
+  title: Control signaling and opportunity state
+  fields:
+    control_opportunity_records: Applicable monitoring, PDCCH scheduling/control capacity, actual grant/feedback/SR/BSR events and timing/eligibility.
+    control_decode_records: Paired permitted control send/receive/decode and event outcome records, including missing capture distinction.
+mob:
+  title: Mobility procedures and service interruption
+  fields:
+    mobility_event_records: Effective serving/target/leg identities, measured mobility events, transition timings, stages and outcomes.
+    transition_impact_records: Matched delivery or measurement interruptions, trajectory/speed context and procedure exposure.
+pdcp:
+  title: PDCP sequence and discard evidence
+  fields:
+    pdcp_boundary_records: Authorized normalized directional PDCP send/receive sequence, SDU queue age, discard and reason metadata without payload.
+    pdcp_reordering_records: Matched missing sequence/arrival, timer and separate-path ordering evidence with applicable entity and capture completeness.
+rlc:
+  title: RLC mode and segment outcomes
+  fields:
+    rlc_entity_records: Effective applicable RLC mode, normalized directional initial/retransmitted distinct SDU/segment counts and entity identity.
+    rlc_reassembly_records: Authorized sequence gaps, segment completeness, timer/expiry and delivery outcomes without packet content.
+qos:
+  title: Effective QoS and rate enforcement
+  fields:
+    effective_qos_profile: Actual directional flow/bearer/session scope, GBR/non-GBR eligibility and applicable authorized provisioned rate policy.
+    enforcement_records: Existing qualified rate enforcement disposition and matched aggregate/flow outcome, not inferred from numerical similarity.
+paths:
+  title: Effective service path and leg relationships
+  fields:
+    path_inventory: Effective-time actual directional session/bearer to leg/carrier, ingress/egress and service path mapping.
+    boundary_eligibility: Applicable path/boundary lineage, path changes and transport/core/endpoint observation applicability.
+transport:
+  title: Existing directional transport measurements
+  fields:
+    transport_observations: Qualified existing path-specific delay, loss, discard, queue and link-rate indicators; no probes or commands.
+    transport_boundary_comparison: Aligned endpoint/segment comparison and observation coverage, separating actual segment from assumption.
+power:
+  title: UE transmit power, PHR and pathloss context
+  fields:
+    tx_power_records: Actual or authorized reconstructed applicable UE power, effective maximum, power reduction, allocation and simultaneous-leg context.
+    phr_pathloss_records: Time-aligned applicable PHR type/age, configured maximum and relevant pathloss-reference/link-budget evidence with uncertainty.
+interf:
+  title: Calibrated interference and spectrum evidence
+  fields:
+    interference_observations: Direction-qualified calibrated noise/undesired energy and desired signal context at affected resources and intervals.
+    overlap_frequency_context: Independently observed candidate transmission overlap, frequency separation, timing, alternative explanations and calibration context.
+spatial:
+  title: Qualified spatial observation and environment context
+  fields:
+    spatial_cohort_records: Approved aggregate area/route/floor/position cohort context, location accuracy, eligible samples and spatial association; no coordinates of individuals.
+    spatial_environment_records: Effective terrain/building/clutter/obstruction classification, geometry/datum uncertainty and independent comparisons.
+asset:
+  title: As-built antenna, receiver and site asset context
+  fields:
+    asset_geometry_context: Effective-time as-built/planned antenna orientation, tilt, elevation, panel/cell mapping, branch/beam identity and datum uncertainty.
+    asset_health_records: Existing approved calibrated transmit/receive path health, weights, inspection and fault context; no device operations.
+model:
+  title: Existing approved model and comparison artifacts
+  fields:
+    model_prediction_records: Versioned prediction/model output and applicable power/quality/service quantities with context, geometry, inputs and uncertainty.
+    model_validation_records: Existing authorized offline comparison or held-out residual/alternative-path evidence, including model applicability; no simulation execution.
+availability:
+  title: Independent cell and service-layer availability
+  fields:
+    availability_intervals: Independently qualified effective operational state and unavailable layer/site intervals, not inferred from absent traffic.
+    serving_contribution_records: Matched eligible service-layer contribution and alternative availability, associated timeline and uncertainty.
+access:
+  title: Access and registration outcome stages
+  fields:
+    access_stage_records: Permitted normalized directional access, registration and service stage outcomes and identity/eligibility context.
+    access_exposure_records: Eligible attempted and observed outcomes, unknown/missing stages, RF-versus-policy/core distinction.
+sync:
+  title: Time synchronization and receiver alignment
+  fields:
+    timing_observations: Authorized calibrated relative timing/phase/arrival or alignment state with uncertainty and effective resource context.
+    clock_lineage_records: Measurement clock lineage, actual time overlap, expiry and compatible timestamp alignment metadata.
+sound:
+  title: Sounding and channel estimate context
+  fields:
+    sounding_records: Actual expected/observed applicable SRS and channel estimates, resource/beam relation, quality, age and measurement timing.
+    estimate_use_records: Verified estimate/report-to-use association, PUSCH comparison and channel variation with independent applicability.
+flow:
+  title: User-plane boundary accounting and flow control
+  fields:
+    boundary_payload_records: Matched directional unique payload at actual permitted user-plane ingress/egress/leg boundaries with loss and coverage accounting.
+    flow_control_records: Existing applicable normalized delivery feedback, desired rate, buffer/backpressure and downstream/upstream backlog context.
+survey:
+  title: Independent survey and sampling observations
+  fields:
+    independent_observation_records: Existing authorized independently qualified survey or measurement outcome across matched eligible area/routes/floors.
+    opportunity_censoring_records: Measurement opportunity, route/time exposure, sampling/censoring and unknown-versus-no-service differentiation.
+measurement:
+  title: Measurement definition and lineage
+  fields:
+    definition_lineage: Effective versioned metric identity, reference type, unit, direction, filters, measurement boundary, denominator, reset and aggregation definitions.
+    comparability_records: Qualified independent matched recomputation/observation context, joins, identity and missingness; no raw data query.
+topo:
+  title: Resolved cell, frequency and neighbor identity
+  fields:
+    identity_inventory: Independently resolved stable cell/node/carrier/panel identities, frequency context and effective relationship; no PCI-only identity.
+    neighbor_overlap_context: Applicable target/neighbor/serving eligibility, relation and directional resource context for verified overlapping candidates.
+service:
+  title: Independent radio/service outcome and exposure
+  fields:
+    service_outcomes: Independently qualified access/availability/quality/delivery outcome at defined directional service boundaries.
+    eligible_service_exposure: Eligible exposure and outcome/comparator context, distinguishing known outcome, absent opportunity and missing evidence.

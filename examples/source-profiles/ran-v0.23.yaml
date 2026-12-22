@@ -1,0 +1,2344 @@
+schema_version: '0.1'
+mode: synthetic
+library_id: synthetic.ran.comparison.source-profiles
+version: 0.1.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.9.0
+scope:
+- id: anchor_token
+  type: opaque_token
+- id: cohort_token
+  type: opaque_token
+- id: area_token
+  type: opaque_token
+- id: frequency_scope_token
+  type: opaque_token
+- id: measurement_context_token
+  type: opaque_token
+- id: window_start
+  type: timestamp
+- id: window_end
+  type: timestamp
+- id: baseline_token
+  type: opaque_token
+- id: baseline_start
+  type: timestamp
+- id: baseline_end
+  type: timestamp
+- id: direction
+  type: direction
+profiles:
+- source:
+    id: synthetic.ran_comparison.access
+    version: 0.1.0
+  source_contract_digest: 9342d3b931c4a260f8b44594e2e63639df755f54c3def0af3f7c2ce0ad8dc1d7
+  description: 'Normalized draft requirement: Access and registration outcome stages. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - &id001
+    role: anchor_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: 'Exact investigation anchor: cell, relation, area or other explicitly resolved entity.'
+    aliases:
+    - anchor_token
+  - &id002
+    role: cohort_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: Qualified eligible cohort definition, not raw subscriber identity.
+    aliases:
+    - cohort_token
+  - &id003
+    role: area_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: Explicit area or declared not-applicable analysis context.
+    aliases:
+    - area_token
+  - &id004
+    role: frequency_scope_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: Effective band/carrier/resource set and applicable comparison scope.
+    aliases:
+    - frequency_scope_token
+  - &id005
+    role: measurement_context_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: Exact measurement semantics, resource and observation boundary context.
+    aliases:
+    - measurement_context_token
+  - &id006
+    role: window_start
+    type: timestamp
+    unit: timestamp
+    aggregation: interval_start
+    nullable_allowed: false
+    description: Start of closed current comparison window.
+    aliases:
+    - window_start
+  - &id007
+    role: window_end
+    type: timestamp
+    unit: timestamp
+    aggregation: interval_end
+    nullable_allowed: false
+    description: End of closed current comparison window.
+    aliases:
+    - window_end
+  - &id008
+    role: baseline_token
+    type: string
+    unit: token
+    aggregation: identity
+    nullable_allowed: false
+    description: Qualified reference/comparator identity and provenance.
+    aliases:
+    - baseline_token
+  - &id009
+    role: baseline_start
+    type: timestamp
+    unit: timestamp
+    aggregation: interval_start
+    nullable_allowed: false
+    description: Start of applicable reference window.
+    aliases:
+    - baseline_start
+  - &id010
+    role: baseline_end
+    type: timestamp
+    unit: timestamp
+    aggregation: interval_end
+    nullable_allowed: false
+    description: End of applicable reference window.
+    aliases:
+    - baseline_end
+  - &id011
+    role: direction
+    type: string
+    unit: enum
+    aggregation: identity
+    nullable_allowed: false
+    description: Primary direction of the investigation; direction-qualified comparison records remain explicit.
+    aliases:
+    - direction
+  - role: access_stage_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Permitted normalized directional access, registration and service stage outcomes and identity/eligibility
+      context.
+    aliases:
+    - access_stage_records
+  - role: access_exposure_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Eligible attempted and observed outcomes, unknown/missing stages, RF-versus-policy/core distinction.
+    aliases:
+    - access_exposure_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.app
+    version: 0.1.0
+  source_contract_digest: 996a32e88edf0500defef602fea3af04c9aa2d5fecb44d4f656b170bab002c43
+  description: 'Normalized draft requirement: Existing authorized transfer and application observations. Not a physical table
+    or actual vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: endpoint_workload
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched sender/receiver offered traffic, pacing and application-limited behavior at defined endpoints.
+    aliases:
+    - endpoint_workload
+  - role: transfer_outcome
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing authorized comparable transfer outcome, path/radio context and measurement boundary; never initiates
+      transfers.
+    aliases:
+    - transfer_outcome
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.asset
+    version: 0.1.0
+  source_contract_digest: c740d7cd4843f96df3ff5623715c98fc23bba5f9c89653b0ad16d6e5ae75b1bc
+  description: 'Normalized draft requirement: As-built antenna, receiver and site asset context. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: asset_geometry_context
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective-time as-built/planned antenna orientation, tilt, elevation, panel/cell mapping, branch/beam identity
+      and datum uncertainty.
+    aliases:
+    - asset_geometry_context
+  - role: asset_health_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing approved calibrated transmit/receive path health, weights, inspection and fault context; no device
+      operations.
+    aliases:
+    - asset_health_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.availability
+    version: 0.1.0
+  source_contract_digest: 0bb5bec480bc1267968f06ad4f84ae2b54e3b12dbfe8b1fcc877349e5fb6e416
+  description: 'Normalized draft requirement: Independent cell and service-layer availability. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: availability_intervals
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Independently qualified effective operational state and unavailable layer/site intervals, not inferred from
+      absent traffic.
+    aliases:
+    - availability_intervals
+  - role: serving_contribution_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched eligible service-layer contribution and alternative availability, associated timeline and uncertainty.
+    aliases:
+    - serving_contribution_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.beam
+    version: 0.1.0
+  source_contract_digest: 1d9e770ffbb914071f4a6a3243f12e955c1fbfaef187b24e6fae8cd3f02a2452
+  description: 'Normalized draft requirement: Beam state and measurement associations. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: beam_state_events
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual monitored/serving/eligible beam and resource state transitions, failure detection and recovery events
+      with event lineage.
+    aliases:
+    - beam_state_events
+  - role: beam_resource_association
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: SSB/CSI-RS/sounding versus actual control/data resource associations, eligible candidates and observed quality.
+    aliases:
+    - beam_resource_association
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.cap
+    version: 0.1.0
+  source_contract_digest: 442a04cf9bdd34b994df5d48fb00ca1862ec3cb6f2288fe71cc834aa10e334d2
+  description: 'Normalized draft requirement: UE and network feature eligibility. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: supported_feature_context
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Qualified UE/network capability and negotiated band combinations, modulation/layers, measurement and RF concurrency
+      eligibility.
+    aliases:
+    - supported_feature_context
+  - role: cohort_capability_mapping
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective capability/device cohort, intended supported reference and relevant deployment applicability.
+    aliases:
+    - cohort_capability_mapping
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.conf
+    version: 0.1.0
+  source_contract_digest: 8e214c620da457da7f0991a53943eceb0ee665f316d692a0b2525bb228d25869
+  description: 'Normalized draft requirement: Effective radio configuration and approved comparison. Not a physical table
+    or actual vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: effective_resource_configuration
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective-time carrier/BWP, slot, layer, monitoring, gap, bearer and feature configuration applicable to
+      the cohort.
+    aliases:
+    - effective_resource_configuration
+  - role: approved_reference_context
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Versioned planned/approved comparison, effective change history and documented applicability; not recommended
+      values.
+    aliases:
+    - approved_reference_context
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.ctrl
+    version: 0.1.0
+  source_contract_digest: 2e17cf4111d4c2d2a2050e56c50217ebd00a9260fb4ea1ac80f61234ee469b4c
+  description: 'Normalized draft requirement: Control signaling and opportunity state. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: control_opportunity_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Applicable monitoring, PDCCH scheduling/control capacity, actual grant/feedback/SR/BSR events and timing/eligibility.
+    aliases:
+    - control_opportunity_records
+  - role: control_decode_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Paired permitted control send/receive/decode and event outcome records, including missing capture distinction.
+    aliases:
+    - control_decode_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.ctx
+    version: 0.1.0
+  source_contract_digest: b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7
+  description: 'Normalized draft requirement: Comparison context and eligibility. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: comparison_manifest
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Current/baseline observation identities, eligible population, matched cohorts, windows, direction and measurement
+      boundary.
+    aliases:
+    - comparison_manifest
+  - role: comparison_quality
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Sample exposure, coverage, missingness, uncertainty, comparator provenance and applicability; unknown is
+      not zero.
+    aliases:
+    - comparison_quality
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.demand
+    version: 0.1.0
+  source_contract_digest: 88d44c53b320737d451bd5fb0b8d1ef28c17ff52ba443eb7ae9a0a6bbf61d0e3
+  description: 'Normalized draft requirement: Application and eligible buffer demand. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: offered_queue
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Eligible new-payload offered rate and queue occupancy/age at the applicable UE, bearer or network boundary.
+    aliases:
+    - offered_queue
+  - role: backlog_qualification
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Buffer/LCG identity, sampling timing, sustained active demand and independent evidence provenance; not inferred
+      from throughput.
+    aliases:
+    - backlog_qualification
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.flow
+    version: 0.1.0
+  source_contract_digest: d8b7986c4a971e9c1c51a777687854f4fbf85e0d1b7e466663f3d9d3521d0717
+  description: 'Normalized draft requirement: User-plane boundary accounting and flow control. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: boundary_payload_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched directional unique payload at actual permitted user-plane ingress/egress/leg boundaries with loss
+      and coverage accounting.
+    aliases:
+    - boundary_payload_records
+  - role: flow_control_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing applicable normalized delivery feedback, desired rate, buffer/backpressure and downstream/upstream
+      backlog context.
+    aliases:
+    - flow_control_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.harq
+    version: 0.1.0
+  source_contract_digest: 24662a3d741e05748af493e09d49a14ee23a911cda0972575b1f16dc63a56c6a
+  description: 'Normalized draft requirement: HARQ and decoding outcomes. Not a physical table or actual vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: initial_tx_outcomes
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Directional first-transmission decode success/failure/DTX, eligible denominator, format and feedback association.
+    aliases:
+    - initial_tx_outcomes
+  - role: harq_resource_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Process occupancy, new/retransmission/repetition classification, resource share and actual delivery lineage.
+    aliases:
+    - harq_resource_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.interf
+    version: 0.1.0
+  source_contract_digest: cbbbff1524d9d907948072eec650cda770e8383628474fb5b1c339da336ce2a5
+  description: 'Normalized draft requirement: Calibrated interference and spectrum evidence. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: interference_observations
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Direction-qualified calibrated noise/undesired energy and desired signal context at affected resources and
+      intervals.
+    aliases:
+    - interference_observations
+  - role: overlap_frequency_context
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Independently observed candidate transmission overlap, frequency separation, timing, alternative explanations
+      and calibration context.
+    aliases:
+    - overlap_frequency_context
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.measurement
+    version: 0.1.0
+  source_contract_digest: 05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd
+  description: 'Normalized draft requirement: Measurement definition and lineage. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: definition_lineage
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective versioned metric identity, reference type, unit, direction, filters, measurement boundary, denominator,
+      reset and aggregation definitions.
+    aliases:
+    - definition_lineage
+  - role: comparability_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Qualified independent matched recomputation/observation context, joins, identity and missingness; no raw
+      data query.
+    aliases:
+    - comparability_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.mob
+    version: 0.1.0
+  source_contract_digest: a3b042cb2710ad5ab5a41804b2d97e27f085edb7209edeb32acdf6637b8724e7
+  description: 'Normalized draft requirement: Mobility procedures and service interruption. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: mobility_event_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective serving/target/leg identities, measured mobility events, transition timings, stages and outcomes.
+    aliases:
+    - mobility_event_records
+  - role: transition_impact_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched delivery or measurement interruptions, trajectory/speed context and procedure exposure.
+    aliases:
+    - transition_impact_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.model
+    version: 0.1.0
+  source_contract_digest: b1f7c8ebd1b14ab5772f1b77624b9d852a485b11d558e3a612cd38690693c18f
+  description: 'Normalized draft requirement: Existing approved model and comparison artifacts. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: model_prediction_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Versioned prediction/model output and applicable power/quality/service quantities with context, geometry,
+      inputs and uncertainty.
+    aliases:
+    - model_prediction_records
+  - role: model_validation_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing authorized offline comparison or held-out residual/alternative-path evidence, including model applicability;
+      no simulation execution.
+    aliases:
+    - model_validation_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.paths
+    version: 0.1.0
+  source_contract_digest: cb7a1e35f29d8a11aa7d62bd2fddf5c06bbd2d255b00d048dfdf7dc269c6d493
+  description: 'Normalized draft requirement: Effective service path and leg relationships. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: path_inventory
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective-time actual directional session/bearer to leg/carrier, ingress/egress and service path mapping.
+    aliases:
+    - path_inventory
+  - role: boundary_eligibility
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Applicable path/boundary lineage, path changes and transport/core/endpoint observation applicability.
+    aliases:
+    - boundary_eligibility
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.pdcp
+    version: 0.1.0
+  source_contract_digest: fe2bf8273e8fc6491f65f21fc34769f263022e139b282de7553084555a2c95e2
+  description: 'Normalized draft requirement: PDCP sequence and discard evidence. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: pdcp_boundary_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Authorized normalized directional PDCP send/receive sequence, SDU queue age, discard and reason metadata
+      without payload.
+    aliases:
+    - pdcp_boundary_records
+  - role: pdcp_reordering_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched missing sequence/arrival, timer and separate-path ordering evidence with applicable entity and capture
+      completeness.
+    aliases:
+    - pdcp_reordering_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.power
+    version: 0.1.0
+  source_contract_digest: 48acfb7a67fa456edf72b3555f80333315c2aec58de0cb1bc6d2e01d96a08d18
+  description: 'Normalized draft requirement: UE transmit power, PHR and pathloss context. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: tx_power_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual or authorized reconstructed applicable UE power, effective maximum, power reduction, allocation and
+      simultaneous-leg context.
+    aliases:
+    - tx_power_records
+  - role: phr_pathloss_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Time-aligned applicable PHR type/age, configured maximum and relevant pathloss-reference/link-budget evidence
+      with uncertainty.
+    aliases:
+    - phr_pathloss_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.qos
+    version: 0.1.0
+  source_contract_digest: 6167dd2b46f46c3e96d4c914bbc53241013a6825359a5301f491d5c24dfc8793
+  description: 'Normalized draft requirement: Effective QoS and rate enforcement. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: effective_qos_profile
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual directional flow/bearer/session scope, GBR/non-GBR eligibility and applicable authorized provisioned
+      rate policy.
+    aliases:
+    - effective_qos_profile
+  - role: enforcement_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing qualified rate enforcement disposition and matched aggregate/flow outcome, not inferred from numerical
+      similarity.
+    aliases:
+    - enforcement_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.rate
+    version: 0.1.0
+  source_contract_digest: 463a63bf5b3aecfc77be6df6ded056aa3f0b3c9a51519e737939a41b1d9ad2fe
+  description: 'Normalized draft requirement: Unique useful payload and throughput. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: delivered_payload
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Directional distinct new payload bytes by observation boundary, including duplicates/retries exclusion and
+      loss accounting.
+    aliases:
+    - delivered_payload
+  - role: active_time_exposure
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Eligible duration and eligible sample counts with definition, boundaries and nonoverlap.
+    aliases:
+    - active_time_exposure
+  - role: rate_comparison
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Matched current and reference delivered-rate distributions, denominator and sample scope, including independently
+      existing observations.
+    aliases:
+    - rate_comparison
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.rf
+    version: 0.1.0
+  source_contract_digest: c2851c6455c3c8eb8d2b984c3412930794839f73e6187943115f3bcdab42cf03
+  description: 'Normalized draft requirement: Desired signal and radio-quality observations. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: signal_observations
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual direction-qualified reference or data-channel power, quality, resource/beam identity and calibrated
+      measurement semantics.
+    aliases:
+    - signal_observations
+  - role: link_quality_comparison
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Comparable CSI/CQI/RI or receive-quality distributions, channel variability, measurement timestamps and matched
+      context.
+    aliases:
+    - link_quality_comparison
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.rlc
+    version: 0.1.0
+  source_contract_digest: 9714f29f4ff9c5757a7d87fc607e2a6fde42cd32411b07bbf8654d05c4505d78
+  description: 'Normalized draft requirement: RLC mode and segment outcomes. Not a physical table or actual vendor counter
+    definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: rlc_entity_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective applicable RLC mode, normalized directional initial/retransmitted distinct SDU/segment counts and
+      entity identity.
+    aliases:
+    - rlc_entity_records
+  - role: rlc_reassembly_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Authorized sequence gaps, segment completeness, timer/expiry and delivery outcomes without packet content.
+    aliases:
+    - rlc_reassembly_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.sched
+    version: 0.1.0
+  source_contract_digest: f851310a227095853fd82b0aac8ed087a7c5cf91dd86d8121a286c6dc6cde486
+  description: 'Normalized draft requirement: Grants and usable time-frequency resources. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: allocation_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual directional grant occasions, allocated PRBs/symbols/layers/MCS/TBS, eligibility and usable opportunities
+      by carrier and cohort.
+    aliases:
+    - allocation_records
+  - role: utilization_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Qualified resource utilization, available-resource denominator, overhead/repetition treatment and scheduling
+      demand association.
+    aliases:
+    - utilization_records
+  - role: scheduling_wait
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Backlog-to-eligible-grant timing and peer allocation comparisons with actual grant identity.
+    aliases:
+    - scheduling_wait
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.service
+    version: 0.1.0
+  source_contract_digest: 6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7
+  description: 'Normalized draft requirement: Independent radio/service outcome and exposure. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: service_outcomes
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Independently qualified access/availability/quality/delivery outcome at defined directional service boundaries.
+    aliases:
+    - service_outcomes
+  - role: eligible_service_exposure
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Eligible exposure and outcome/comparator context, distinguishing known outcome, absent opportunity and missing
+      evidence.
+    aliases:
+    - eligible_service_exposure
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.sound
+    version: 0.1.0
+  source_contract_digest: f2459d1d482d1641abdbbddadb8a97c5449f832554c68e74ee8eeb307016c9c3
+  description: 'Normalized draft requirement: Sounding and channel estimate context. Not a physical table or actual vendor
+    counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: sounding_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Actual expected/observed applicable SRS and channel estimates, resource/beam relation, quality, age and measurement
+      timing.
+    aliases:
+    - sounding_records
+  - role: estimate_use_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Verified estimate/report-to-use association, PUSCH comparison and channel variation with independent applicability.
+    aliases:
+    - estimate_use_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.spatial
+    version: 0.1.0
+  source_contract_digest: 388a56e2cd44bcccb1802bcde075c541d1cbadd1741175ea0fc630d305292f2a
+  description: 'Normalized draft requirement: Qualified spatial observation and environment context. Not a physical table
+    or actual vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: spatial_cohort_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Approved aggregate area/route/floor/position cohort context, location accuracy, eligible samples and spatial
+      association; no coordinates of individuals.
+    aliases:
+    - spatial_cohort_records
+  - role: spatial_environment_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Effective terrain/building/clutter/obstruction classification, geometry/datum uncertainty and independent
+      comparisons.
+    aliases:
+    - spatial_environment_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.survey
+    version: 0.1.0
+  source_contract_digest: 49dc25d860e7c4d52c8dad01602776112528c8d24e86e1d0469ab25e45788f53
+  description: 'Normalized draft requirement: Independent survey and sampling observations. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: independent_observation_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Existing authorized independently qualified survey or measurement outcome across matched eligible area/routes/floors.
+    aliases:
+    - independent_observation_records
+  - role: opportunity_censoring_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Measurement opportunity, route/time exposure, sampling/censoring and unknown-versus-no-service differentiation.
+    aliases:
+    - opportunity_censoring_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.sync
+    version: 0.1.0
+  source_contract_digest: 2b910bf6aee9c13c036d4135b0a4a8c037583bb2d0795eda4c052b0a287bab91
+  description: 'Normalized draft requirement: Time synchronization and receiver alignment. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: timing_observations
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Authorized calibrated relative timing/phase/arrival or alignment state with uncertainty and effective resource
+      context.
+    aliases:
+    - timing_observations
+  - role: clock_lineage_records
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Measurement clock lineage, actual time overlap, expiry and compatible timestamp alignment metadata.
+    aliases:
+    - clock_lineage_records
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.topo
+    version: 0.1.0
+  source_contract_digest: a0d610a4e4b8451f3cf07ff0b4c779b5751378fdae7c0a31b0c09fdc07deed94
+  description: 'Normalized draft requirement: Resolved cell, frequency and neighbor identity. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: identity_inventory
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Independently resolved stable cell/node/carrier/panel identities, frequency context and effective relationship;
+      no PCI-only identity.
+    aliases:
+    - identity_inventory
+  - role: neighbor_overlap_context
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Applicable target/neighbor/serving eligibility, relation and directional resource context for verified overlapping
+      candidates.
+    aliases:
+    - neighbor_overlap_context
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction
+- source:
+    id: synthetic.ran_comparison.transport
+    version: 0.1.0
+  source_contract_digest: 49970ce28463b24a3d6e6a1c64bf51979a83e0821c85ec76fb4787222e94aeca
+  description: 'Normalized draft requirement: Existing directional transport measurements. Not a physical table or actual
+    vendor counter definition.'
+  grain_roles:
+  - anchor_token
+  - cohort_token
+  - area_token
+  - frequency_scope_token
+  - measurement_context_token
+  - window_start
+  - window_end
+  - baseline_token
+  - baseline_start
+  - baseline_end
+  - direction
+  time_basis: closed_interval
+  fields:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  - *id009
+  - *id010
+  - *id011
+  - role: transport_observations
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Qualified existing path-specific delay, loss, discard, queue and link-rate indicators; no probes or commands.
+    aliases:
+    - transport_observations
+  - role: transport_boundary_comparison
+    type: record
+    unit: record
+    aggregation: record
+    nullable_allowed: false
+    description: Aligned endpoint/segment comparison and observation coverage, separating actual segment from assumption.
+    aliases:
+    - transport_boundary_comparison
+  scope_bindings:
+  - scope_field: anchor_token
+    role: anchor_token
+  - scope_field: cohort_token
+    role: cohort_token
+  - scope_field: area_token
+    role: area_token
+  - scope_field: frequency_scope_token
+    role: frequency_scope_token
+  - scope_field: measurement_context_token
+    role: measurement_context_token
+  - scope_field: window_start
+    role: window_start
+  - scope_field: window_end
+    role: window_end
+  - scope_field: baseline_token
+    role: baseline_token
+  - scope_field: baseline_start
+    role: baseline_start
+  - scope_field: baseline_end
+    role: baseline_end
+  - scope_field: direction
+    role: direction

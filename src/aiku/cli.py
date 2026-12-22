@@ -8,7 +8,7 @@ from .energy_accounting import calculate_energy_accounting
 from .catalog import load_catalog, resolve_parameter, traverse, ontology
 from .evidence_bindings import evidence_plan
 from .data_capabilities import load_capabilities
-from .coverage import audit_coverage, load_corpus
+from .coverage import audit_coverage, load_corpus, pinned_bindings, logical_coverage
 from .evaluation import score_files
 from .investigation import plan_files
 from .integration import integration_files
@@ -113,8 +113,17 @@ def main(argv=None):
         discover_parser.add_argument('--vendor-draft', help='Optional exact-pinned v0.21 reviewed draft')
         if name == 'review-source-discovery':
             discover_parser.add_argument('--review', required=True)
+    logical = commands.add_parser('evidence-coverage', help='Assess corpus-wide logical evidence binding coverage (no data access)')
+    logical.add_argument('--packs-root',required=True)
+    logical.add_argument('--bindings-root',required=True)
+    logical.add_argument('--catalog-root',required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'evidence-coverage':
+            packs,units=load_corpus(args.packs_root)
+            routes=pinned_bindings(packs,args.bindings_root,args.catalog_root)
+            print(json.dumps(logical_coverage(packs,units,routes),indent=2))
+            return 0
         if args.command in ('discover-sources', 'review-source-discovery'):
             try:
                 summary = discovery_files(args.inventory,args.request,args.output,args.packs_root,

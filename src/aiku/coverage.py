@@ -152,3 +152,21 @@ def audit_coverage(register_path, pack_root, binding_root, catalog_root):
     packs, units = load_corpus(pack_root)
     routes = pinned_bindings(packs, binding_root, catalog_root)
     return reconcile(read_yaml(Path(register_path)), packs, units, routes)
+
+
+def logical_coverage(packs, units, routes):
+    """Count exact logical route coverage independent of physical data access."""
+    def summarize(subset):
+        required = {uid:{e['id'] for e in unit['evidence'] if e['required']}
+                    for uid,unit in subset.items() if unit['status']!='deprecated'}
+        bound = {uid:eids & routes.get(uid,{}).keys() for uid,eids in required.items()}
+        total = sum(map(len,required.values()))
+        pinned = sum(map(len,bound.values()))
+        return {'units':len(required),'required_predicates':total,'pinned_required_predicates':pinned,
+                'unbound_required_predicates':total-pinned,
+                'units_with_pinned_required_predicates':sum(bool(x) for x in bound.values()),
+                'fully_bound_units':sum(bool(eids) and eids==bound[uid] for uid,eids in required.items())}
+    return {'mode':'synthetic_logical_coverage','totals':summarize(units),
+            'packs':[{'pack_id':key[0],'pack_version':key[1],**summarize(pack.units)}
+                     for key,pack in sorted(packs.items())],
+            'physical_data_readiness':'not_assessed','collection_authorized':False,'execution_authorized':False}

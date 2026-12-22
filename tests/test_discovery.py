@@ -61,8 +61,8 @@ class DiscoveryTests(unittest.TestCase):
                  'join_rejections':len(r['join_rejections']),'reviewed_targets':len(draft['reviewed_targets'])}
         self.assertEqual(summary,read_yaml(FIXTURE/'expected-summary.json'))
         self.assertEqual(r['counts']['units'],914)
-        self.assertEqual(r['counts']['pinned_required_predicates'],124)
-        self.assertEqual(r['counts']['fully_bound_units'],22)
+        self.assertEqual(r['counts']['pinned_required_predicates'],715)
+        self.assertEqual(r['counts']['fully_bound_units'],166)
         self.assertEqual(self.target(r,'e2')['candidate_ids'],self.target(r,'e3')['candidate_ids'])
         self.assertEqual(len(draft['selected_sources']),4)
         self.assertEqual(len(draft['reviewed_targets']),2)
