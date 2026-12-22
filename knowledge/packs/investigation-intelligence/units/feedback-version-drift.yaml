@@ -1,0 +1,149 @@
+schema_version: '0.3'
+id: invest.int.feedback-version-drift
+revision: 0.19.0
+status: draft
+domain: CROSS_DOMAIN
+title: A learned finding refers to superseded knowledge, policy or source version
+hypothesis: A prior conclusion may not transfer to revised evidence semantics or changed topology.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ZSM0091
+  evidence_class: public_standard
+  scope: Closed-loop automation enablers, coordination and governance context; this pack does not implement a closed
+    loop. Public technical or methodological context only; authored investigation guidance is not a standardized workflow
+    rule.
+- source_id: RFC9315
+  evidence_class: public_standard
+  scope: Intent assurance versus fulfillment, monitoring and feedback context; informational RFC, not a prescribed scheduler
+    or control policy. Public technical or methodological context only; authored investigation guidance is not a standardized
+    workflow rule.
+- source_id: Y3172
+  evidence_class: public_standard
+  scope: ML pipeline and management/orchestration architecture; no validated learning algorithm or automatic promotion
+    of review labels. Public technical or methodological context only; authored investigation guidance is not a standardized
+    workflow rule.
+- source_id: CAUSALTS
+  evidence_class: public_standard
+  scope: Public methodological research on time-series counterfactual comparisons, contemporaneous controls and temporal
+    effects; requires suitable assumptions and comparison data, does not establish causal attribution in these units.
+    Public technical or methodological context only; authored investigation guidance is not a standardized workflow rule.
+- source_id: FORECAST
+  evidence_class: public_standard
+  scope: Public methodology for benchmark forecasts, forecast errors, prediction intervals and time-series cross-validation;
+    not a normative specification or validated telecom predictor. Public technical or methodological context only; authored
+    investigation guidance is not a standardized workflow rule.
+research_notes:
+  mechanism: A prior conclusion may not transfer to revised evidence semantics or changed topology.
+  decision_question: 'Does qualified evidence support this candidate: A learned finding refers to superseded knowledge,
+    policy or source version?'
+  applicability: Known LTE/NR deployment, qualified scoped case/episode, effective evidence and operator policy versions,
+    authorized independent review context. This unit concerns investigation reasoning, not diagnosis or dispatch.
+  confounders:
+  - Seemingly independent evidence shares a common source
+  - Existing observations are no longer valid for the review decision
+  - Investigation disposition is not a verified outcome label
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: investigation_review_gap_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: investigation_feedback_version_drift_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: investigation_feedback_version_drift_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- invest.int.lineage-overlap
+- invest.int.stale-evidence
+- invest.int.feedback-label-gap
+evidence:
+- id: symptom
+  description: Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+    reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  required: true
+  condition:
+    metric: investigation_review_gap_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Reused outcome label or recommendation refers to an incompatible revision or context.
+  required: true
+  condition:
+    metric: investigation_feedback_version_drift_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Exact version history and effective scope compare old and current contracts.
+  required: true
+  condition:
+    metric: investigation_feedback_version_drift_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude silent rewrites; preserve prior trace and require review of new mapping.
+  required: true
+  condition:
+    metric: investigation_feedback_version_drift_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only planning review: Exact version history and effective scope compare old and current contracts.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude silent rewrites; preserve prior trace and require review of new mapping.
+  - Preserve exact case scope, tri-state evidence, candidate and policy versions, attempt/decision trace, uncertainty
+    and independent outcome review. No data collection, scheduling or network change is authorized.

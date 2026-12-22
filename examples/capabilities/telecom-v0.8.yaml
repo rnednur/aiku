@@ -1,0 +1,5586 @@
+schema_version: '0.1'
+catalog_id: synthetic.telecom.data-capabilities
+version: 0.8.0
+mode: synthetic
+sources:
+- id: synthetic.access_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read initial access and registration stage outcomes only.'
+- id: synthetic.availability
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified availability independently of traffic absence.'
+- id: synthetic.baseline_metrics
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read versioned matched historical cohort summaries.'
+- id: synthetic.bearer_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read actual media or data bearer path context.'
+- id: synthetic.capability_records
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized capability context, not model-based assumptions.'
+- id: synthetic.cell_metrics
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped cell and carrier PM with semantic revision and known collection
+    coverage.'
+- id: synthetic.changes
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized history for temporal association.'
+- id: synthetic.configuration
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped effective configuration and deployment context.'
+- id: synthetic.delivery_outcomes
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read unique service delivery accounting.'
+- id: synthetic.demand
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified active demand.'
+- id: synthetic.faults
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read normalized alarm episodes, not duplicated notifications.'
+- id: synthetic.ims_registration
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read sanitized IMS registration outcomes.'
+- id: synthetic.media_boundary_reports
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped media boundary accounting.'
+- id: synthetic.media_negotiation
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read sanitized negotiated media context.'
+- id: synthetic.mobility_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read matched mobility transitions and failure/recovery events.'
+- id: synthetic.quality_models
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read model-derived quality summaries with applicability.'
+- id: synthetic.radio_delivery
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved lower-layer outcomes without packet content.'
+- id: synthetic.radio_measurements
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read context-aligned radio measurements.'
+- id: synthetic.rtp_receiver_reports
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read permitted receiver outcome summaries.'
+- id: synthetic.scheduler_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read normalized actual scheduling allocations.'
+- id: synthetic.session_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read scoped core/radio session resource outcomes.'
+- id: synthetic.sip_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read permitted signaling stage metadata.'
+- id: synthetic.topology
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective-time cell/node relationships without inferring physical
+    path.'
+- id: synthetic.transport_measurements
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized existing transport measurements; no active probe.'
+- id: synthetic.qos_profiles
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective authorized QoS profile/mapping in the actual access
+    and core architecture.'
+- id: synthetic.packet_timing
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified directional packet timing and observation
+    boundaries; no active probe or packet content.'
+- id: synthetic.session_path_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified effective-time service-session to actual directional
+    transport/core path mappings.'
+- id: synthetic.path_interface_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective path-to-interface, hop, dependency and traffic class
+    metadata.'
+- id: synthetic.interface_traffic
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing scoped link/interface and queue telemetry without commanding
+    infrastructure.'
+- id: synthetic.core_user_plane
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized normalized user-plane lifecycle, applied disposition
+    and scoped boundary outcomes.'
+- id: synthetic.fwa_service_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified effective-time premise/gateway to cellular session,
+    serving resource and actual service path relationships.'
+- id: synthetic.premise_geometry
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized normalized premise geometry/installation context and
+    uncertainty, not actual addresses.'
+- id: synthetic.fwa_qualification_forecasts
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified model forecast and applicable approved criterion
+    metadata; no real eligibility decision.'
+- id: synthetic.gateway_health_events
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing authorized normalized CPE/gateway lifecycle and health
+    context.'
+- id: synthetic.home_link_observations
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified local wireless, mesh or Ethernet delivery
+    and link context.'
+- id: synthetic.fwa_service_observations
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized existing FWA service/delivery/test outcomes and qualified
+    exposure at defined boundaries.'
+- id: synthetic.spatial_grid_definitions
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read versioned spatial grid and geometry metadata; no real geometry
+    or raw location.'
+- id: synthetic.spatial_observation_index
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved aggregate observation-to-zone, actual serving context
+    and eligible cohort binding.'
+- id: synthetic.spatial_service_observations
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified aggregate RF/access/mobility/service outcome
+    observations at defined boundaries.'
+- id: synthetic.spatial_exposure_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved eligible aggregate exposure and deduplicated known and
+    unknown outcome categories.'
+- id: synthetic.spatial_prediction_snapshots
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read versioned spatial prediction artifacts and candidate context,
+    not compute a forecast.'
+- id: synthetic.spatial_dependencies
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective-time actual area-to-cell and service-path dependency
+    and alternate serving context.'
+- id: synthetic.spatial_mobility_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing approved aggregate corridor travel and mobility-stage
+    outcomes.'
+- id: synthetic.spatial_context_inventory
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective-dated zone context and permitted environmental/POI/corridor
+    classification.'
+- id: synthetic.temporal_metric_series
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing qualified network/service metric intervals; no trend
+    computation.'
+- id: synthetic.temporal_collection_metadata
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read source completeness and effective measurement semantics over
+    the scoped interval.'
+- id: synthetic.temporal_baseline_artifacts
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified versioned baseline and comparison artifacts, not compute
+    a statistical reference.'
+- id: synthetic.temporal_episode_ledger
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized episode/notification lineage for a stable alarm or
+    service episode scope.'
+- id: synthetic.temporal_intervention_ledger
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective scoped intervention and counterfactual evaluation metadata;
+    no command or policy decision.'
+- id: synthetic.temporal_forecast_artifacts
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing versioned forecast/evaluation artifacts and origin-to-target
+    lineage; do not compute predictions.'
+- id: synthetic.temporal_cohort_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified privacy-approved longitudinal aggregate service exposure
+    and burden.'
+- id: synthetic.temporal_business_policy_metadata
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read authorized abstract policy, outcome/priority and scenario metadata;
+    no private contracts or monetary amounts.'
+- id: synthetic.site_energy_meter_intervals
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified energy readings and power integration inputs.'
+- id: synthetic.site_energy_asset_meter_hierarchy
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective asset/meter hierarchy and allocation contract.'
+- id: synthetic.site_energy_unique_delivery_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified unique delivered volume, not attempts.'
+- id: synthetic.site_energy_active_population_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read privacy-approved distinct eligible activity or user-time aggregate.'
+- id: synthetic.site_energy_resource_demand_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified resource availability and offered versus delivered
+    demand.'
+- id: synthetic.site_energy_environment_and_auxiliary
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified facility conditions and subsystem measurements.'
+- id: synthetic.site_energy_resource_state_history
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved actual effective state and intervention timeline.'
+- id: synthetic.site_energy_protected_service_aggregates
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read independently measured aggregate service, coverage and availability
+    guardrail context.'
+- id: synthetic.site_energy_cluster_dependencies
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective site/sector/carrier and dependency mapping.'
+- id: synthetic.site_energy_energy_comparators
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved matched baseline/comparator metadata.'
+- id: synthetic.site_energy_investment_scenario_artifacts
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved versioned candidate and modeled scenario outputs, not
+    a model run.'
+- id: synthetic.site_energy_site_decision_context
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective approved abstract decision and protection policy.'
+- id: synthetic.investigation_trigger_episodes
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified event/trigger ledger.'
+- id: synthetic.investigation_case_state
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read investigation lifecycle snapshot.'
+- id: synthetic.investigation_effective_scope_relationships
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read qualified effective-time scope/relationship metadata.'
+- id: synthetic.investigation_aggregate_impact
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read approved aggregate service impact and eligibility context.'
+- id: synthetic.investigation_review_policy_snapshot
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read effective approved abstract review policy.'
+- id: synthetic.investigation_review_queue_budget
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read bounded planning quota and queue history.'
+- id: synthetic.investigation_evidence_quality_lineage
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read existing normalized scoped evidence and quality.'
+- id: synthetic.investigation_candidate_contracts
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read candidate and evidence contract snapshots.'
+- id: synthetic.investigation_reviewed_outcome
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read independent review and outcome artifacts.'
+- id: synthetic.investigation_investigation_trace_metadata
+  version: 0.1.0
+  description: 'Synthetic logical source contract: Read sanitized trace lineage.'
+capabilities:
+- id: synthetic.cell_pm
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped cell and carrier PM with semantic revision and known collection coverage.
+  scope:
+  - &id052
+    id: cell_token
+    type: opaque_token
+  - &id056
+    id: window_start
+    type: timestamp
+  - &id057
+    id: window_end
+    type: timestamp
+  - &id059
+    id: direction
+    type: direction
+  grain: cell/carrier interval
+  sources:
+  - &id069
+    id: synthetic.cell_metrics
+    version: 0.1.0
+  outputs:
+  - id: cell_pm_records
+    unit: records
+    type: records
+    semantics: Metric identity, numerator, denominator, unit, eligible exposure, interval, coverage
+  depends_on: []
+- id: synthetic.network_topology
+  version: 0.1.0
+  kind: primitive
+  description: Read effective-time cell/node relationships without inferring physical path.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: effective relation
+  sources:
+  - &id065
+    id: synthetic.topology
+    version: 0.1.0
+  outputs:
+  - id: network_topology_records
+    unit: records
+    type: records
+    semantics: Typed source/target roles, relation validity and independently verified dependency; unresolved identities
+      explicit
+  depends_on: []
+- id: synthetic.serving_configuration
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped effective configuration and deployment context.
+  scope:
+  - &id036
+    id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: cell/carrier effective interval
+  sources:
+  - &id066
+    id: synthetic.configuration
+    version: 0.1.0
+  outputs:
+  - id: serving_configuration_records
+    unit: records
+    type: records
+    semantics: Applicable RAT, band, carrier, resource and role state with effective timestamps; no vendor parameter
+      names
+  depends_on: []
+- id: synthetic.availability
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified availability independently of traffic absence.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: resource state interval
+  sources:
+  - &id067
+    id: synthetic.availability
+    version: 0.1.0
+  outputs:
+  - id: availability_records
+    unit: records
+    type: records
+    semantics: Verified state, eligible availability duration and missing intervals
+  depends_on: []
+- id: synthetic.fault_episodes
+  version: 0.1.0
+  kind: primitive
+  description: Read normalized alarm episodes, not duplicated notifications.
+  scope:
+  - &id103
+    id: cell_token
+    type: opaque_token
+  - &id104
+    id: window_start
+    type: timestamp
+  - &id105
+    id: window_end
+    type: timestamp
+  grain: distinct alarm episode
+  sources:
+  - &id068
+    id: synthetic.faults
+    version: 0.1.0
+  outputs:
+  - id: fault_episodes_records
+    unit: records
+    type: records
+    semantics: Pseudonymous event identity, lifecycle and severity category, time and collector completeness
+  depends_on: []
+- id: synthetic.change_history
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized history for temporal association.
+  scope:
+  - &id087
+    id: cell_token
+    type: opaque_token
+  - &id090
+    id: window_start
+    type: timestamp
+  - &id091
+    id: window_end
+    type: timestamp
+  grain: effective configuration change
+  sources:
+  - &id074
+    id: synthetic.changes
+    version: 0.1.0
+  outputs:
+  - id: change_history_records
+    unit: records
+    type: records
+    semantics: Approved change category, effective time, relevant scope and known outcome; no executable commands
+  depends_on: []
+- id: synthetic.radio_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read context-aligned radio measurements.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: directional resource/cohort sample
+  sources:
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  outputs:
+  - id: radio_quality_records
+    unit: records
+    type: records
+    semantics: Reference/measurement type, value, unit, resource context, timestamp and sample quality; no inferred data-channel
+      SINR
+  depends_on: []
+- id: synthetic.scheduler_events
+  version: 0.1.0
+  kind: primitive
+  description: Read normalized actual scheduling allocations.
+  scope:
+  - &id035
+    id: session_token
+    type: opaque_token
+  - &id033
+    id: window_start
+    type: timestamp
+  - &id034
+    id: window_end
+    type: timestamp
+  - &id038
+    id: direction
+    type: direction
+  grain: session/leg resource opportunity
+  sources:
+  - &id007
+    id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: scheduler_events_records
+    unit: records
+    type: records
+    semantics: Eligible opportunity, actual grant, scheduled carrier/resource time, direction and timestamp; known vs
+      missing
+  depends_on: []
+- id: synthetic.radio_delivery_attempts
+  version: 0.1.0
+  kind: primitive
+  description: Read approved lower-layer outcomes without packet content.
+  scope:
+  - &id021
+    id: session_token
+    type: opaque_token
+  - &id022
+    id: window_start
+    type: timestamp
+  - &id023
+    id: window_end
+    type: timestamp
+  - &id024
+    id: direction
+    type: direction
+  grain: scoped radio block or protocol event
+  sources:
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  outputs:
+  - id: radio_delivery_attempts_records
+    unit: records
+    type: records
+    semantics: Technology, block/bearer identity mapping, attempt/outcome, repeat type, timestamp and confidence of linkage
+  depends_on: []
+- id: synthetic.access_outcomes
+  version: 0.1.0
+  kind: primitive
+  description: Read initial access and registration stage outcomes only.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible access attempt
+  sources:
+  - id: synthetic.access_events
+    version: 0.1.0
+  outputs:
+  - id: access_outcomes_records
+    unit: records
+    type: records
+    semantics: Actual RAT, stage, outcome, cause category, timestamps and censoring
+  depends_on: []
+- id: synthetic.bearer_inventory
+  version: 0.1.0
+  kind: primitive
+  description: Read actual media or data bearer path context.
+  scope:
+  - &id045
+    id: session_token
+    type: opaque_token
+  - &id043
+    id: window_start
+    type: timestamp
+  - &id044
+    id: window_end
+    type: timestamp
+  - &id047
+    id: direction
+    type: direction
+  grain: session/bearer effective interval
+  sources:
+  - &id005
+    id: synthetic.bearer_inventory
+    version: 0.1.0
+  outputs:
+  - id: bearer_inventory_records
+    unit: records
+    type: records
+    semantics: Bearer/flow type, eligible leg mapping, actual activation and effective interval; unresolved attribution
+      explicit
+  depends_on: []
+- id: synthetic.demand
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified active demand.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/bearer interval
+  sources:
+  - &id006
+    id: synthetic.demand
+    version: 0.1.0
+  outputs:
+  - id: demand_records
+    unit: records
+    type: records
+    semantics: Eligible backlog or traffic opportunity, observed units and coverage; absence is not zero
+  depends_on: []
+- id: synthetic.delivery_outcomes
+  version: 0.1.0
+  kind: primitive
+  description: Read unique service delivery accounting.
+  scope:
+  - &id001
+    id: session_token
+    type: opaque_token
+  - &id002
+    id: window_start
+    type: timestamp
+  - &id003
+    id: window_end
+    type: timestamp
+  - &id004
+    id: direction
+    type: direction
+  grain: session/direction delivery interval
+  sources:
+  - &id008
+    id: synthetic.delivery_outcomes
+    version: 0.1.0
+  outputs:
+  - id: delivery_outcomes_records
+    unit: records
+    type: records
+    semantics: Unique delivered bytes/packets if identifiable, repeat/duplicate categories, exposure and timestamp
+  depends_on: []
+- id: synthetic.ue_capabilities
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized capability context, not model-based assumptions.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: pseudonymized session capability snapshot
+  sources:
+  - id: synthetic.capability_records
+    version: 0.1.0
+  outputs:
+  - id: ue_capabilities_records
+    unit: records
+    type: records
+    semantics: Actual supported feature and combination context, release metadata and missing capabilities
+  depends_on: []
+- id: synthetic.session_resources
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped core/radio session resource outcomes.
+  scope:
+  - &id026
+    id: session_token
+    type: opaque_token
+  - &id027
+    id: window_start
+    type: timestamp
+  - &id028
+    id: window_end
+    type: timestamp
+  grain: eligible session/flow transition
+  sources:
+  - id: synthetic.session_events
+    version: 0.1.0
+  outputs:
+  - id: session_resources_records
+    unit: records
+    type: records
+    semantics: Actual PDU/PDN, flow/bearer stage, result, timestamp and applicable mode
+  depends_on: []
+- id: synthetic.mobility_events
+  version: 0.1.0
+  kind: primitive
+  description: Read matched mobility transitions and failure/recovery events.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible directed mobility attempt
+  sources:
+  - id: synthetic.mobility_events
+    version: 0.1.0
+  outputs:
+  - id: mobility_events_records
+    unit: records
+    type: records
+    semantics: Source/target roles, actual procedure stage, outcome and uncertainty
+  depends_on: []
+- id: synthetic.ims_registration
+  version: 0.1.0
+  kind: primitive
+  description: Read sanitized IMS registration outcomes.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: eligible registration transaction
+  sources:
+  - id: synthetic.ims_registration
+    version: 0.1.0
+  outputs:
+  - id: ims_registration_records
+    unit: records
+    type: records
+    semantics: Initial/refresh, final outcome category, challenge progression status and stage timestamps; no credentials
+  depends_on: []
+- id: synthetic.sip_dialog_events
+  version: 0.1.0
+  kind: primitive
+  description: Read permitted signaling stage metadata.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: pseudonymized call/dialog transaction
+  sources:
+  - &id014
+    id: synthetic.sip_events
+    version: 0.1.0
+  outputs:
+  - id: sip_dialog_events_records
+    unit: records
+    type: records
+    semantics: Transaction class, branch/status category, relative stage timestamps and outcome; no raw headers or bodies
+  depends_on: []
+- id: synthetic.media_negotiation
+  version: 0.1.0
+  kind: primitive
+  description: Read sanitized negotiated media context.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: session/stream effective interval
+  sources:
+  - &id015
+    id: synthetic.media_negotiation
+    version: 0.1.0
+  outputs:
+  - id: media_negotiation_records
+    unit: records
+    type: records
+    semantics: Accepted codec/mode, expected direction and applicable state; no addresses or raw SDP
+  depends_on: []
+- id: synthetic.rtp_receiver
+  version: 0.1.0
+  kind: primitive
+  description: Read permitted receiver outcome summaries.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: stream/report interval
+  sources:
+  - &id016
+    id: synthetic.rtp_receiver_reports
+    version: 0.1.0
+  outputs:
+  - id: rtp_receiver_records
+    unit: records
+    type: records
+    semantics: Receiver packet/sequence outcome, jitter unit/clock, loss/discard semantics, report coverage; no payload
+  depends_on: []
+- id: synthetic.media_boundary
+  version: 0.1.0
+  kind: primitive
+  description: Read scoped media boundary accounting.
+  scope:
+  - &id009
+    id: session_token
+    type: opaque_token
+  - &id012
+    id: stream_token
+    type: opaque_token
+  - &id010
+    id: window_start
+    type: timestamp
+  - &id011
+    id: window_end
+    type: timestamp
+  - &id013
+    id: direction
+    type: direction
+  grain: stream/direction/boundary interval
+  sources:
+  - &id017
+    id: synthetic.media_boundary_reports
+    version: 0.1.0
+  outputs:
+  - id: media_boundary_records
+    unit: records
+    type: records
+    semantics: Known generation, sent/received, boundary identity, interval and match coverage; no packet payload or
+      network addresses
+  depends_on: []
+- id: synthetic.transport_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized existing transport measurements; no active probe.
+  scope:
+  - &id037
+    id: path_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: verified path/direction interval
+  sources:
+  - &id083
+    id: synthetic.transport_measurements
+    version: 0.1.0
+  outputs:
+  - id: transport_quality_records
+    unit: records
+    type: records
+    semantics: Delay measurement type, unit, clock basis, loss/jitter/coverage and interval
+  depends_on: []
+- id: synthetic.quality_estimates
+  version: 0.1.0
+  kind: primitive
+  description: Read model-derived quality summaries with applicability.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: stream_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: stream/model report interval
+  sources:
+  - id: synthetic.quality_models
+    version: 0.1.0
+  outputs:
+  - id: quality_estimates_records
+    unit: records
+    type: records
+    semantics: Estimate type, model revision, codec scope, inputs and uncertainty, no recorded audio
+  depends_on: []
+- id: synthetic.baseline_cohorts
+  version: 0.1.0
+  kind: primitive
+  description: Read versioned matched historical cohort summaries.
+  scope:
+  - &id079
+    id: cell_token
+    type: opaque_token
+  - &id077
+    id: window_start
+    type: timestamp
+  - &id078
+    id: window_end
+    type: timestamp
+  - &id081
+    id: direction
+    type: direction
+  grain: qualified cohort/interval
+  sources:
+  - &id075
+    id: synthetic.baseline_metrics
+    version: 0.1.0
+  outputs:
+  - id: baseline_cohorts_records
+    unit: records
+    type: records
+    semantics: Metric semantics, cohort definition, eligible denominator, common support, missingness and uncertainty
+  depends_on: []
+- id: synthetic.correlate_leg_service
+  version: 0.1.0
+  kind: composite
+  description: Corroborate routing versus radio service with qualified secondary-group bearer, demand, real grants and
+    delivery.
+  scope:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - id: cell_group_id
+    type: opaque_token
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  outputs:
+  - id: mc_scg_active_no_data_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if unknown. Corroborate
+      routing versus radio service with qualified secondary-group bearer, demand, real grants and delivery.
+  depends_on:
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+- id: synthetic.discriminate_leg_service
+  version: 0.1.0
+  kind: composite
+  description: Exclude ineligible or MCG-only demand, intended scheduling, duplicates and unidentifiable leg attribution.
+  scope:
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+  - id: cell_group_id
+    type: opaque_token
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id005
+  - *id006
+  - *id007
+  - *id008
+  outputs:
+  - id: mc_scg_active_no_data_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if unknown. Exclude ineligible
+      or MCG-only demand, intended scheduling, duplicates and unidentifiable leg attribution.
+  depends_on:
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+- id: synthetic.correlate_voice_direction
+  version: 0.1.0
+  kind: composite
+  description: Use matched expected direction, generation, delivery and authorized boundary metadata to delimit actual
+    asymmetry.
+  scope:
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id014
+  - *id015
+  - *id005
+  - *id008
+  - *id016
+  - *id017
+  outputs:
+  - id: voice_media_one_way_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if unknown. Use matched
+      expected direction, generation, delivery and authorized boundary metadata to delimit actual asymmetry.
+  depends_on:
+  - id: synthetic.sip_dialog_events
+    version: 0.1.0
+  - id: synthetic.media_negotiation
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.rtp_receiver
+    version: 0.1.0
+  - id: synthetic.media_boundary
+    version: 0.1.0
+- id: synthetic.discriminate_voice_direction
+  version: 0.1.0
+  kind: composite
+  description: Exclude negotiated unidirectional media, hold/mute/suppression if corroborated, early-media branch and
+    unknown collection.
+  scope:
+  - *id009
+  - *id010
+  - *id011
+  - *id012
+  - *id013
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - *id014
+  - *id015
+  - *id005
+  - *id008
+  - *id016
+  - *id017
+  outputs:
+  - id: voice_media_one_way_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent data; 0 only if refuted; omitted if unknown. Exclude negotiated
+      unidirectional media, hold/mute/suppression if corroborated, early-media branch and unknown collection.
+  depends_on:
+  - id: synthetic.sip_dialog_events
+    version: 0.1.0
+  - id: synthetic.media_negotiation
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.rtp_receiver
+    version: 0.1.0
+  - id: synthetic.media_boundary
+    version: 0.1.0
+- id: synthetic.qos_profile
+  version: 0.1.0
+  kind: primitive
+  description: Read effective authorized QoS profile/mapping in the actual access and core architecture.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id029
+    id: direction
+    type: direction
+  grain: session/bearer or flow effective interval
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  outputs:
+  - id: qos_profile_records
+    unit: records
+    type: records
+    semantics: Class namespace, effective class characteristics, resource type, budget/error criterion, rate caps/guarantee,
+      averaging window, burst condition, actual configuration revision and applicability; unresolved mappings explicit.
+  depends_on: []
+- id: synthetic.packet_delay_observations
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified directional packet timing and observation boundaries; no active probe or packet
+    content.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: directional unique packet or qualified aggregate
+  sources:
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  outputs:
+  - id: packet_delay_observations_records
+    unit: records
+    type: records
+    semantics: Pseudonymized scoped packet/session linkage, boundary pair, one-way timing, clock uncertainty, known delivery/late/lost/censored
+      classification, sampling coverage and traffic conditions; do not treat RTT or unknown as one-way delay.
+  depends_on: []
+- id: synthetic.corroborate_qos_pdb
+  version: 0.1.0
+  kind: composite
+  description: Match independent directional timing and known/unknown exposure to actual effective class, boundary pair,
+    eligible demand, scheduling and delivery; corroborate qualified scoped budget exceedance without claiming a root
+    cause.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: qos_pdb_exceedance_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent evidence; 0 only if explicitly refuted; omitted if unknown.
+      Match independent directional timing and known/unknown exposure to actual effective class, boundary pair, eligible
+      demand, scheduling and delivery; corroborate qualified scoped budget exceedance without claiming a root cause.
+  depends_on:
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+- id: synthetic.discriminate_qos_pdb
+  version: 0.1.0
+  kind: composite
+  description: Exclude RTT, application delay, nonconforming bursts, permitted profile exceptions and incomparable aggregate
+    statistics with independent profile and timing context; unresolved applicability remains unknown.
+  scope:
+  - id: session_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: qos_pdb_exceedance_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if supported by qualified independent evidence; 0 only if explicitly refuted; omitted if unknown.
+      Exclude RTT, application delay, nonconforming bursts, permitted profile exceptions and incomparable aggregate statistics
+      with independent profile and timing context; unresolved applicability remains unknown.
+  depends_on:
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+- id: synthetic.session_path_binding
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified effective-time service-session to actual directional transport/core path mappings.
+  scope: &id020
+  - &id051
+    id: session_token
+    type: opaque_token
+  - &id049
+    id: window_start
+    type: timestamp
+  - &id050
+    id: window_end
+    type: timestamp
+  - &id053
+    id: direction
+    type: direction
+  - &id018
+    id: path_token
+    type: opaque_token
+  grain: session/flow or bearer/path effective interval
+  sources:
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  outputs:
+  - id: session_path_binding_records
+    unit: records
+    type: records
+    semantics: Pseudonymized session/path, actual bearer or flow, access/core architecture, endpoint roles and boundary
+      pair, route version and validity interval, context linkage and confidence; preserve multipath and unresolved mappings.
+  depends_on: []
+- id: synthetic.path_interface_inventory
+  version: 0.1.0
+  kind: primitive
+  description: Read effective path-to-interface, hop, dependency and traffic class metadata.
+  scope: &id019
+  - *id018
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: path/interface effective interval
+  sources:
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  outputs:
+  - id: path_interface_inventory_records
+    unit: records
+    type: records
+    semantics: Pseudonymized path/hop/interface roles, actual logical and physical dependencies, direction, class/queue
+      mapping, effective capacity and topology revision, timing and known mapping coverage.
+  depends_on: []
+- id: synthetic.interface_traffic_events
+  version: 0.1.0
+  kind: primitive
+  description: Read existing scoped link/interface and queue telemetry without commanding infrastructure.
+  scope: *id019
+  grain: path/interface/class observation interval
+  sources:
+  - id: synthetic.interface_traffic
+    version: 0.1.0
+  outputs:
+  - id: interface_traffic_events_records
+    unit: records
+    type: records
+    semantics: Pseudonymized interface and layer, eligible ingress/egress volumes, error/discard categories, actual queue/demand/service,
+      discontinuity, measurement resolution, timestamp and coverage; not unique service-packet loss by itself.
+  depends_on: []
+- id: synthetic.core_user_plane_events
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized normalized user-plane lifecycle, applied disposition and scoped boundary outcomes.
+  scope: *id020
+  grain: session/path/UPF or gateway/boundary interval
+  sources:
+  - id: synthetic.core_user_plane
+    version: 0.1.0
+  outputs:
+  - id: core_user_plane_events_records
+    unit: records
+    type: records
+    semantics: Pseudonymized receiving tunnel context and effective rule/path revision, verified UPF or gateway roles,
+      procedure state, authorized disposition category, internal resource service, matched ingress/expected egress and
+      known coverage; no payload, addresses or actual tunnel IDs.
+  depends_on: []
+- id: synthetic.corroborate_transport_boundary
+  version: 0.1.0
+  kind: composite
+  description: Correlate matched qualified unique send/receive exposure with effective mapped transport segment, independent
+    interface/queue/path telemetry and verified radio delivery history; establish scoped boundary loss, not causal proof.
+  scope: &id025
+  - *id021
+  - *id022
+  - *id023
+  - *id024
+  - *id018
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.interface_traffic
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  outputs:
+  - id: path_transport_boundary_loss_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Correlate matched
+      qualified unique send/receive exposure with effective mapped transport segment, independent interface/queue/path
+      telemetry and verified radio delivery history; establish scoped boundary loss, not causal proof.
+  depends_on:
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.interface_traffic_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+- id: synthetic.discriminate_transport_boundary
+  version: 0.1.0
+  kind: composite
+  description: Independently exclude late delivery, missing coverage, intentional enforcement, route change and misattribution
+    of radio/core loss to the measured segment using mapped actual boundaries and service context; unknown linkage remains
+    unknown.
+  scope: *id025
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.interface_traffic
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  outputs:
+  - id: path_transport_boundary_loss_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independently exclude
+      late delivery, missing coverage, intentional enforcement, route change and misattribution of radio/core loss to
+      the measured segment using mapped actual boundaries and service context; unknown linkage remains unknown.
+  depends_on:
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.interface_traffic_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+- id: synthetic.corroborate_upf_forwarding
+  version: 0.1.0
+  kind: composite
+  description: Match qualified UPF ingress/expected egress, effective rules, core resource and actual path/service telemetry
+    to corroborate scoped UPF forwarding contribution, not a specific root cause.
+  scope: &id030
+  - *id026
+  - *id027
+  - *id028
+  - *id029
+  - *id018
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.core_user_plane
+    version: 0.1.0
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.session_events
+    version: 0.1.0
+  outputs:
+  - id: path_upf_forwarding_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Match qualified UPF
+      ingress/expected egress, effective rules, core resource and actual path/service telemetry to corroborate scoped
+      UPF forwarding contribution, not a specific root cause.
+  depends_on:
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.core_user_plane_events
+    version: 0.1.0
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.session_resources
+    version: 0.1.0
+- id: synthetic.discriminate_upf_forwarding
+  version: 0.1.0
+  kind: composite
+  description: Independently exclude intended gate/QoS enforcement, anchor or route changes, incomplete egress coverage,
+    misattribution of radio/transport loss to the UPF and unresolved packet linkage; unverified disposition remains unknown.
+  scope: *id030
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_timing
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.core_user_plane
+    version: 0.1.0
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.session_events
+    version: 0.1.0
+  outputs:
+  - id: path_upf_forwarding_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independently exclude
+      intended gate/QoS enforcement, anchor or route changes, incomplete egress coverage, misattribution of radio/transport
+      loss to the UPF and unresolved packet linkage; unverified disposition remains unknown.
+  depends_on:
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.path_interface_inventory
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.packet_delay_observations
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.core_user_plane_events
+    version: 0.1.0
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.session_resources
+    version: 0.1.0
+- id: synthetic.fwa_service_binding
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified effective-time premise/gateway to cellular session, serving resource and actual service
+    path relationships.
+  scope:
+  - id: premise_token
+    type: opaque_token
+  - id: gateway_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: session_token
+    type: opaque_token
+  - &id046
+    id: cell_token
+    type: opaque_token
+  - id: path_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: premise/gateway/session/serving/path effective interval
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  outputs:
+  - id: fwa_service_binding_records
+    unit: records
+    type: records
+    semantics: Pseudonymized premise, gateway, session, actual serving cell/traffic-bearing roles and path, architecture,
+      effective interval, linkage confidence, shared gateway/tenant role and unresolved/changed association. Actual path
+      not inferred from address or cell.
+  depends_on: []
+- id: synthetic.premises_geometry
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized normalized premise geometry/installation context and uncertainty, not actual addresses.
+  scope:
+  - id: premise_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: premise/geometry source revision and installation scenario interval
+  sources:
+  - id: synthetic.premise_geometry
+    version: 0.1.0
+  outputs:
+  - id: premises_geometry_records
+    unit: records
+    type: records
+    semantics: Coarse premise token, location resolution/uncertainty, horizontal/vertical reference metadata, footprint/height/material
+      and obstruction classes with provenance, terrain/vegetation/weather context where approved, indoor/outdoor/shared
+      installation class and known missing fields; no real coordinates or address output.
+  depends_on: []
+- id: synthetic.qualification_forecast
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified model forecast and applicable approved criterion metadata; no real eligibility
+    decision.
+  scope:
+  - &id031
+    id: premise_token
+    type: opaque_token
+  - &id040
+    id: candidate_cell_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: premise/candidate cell-band/model scenario effective interval
+  sources:
+  - id: synthetic.fwa_qualification_forecasts
+    version: 0.1.0
+  outputs:
+  - id: qualification_forecast_records
+    unit: records
+    type: records
+    semantics: Versioned model, prediction distribution/uncertainty, input geometry/installation and candidate role,
+      metric/endpoint definition, forecast demand/capacity assumptions, effective abstract policy/criterion and decision
+      provenance; observed measurement separate.
+  depends_on: []
+- id: synthetic.gateway_health
+  version: 0.1.0
+  kind: primitive
+  description: Read existing authorized normalized CPE/gateway lifecycle and health context.
+  scope:
+  - id: premise_token
+    type: opaque_token
+  - id: gateway_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: premise/gateway/state or event interval
+  sources:
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  outputs:
+  - id: gateway_health_records
+    unit: records
+    type: records
+    semantics: Pseudonymized gateway role, lifecycle/uptime, verified reboot/power/protection/resource status where available,
+      effective capability and firmware category/revision, management coverage, known versus unknown; no vendor secrets
+      or commands.
+  depends_on: []
+- id: synthetic.home_link_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified local wireless, mesh or Ethernet delivery and link context.
+  scope:
+  - &id042
+    id: premise_token
+    type: opaque_token
+  - &id032
+    id: gateway_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id039
+    id: local_link_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: gateway/local link/class/direction measurement interval
+  sources:
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  outputs:
+  - id: home_link_quality_records
+    unit: records
+    type: records
+    semantics: Pseudonymized AP/client-link role and actual association/topology, medium, negotiated mode, link measurement
+      types, airtime/attempt/resource context, unique eligible local delivery, effective interval and coverage; no SSID,
+      MAC, client identity, payload or active scan.
+  depends_on: []
+- id: synthetic.fwa_service_experience
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized existing FWA service/delivery/test outcomes and qualified exposure at defined boundaries.
+  scope:
+  - id: premise_token
+    type: opaque_token
+  - id: gateway_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: premise/gateway/service boundary measurement or eligible interval
+  sources:
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  outputs:
+  - id: fwa_service_experience_records
+    unit: records
+    type: records
+    semantics: Actual measured boundary pair and method, protocol/test duration, direction, eligible demand/time, unique
+      delivery/goodput, delay/loss/availability definitions, endpoint role, comparable cohort and known/late/lost/censored
+      outcomes; no real destination, account, payload, active test or churn score.
+  depends_on: []
+- id: synthetic.corroborate_fwa_qualification
+  version: 0.1.0
+  kind: composite
+  description: Reconcile effective installed scenario, actual serving/path, qualified model forecast and observed radio/service
+    distribution under compatible demand and scope; qualify discrepancy without assigning cause or eligibility.
+  scope: &id041
+  - *id031
+  - *id032
+  - *id033
+  - *id034
+  - *id035
+  - *id036
+  - *id037
+  - *id038
+  - *id039
+  - *id040
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.premise_geometry
+    version: 0.1.0
+  - id: synthetic.fwa_qualification_forecasts
+    version: 0.1.0
+  - id: synthetic.cell_metrics
+    version: 0.1.0
+  - id: synthetic.configuration
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: fwa_qualification_calibration_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Reconcile effective
+      installed scenario, actual serving/path, qualified model forecast and observed radio/service distribution under
+      compatible demand and scope; qualify discrepancy without assigning cause or eligibility.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.premises_geometry
+    version: 0.1.0
+  - id: synthetic.qualification_forecast
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+- id: synthetic.discriminate_fwa_qualification
+  version: 0.1.0
+  kind: composite
+  description: Exclude mismatched location/installation, candidate role, forecast version, policy, demand/load, endpoint/method,
+    local-path contribution and selective/censored exposure as explanations of the qualified comparison; unresolved applicability
+    remains unknown.
+  scope: *id041
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.premise_geometry
+    version: 0.1.0
+  - id: synthetic.fwa_qualification_forecasts
+    version: 0.1.0
+  - id: synthetic.cell_metrics
+    version: 0.1.0
+  - id: synthetic.configuration
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  outputs:
+  - id: fwa_qualification_calibration_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude mismatched
+      location/installation, candidate role, forecast version, policy, demand/load, endpoint/method, local-path contribution
+      and selective/censored exposure as explanations of the qualified comparison; unresolved applicability remains unknown.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.premises_geometry
+    version: 0.1.0
+  - id: synthetic.qualification_forecast
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+- id: synthetic.corroborate_fwa_home_wifi
+  version: 0.1.0
+  kind: composite
+  description: Correlate effective premise/gateway/local-link and session/path mapping with independently qualified local
+    service impairment and matched eligible WAN/radio/transport service; corroborate local wireless contribution, not
+    a universal root cause.
+  scope: &id048
+  - *id042
+  - *id032
+  - *id043
+  - *id044
+  - *id045
+  - *id046
+  - *id037
+  - *id047
+  - *id039
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  outputs:
+  - id: fwa_home_wifi_bottleneck_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Correlate effective
+      premise/gateway/local-link and session/path mapping with independently qualified local service impairment and matched
+      eligible WAN/radio/transport service; corroborate local wireless contribution, not a universal root cause.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+- id: synthetic.discriminate_fwa_home_wifi
+  version: 0.1.0
+  kind: composite
+  description: Exclude misattributed cellular/transport loss, mismatched endpoint/demand, wired/client/application contribution
+    and unknown coverage; retain independently localized concurrent impairments.
+  scope: *id048
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+  outputs:
+  - id: fwa_home_wifi_bottleneck_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude misattributed
+      cellular/transport loss, mismatched endpoint/demand, wired/client/application contribution and unknown coverage;
+      retain independently localized concurrent impairments.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+  - id: synthetic.bearer_inventory
+    version: 0.1.0
+- id: synthetic.corroborate_fwa_busy_hour
+  version: 0.1.0
+  kind: composite
+  description: Match actual resource group and eligible active-demand cohorts across busy/reference intervals, actual
+    scheduler service, independently qualified radio/path and useful delivery; corroborate scoped shared radio service
+    pressure.
+  scope: &id054
+  - *id042
+  - *id032
+  - *id049
+  - *id050
+  - *id051
+  - *id052
+  - *id018
+  - *id053
+  - *id039
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.cell_metrics
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.core_user_plane
+    version: 0.1.0
+  outputs:
+  - id: fwa_busy_hour_capacity_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Match actual resource
+      group and eligible active-demand cohorts across busy/reference intervals, actual scheduler service, independently
+      qualified radio/path and useful delivery; corroborate scoped shared radio service pressure.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.core_user_plane_events
+    version: 0.1.0
+- id: synthetic.discriminate_fwa_busy_hour
+  version: 0.1.0
+  kind: composite
+  description: Exclude incompatible RF and customer/test mix, local gateway/Wi-Fi and nonradio misattribution, intended
+    rate cap, inactive/censored demand and unresolved cohort mapping; no automatic capacity decision.
+  scope: *id054
+  grain: one scoped evidence assertion; unknown remains omitted
+  sources:
+  - id: synthetic.fwa_service_inventory
+    version: 0.1.0
+  - id: synthetic.fwa_service_observations
+    version: 0.1.0
+  - id: synthetic.radio_measurements
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health_events
+    version: 0.1.0
+  - id: synthetic.home_link_observations
+    version: 0.1.0
+  - id: synthetic.session_path_inventory
+    version: 0.1.0
+  - id: synthetic.transport_measurements
+    version: 0.1.0
+  - id: synthetic.cell_metrics
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery
+    version: 0.1.0
+  - id: synthetic.qos_profiles
+    version: 0.1.0
+  - id: synthetic.core_user_plane
+    version: 0.1.0
+  outputs:
+  - id: fwa_busy_hour_capacity_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude incompatible
+      RF and customer/test mix, local gateway/Wi-Fi and nonradio misattribution, intended rate cap, inactive/censored
+      demand and unresolved cohort mapping; no automatic capacity decision.
+  depends_on:
+  - id: synthetic.fwa_service_binding
+    version: 0.1.0
+  - id: synthetic.fwa_service_experience
+    version: 0.1.0
+  - id: synthetic.radio_quality
+    version: 0.1.0
+  - id: synthetic.demand
+    version: 0.1.0
+  - id: synthetic.delivery_outcomes
+    version: 0.1.0
+  - id: synthetic.gateway_health
+    version: 0.1.0
+  - id: synthetic.home_link_quality
+    version: 0.1.0
+  - id: synthetic.session_path_binding
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.scheduler_events
+    version: 0.1.0
+  - id: synthetic.radio_delivery_attempts
+    version: 0.1.0
+  - id: synthetic.qos_profile
+    version: 0.1.0
+  - id: synthetic.core_user_plane_events
+    version: 0.1.0
+- id: synthetic.spatial_grid_context
+  version: 0.1.0
+  kind: primitive
+  description: Read versioned spatial grid and geometry metadata; no real geometry or raw location.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: zone/version/effective interval
+  sources:
+  - &id060
+    id: synthetic.spatial_grid_definitions
+    version: 0.1.0
+  outputs:
+  - id: spatial_grid_context_records
+    unit: records
+    type: records
+    semantics: Grid system and implementation version, resolution, area, hierarchy, boundary policy, CRS/axis metadata,
+      uncertainty; exact intersection is independent of logical hierarchy.
+  depends_on: []
+- id: synthetic.spatial_sample_binding
+  version: 0.1.0
+  kind: primitive
+  description: Read approved aggregate observation-to-zone, actual serving context and eligible cohort binding.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/actual cell/cohort/direction/window
+  sources:
+  - &id061
+    id: synthetic.spatial_observation_index
+    version: 0.1.0
+  outputs:
+  - id: spatial_sample_binding_records
+    unit: records
+    type: records
+    semantics: Effective mapping, position-method/uncertainty class, match quality, observed versus candidate association,
+      source vintage and unresolved allocation; no point-level coordinates or identity.
+  depends_on: []
+- id: synthetic.spatial_rf_service
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified aggregate RF/access/mobility/service outcome observations at defined boundaries.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/actual cell/cohort/direction/measurement boundary/window
+  sources:
+  - &id062
+    id: synthetic.spatial_service_observations
+    version: 0.1.0
+  outputs:
+  - id: spatial_rf_service_records
+    unit: records
+    type: records
+    semantics: Measurement definition, compatible signal/boundary, eligible demand and outcomes, support count, uncertainty,
+      collection coverage and suppression state; not measurements synthesized from forecasts.
+  depends_on: []
+- id: synthetic.spatial_exposure
+  version: 0.1.0
+  kind: primitive
+  description: Read approved eligible aggregate exposure and deduplicated known and unknown outcome categories.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id058
+    id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/cohort/direction/window at approved deduplication grain
+  sources:
+  - &id063
+    id: synthetic.spatial_exposure_aggregates
+    version: 0.1.0
+  outputs:
+  - id: spatial_exposure_records
+    unit: records
+    type: records
+    semantics: Eligibility and unit, unique aggregate eligible/failed/served/unknown counts, reporting completeness,
+      suppression, denominator and deduplication method; no member identifier or individual path.
+  depends_on: []
+- id: synthetic.spatial_prediction
+  version: 0.1.0
+  kind: primitive
+  description: Read versioned spatial prediction artifacts and candidate context, not compute a forecast.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id071
+    id: candidate_cell_token
+    type: opaque_token
+  - &id072
+    id: model_token
+    type: opaque_token
+  - &id070
+    id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/candidate cell/model/cohort/direction/window
+  sources:
+  - &id073
+    id: synthetic.spatial_prediction_snapshots
+    version: 0.1.0
+  outputs:
+  - id: spatial_prediction_records
+    unit: records
+    type: records
+    semantics: Forecast target, applicable measurement definition, model/feature/configuration vintage, prediction distribution/uncertainty,
+      independent evaluation partition metadata and known eligibility.
+  depends_on: []
+- id: synthetic.spatial_dependency
+  version: 0.1.0
+  kind: primitive
+  description: Read effective-time actual area-to-cell and service-path dependency and alternate serving context.
+  scope:
+  - &id076
+    id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: cell_token
+    type: opaque_token
+  - id: path_token
+    type: opaque_token
+  - &id080
+    id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/actual cell/actual path/cohort/direction/window
+  sources:
+  - &id082
+    id: synthetic.spatial_dependencies
+    version: 0.1.0
+  outputs:
+  - id: spatial_dependency_records
+    unit: records
+    type: records
+    semantics: Actual serving/path association, interval and independent alternative service eligibility/outcome; unresolved
+      dependencies retained; predicted overlap alone is not binding.
+  depends_on: []
+- id: synthetic.spatial_mobility
+  version: 0.1.0
+  kind: primitive
+  description: Read existing approved aggregate corridor travel and mobility-stage outcomes.
+  scope:
+  - id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id085
+    id: corridor_token
+    type: opaque_token
+  - id: cell_token
+    type: opaque_token
+  - &id084
+    id: cohort_token
+    type: opaque_token
+  - id: direction
+    type: direction
+  grain: zone/corridor/actual cell/cohort/direction/window
+  sources:
+  - &id086
+    id: synthetic.spatial_mobility_aggregates
+    version: 0.1.0
+  outputs:
+  - id: spatial_mobility_records
+    unit: records
+    type: records
+    semantics: Qualified mobility stage, corridor direction/speed class, mapping confidence, target eligibility, aggregate
+      transition counts and unknown cases; no trajectories or individual events.
+  depends_on: []
+- id: synthetic.spatial_context
+  version: 0.1.0
+  kind: primitive
+  description: Read effective-dated zone context and permitted environmental/POI/corridor classification.
+  scope:
+  - &id055
+    id: zone_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: zone/context class/effective interval
+  sources:
+  - &id064
+    id: synthetic.spatial_context_inventory
+    version: 0.1.0
+  outputs:
+  - id: spatial_context_records
+    unit: records
+    type: records
+    semantics: Coarse morphology, indoor/outdoor/height category, terrain, road/rail, POI and geometry validity, overlap
+      policy and source provenance; no real address or individual location.
+  depends_on: []
+- id: synthetic.corroborate_spatial_coverage
+  version: 0.1.0
+  kind: composite
+  description: Independent radio/access outcome evidence corroborates unavailable service despite eligible demand. Distinguish
+    observed unavailable service from predicted weak coverage, missing samples, eligibility restrictions and nonradio
+    failures.
+  scope:
+  - *id055
+  - *id056
+  - *id057
+  - *id052
+  - *id058
+  - *id059
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  outputs:
+  - id: geo_confirmed_dead_zone_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent radio/access
+      outcome evidence corroborates unavailable service despite eligible demand. Distinguish observed unavailable service
+      from predicted weak coverage, missing samples, eligibility restrictions and nonradio failures.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.discriminate_spatial_coverage
+  version: 0.1.0
+  kind: composite
+  description: Exclude no reporting, indoor-only sample mix, device or subscription restrictions, and unrelated service-path
+    outages. Distinguish observed unavailable service from predicted weak coverage, missing samples, eligibility restrictions
+    and nonradio failures.
+  scope:
+  - *id055
+  - *id056
+  - *id057
+  - *id052
+  - *id058
+  - *id059
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  outputs:
+  - id: geo_confirmed_dead_zone_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude no reporting,
+      indoor-only sample mix, device or subscription restrictions, and unrelated service-path outages. Distinguish observed
+      unavailable service from predicted weak coverage, missing samples, eligibility restrictions and nonradio failures.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.corroborate_spatial_residual
+  version: 0.1.0
+  kind: composite
+  description: Independent held-out spatial support and local RF/configuration context corroborate the cluster. Compare
+    like model targets and independently qualified measured values; retain model vintage, candidate versus actual binding,
+    uncertainty, blocked holdout, spatial method and multiple-testing sensitivity.
+  scope:
+  - *id055
+  - *id056
+  - *id057
+  - *id052
+  - *id070
+  - *id059
+  - *id071
+  - *id072
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id073
+  - *id064
+  - *id066
+  - *id074
+  - *id075
+  - *id069
+  outputs:
+  - id: geo_residual_spatial_cluster_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent held-out
+      spatial support and local RF/configuration context corroborate the cluster. Compare like model targets and independently
+      qualified measured values; retain model vintage, candidate versus actual binding, uncertainty, blocked holdout,
+      spatial method and multiple-testing sensitivity.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_prediction
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.discriminate_spatial_residual
+  version: 0.1.0
+  kind: composite
+  description: Exclude multiple testing, training leakage, selection bias, scale sensitivity and actual network change.
+    Compare like model targets and independently qualified measured values; retain model vintage, candidate versus actual
+    binding, uncertainty, blocked holdout, spatial method and multiple-testing sensitivity.
+  scope:
+  - *id055
+  - *id056
+  - *id057
+  - *id052
+  - *id070
+  - *id059
+  - *id071
+  - *id072
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id073
+  - *id064
+  - *id066
+  - *id074
+  - *id075
+  - *id069
+  outputs:
+  - id: geo_residual_spatial_cluster_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude multiple
+      testing, training leakage, selection bias, scale sensitivity and actual network change. Compare like model targets
+      and independently qualified measured values; retain model vintage, candidate versus actual binding, uncertainty,
+      blocked holdout, spatial method and multiple-testing sensitivity.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_prediction
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.corroborate_spatial_outage
+  version: 0.1.0
+  kind: composite
+  description: Independent fault, dependency and service evidence corroborate the overlapping impairment. Resolve effective
+    actual serving and path dependencies; preserve explicitly failed, independently served and unresolved eligible exposures;
+    predicted footprint is not an outage count.
+  scope:
+  - *id076
+  - *id077
+  - *id078
+  - *id079
+  - *id080
+  - *id081
+  - *id037
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id082
+  - *id067
+  - *id068
+  - *id065
+  - *id083
+  - *id069
+  - *id075
+  outputs:
+  - id: geo_outage_exposure_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent fault,
+      dependency and service evidence corroborate the overlapping impairment. Resolve effective actual serving and path
+      dependencies; preserve explicitly failed, independently served and unresolved eligible exposures; predicted footprint
+      is not an outage count.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_dependency
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.discriminate_spatial_outage
+  version: 0.1.0
+  kind: composite
+  description: Exclude predicted footprint alone, pre-existing failure, intact alternative service and unobserved outcomes.
+    Resolve effective actual serving and path dependencies; preserve explicitly failed, independently served and unresolved
+    eligible exposures; predicted footprint is not an outage count.
+  scope:
+  - *id076
+  - *id077
+  - *id078
+  - *id079
+  - *id080
+  - *id081
+  - *id037
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id082
+  - *id067
+  - *id068
+  - *id065
+  - *id083
+  - *id069
+  - *id075
+  outputs:
+  - id: geo_outage_exposure_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude predicted
+      footprint alone, pre-existing failure, intact alternative service and unobserved outcomes. Resolve effective actual
+      serving and path dependencies; preserve explicitly failed, independently served and unresolved eligible exposures;
+      predicted footprint is not an outage count.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_dependency
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.transport_quality
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.corroborate_spatial_corridor
+  version: 0.1.0
+  kind: composite
+  description: Independent source/target RF and mobility-stage outcomes corroborate the localized issue. Compare privacy-qualified
+    segment/direction/speed classes, position uncertainty, eligible transition stages and actual cell context; do not
+    reconstruct individual mobility.
+  scope:
+  - *id055
+  - *id077
+  - *id078
+  - *id079
+  - *id084
+  - *id081
+  - *id085
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id086
+  - *id064
+  - *id065
+  - *id066
+  - *id069
+  - *id075
+  outputs:
+  - id: geo_corridor_mobility_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent source/target
+      RF and mobility-stage outcomes corroborate the localized issue. Compare privacy-qualified segment/direction/speed
+      classes, position uncertainty, eligible transition stages and actual cell context; do not reconstruct individual
+      mobility.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_mobility
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.discriminate_spatial_corridor
+  version: 0.1.0
+  kind: composite
+  description: Exclude map-match uncertainty, sample scarcity, target eligibility and stationary users. Compare privacy-qualified
+    segment/direction/speed classes, position uncertainty, eligible transition stages and actual cell context; do not
+    reconstruct individual mobility.
+  scope:
+  - *id055
+  - *id077
+  - *id078
+  - *id079
+  - *id084
+  - *id081
+  - *id085
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id086
+  - *id064
+  - *id065
+  - *id066
+  - *id069
+  - *id075
+  outputs:
+  - id: geo_corridor_mobility_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude map-match
+      uncertainty, sample scarcity, target eligibility and stationary users. Compare privacy-qualified segment/direction/speed
+      classes, position uncertainty, eligible transition stages and actual cell context; do not reconstruct individual
+      mobility.
+  depends_on:
+  - id: synthetic.spatial_grid_context
+    version: 0.1.0
+  - id: synthetic.spatial_sample_binding
+    version: 0.1.0
+  - id: synthetic.spatial_rf_service
+    version: 0.1.0
+  - id: synthetic.spatial_exposure
+    version: 0.1.0
+  - id: synthetic.spatial_mobility
+    version: 0.1.0
+  - id: synthetic.spatial_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.temporal_series
+  version: 0.1.0
+  kind: primitive
+  description: Read existing qualified network/service metric intervals; no trend computation.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: actual cell/aggregate cohort/metric/direction/interval
+  sources:
+  - &id095
+    id: synthetic.temporal_metric_series
+    version: 0.1.0
+  outputs:
+  - id: temporal_series_records
+    unit: records
+    type: records
+    semantics: Metric version, unit, event and ingestion interval, numerator, eligible denominator, distribution boundary,
+      demand, known/unknown outcome and actual observation coverage.
+  depends_on: []
+- id: synthetic.temporal_quality
+  version: 0.1.0
+  kind: primitive
+  description: Read source completeness and effective measurement semantics over the scoped interval.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: actual cell/aggregate cohort/metric/direction/source interval
+  sources:
+  - &id096
+    id: synthetic.temporal_collection_metadata
+    version: 0.1.0
+  outputs:
+  - id: temporal_quality_records
+    unit: records
+    type: records
+    semantics: Expected cadence, watermark/completeness, reset and entity discontinuity, time uncertainty, suppression,
+      timezone/calendar, source and metric revision. Unobserved is not observed zero.
+  depends_on: []
+- id: synthetic.temporal_baseline
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified versioned baseline and comparison artifacts, not compute a statistical reference.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  - &id092
+    id: baseline_token
+    type: opaque_token
+  - &id093
+    id: baseline_start
+    type: timestamp
+  - &id094
+    id: baseline_end
+    type: timestamp
+  grain: actual cell/aggregate cohort/metric/direction/observation and explicit reference interval
+  sources:
+  - &id097
+    id: synthetic.temporal_baseline_artifacts
+    version: 0.1.0
+  outputs:
+  - id: temporal_baseline_records
+    unit: records
+    type: records
+    semantics: Baseline membership and version, eligible reference strata, calendar/event context, comparator eligibility,
+      method and support, uncertainty, drift/contamination and held-out periods; observation window and reference interval
+      are distinct.
+  depends_on: []
+- id: synthetic.temporal_episodes
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized episode/notification lineage for a stable alarm or service episode scope.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - &id099
+    id: cohort_token
+    type: opaque_token
+  - &id100
+    id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  - &id101
+    id: episode_scope_token
+    type: opaque_token
+  grain: actual cell/aggregate cohort/metric/direction/episode scope/interval
+  sources:
+  - &id102
+    id: synthetic.temporal_episode_ledger
+    version: 0.1.0
+  outputs:
+  - id: temporal_episodes_records
+    unit: records
+    type: records
+    semantics: Alarm identity and lifecycle transitions, deduplication semantics, known active/cleared/unknown states,
+      actual service episode bounds, overlap, observation coverage and independent recovery evidence. No raw notification
+      content.
+  depends_on: []
+- id: synthetic.temporal_intervention_context
+  version: 0.1.0
+  kind: primitive
+  description: Read effective scoped intervention and counterfactual evaluation metadata; no command or policy decision.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  - &id106
+    id: baseline_token
+    type: opaque_token
+  - &id107
+    id: baseline_start
+    type: timestamp
+  - &id108
+    id: baseline_end
+    type: timestamp
+  - &id109
+    id: change_token
+    type: opaque_token
+  - &id110
+    id: comparison_cohort_token
+    type: opaque_token
+  grain: actual cell/treated and comparison cohort/metric/direction/change/observation and reference windows
+  sources:
+  - &id111
+    id: synthetic.temporal_intervention_ledger
+    version: 0.1.0
+  outputs:
+  - id: temporal_intervention_context_records
+    unit: records
+    type: records
+    semantics: Effective change/version, treated and comparison scope, pretrend, control validity, concurrent changes,
+      spillovers, outcome maturity, uncertainty, protected service criteria. Planned time is not effective change; temporal
+      order not causality.
+  depends_on: []
+- id: synthetic.temporal_forecast
+  version: 0.1.0
+  kind: primitive
+  description: Read existing versioned forecast/evaluation artifacts and origin-to-target lineage; do not compute predictions.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - id: cohort_token
+    type: opaque_token
+  - id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  - &id112
+    id: forecast_token
+    type: opaque_token
+  - &id113
+    id: forecast_origin
+    type: timestamp
+  - &id114
+    id: target_start
+    type: timestamp
+  - &id115
+    id: target_end
+    type: timestamp
+  grain: actual cell/aggregate cohort/metric/direction/forecast origin and target interval/evaluation window
+  sources:
+  - &id116
+    id: synthetic.temporal_forecast_artifacts
+    version: 0.1.0
+  outputs:
+  - id: temporal_forecast_records
+    unit: records
+    type: records
+    semantics: Exact target/event, version, data available at origin, horizon, prediction distribution, threshold revision,
+      rolling-origin split, benchmark, matured observed outcome, calibration, policy/action exposure, missing support.
+  depends_on: []
+- id: synthetic.temporal_cohort_burden
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified privacy-approved longitudinal aggregate service exposure and burden.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - &id088
+    id: cohort_token
+    type: opaque_token
+  - &id089
+    id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  grain: actual cell/aggregate cohort/metric/direction/interval at approved deduplication grain
+  sources:
+  - &id098
+    id: synthetic.temporal_cohort_aggregates
+    version: 0.1.0
+  outputs:
+  - id: temporal_cohort_burden_records
+    unit: records
+    type: records
+    semantics: Eligible distinct exposure/unit and duration, known failed/served/unknown/suppressed categories, actual
+      cell and service boundary, deduplication and overlap, stable aggregate eligibility and within-stratum observations;
+      no member identifiers or individual histories.
+  depends_on: []
+- id: synthetic.temporal_business_context
+  version: 0.1.0
+  kind: primitive
+  description: Read authorized abstract policy, outcome/priority and scenario metadata; no private contracts or monetary
+    amounts.
+  scope:
+  - id: cell_token
+    type: opaque_token
+  - &id117
+    id: cohort_token
+    type: opaque_token
+  - &id118
+    id: metric_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: direction
+    type: direction
+  - &id119
+    id: policy_token
+    type: opaque_token
+  grain: actual cell/approved aggregate cohort/metric/direction/effective policy/interval
+  sources:
+  - &id120
+    id: synthetic.temporal_business_policy_metadata
+    version: 0.1.0
+  outputs:
+  - id: temporal_business_context_records
+    unit: records
+    type: records
+    semantics: Policy version/scope, abstract eligible commitment/criticality class, protected outcome context, operator-provided
+      estimand and bounded impact/scenario metadata, decision and follow-up lineage, uncertainty and unknown policy.
+      No scoring or policy execution.
+  depends_on: []
+- id: synthetic.corroborate_temporal_silent
+  version: 0.1.0
+  kind: composite
+  description: Independent service/RF/dependency outcome confirms actual impairment with known alarm coverage. Distinguish
+    independently observed qualified degradation from missing alarms, reporting gaps, changed measurement semantics,
+    seasonality and exposure mix.
+  scope:
+  - *id087
+  - *id088
+  - *id089
+  - *id090
+  - *id091
+  - *id059
+  - *id092
+  - *id093
+  - *id094
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id069
+  - *id067
+  - *id068
+  - *id065
+  - *id074
+  outputs:
+  - id: temporal_silent_service_degradation_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent service/RF/dependency
+      outcome confirms actual impairment with known alarm coverage. Distinguish independently observed qualified degradation
+      from missing alarms, reporting gaps, changed measurement semantics, seasonality and exposure mix.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_silent
+  version: 0.1.0
+  kind: composite
+  description: Exclude missing alarm collector, planned maintenance, changed mix and metric definition. Distinguish independently
+    observed qualified degradation from missing alarms, reporting gaps, changed measurement semantics, seasonality and
+    exposure mix.
+  scope:
+  - *id087
+  - *id088
+  - *id089
+  - *id090
+  - *id091
+  - *id059
+  - *id092
+  - *id093
+  - *id094
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id069
+  - *id067
+  - *id068
+  - *id065
+  - *id074
+  outputs:
+  - id: temporal_silent_service_degradation_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude missing alarm
+      collector, planned maintenance, changed mix and metric definition. Distinguish independently observed qualified
+      degradation from missing alarms, reporting gaps, changed measurement semantics, seasonality and exposure mix.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+- id: synthetic.corroborate_temporal_flapping
+  version: 0.1.0
+  kind: composite
+  description: Independent alarm lifecycle and collection provenance confirms distinct transitions. Separate valid state
+    transitions from repeated notifications, missing collector visibility and actual service interruption or restoration.
+  scope:
+  - *id052
+  - *id099
+  - *id100
+  - *id056
+  - *id057
+  - *id059
+  - *id101
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id102
+  - *id067
+  - *id068
+  - *id065
+  - *id069
+  outputs:
+  - id: temporal_alarm_flapping_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent alarm
+      lifecycle and collection provenance confirms distinct transitions. Separate valid state transitions from repeated
+      notifications, missing collector visibility and actual service interruption or restoration.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_episodes
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_flapping
+  version: 0.1.0
+  kind: composite
+  description: Exclude duplicated notifications, object reassignment and unknown state coverage; service effect independently
+    assessed. Separate valid state transitions from repeated notifications, missing collector visibility and actual service
+    interruption or restoration.
+  scope:
+  - *id052
+  - *id099
+  - *id100
+  - *id056
+  - *id057
+  - *id059
+  - *id101
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id102
+  - *id067
+  - *id068
+  - *id065
+  - *id069
+  outputs:
+  - id: temporal_alarm_flapping_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude duplicated
+      notifications, object reassignment and unknown state coverage; service effect independently assessed. Separate
+      valid state transitions from repeated notifications, missing collector visibility and actual service interruption
+      or restoration.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_episodes
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+- id: synthetic.corroborate_temporal_change
+  version: 0.1.0
+  kind: composite
+  description: Independent change lineage, actual boundary service and pre/post comparison supports association. Distinguish
+    actual effective changes from schedules, match pre/post and explicitly identified comparison cohorts, assess spillover/concurrency,
+    pretrend, regression to mean and uncertain attribution.
+  scope:
+  - *id103
+  - *id088
+  - *id089
+  - *id104
+  - *id105
+  - *id081
+  - *id106
+  - *id107
+  - *id108
+  - *id109
+  - *id110
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id111
+  - *id098
+  - *id065
+  - *id066
+  - *id074
+  - *id069
+  - *id075
+  - *id068
+  outputs:
+  - id: temporal_change_regression_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent change
+      lineage, actual boundary service and pre/post comparison supports association. Distinguish actual effective changes
+      from schedules, match pre/post and explicitly identified comparison cohorts, assess spillover/concurrency, pretrend,
+      regression to mean and uncertain attribution.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_intervention_context
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_change
+  version: 0.1.0
+  kind: composite
+  description: Exclude concurrent changes, spillovers, seasonality, regression to mean and metric revision; causal uncertainty
+    retained. Distinguish actual effective changes from schedules, match pre/post and explicitly identified comparison
+    cohorts, assess spillover/concurrency, pretrend, regression to mean and uncertain attribution.
+  scope:
+  - *id103
+  - *id088
+  - *id089
+  - *id104
+  - *id105
+  - *id081
+  - *id106
+  - *id107
+  - *id108
+  - *id109
+  - *id110
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id111
+  - *id098
+  - *id065
+  - *id066
+  - *id074
+  - *id069
+  - *id075
+  - *id068
+  outputs:
+  - id: temporal_change_regression_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude concurrent
+      changes, spillovers, seasonality, regression to mean and metric revision; causal uncertainty retained. Distinguish
+      actual effective changes from schedules, match pre/post and explicitly identified comparison cohorts, assess spillover/concurrency,
+      pretrend, regression to mean and uncertain attribution.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_intervention_context
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.serving_configuration
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+- id: synthetic.corroborate_temporal_forecast_risk
+  version: 0.1.0
+  kind: composite
+  description: Independent historical time-held-out validation and current feature/service context supports applicability.
+    Preserve as-of origin and target interval, version and outcome maturity, time-held-out calibration and benchmark,
+    interventions and uncertainty; predicted risk never means observed impairment.
+  scope:
+  - *id079
+  - *id088
+  - *id089
+  - *id077
+  - *id078
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  - *id112
+  - *id113
+  - *id114
+  - *id115
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id116
+  - *id098
+  - *id069
+  - *id074
+  - *id075
+  outputs:
+  - id: temporal_service_risk_forecast_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent historical
+      time-held-out validation and current feature/service context supports applicability. Preserve as-of origin and
+      target interval, version and outcome maturity, time-held-out calibration and benchmark, interventions and uncertainty;
+      predicted risk never means observed impairment.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_forecast
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_forecast_risk
+  version: 0.1.0
+  kind: composite
+  description: Exclude observed-versus-forecast conflation, leakage and out-of-domain cohort; no deterministic future
+    outcome. Preserve as-of origin and target interval, version and outcome maturity, time-held-out calibration and benchmark,
+    interventions and uncertainty; predicted risk never means observed impairment.
+  scope:
+  - *id079
+  - *id088
+  - *id089
+  - *id077
+  - *id078
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  - *id112
+  - *id113
+  - *id114
+  - *id115
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id116
+  - *id098
+  - *id069
+  - *id074
+  - *id075
+  outputs:
+  - id: temporal_service_risk_forecast_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude observed-versus-forecast
+      conflation, leakage and out-of-domain cohort; no deterministic future outcome. Preserve as-of origin and target
+      interval, version and outcome maturity, time-held-out calibration and benchmark, interventions and uncertainty;
+      predicted risk never means observed impairment.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_forecast
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.change_history
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.corroborate_temporal_cohort
+  version: 0.1.0
+  kind: composite
+  description: Independent network/service evidence corroborates recurrent impairment with known support. Review privacy-approved
+    longitudinal aggregate cohort and eligible service exposure; separately report observed and unresolved outcomes,
+    repeated event versus unique exposure and support.
+  scope:
+  - *id103
+  - *id088
+  - *id089
+  - *id104
+  - *id105
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id069
+  - *id075
+  - *id067
+  - *id068
+  outputs:
+  - id: temporal_chronic_cohort_degradation_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent network/service
+      evidence corroborates recurrent impairment with known support. Review privacy-approved longitudinal aggregate cohort
+      and eligible service exposure; separately report observed and unresolved outcomes, repeated event versus unique
+      exposure and support.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_cohort
+  version: 0.1.0
+  kind: composite
+  description: Exclude changing cohort mix, repeated observation duplication and selective disappearance. Review privacy-approved
+    longitudinal aggregate cohort and eligible service exposure; separately report observed and unresolved outcomes,
+    repeated event versus unique exposure and support.
+  scope:
+  - *id103
+  - *id088
+  - *id089
+  - *id104
+  - *id105
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id069
+  - *id075
+  - *id067
+  - *id068
+  outputs:
+  - id: temporal_chronic_cohort_degradation_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude changing
+      cohort mix, repeated observation duplication and selective disappearance. Review privacy-approved longitudinal
+      aggregate cohort and eligible service exposure; separately report observed and unresolved outcomes, repeated event
+      versus unique exposure and support.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+- id: synthetic.corroborate_temporal_priority
+  version: 0.1.0
+  kind: composite
+  description: Independent evidence and bounds audit corroborates instability. Compare compatible bounded impact scenarios
+    and versioned approved policy, protected outcomes and uncertain exposure. No inferred customer criticality or value,
+    monetary calculation or automatic ranking/action.
+  scope:
+  - *id079
+  - *id117
+  - *id118
+  - *id077
+  - *id078
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  - *id119
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id120
+  - *id065
+  - *id067
+  - *id068
+  - *id069
+  - *id075
+  outputs:
+  - id: temporal_priority_uncertainty_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Independent evidence
+      and bounds audit corroborates instability. Compare compatible bounded impact scenarios and versioned approved policy,
+      protected outcomes and uncertain exposure. No inferred customer criticality or value, monetary calculation or automatic
+      ranking/action.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.temporal_business_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.discriminate_temporal_priority
+  version: 0.1.0
+  kind: composite
+  description: Exclude invalid comparison, double-counting and unsupported point values; no forced ranking. Compare compatible
+    bounded impact scenarios and versioned approved policy, protected outcomes and uncertain exposure. No inferred customer
+    criticality or value, monetary calculation or automatic ranking/action.
+  scope:
+  - *id079
+  - *id117
+  - *id118
+  - *id077
+  - *id078
+  - *id081
+  - *id092
+  - *id093
+  - *id094
+  - *id119
+  grain: one scoped aggregate evidence assertion; unknown remains omitted
+  sources:
+  - *id095
+  - *id096
+  - *id097
+  - *id098
+  - *id120
+  - *id065
+  - *id067
+  - *id068
+  - *id069
+  - *id075
+  outputs:
+  - id: temporal_priority_uncertainty_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported; 0 only if explicitly refuted; omitted if unknown. Exclude invalid comparison,
+      double-counting and unsupported point values; no forced ranking. Compare compatible bounded impact scenarios and
+      versioned approved policy, protected outcomes and uncertain exposure. No inferred customer criticality or value,
+      monetary calculation or automatic ranking/action.
+  depends_on:
+  - id: synthetic.temporal_series
+    version: 0.1.0
+  - id: synthetic.temporal_quality
+    version: 0.1.0
+  - id: synthetic.temporal_baseline
+    version: 0.1.0
+  - id: synthetic.temporal_cohort_burden
+    version: 0.1.0
+  - id: synthetic.temporal_business_context
+    version: 0.1.0
+  - id: synthetic.network_topology
+    version: 0.1.0
+  - id: synthetic.availability
+    version: 0.1.0
+  - id: synthetic.fault_episodes
+    version: 0.1.0
+  - id: synthetic.cell_pm
+    version: 0.1.0
+  - id: synthetic.baseline_cohorts
+    version: 0.1.0
+- id: synthetic.site_energy_meter
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified energy readings and power integration inputs.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id127
+    id: synthetic.site_energy_meter_intervals
+    version: 0.1.0
+  outputs:
+  - id: site_energy_meter_intervals_records
+    unit: records
+    type: records
+    semantics: Meter token, declared physical boundary, interval, kWh reading or qualified delta, power samples/calibration/cadence,
+      completeness, polarity, reset/replacement and uncertainty. No inferred missing interval.
+  depends_on: []
+- id: synthetic.site_energy_assets
+  version: 0.1.0
+  kind: primitive
+  description: Read effective asset/meter hierarchy and allocation contract.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id128
+    id: synthetic.site_energy_asset_meter_hierarchy
+    version: 0.1.0
+  outputs:
+  - id: site_energy_asset_meter_hierarchy_records
+    unit: records
+    type: records
+    semantics: Parent/child meter and equipment roles, effective validity, included/excluded loads, AC/DC, storage flow,
+      allocation method and uncertainty. Nonoverlapping accounting boundary is externally qualified.
+  depends_on: []
+- id: synthetic.site_energy_delivery
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified unique delivered volume, not attempts.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: service_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id131
+    id: synthetic.site_energy_unique_delivery_aggregates
+    version: 0.1.0
+  outputs:
+  - id: site_energy_unique_delivery_aggregates_records
+    unit: records
+    type: records
+    semantics: Layer/boundary, decimal byte unit, DL/UL policy, actual service boundary, known eligible delivered volume,
+      duplicate and retransmission accounting, complete intervals; no payload or identifiers.
+  depends_on: []
+- id: synthetic.site_energy_population
+  version: 0.1.0
+  kind: primitive
+  description: Read privacy-approved distinct eligible activity or user-time aggregate.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id134
+    id: population_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id135
+    id: synthetic.site_energy_active_population_aggregates
+    version: 0.1.0
+  outputs:
+  - id: site_energy_active_population_aggregates_records
+    unit: records
+    type: records
+    semantics: Window-distinct count or integrated user-hours separately, known eligible population definition and thresholds,
+      cross-cell/time deduplication, coverage and suppression. Absent/suppressed is unknown; no user records.
+  depends_on: []
+- id: synthetic.site_energy_load
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified resource availability and offered versus delivered demand.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id139
+    id: service_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id132
+    id: synthetic.site_energy_resource_demand_aggregates
+    version: 0.1.0
+  outputs:
+  - id: site_energy_resource_demand_aggregates_records
+    unit: records
+    type: records
+    semantics: Actual eligible resource-time, occupied/configured versus available, directional offered/served/blocked
+      demand, peak strata, radio/load/quality context; no inferred idle users.
+  depends_on: []
+- id: synthetic.site_energy_environment
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified facility conditions and subsystem measurements.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id136
+    id: asset_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id138
+    id: synthetic.site_energy_environment_and_auxiliary
+    version: 0.1.0
+  outputs:
+  - id: site_energy_environment_and_auxiliary_records
+    unit: records
+    type: records
+    semantics: Temperature, environmental context, independently metered cooling/rectifier/storage subsystem or model
+      label, known coverage and uncertainty; no operational setpoints or commands.
+  depends_on: []
+- id: synthetic.site_energy_states
+  version: 0.1.0
+  kind: primitive
+  description: Read approved actual effective state and intervention timeline.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id141
+    id: asset_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id137
+    id: synthetic.site_energy_resource_state_history
+    version: 0.1.0
+  outputs:
+  - id: site_energy_resource_state_history_records
+    unit: records
+    type: records
+    semantics: Effective resource availability, asset role, state transitions and time, independently observed outcome,
+      planned work and concurrent change episodes; no execution path.
+  depends_on: []
+- id: synthetic.site_energy_service
+  version: 0.1.0
+  kind: primitive
+  description: Read independently measured aggregate service, coverage and availability guardrail context.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id130
+    id: service_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id133
+    id: synthetic.site_energy_protected_service_aggregates
+    version: 0.1.0
+  outputs:
+  - id: site_energy_protected_service_aggregates_records
+    unit: records
+    type: records
+    semantics: Eligible served/blocked/unknown demand, coverage alternatives, availability, access/retainability/throughput/QoS
+      strata, visibility and unknowns; no individual history or policy inference.
+  depends_on: []
+- id: synthetic.site_energy_relationships
+  version: 0.1.0
+  kind: primitive
+  description: Read effective site/sector/carrier and dependency mapping.
+  scope:
+  - id: boundary_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id140
+    id: cluster_scope_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id142
+    id: synthetic.site_energy_cluster_dependencies
+    version: 0.1.0
+  outputs:
+  - id: site_energy_cluster_dependencies_records
+    unit: records
+    type: records
+    semantics: Actual cluster members, serving/neighbor directed relationships, independent overlap evidence, shared
+      power/transport dependencies and validity; no adjacency inferred from distance alone.
+  depends_on: []
+- id: synthetic.site_energy_comparison
+  version: 0.1.0
+  kind: primitive
+  description: Read approved matched baseline/comparator metadata.
+  scope:
+  - &id121
+    id: boundary_token
+    type: opaque_token
+  - &id122
+    id: window_start
+    type: timestamp
+  - &id123
+    id: window_end
+    type: timestamp
+  - &id124
+    id: baseline_token
+    type: opaque_token
+  - &id125
+    id: baseline_start
+    type: timestamp
+  - &id126
+    id: baseline_end
+    type: timestamp
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id129
+    id: synthetic.site_energy_energy_comparators
+    version: 0.1.0
+  outputs:
+  - id: site_energy_energy_comparators_records
+    unit: records
+    type: records
+    semantics: Matched membership, scope, windows, workload, ambient and equipment strata, comparator contamination,
+      known uncertainty, completeness and method/version. No causal claim.
+  depends_on: []
+- id: synthetic.site_energy_scenario
+  version: 0.1.0
+  kind: primitive
+  description: Read approved versioned candidate and modeled scenario outputs, not a model run.
+  scope:
+  - &id145
+    id: boundary_token
+    type: opaque_token
+  - &id146
+    id: window_start
+    type: timestamp
+  - &id147
+    id: window_end
+    type: timestamp
+  - &id148
+    id: scenario_token
+    type: opaque_token
+  - &id149
+    id: forecast_origin
+    type: timestamp
+  - &id150
+    id: target_start
+    type: timestamp
+  - &id151
+    id: target_end
+    type: timestamp
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id152
+    id: synthetic.site_energy_investment_scenario_artifacts
+    version: 0.1.0
+  outputs:
+  - id: site_energy_investment_scenario_artifacts_records
+    unit: records
+    type: records
+    semantics: Scenario version, candidate and alternative boundaries, model origin/horizon, approved nonfinancial constraints,
+      resource/energy/service projections and uncertainty; actual outcomes separate. No real amounts.
+  depends_on: []
+- id: synthetic.site_energy_policy
+  version: 0.1.0
+  kind: primitive
+  description: Read effective approved abstract decision and protection policy.
+  scope:
+  - &id153
+    id: boundary_token
+    type: opaque_token
+  - &id154
+    id: window_start
+    type: timestamp
+  - &id155
+    id: window_end
+    type: timestamp
+  - &id143
+    id: policy_token
+    type: opaque_token
+  grain: authorized defined site/equipment/cluster boundary, explicit interval and source-specific scope
+  sources:
+  - &id144
+    id: synthetic.site_energy_site_decision_context
+    version: 0.1.0
+  outputs:
+  - id: site_energy_site_decision_context_records
+    unit: records
+    type: records
+    semantics: Eligibility and obligation classes, service/risk constraints, abstract cost scope/horizon and uncertainty
+      handling, approved policy version; no confidential values, ranking or execution.
+  depends_on: []
+- id: synthetic.site_energy_assert_meter_boundary_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Energy comparison uses inconsistent physical meter boundaries. Each
+    output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_meter_boundary_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Reported energy changes when the effective metering boundary changes.
+  - id: site_energy_meter_boundary_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Meter topology, effective asset inventory and independent readings confirm excluded or newly included loads.
+  - id: site_energy_meter_boundary_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude actual consumption change on a stable boundary; reconcile overlapping meters and upstream/downstream flows.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_energy_per_gb
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Qualified energy per delivered GB is elevated. Each output is evaluated
+    separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id130
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id131
+  - *id132
+  - *id133
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_energy_per_gb_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      For a defined energy/service boundary, positive traffic and complete common window, kWh/GB exceeds an approved
+      comparable reference.
+  - id: site_energy_energy_per_gb_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Independent meter, delivery reconciliation and comparable reference confirm numerator and denominator separately.
+  - id: site_energy_energy_per_gb_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude changed boundaries, double counted bytes, partial periods, outages, mix and zero denominator; no universal
+      threshold.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_delivery
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_energy_per_active_user
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Qualified energy per active user is elevated. Each output is evaluated
+    separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id134
+  - *id130
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id135
+  - *id132
+  - *id133
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_energy_per_active_user_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Complete aligned energy and positive privacy-approved window-distinct active-user denominator show higher kWh/user
+      than a comparable reference.
+  - id: site_energy_energy_per_active_user_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Audit user definition and deduplication, energy completeness and independent demand/user-time context.
+  - id: site_energy_energy_per_active_user_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude summing distinct users across time/cells, changed activity eligibility, suppressed count or zero denominator.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_population
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_idle_baseload
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Persistent site energy does not fall with qualified off-peak traffic.
+    Each output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id130
+  - *id136
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id132
+  - *id137
+  - *id138
+  - *id133
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_idle_baseload_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Matched low-demand periods retain substantial metered energy after accounting for availability.
+  - id: site_energy_idle_baseload_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Independent subsystem readings and verified effective resource states isolate fixed versus traffic-driven consumption.
+  - id: site_energy_idle_baseload_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude ambient/weather shift, meter scope change, outage-driven traffic loss and hidden load.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_states
+    version: 0.1.0
+  - id: synthetic.site_energy_environment
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_cooling_overhead
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Facility cooling overhead rises at comparable radio load. Each output
+    is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id136
+  - *id139
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id138
+  - *id132
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_cooling_overhead_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Facility input kWh rises while comparable radio DC energy and load remain stable.
+  - id: site_energy_cooling_overhead_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Independent environmental and cooling submeter/state records show higher auxiliary consumption.
+  - id: site_energy_cooling_overhead_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude changed containment, meter boundary, equipment load or weather differences; no physical setpoint advice.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_environment
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_low_utilization
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Low observed utilization is not proof of excess capacity. Each output
+    is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id130
+  - *id140
+  - *id141
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id128
+  - *id132
+  - *id133
+  - *id142
+  - *id137
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_low_utilization_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Comparable eligible intervals show low actual occupied resources and low traffic.
+  - id: site_energy_low_utilization_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Demand/access outcomes, available versus configured resource-time and coverage obligations distinguish genuine
+      slack.
+  - id: site_energy_low_utilization_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude denied demand, outage, sparse sampling and unsupported extrapolation to peak periods.
+  depends_on:
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_states
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_sector_band_imbalance
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Traffic is uneven across eligible sector and band pools. Each output
+    is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id130
+  - *id140
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id128
+  - *id132
+  - *id133
+  - *id142
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_sector_band_imbalance_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      A loaded pool coexists with measured headroom in another pool within a qualified shared service region.
+  - id: site_energy_sector_band_imbalance_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Actual overlap, device compatibility, mobility and effective neighbor relationships corroborate feasible demand
+      redistribution context.
+  - id: site_energy_sector_band_imbalance_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude inaccessible spectrum, asymmetric RF, QoS obligations and nonoverlapping footprints; no steering action.
+  depends_on:
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_coverage_obligation
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Low traffic masks essential coverage or protected service role. Each
+    output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id139
+  - *id140
+  - *id143
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id128
+  - *id133
+  - *id142
+  - *id132
+  - *id144
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_coverage_obligation_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Observed eligible traffic is low but independent service context indicates unique or protected reach.
+  - id: site_energy_coverage_obligation_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Spatial service evidence, available alternatives and applicable service obligations show coverage dependency.
+  - id: site_energy_coverage_obligation_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude unsampled areas, modeled-only coverage, inability to attach and unsupported obligation inference.
+  depends_on:
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_policy
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_sleep_opportunity
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Observed low-demand resource may support an energy-saving review.
+    Each output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id145
+  - *id146
+  - *id147
+  - *id141
+  - *id130
+  - *id140
+  - *id143
+  - *id124
+  - *id125
+  - *id126
+  - *id148
+  - *id149
+  - *id150
+  - *id151
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id137
+  - *id132
+  - *id133
+  - *id142
+  - *id144
+  - *id129
+  - *id152
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_sleep_opportunity_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      A repeated low-demand window coincides with verified controllable resource scope and meaningful measured draw.
+  - id: site_energy_sleep_opportunity_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Matched historical states, coverage/accessibility, contingency demand and feasible alternate capacity provide review
+      evidence.
+  - id: site_energy_sleep_opportunity_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude essential coverage, missing demand, protected operations, wake-up uncertainty and unsupported state transitions;
+      no activation.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_states
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_policy
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+  - id: synthetic.site_energy_scenario
+    version: 0.1.0
+- id: synthetic.site_energy_assert_cluster_energy_comparison
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Net cluster energy must be compared for equivalent service. Each
+    output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id121
+  - *id122
+  - *id123
+  - *id130
+  - *id140
+  - *id136
+  - *id124
+  - *id125
+  - *id126
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id131
+  - *id132
+  - *id133
+  - *id142
+  - *id137
+  - *id138
+  - *id129
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_cluster_energy_comparison_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Matched cluster boundaries and comparable delivered service show an energy difference across specified periods.
+  - id: site_energy_cluster_energy_comparison_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Complete scoped nonoverlapping meter totals and supported coverage/demand/service guardrails confirm accounting
+      and uncertainty.
+  - id: site_energy_cluster_energy_comparison_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude member changes, unmatched demand/service, rebound, outages and confounded before-after attribution.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_delivery
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_states
+    version: 0.1.0
+  - id: synthetic.site_energy_environment
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+- id: synthetic.site_energy_assert_post_saving_service_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Energy reductions appear successful despite service degradation.
+    Each output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id153
+  - *id154
+  - *id155
+  - *id130
+  - *id140
+  - *id141
+  - *id124
+  - *id125
+  - *id126
+  - *id143
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id127
+  - *id128
+  - *id131
+  - *id132
+  - *id133
+  - *id142
+  - *id137
+  - *id129
+  - *id144
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_post_saving_service_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified energy declines while access, retainability, throughput or service exposure worsens.
+  - id: site_energy_post_saving_service_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Independent KPI denominators, availability, served demand and protected strata show a non-equivalent outcome.
+  - id: site_energy_post_saving_service_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude shifted demand, comparator contamination, missing telemetry or deferred recovery; no net benefit claim.
+  depends_on:
+  - id: synthetic.site_energy_meter
+    version: 0.1.0
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_delivery
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_states
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+  - id: synthetic.site_energy_policy
+    version: 0.1.0
+- id: synthetic.site_energy_assert_investment_priority_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state assertions for Investment ranking is unstable under uncertain benefits and constraints.
+    Each output is evaluated separately in the private harness; no execution or inferred support.
+  scope:
+  - *id153
+  - *id154
+  - *id155
+  - *id130
+  - *id140
+  - *id124
+  - *id125
+  - *id126
+  - *id148
+  - *id149
+  - *id150
+  - *id151
+  - *id143
+  grain: one case-specific site/equipment/cluster and eligible service/window comparison; four independent assertions
+  sources:
+  - *id128
+  - *id132
+  - *id131
+  - *id133
+  - *id142
+  - *id129
+  - *id152
+  - *id144
+  outputs:
+  - id: site_energy_anomaly_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Qualified site/equipment or cluster energy, delivered service, asset/resource state, coverage or investment scenario
+      discrepancy; not alone evidence of a fault, a saving, an attributable effect or a decision.
+  - id: site_energy_investment_priority_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Relative candidate order changes under approved alternate scenarios or uncertainty bounds.
+  - id: site_energy_investment_priority_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Versioned policy, qualified baseline, comparable benefit/cost scope and scenario uncertainty support sensitivity.
+  - id: site_energy_investment_priority_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/window; 0 only if explicitly refuted; omit otherwise.
+      Exclude unsupported causal savings, noncomparable options and confidential financial inputs; no ranking authority.
+  depends_on:
+  - id: synthetic.site_energy_assets
+    version: 0.1.0
+  - id: synthetic.site_energy_load
+    version: 0.1.0
+  - id: synthetic.site_energy_delivery
+    version: 0.1.0
+  - id: synthetic.site_energy_service
+    version: 0.1.0
+  - id: synthetic.site_energy_relationships
+    version: 0.1.0
+  - id: synthetic.site_energy_comparison
+    version: 0.1.0
+  - id: synthetic.site_energy_scenario
+    version: 0.1.0
+  - id: synthetic.site_energy_policy
+    version: 0.1.0
+- id: synthetic.investigation_trigger
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified event/trigger ledger.
+  scope:
+  - id: case_token
+    type: opaque_token
+  - id: scope_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - id: episode_token
+    type: opaque_token
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id162
+    id: synthetic.investigation_trigger_episodes
+    version: 0.1.0
+  outputs:
+  - id: investigation_trigger_episodes_records
+    unit: records
+    type: records
+    semantics: Trigger type and actual source/metric revision, event and ingestion times, qualified event scope and episode
+      identity, deduplicated provenance and trigger outcome; no raw alerts.
+  depends_on: []
+- id: synthetic.investigation_case
+  version: 0.1.0
+  kind: primitive
+  description: Read investigation lifecycle snapshot.
+  scope:
+  - id: case_token
+    type: opaque_token
+  - id: scope_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id190
+    id: episode_token
+    type: opaque_token
+  - &id170
+    id: as_of
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id171
+    id: synthetic.investigation_case_state
+    version: 0.1.0
+  outputs:
+  - id: investigation_case_state_records
+    unit: records
+    type: records
+    semantics: Case status, effective scope, approved exact episode correlation key, ownership/active status, timestamps,
+      prior verdict and retry history; no automatic incident mutation.
+  depends_on: []
+- id: synthetic.investigation_scope
+  version: 0.1.0
+  kind: primitive
+  description: Read qualified effective-time scope/relationship metadata.
+  scope:
+  - id: case_token
+    type: opaque_token
+  - id: scope_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id193
+    id: episode_token
+    type: opaque_token
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id163
+    id: synthetic.investigation_effective_scope_relationships
+    version: 0.1.0
+  outputs:
+  - id: investigation_effective_scope_relationships_records
+    unit: records
+    type: records
+    semantics: Actual affected population boundary, site/cell/service and dependency role, valid time and identity uncertainty;
+      no personal records, inferred adjacency or causal edges.
+  depends_on: []
+- id: synthetic.investigation_impact
+  version: 0.1.0
+  kind: primitive
+  description: Read approved aggregate service impact and eligibility context.
+  scope:
+  - &id166
+    id: case_token
+    type: opaque_token
+  - &id167
+    id: scope_token
+    type: opaque_token
+  - &id168
+    id: window_start
+    type: timestamp
+  - &id169
+    id: window_end
+    type: timestamp
+  - &id160
+    id: episode_token
+    type: opaque_token
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id164
+    id: synthetic.investigation_aggregate_impact
+    version: 0.1.0
+  outputs:
+  - id: investigation_aggregate_impact_records
+    unit: records
+    type: records
+    semantics: Scoped eligible exposure and outcome, coverage/availability and qualified uncertainty, protected-service
+      class supplied externally; do not infer business value from alarms.
+  depends_on: []
+- id: synthetic.investigation_policy
+  version: 0.1.0
+  kind: primitive
+  description: Read effective approved abstract review policy.
+  scope:
+  - &id180
+    id: case_token
+    type: opaque_token
+  - &id181
+    id: scope_token
+    type: opaque_token
+  - &id182
+    id: window_start
+    type: timestamp
+  - &id183
+    id: window_end
+    type: timestamp
+  - &id185
+    id: policy_token
+    type: opaque_token
+  - &id184
+    id: as_of
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id178
+    id: synthetic.investigation_review_policy_snapshot
+    version: 0.1.0
+  outputs:
+  - id: investigation_review_policy_snapshot_records
+    unit: records
+    type: records
+    semantics: Policy revision, approved planning scope, protected constraints, explicit priority and deadlines, escalation/stop
+      conditions and allowed read-only metadata; no operational authority.
+  depends_on: []
+- id: synthetic.investigation_budget
+  version: 0.1.0
+  kind: primitive
+  description: Read bounded planning quota and queue history.
+  scope:
+  - &id172
+    id: case_token
+    type: opaque_token
+  - &id173
+    id: scope_token
+    type: opaque_token
+  - &id174
+    id: window_start
+    type: timestamp
+  - &id175
+    id: window_end
+    type: timestamp
+  - &id177
+    id: policy_token
+    type: opaque_token
+  - &id176
+    id: as_of
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id179
+    id: synthetic.investigation_review_queue_budget
+    version: 0.1.0
+  outputs:
+  - id: investigation_review_queue_budget_records
+    unit: records
+    type: records
+    semantics: Snapshot identity, candidate ordering context, approved request quota, existing active reservations/attempts,
+      retry not-before and review deadlines; no resource reservation.
+  depends_on: []
+- id: synthetic.investigation_evidence
+  version: 0.1.0
+  kind: primitive
+  description: Read existing normalized scoped evidence and quality.
+  scope:
+  - &id156
+    id: case_token
+    type: opaque_token
+  - &id157
+    id: scope_token
+    type: opaque_token
+  - &id158
+    id: window_start
+    type: timestamp
+  - &id159
+    id: window_end
+    type: timestamp
+  - &id161
+    id: as_of
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id165
+    id: synthetic.investigation_evidence_quality_lineage
+    version: 0.1.0
+  outputs:
+  - id: investigation_evidence_quality_lineage_records
+    unit: records
+    type: records
+    semantics: Metric/predicate and source versions, observation time, freshness, qualification, boundary, independent
+      lineage, missing/false distinction, conflicts and censored outcomes; no raw tool payload.
+  depends_on: []
+- id: synthetic.investigation_candidates
+  version: 0.1.0
+  kind: primitive
+  description: Read candidate and evidence contract snapshots.
+  scope:
+  - &id186
+    id: case_token
+    type: opaque_token
+  - &id187
+    id: scope_token
+    type: opaque_token
+  - &id188
+    id: window_start
+    type: timestamp
+  - &id189
+    id: window_end
+    type: timestamp
+  - &id191
+    id: candidate_set_token
+    type: opaque_token
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id192
+    id: synthetic.investigation_candidate_contracts
+    version: 0.1.0
+  outputs:
+  - id: investigation_candidate_contracts_records
+    unit: records
+    type: records
+    semantics: Exact pack/unit/evidence IDs and versions, applicability, required predicates, explicit competing refs,
+      recipe/capability/catalog pins and unresolved mappings; no automatic retrieval or query.
+  depends_on: []
+- id: synthetic.investigation_outcome
+  version: 0.1.0
+  kind: primitive
+  description: Read independent review and outcome artifacts.
+  scope:
+  - id: case_token
+    type: opaque_token
+  - id: scope_token
+    type: opaque_token
+  - id: window_start
+    type: timestamp
+  - id: window_end
+    type: timestamp
+  - &id199
+    id: outcome_start
+    type: timestamp
+  - &id200
+    id: outcome_end
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id202
+    id: synthetic.investigation_reviewed_outcome
+    version: 0.1.0
+  outputs:
+  - id: investigation_reviewed_outcome_records
+    unit: records
+    type: records
+    semantics: Review label and provenance separate from independently qualified matured service outcome, comparator,
+      intervention history, missing outcome and external disposition; no self-grading.
+  depends_on: []
+- id: synthetic.investigation_trace
+  version: 0.1.0
+  kind: primitive
+  description: Read sanitized trace lineage.
+  scope:
+  - &id194
+    id: case_token
+    type: opaque_token
+  - &id195
+    id: scope_token
+    type: opaque_token
+  - &id196
+    id: window_start
+    type: timestamp
+  - &id197
+    id: window_end
+    type: timestamp
+  - &id201
+    id: trace_token
+    type: opaque_token
+  - &id198
+    id: as_of
+    type: timestamp
+  grain: authorized actual case, scope, episode and explicit time boundary
+  sources:
+  - &id203
+    id: synthetic.investigation_investigation_trace_metadata
+    version: 0.1.0
+  outputs:
+  - id: investigation_investigation_trace_metadata_records
+    unit: records
+    type: records
+    semantics: Snapshot/case, candidate versions, decisions, evidence request identities, result states, failures, timing,
+      version and policy, reviewer/artifact refs; no payloads or executable tools.
+  depends_on: []
+- id: synthetic.investigation_assert_silent_trigger_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Independent service impairment lacks an actionable alarm trigger. Each
+    assertion requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id156
+  - *id157
+  - *id158
+  - *id159
+  - *id160
+  - *id161
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id162
+  - *id163
+  - *id164
+  - *id165
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_silent_trigger_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified service deviation persists across an eligible interval without a matching qualified alarm.
+  - id: investigation_silent_trigger_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Independent service observations and known alarm visibility confirm an unresolved trigger candidate.
+  - id: investigation_silent_trigger_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude missing collectors, planned maintenance, shifted cohorts and model-only impairment.
+  depends_on:
+  - id: synthetic.investigation_trigger
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_impact
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+- id: synthetic.investigation_assert_duplicate_investigation
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Multiple alerts point to an already open qualified investigation. Each
+    assertion requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id166
+  - *id167
+  - *id168
+  - *id169
+  - *id160
+  - *id170
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id162
+  - *id171
+  - *id163
+  - *id164
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_duplicate_investigation_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. A new trigger shares an approved correlation key and effective scope/window with a documented open case.
+  - id: investigation_duplicate_investigation_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Independent event lineage and current case status confirm overlapping question and comparable scope.
+  - id: investigation_duplicate_investigation_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude new affected entities, new failure domain, changed severity, closed incidents and false correlation.
+  depends_on:
+  - id: synthetic.investigation_trigger
+    version: 0.1.0
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_impact
+    version: 0.1.0
+- id: synthetic.investigation_assert_priority_uncertainty
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Ranking is unstable because impact or urgency is unknown. Each assertion
+    requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id172
+  - *id173
+  - *id174
+  - *id175
+  - *id160
+  - *id176
+  - *id177
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id164
+  - *id178
+  - *id179
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_priority_uncertainty_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Queue order changes with approved plausible impact/urgency values or unknown criticality.
+  - id: investigation_priority_uncertainty_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified exposure, protected-service obligations and effective policy show unresolved ordering.
+  - id: investigation_priority_uncertainty_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude arbitrary imputation, alarm severity as customer impact and unauthorized business scoring.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_impact
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+  - id: synthetic.investigation_budget
+    version: 0.1.0
+- id: synthetic.investigation_assert_protected_scope
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Investigation planning requires explicit scope and protected-service
+    clearance. Each assertion requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id180
+  - *id181
+  - *id182
+  - *id183
+  - *id160
+  - *id184
+  - *id185
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id163
+  - *id164
+  - *id178
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_protected_scope_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Requested investigation overlaps an unresolved or restricted service/scope policy.
+  - id: investigation_protected_scope_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Effective approved policy, scope and independently provided authorization status confirm review need.
+  - id: investigation_protected_scope_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude treating unknown approval as permission, using old tokens, or inferring execution rights from
+      knowledge.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_impact
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+- id: synthetic.investigation_assert_budget_exhaustion
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Requested investigation scope exceeds an approved effort budget. Each
+    assertion requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id186
+  - *id187
+  - *id188
+  - *id189
+  - *id190
+  - *id176
+  - *id177
+  - *id191
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id178
+  - *id179
+  - *id192
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_budget_exhaustion_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Sum of planned evidence requests exceeds the planner's allowed review quota.
+  - id: investigation_budget_exhaustion_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Explicit external budget version, route scope and planned request counts confirm constraint.
+  - id: investigation_budget_exhaustion_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude claiming estimated query cost or resource reservations from counts alone; don't schedule unauthorized
+      calls.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+  - id: synthetic.investigation_budget
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+- id: synthetic.investigation_assert_route_access_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for A missing required predicate has no authorized usable route. Each assertion
+    requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id186
+  - *id187
+  - *id188
+  - *id189
+  - *id193
+  - *id161
+  - *id185
+  - *id191
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id163
+  - *id178
+  - *id165
+  - *id192
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_route_access_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Required evidence is unknown and no exact applicable binding exists or its access is externally unresolved.
+  - id: investigation_route_access_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Versioned unit predicate, capability/catalog pins and actual scope/access readiness are distinguishable.
+  - id: investigation_route_access_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude treating missing route as negative evidence, using stale mapping or leaking source identities.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+- id: synthetic.investigation_assert_contradictory_evidence
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Qualified sources appear to disagree about a hypothesis. Each assertion
+    requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id186
+  - *id187
+  - *id188
+  - *id189
+  - *id193
+  - *id161
+  - *id191
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id163
+  - *id165
+  - *id192
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_contradictory_evidence_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Separate qualified observations yield incompatible outcome assertions on a purportedly matching scope.
+  - id: investigation_contradictory_evidence_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Lineage, units, event times, boundary and independently measured effects support conflict or explain
+      mismatch.
+  - id: investigation_contradictory_evidence_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude repeated views of the same data, stale values, different windows and forced binary resolution.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+- id: synthetic.investigation_assert_stop_premature
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for A candidate appears supported while competing evidence remains unresolved.
+    Each assertion requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id180
+  - *id181
+  - *id182
+  - *id183
+  - *id193
+  - *id184
+  - *id191
+  - *id185
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id163
+  - *id165
+  - *id192
+  - *id178
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_stop_premature_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. One hypothesis is fully supported by supplied flags while other plausible candidates remain unresolved.
+  - id: investigation_stop_premature_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Explicit candidate universe, competing refs, tri-state evidence and scope show incomplete discrimination.
+  - id: investigation_stop_premature_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude claim of proven root cause or closed-loop decision; request independent review.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+- id: synthetic.investigation_assert_review_escalation
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Ambiguity or protected impact requires human review. Each assertion
+    requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id186
+  - *id187
+  - *id188
+  - *id189
+  - *id160
+  - *id161
+  - *id185
+  - *id191
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id163
+  - *id164
+  - *id178
+  - *id165
+  - *id192
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_review_escalation_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. An approved escalation condition is satisfied or required policy/criticality is unknown.
+  - id: investigation_review_escalation_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Traceable policy version and reasoned evidence state identify why autonomous planning stops.
+  - id: investigation_review_escalation_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude unauthorized override and assumption that escalation grants collection or execution authorization.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_scope
+    version: 0.1.0
+  - id: synthetic.investigation_impact
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+- id: synthetic.investigation_assert_feedback_trace_gap
+  version: 0.1.0
+  kind: composite
+  description: Independent tri-state outputs for Missing investigation trajectory prevents reproducibility. Each assertion
+    requires independent external qualification; no automatic workflow or execution.
+  scope:
+  - *id194
+  - *id195
+  - *id196
+  - *id197
+  - *id190
+  - *id198
+  - *id185
+  - *id191
+  - *id199
+  - *id200
+  - *id201
+  grain: one case-specific authorized scope and evidence window; four independent assertions
+  sources:
+  - *id171
+  - *id178
+  - *id165
+  - *id192
+  - *id202
+  - *id203
+  outputs:
+  - id: investigation_review_gap_observed
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+      reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  - id: investigation_feedback_trace_gap_observation
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. A reviewed case has incomplete trace lineage for a material decision.
+  - id: investigation_feedback_trace_gap_corroboration
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Independent log inventory and versioned artifacts identify missing steps or observations.
+  - id: investigation_feedback_trace_gap_discriminator
+    unit: flag
+    type: flag
+    semantics: 1 only if independently supported in this exact case/scope/window; 0 only if explicitly refuted; omit
+      otherwise. Exclude reconstruction from guesswork, private payload logging and assuming a failed request produced
+      a result.
+  depends_on:
+  - id: synthetic.investigation_case
+    version: 0.1.0
+  - id: synthetic.investigation_policy
+    version: 0.1.0
+  - id: synthetic.investigation_evidence
+    version: 0.1.0
+  - id: synthetic.investigation_candidates
+    version: 0.1.0
+  - id: synthetic.investigation_outcome
+    version: 0.1.0
+  - id: synthetic.investigation_trace
+    version: 0.1.0

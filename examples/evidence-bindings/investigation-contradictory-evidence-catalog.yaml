@@ -1,0 +1,98 @@
+schema_version: '0.1'
+binding_id: synthetic.investigation_contradictory_evidence.binding
+version: 0.1.0
+mode: synthetic
+pack_id: public.investigation.intelligence
+pack_version: 0.19.0
+capability_catalog:
+  id: synthetic.telecom.data-capabilities
+  version: 0.8.0
+bindings:
+- unit_id: invest.int.contradictory-evidence
+  unit_revision: 0.19.0
+  evidence_id: symptom
+  metric: investigation_review_gap_observed
+  unit: flag
+  recipe_id: synthetic.investigation_contradictory_evidence
+  recipe_version: 0.1.0
+  capability_id: synthetic.investigation_assert_contradictory_evidence
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.investigation_case_state
+  - synthetic.investigation_effective_scope_relationships
+  - synthetic.investigation_evidence_quality_lineage
+  - synthetic.investigation_candidate_contracts
+  scope_fields:
+  - case_token
+  - scope_token
+  - window_start
+  - window_end
+  - episode_token
+  - as_of
+  - candidate_set_token
+- unit_id: invest.int.contradictory-evidence
+  unit_revision: 0.19.0
+  evidence_id: e1
+  metric: investigation_contradictory_evidence_observation
+  unit: flag
+  recipe_id: synthetic.investigation_contradictory_evidence
+  recipe_version: 0.1.0
+  capability_id: synthetic.investigation_assert_contradictory_evidence
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.investigation_case_state
+  - synthetic.investigation_effective_scope_relationships
+  - synthetic.investigation_evidence_quality_lineage
+  - synthetic.investigation_candidate_contracts
+  scope_fields:
+  - case_token
+  - scope_token
+  - window_start
+  - window_end
+  - episode_token
+  - as_of
+  - candidate_set_token
+- unit_id: invest.int.contradictory-evidence
+  unit_revision: 0.19.0
+  evidence_id: e2
+  metric: investigation_contradictory_evidence_corroboration
+  unit: flag
+  recipe_id: synthetic.investigation_contradictory_evidence
+  recipe_version: 0.1.0
+  capability_id: synthetic.investigation_assert_contradictory_evidence
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.investigation_case_state
+  - synthetic.investigation_effective_scope_relationships
+  - synthetic.investigation_evidence_quality_lineage
+  - synthetic.investigation_candidate_contracts
+  scope_fields:
+  - case_token
+  - scope_token
+  - window_start
+  - window_end
+  - episode_token
+  - as_of
+  - candidate_set_token
+- unit_id: invest.int.contradictory-evidence
+  unit_revision: 0.19.0
+  evidence_id: e3
+  metric: investigation_contradictory_evidence_discriminator
+  unit: flag
+  recipe_id: synthetic.investigation_contradictory_evidence
+  recipe_version: 0.1.0
+  capability_id: synthetic.investigation_assert_contradictory_evidence
+  capability_version: 0.1.0
+  source_refs:
+  - synthetic.investigation_case_state
+  - synthetic.investigation_effective_scope_relationships
+  - synthetic.investigation_evidence_quality_lineage
+  - synthetic.investigation_candidate_contracts
+  scope_fields:
+  - case_token
+  - scope_token
+  - window_start
+  - window_end
+  - episode_token
+  - as_of
+  - candidate_set_token

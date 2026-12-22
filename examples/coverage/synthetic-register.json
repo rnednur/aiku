@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "pack_versions": [
     {
       "id": "public.fwa.experience",
@@ -61,6 +61,10 @@
     {
       "id": "public.site.energy-investment",
       "version": "0.18.0"
+    },
+    {
+      "id": "public.investigation.intelligence",
+      "version": "0.19.0"
     }
   ],
   "register_id": "synthetic.coverage.demonstration",
@@ -226,6 +230,52 @@
       "support": "not_covered",
       "units": [],
       "rationale": "No dispatch, scheduling, authorization or execution workflow in the public pack."
+    },
+    {
+      "case_id": "DEMO-L",
+      "domain": "Synthetic investigation workflow",
+      "title": "Plan and prioritize scoped engineering review from a supplied trigger queue",
+      "support": "partial",
+      "units": [
+        {
+          "unit_id": "invest.int.priority-uncertainty",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.budget-exhaustion",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.duplicate-investigation",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.review-escalation",
+          "revision": "0.19.0"
+        }
+      ],
+      "rationale": "Offline policy-scoped planning and review guidance exist; actual dispatcher, source access, calibrated policy and operational validation remain external."
+    },
+    {
+      "case_id": "DEMO-M",
+      "domain": "Synthetic evidence review",
+      "title": "Distinguish unknown evidence routes from explicitly refuted hypotheses",
+      "support": "direct",
+      "units": [
+        {
+          "unit_id": "invest.int.route-access-gap",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.refuted-candidate",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.stop-premature",
+          "revision": "0.19.0"
+        }
+      ],
+      "rationale": "The knowledge and offline planner explicitly distinguish no mapping, unknown and false states; no live diagnosis is claimed."
     }
   ]
 }

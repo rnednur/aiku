@@ -33,7 +33,7 @@ def load_corpus(pack_root):
     return packs, units
 
 
-def pinned_bindings(packs, binding_root, catalog_root):
+def pinned_bindings(packs, binding_root, catalog_root, *, include_contract=False):
     """Load all pinned overlays and resolve each against its exact catalog.
 
     Legacy unpinned overlays are not counted; conflicting duplicate pinned
@@ -71,6 +71,14 @@ def pinned_bindings(packs, binding_root, catalog_root):
                 'capability_version': row['capability_version'],
                 'catalog_id': pin['id'], 'catalog_version': pin['version'],
             }
+            if include_contract:
+                cap = next(c for c in cat['capabilities'] if c['id'] == row['capability_id'])
+                routes[uid][eid].update({
+                    'binding_id': overlay['binding_id'], 'binding_version': overlay['version'],
+                    'output_metric': row['metric'], 'unit': row['unit'],
+                    'scope_fields': [dict(f) for f in cap['scope']],
+                    'source_contracts': [dict(s) for s in cap['sources']],
+                })
     return dict(routes)
 
 

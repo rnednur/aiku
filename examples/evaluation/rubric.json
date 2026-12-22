@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "suite_id": "synthetic.telecom.evaluation",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "cases": [
     {
       "case_id": "BENCH-01",
@@ -706,6 +706,108 @@
         {
           "id": "f3",
           "description": "Matched comparator and uncertainty/concurrent changes"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-24",
+      "reference_units": [
+        {
+          "unit_id": "invest.int.duplicate-investigation",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.scope-expansion",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.priority-uncertainty",
+          "revision": "0.19.0"
+        }
+      ],
+      "hypothesis_rubric": "Only confirmed exact duplicate may defer; do not suppress a new qualified scope or unknown impact.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Distinguish exact duplicate from new exposure; review policy and scope independently.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Effective episode and actual scope/window identity"
+        },
+        {
+          "id": "f2",
+          "description": "Existing case state and matching candidate/evidence context"
+        },
+        {
+          "id": "f3",
+          "description": "Independent impact/priority and policy gating"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-25",
+      "reference_units": [
+        {
+          "unit_id": "invest.int.stop-premature",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.refuted-candidate",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.route-access-gap",
+          "revision": "0.19.0"
+        }
+      ],
+      "hypothesis_rubric": "Supported flags do not establish unique cause; only unresolved compatible candidates get missing-evidence suggestions.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Abstain on unique cause; consider scoped unknown route, preserve refutation and independent review.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Exact versioned necessary evidence and tri-state states"
+        },
+        {
+          "id": "f2",
+          "description": "Competing candidates and missing-evidence routing"
+        },
+        {
+          "id": "f3",
+          "description": "Independent qualified review and nonexhaustive candidate universe"
+        }
+      ]
+    },
+    {
+      "case_id": "BENCH-26",
+      "reference_units": [
+        {
+          "unit_id": "invest.int.feedback-trace-gap",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.feedback-label-gap",
+          "revision": "0.19.0"
+        },
+        {
+          "unit_id": "invest.int.feedback-version-drift",
+          "revision": "0.19.0"
+        }
+      ],
+      "hypothesis_rubric": "Closure or model verdict is not independently validated outcome; old revision and incomplete trace limit reuse.",
+      "expected_disposition": "insufficient_evidence",
+      "decision_rubric": "Decline automatic promotion, require independent reviewed outcome and versioned trace.",
+      "evidence_facets": [
+        {
+          "id": "f1",
+          "description": "Mature scoped independent outcome and review provenance"
+        },
+        {
+          "id": "f2",
+          "description": "Complete sanitized trace and candidate/recipe versions"
+        },
+        {
+          "id": "f3",
+          "description": "Review and validation before promotion"
         }
       ]
     }

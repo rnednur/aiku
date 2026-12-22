@@ -10,6 +10,7 @@ from .evidence_bindings import evidence_plan
 from .data_capabilities import load_capabilities
 from .coverage import audit_coverage, load_corpus
 from .evaluation import score_files
+from .investigation import plan_files
 
 
 def main(argv=None):
@@ -62,8 +63,16 @@ def main(argv=None):
     evaluation.add_argument('--packs-root', required=True)
     energy = commands.add_parser('energy-accounting', help='Compute scoped synthetic energy ratios from qualified aggregates (no data access)')
     energy.add_argument('--input', required=True)
+    inv = commands.add_parser('investigation-plan', help='Propose a budgeted synthetic investigation review snapshot (no dispatch)')
+    inv.add_argument('--input', required=True)
+    inv.add_argument('--packs-root', required=True)
+    inv.add_argument('--bindings-root', required=True)
+    inv.add_argument('--catalog-root', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == 'investigation-plan':
+            print(json.dumps(plan_files(args.input,args.packs_root,args.bindings_root,args.catalog_root), indent=2, allow_nan=False))
+            return 0
         if args.command == 'energy-accounting':
             print(json.dumps(calculate_energy_accounting(read_yaml(Path(args.input))), indent=2, allow_nan=False))
             return 0

@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 
 The examples are synthetic: interference and congestion can both create throughput degradation. Retrieval can surface both competing hypotheses; only evidence-supported, compatible candidates with satisfied prerequisites become *eligible for operator review*. Nothing executes changes.
 
-## Public research packs (v0.3–v0.18)
+## Public research packs (v0.3–v0.19)
 
 The first [NR downlink throughput research collection](knowledge/packs/nr-dl-throughput/README.md) contains 34 distinct public-standard-anchored, unvalidated engineering hypotheses, 78 normalized evidence flags and 12 public references. Each unit provides competing hypotheses, discriminating evidence, confounders, a read-only investigation and validation criteria. This is not a vendor-certified intervention library. See the [v0.3 profile specification](docs/public-research-packs.md).
 
@@ -74,6 +74,8 @@ The [geospatial network intelligence collection](knowledge/packs/geospatial-inte
 The [temporal network intelligence collection](knowledge/packs/temporal-intelligence/README.md) adds 80 drafts, 244 evidence/control flags, 31 technical or methodological references and 80 synthetic examples. Fourteen public research packs now contain **830 draft AIKUs**. It distinguishes time and measurement quality, seasonality, chronic and silent degradation, flapping and recovery, change attribution, forecast validity, customer cohort burden and policy-scoped business prioritization. No statistical detector, forecast, causal estimator, financial score or automated decision is implemented.
 
 The [site energy, capacity efficiency and investment intelligence collection](knowledge/packs/site-energy-investment/README.md) adds 48 draft units, 148 evidence/control flags and 11 public mechanism/methodology references. Fifteen public research packs contain **878 draft AIKUs**. It distinguishes physical energy accounting, qualified unique delivered volume and distinct active users, load/facility drivers, coverage and capacity obligations, local versus cluster savings, and investment uncertainty. Twelve units have all four required evidence predicates pinned to metadata recipes. A synthetic-only offline calculator computes kWh/GB, kWh/window-distinct-active-user and bit/J from qualified aggregate inputs; no connector, evidence classifier, financial model or decision authority.
+
+The [autonomous investigation intelligence collection](knowledge/packs/investigation-intelligence/README.md) adds 36 draft units, 112 evidence/control flags and 10 public context references. Sixteen research packs contain **914 draft AIKUs**. It separates trigger and case identity, priority/queue limits, missing versus refuted evidence, review disposition, trace and independently qualified outcomes. Ten units have all four required evidence predicates pinned. An offline [investigation planner](docs/investigation-planning.md) consumes an external synthetic policy and case snapshot across packs, proposes bounded read-only evidence metadata and explains deferral or escalation. It does not schedule or dispatch work.
 
 ```sh
 aiku validate knowledge/packs/nr-dl-throughput
@@ -130,7 +132,7 @@ aiku evidence-plan knowledge/packs/nr-multiconnectivity --observation examples/e
 
 ## Reusable data capability metadata (experimental)
 
-The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). The v0.3.0 catalog extends these to 30 primitive and 10 composite contracts (40) with four new service-path, interface and core primitives and two additional pinned recipes. The v0.4.0 catalog adds six premises/gateway, model, local-link and experience primitives and six composites, yielding 52 capabilities (36 primitive + 16 composite) across 36 logical sources. The v0.5.0 catalog adds eight spatial primitives and eight composite contracts for four new recipes, yielding 68 capabilities (44 primitive + 24 composite) across 44 logical sources. The v0.6.0 catalog adds eight temporal primitives and twelve composite contracts for six new recipes, yielding 88 capabilities (52 primitive + 36 composite) across 52 logical sources. The v0.7.0 catalog adds twelve energy primitives and twelve composite contracts with four independently evaluated flags each (112 capabilities: 64 primitive + 48 composite; 64 sources), preserving previous contracts. Prior catalog versions remain available for exact pins. No real connector or production result contract is implemented.
+The [synthetic capability catalog](docs/data-capabilities.md) initially adds 24 reusable primitive and four composite contracts with pinned sources, scope, output, and acyclic dependencies. A pinned binding validates exact catalog revision, capability revision and flag semantics; the planner returns inert dependency metadata for missing evidence. Existing unpinned v0.10 bindings still work. The v0.2.0 catalog preserves all earlier contracts and adds two QoS primitives and two composite contracts (26 + 6 = 32). The v0.3.0 catalog extends these to 30 primitive and 10 composite contracts (40) with four new service-path, interface and core primitives and two additional pinned recipes. The v0.4.0 catalog adds six premises/gateway, model, local-link and experience primitives and six composites, yielding 52 capabilities (36 primitive + 16 composite) across 36 logical sources. The v0.5.0 catalog adds eight spatial primitives and eight composite contracts for four new recipes, yielding 68 capabilities (44 primitive + 24 composite) across 44 logical sources. The v0.6.0 catalog adds eight temporal primitives and twelve composite contracts for six new recipes, yielding 88 capabilities (52 primitive + 36 composite) across 52 logical sources. The v0.7.0 catalog adds twelve energy primitives and twelve composite contracts with four independently evaluated flags each (112 capabilities: 64 primitive + 48 composite; 64 sources), preserving previous contracts. The v0.8.0 catalog adds ten investigation primitives and ten composites with four independently evaluated assertions each (132 capabilities: 74 primitive + 58 composite; 74 sources), preserving all earlier contracts. Prior catalog versions remain available for exact pins. No real connector or production result contract is implemented.
 
 ```sh
 aiku validate-capabilities --catalog examples/capabilities/telecom.yaml
@@ -158,9 +160,9 @@ aiku evidence-plan knowledge/packs/temporal-intelligence --observation examples/
 aiku evidence-plan knowledge/packs/temporal-intelligence --observation examples/evidence-bindings/temporal-priority-uncertainty-gap-incomplete.yaml --unit time.int.priority-uncertainty-gap --bindings examples/evidence-bindings/temporal-priority-uncertainty-catalog.yaml --capabilities examples/capabilities/telecom-v0.6.yaml
 ```
 
-## Coverage reconciliation and paired benchmark (v0.17–v0.18)
+## Coverage reconciliation and paired benchmark (v0.17–v0.19)
 
-The [coverage audit contract](docs/coverage-audit.md) separates qualitative draft support, exact-pinned recipe metadata and unassessed production/data readiness. Validate an authorized external use-case register against current pack/unit versions, audit mappings and identify gaps and reused units without accessing data. The [paired benchmark](docs/evaluation-benchmark.md) provides 23 synthetic tasks, a separate rubric and deterministic paired scoring of independently reviewed labels (not LLM execution). No private catalog or mapping is published. Mock labels demonstrate arithmetic only.
+The [coverage audit contract](docs/coverage-audit.md) separates qualitative draft support, exact-pinned recipe metadata and unassessed production/data readiness. Validate an authorized external use-case register against current pack/unit versions, audit mappings and identify gaps and reused units without accessing data. The [paired benchmark](docs/evaluation-benchmark.md) provides 26 synthetic tasks, a separate rubric and deterministic paired scoring of independently reviewed labels (not LLM execution). No private catalog or mapping is published. Mock labels demonstrate arithmetic only.
 
 ```sh
 aiku coverage-audit --register examples/coverage/synthetic-register.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
@@ -169,7 +171,7 @@ aiku evaluate-reviewed --tasks examples/evaluation/tasks.json --rubric examples/
 
 ## Current maturity
 
-v0.17 introduced coverage reconciliation and a 20-case synthetic development benchmark. v0.18 extends the public synthetic register and benchmark to 11 and 23 cases respectively, covering all fifteen packs in the benchmark. 30 units have pinned routes (84 required predicates); twelve new units have every required predicate bound. Qualitative support, metadata readiness and true operational readiness are distinct. Real knowledge review, model experiments, connector validation and data access remain external.
+v0.17 introduced coverage reconciliation and a 20-case synthetic development benchmark. v0.19 extends the public synthetic register and benchmark to 13 and 26 cases respectively, covering all sixteen packs in the benchmark. 40 units have pinned routes (124 required predicates); 22 units have every required predicate bound. Qualitative support, metadata readiness and true operational readiness are distinct. Real knowledge review, model experiments, connector validation and data access remain external.
 
 v0.16 adds temporal intelligence and six pinned aggregate evidence recipes with a synthetic [temporal evaluation and priority walkthrough](examples/temporal/decision-walkthrough.md). Actual time-series processing, forecast, counterfactual validation, business outcome estimation, policy enforcement and authorized data connectors remain external.
 
@@ -207,3 +209,11 @@ aiku evidence-plan knowledge/packs/site-energy-investment --unit site.en.energy-
 ```
 
 Offline arithmetic requires matched time and scope, explicit complete/nonoverlapping energy, unique volume and/or window-distinct activity. Unknown remains null; output state is computed, not an asserted fault/saving. See the [pack README](knowledge/packs/site-energy-investment/README.md).
+
+### v0.19 read-only investigation review planning
+
+```sh
+aiku investigation-plan --input examples/investigation/queue-snapshot.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+```
+
+The caller owns scoped trigger and candidate selection, policy and live execution. The snapshot planner validates exact revisions, prioritizes eligible cases, defers exact duplicates or budget-blocked cases, and proposes only unknown required evidence metadata for unresolved compatible candidates. It never authorizes collection or dispatch; see [contract and examples](docs/investigation-planning.md).

@@ -98,3 +98,13 @@ jobs:
             unit="site.en.${slug#site-energy-}"
             aiku evidence-plan knowledge/packs/site-energy-investment --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.7.yaml
           done
+      - run: aiku validate knowledge/packs/investigation-intelligence
+      - run: aiku search knowledge/packs/investigation-intelligence --observation knowledge/packs/investigation-intelligence/example-observation.yaml --top-k 5
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.8.yaml
+      - run: |
+          for binding in examples/evidence-bindings/investigation-*-catalog.yaml; do
+            slug="$(basename "$binding" -catalog.yaml)"
+            unit="invest.int.${slug#investigation-}"
+            aiku evidence-plan knowledge/packs/investigation-intelligence --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.8.yaml
+          done
+      - run: aiku investigation-plan --input examples/investigation/queue-snapshot.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities

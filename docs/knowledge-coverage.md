@@ -1,5 +1,7 @@
 # Decision-driven AIKU coverage plan
 
+v0.19 adds the [investigation intelligence pack](../knowledge/packs/investigation-intelligence/README.md): 36 drafts across triggers, incident correlation, priority/queue limits, evidence selection, review/stops and qualified feedback; sixteen packs total 914 drafts. Ten new units have all four required predicates pinned. The [offline review planner](investigation-planning.md) demonstrates policy-scoped bounded proposals but not a real autonomous dispatcher, scheduler, data access or learning engine. The public benchmark now has 26 cases.
+
 v0.18 adds the [site energy and investment pack](../knowledge/packs/site-energy-investment/README.md): 48 drafts across accounting, energy intensity, facilities, resource efficiency, energy-saving review and investment. Fifteen packs total 878 drafts; 12 new units have all four required predicates pinned, but live data and production readiness remain unassessed. The synthetic-only ratio calculator is separate from evidence classification. The public benchmark now contains 23 development cases.
 
 v0.17 preserves the 830-unit corpus and adds a [versioned coverage audit](coverage-audit.md) for externally supplied qualitative register mappings and a [20-case paired development benchmark](evaluation-benchmark.md). Private operator catalog mappings stay external. Recipe metadata readiness is distinct from draft hypothesis coverage and live data readiness. Real model comparative results are not asserted; first compare independent reviewed responses in a held-out experiment.

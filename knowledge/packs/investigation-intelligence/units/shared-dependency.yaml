@@ -1,0 +1,157 @@
+schema_version: '0.3'
+id: invest.int.shared-dependency
+revision: 0.19.0
+status: draft
+domain: CROSS_DOMAIN
+title: Multiple symptoms may share an upstream dependency
+hypothesis: A common transport, power or service dependency can create correlated failure outcomes across entities.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ZSM0091
+  evidence_class: public_standard
+  scope: Closed-loop automation enablers, coordination and governance context; this pack does not implement a closed
+    loop. Public technical or methodological context only; authored investigation guidance is not a standardized workflow
+    rule.
+- source_id: RFC9315
+  evidence_class: public_standard
+  scope: Intent assurance versus fulfillment, monitoring and feedback context; informational RFC, not a prescribed scheduler
+    or control policy. Public technical or methodological context only; authored investigation guidance is not a standardized
+    workflow rule.
+- source_id: RFC8632
+  evidence_class: public_standard
+  scope: Alarm identity, lifecycle, related alarms and candidate root-cause resources; correlation mechanisms and actual
+    alarm mappings remain external. Public technical or methodological context only; authored investigation guidance
+    is not a standardized workflow rule.
+- source_id: '28.111'
+  evidence_class: public_standard
+  scope: Fault management and alarm semantics, identity, perceived severity and lifecycle representation. Alarm severity
+    or presence is not independently measured customer impact. Public technical or methodological context only; authored
+    investigation guidance is not a standardized workflow rule.
+- source_id: '28.545'
+  evidence_class: public_standard
+  scope: 5G management fault supervision and alarm lifecycle context; actual alarm collection, semantics, mappings and
+    service impact require independent qualification. LTE uses its applicable fault management context. Public technical
+    or methodological context only; authored investigation guidance is not a standardized workflow rule.
+- source_id: '28.552'
+  evidence_class: public_standard
+  scope: 5G performance measurement definitions; local numerator, denominator and measurement scope must be established.
+    Public technical or methodological context only; authored investigation guidance is not a standardized workflow rule.
+- source_id: '32.425'
+  evidence_class: public_standard
+  scope: LTE E-UTRAN PM definitions; local object, eligibility and aggregation must be established. Public technical
+    or methodological context only; authored investigation guidance is not a standardized workflow rule.
+research_notes:
+  mechanism: A common transport, power or service dependency can create correlated failure outcomes across entities.
+  decision_question: 'Does qualified evidence support this candidate: Multiple symptoms may share an upstream dependency?'
+  applicability: Known LTE/NR deployment, qualified scoped case/episode, effective evidence and operator policy versions,
+    authorized independent review context. This unit concerns investigation reasoning, not diagnosis or dispatch.
+  confounders:
+  - Topology or time uncertainty prevents causal grouping
+  - More than one mechanism may coexist within one investigation
+  - A new trigger changes the known affected scope
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: investigation_review_gap_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: investigation_shared_dependency_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: investigation_shared_dependency_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- invest.int.dependency-ambiguity
+- invest.int.compound-hypothesis
+- invest.int.scope-expansion
+evidence:
+- id: symptom
+  description: Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+    reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  required: true
+  condition:
+    metric: investigation_review_gap_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Several qualified symptoms coincide on effective dependency-related resources.
+  required: true
+  condition:
+    metric: investigation_shared_dependency_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Topology validity and independent boundary outcomes corroborate a shared dependency candidate.
+  required: true
+  condition:
+    metric: investigation_shared_dependency_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude temporal coincidence, modeled-only edges, common detector artifact and multiple independent causes.
+  required: true
+  condition:
+    metric: investigation_shared_dependency_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only planning review: Topology validity and independent boundary outcomes corroborate a shared dependency
+    candidate.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude temporal coincidence, modeled-only edges, common detector artifact and multiple independent causes.
+  - Preserve exact case scope, tri-state evidence, candidate and policy versions, attempt/decision trace, uncertainty
+    and independent outcome review. No data collection, scheduling or network change is authorized.

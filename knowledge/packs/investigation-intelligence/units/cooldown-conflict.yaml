@@ -1,0 +1,150 @@
+schema_version: '0.3'
+id: invest.int.cooldown-conflict
+revision: 0.19.0
+status: draft
+domain: CROSS_DOMAIN
+title: Repeated planning attempts can precede useful new evidence
+hypothesis: Rechecking before a mature window or agreed retry time can waste resources and amplify load.
+compatibility:
+- technology: LTE
+- technology: NR
+provenance:
+- source_id: ZSM0091
+  evidence_class: public_standard
+  scope: Closed-loop automation enablers, coordination and governance context; this pack does not implement a closed
+    loop. Public technical or methodological context only; authored investigation guidance is not a standardized workflow
+    rule.
+- source_id: RFC9315
+  evidence_class: public_standard
+  scope: Intent assurance versus fulfillment, monitoring and feedback context; informational RFC, not a prescribed scheduler
+    or control policy. Public technical or methodological context only; authored investigation guidance is not a standardized
+    workflow rule.
+- source_id: Y3172
+  evidence_class: public_standard
+  scope: ML pipeline and management/orchestration architecture; no validated learning algorithm or automatic promotion
+    of review labels. Public technical or methodological context only; authored investigation guidance is not a standardized
+    workflow rule.
+- source_id: CAUSALTS
+  evidence_class: public_standard
+  scope: Public methodological research on time-series counterfactual comparisons, contemporaneous controls and temporal
+    effects; requires suitable assumptions and comparison data, does not establish causal attribution in these units.
+    Public technical or methodological context only; authored investigation guidance is not a standardized workflow rule.
+- source_id: FORECAST
+  evidence_class: public_standard
+  scope: Public methodology for benchmark forecasts, forecast errors, prediction intervals and time-series cross-validation;
+    not a normative specification or validated telecom predictor. Public technical or methodological context only; authored
+    investigation guidance is not a standardized workflow rule.
+research_notes:
+  mechanism: Rechecking before a mature window or agreed retry time can waste resources and amplify load.
+  decision_question: 'Does qualified evidence support this candidate: Repeated planning attempts can precede useful new
+    evidence?'
+  applicability: Known LTE/NR deployment, qualified scoped case/episode, effective evidence and operator policy versions,
+    authorized independent review context. This unit concerns investigation reasoning, not diagnosis or dispatch.
+  confounders:
+  - Queue delay threatens an approved investigation deadline
+  - Existing observations are no longer valid for the review decision
+  - A closed investigation may require reassessment on a new qualified episode
+  hypothesis_status: engineering_hypothesis_unvalidated
+fingerprint:
+- metric: investigation_review_gap_observed
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 1
+- metric: investigation_cooldown_conflict_observation
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+- metric: investigation_cooldown_conflict_corroboration
+  unit: flag
+  op: eq
+  value: 1
+  max_age_seconds: 3600
+  weight: 3
+competing_hypotheses:
+- invest.int.deadline-conflict
+- invest.int.stale-evidence
+- invest.int.case-reopen
+evidence:
+- id: symptom
+  description: Qualified scoped discrepancy in investigation trigger, case identity, priority, evidence, stopping or
+    reviewed feedback; not on its own a network fault, causal conclusion, business priority or authorization.
+  required: true
+  condition:
+    metric: investigation_review_gap_observed
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e1
+  description: Current review falls before an approved retry/not-before time or evidence maturation interval.
+  required: true
+  condition:
+    metric: investigation_cooldown_conflict_observation
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e2
+  description: Attempt history and expected readiness distinguish waiting from ongoing service risk.
+  required: true
+  condition:
+    metric: investigation_cooldown_conflict_corroboration
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+- id: e3
+  description: Exclude urgent escalations, new materially changed episode and unrelated case cooldown; no active retry.
+  required: true
+  condition:
+    metric: investigation_cooldown_conflict_discriminator
+    unit: flag
+    op: eq
+    value: 1
+    max_age_seconds: 3600
+parameters: []
+interventions:
+- id: read-only-investigation
+  intent: 'Read-only planning review: Attempt history and expected readiness distinguish waiting from ongoing service
+    risk.'
+  parameters: []
+  prerequisites:
+  - id: authorized
+    description: Read-only evidence collection is authorized
+    condition:
+      metric: research_trace_authorized
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  contraindications:
+  - id: critical-operation
+    description: Do not disrupt a critical operation or collect disallowed data
+    condition:
+      metric: research_critical_operation
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  guardrails:
+  - id: scope-approved
+    description: Review is within approved scope
+    condition:
+      metric: research_scope_approved
+      unit: flag
+      op: eq
+      value: 1
+      max_age_seconds: 3600
+  predicted_effects: []
+  rollback:
+    plan: No network configuration change is proposed. Stop the investigation and discard unapproved collection artifacts
+      according to operator policy.
+    trigger: Unapproved scope, data access or disruption risk.
+  validation:
+  - Exclude urgent escalations, new materially changed episode and unrelated case cooldown; no active retry.
+  - Preserve exact case scope, tri-state evidence, candidate and policy versions, attempt/decision trace, uncertainty
+    and independent outcome review. No data collection, scheduling or network change is authorized.
