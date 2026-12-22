@@ -150,6 +150,9 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
         if by_name.keys()!=auth['units'].keys():
             raise PackError('Authoring must cover exact pack unit inventory')
         preserved=_preserved_predicates(pack,auth.get('preserve_overlays',[]),base)
+        symptom_overrides=auth.get('symptom_overrides',{})
+        if not symptom_overrides.keys()<=by_name.keys():
+            raise PackError('Unknown symptom override unit')
         encountered=set()
         for slug,groups in sorted(auth['units'].items()):
             unit=by_name[slug]
@@ -157,7 +160,7 @@ def compile_expansion(plan, definitions, directions, *, prior_profiles=None, rel
             if (unit['status']!='draft' or unit['revision']!=auth['version']
                     or [e['id'] for e in evidence]!=['symptom']+[f'e{i}' for i in range(1,len(groups)+1)]):
                 raise PackError('Authoring unit/evidence revision or ordered predicate IDs mismatch')
-            for e,group in zip(evidence,[auth['symptom'],*groups]):
+            for e,group in zip(evidence,[symptom_overrides.get(slug,auth['symptom']),*groups]):
                 condition=e['condition']
                 if not e['required'] or (condition['unit'],condition['op'],condition['value'])!=('flag','eq',1):
                     raise PackError('Only required affirmative flag predicates supported')

@@ -94,6 +94,7 @@ jobs:
       - run: aiku energy-accounting --input examples/energy-accounting/qualified-site.json
       - run: |
           for binding in examples/evidence-bindings/site-energy-*-catalog.yaml; do
+            test -f "${binding%-catalog.yaml}-unresolved.yaml" || continue
             slug="$(basename "$binding" -catalog.yaml)"
             unit="site.en.${slug#site-energy-}"
             aiku evidence-plan knowledge/packs/site-energy-investment --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.7.yaml
@@ -128,4 +129,6 @@ jobs:
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.10.yaml
       - run: python scripts/build_ran_evidence_v025.py --check
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.11.yaml
-      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.25.json /tmp/aiku-logical-coverage.json
+      - run: python scripts/build_ran_evidence_v026.py --check
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.12.yaml
+      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.26.json /tmp/aiku-logical-coverage.json

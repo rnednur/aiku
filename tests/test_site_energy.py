@@ -21,7 +21,8 @@ class SiteEnergyTests(unittest.TestCase):
         cls.pack = load_pack(PACK)
         cls.cat = load_capabilities(CAT)
         cls.old = load_capabilities(EX / 'capabilities/telecom-v0.6.yaml')
-        cls.overlays = sorted((EX / 'evidence-bindings').glob('site-energy-*-catalog.yaml'))
+        cls.overlays = sorted(p for p in (EX / 'evidence-bindings').glob('site-energy-*-catalog.yaml')
+                              if p.with_name(p.name.replace('-catalog.yaml', '-unresolved.yaml')).is_file())
         cls.example = read_yaml(EX / 'energy-accounting/qualified-site.json')
 
     def test_pack_inventory_and_fixture_retrieval(self):

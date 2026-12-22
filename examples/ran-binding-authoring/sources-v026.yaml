@@ -1,0 +1,62 @@
+ims:
+  title: Scoped IMS signaling, entitlement and dialog outcomes
+  fields:
+    signaling_stage_records: Authorized pseudonymized registration and dialog transaction stage, direction, branch and response/cause class, applicable timers, retry and terminal disposition, observed stage coverage and chronology; no messages, credentials or party identifiers.
+    service_context_records: Effective entitlement, registration, discovery, applicable access mode and IMS transport association, actual service eligibility and control outcome lineage.
+    negotiation_records: Qualified offer/answer, media direction, precondition and modification outcomes, expected and effective stream association and stage uncertainty; no SIP or SDP content.
+voicequal:
+  title: Qualified voice media quality and negotiation context
+  fields:
+    media_quality_records: Matched directional RTP/RTCP delivery, sequence and eligible packet accounting, late/lost/duplicate distinctions, jitter statistic and observation context, independently qualified receiver jitter-buffer behavior.
+    codec_context_records: Effective codec category, negotiated mode, transcoding and silence/DTX state, applicability, boundary lineage and comparable device cohort; no audio or payload.
+    estimator_records: Declared quality-estimation method and revision, input definitions, applicable range, calibration support, reference and uncertainty; never assume an estimated score is measured listening quality.
+fwa:
+  title: Effective fixed-access service, installation and gateway context
+  fields:
+    premise_context_records: Privacy-approved aggregate premise/install cohort, placement category, antenna orientation and chain context, effective gateway association, model and capability revision, valid service profile and serving relation; no address or household identifier.
+    gateway_state_records: Authorized existing CPE power/boot and software lineage, management coverage, resource service, thermal constraints and applicable state history.
+    service_boundary_records: Matched aggregate LAN/WAN interface and forwarding outcomes, eligible client demand, gateway boundary, customer-service cohort definition and observed outage or restoration status.
+wifi:
+  title: Authorized local WLAN and client boundary outcomes
+  fields:
+    association_records: Privacy-approved aggregate access-point/client association and transition, band and channel category, effective negotiated capabilities, client-link eligibility and uncertainty, no network identifiers.
+    local_link_records: Actual eligible WLAN airtime, local channel quality, retransmission and contention context, matched unique local delivery and wired or mesh backhaul disposition, LAN versus WAN scope.
+fwaqual:
+  title: Versioned FWA qualification and candidate scenarios
+  fields:
+    qualification_records: Approved modeled eligibility and scenario, expected serving alternatives, applicable installation/geometry and capability context, model version and calibrated support; distinguish forecast from observed service.
+    headroom_records: Effective capacity and demand assumptions, candidate ranking and feasibility under alternative qualifying conditions, decision horizon, sensitivity and uncertainty.
+geoqual:
+  title: Qualified aggregate spatial identity, grid and analysis provenance
+  fields:
+    geometry_assignment_records: Versioned geometry, coordinate and vertical reference convention, declared grid or corridor grain, boundary and area/intersection lineage, assignment uncertainty and quality status; no precise subscriber location.
+    spatial_support_records: Eligible aggregate sample support, spatial strata and censoring, positional uncertainty, holdout assignment and matching methodology, privacy suppression distinct from observed zero.
+    geometry_audit_records: Independently approved control geometry, transformation and hierarchy reconciliation, overlap weights, vintage and validity; retain uncertainty rather than arbitrarily assigning an ambiguous observation.
+geom:
+  title: Versioned propagation geometry and environmental context
+  fields:
+    built_environment_records: Approved aggregate terrain, clutter, building class, material assumption, floor/height and obstruction geometry, vertical reference and model applicability, independent validation and uncertainty.
+    propagation_context_records: Qualified path/beam geometry and environmental scenario, rain or vegetation category and matched observations, versioned support and model sensitivity; association alone is not attribution.
+exposure:
+  title: Privacy-approved eligible aggregate exposure and demand population
+  fields:
+    eligible_population_records: Scoped population, eligible service or active user-time, deduplication and cohort definition, geography and time support, unique count denominator and privacy status; no individual trace.
+    exposure_outcomes_records: Qualified aggregate demand, service loss/restoration, alternative-service eligibility, protected or dependent cohort and actual observed exposure; distinguish estimated, censored, suppressed and measured outcomes.
+    composition_records: Stratification and reconciliation of overlap, coverage completeness, matched reference distribution and standardized denominator lineage.
+energy:
+  title: Qualified energy metering and physical accounting boundary
+  fields:
+    meter_interval_records: Authorized scoped energy or power reading, declared unit, interval validity, register/reset and flow direction, import/export and storage disposition, calibrated measurement scope and completeness.
+    boundary_records: Versioned meter-to-asset hierarchy, parent/child nonoverlap, channel coverage and facility/radio/auxiliary boundary, approved allocation and known conversion loss with explicit residual uncertainty.
+    aligned_accounting_records: Matched nonoverlapping energy totals, aligned eligible delivery denominator and paired input/output readings, independent reconciliation and uncertainty; no raw facility identifiers.
+powerstate:
+  title: Historical effective equipment state and environmental constraints
+  fields:
+    state_transition_records: Verified effective resource/availability state, sleep/wake and activation interval, boot/power event lineage, applicable state and actual restoration timing.
+    environmental_records: Qualified temperature, cooling/subsystem, supply and storage charge/discharge state, active module and asset association; no equipment control or change instruction.
+investment:
+  title: Approved abstract investment and service-aware scenario inputs
+  fields:
+    scenario_records: Versioned hypothetical decision scenario, asset and dependency boundaries, baseline and decision horizon, comparability, readiness constraints, uncertainty and change lineage.
+    cost_benefit_records: Approved abstract cost/benefit category, effective time bands and allocation basis, mutually exclusive or joint benefit accounting, protected service and capacity assumptions; no confidential costs or commercial terms.
+    outcome_records: Qualified observed service/energy versus modeled scenario, independent comparator applicability, sensitivity and uncertainty; no automatic recommendation to change resources.

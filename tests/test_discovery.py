@@ -61,12 +61,14 @@ class DiscoveryTests(unittest.TestCase):
                  'join_rejections':len(r['join_rejections']),'reviewed_targets':len(draft['reviewed_targets'])}
         self.assertEqual(summary,read_yaml(FIXTURE/'expected-summary.json'))
         self.assertEqual(r['counts']['units'],914)
-        self.assertEqual(r['counts']['pinned_required_predicates'],2307)
-        self.assertEqual(r['counts']['fully_bound_units'],566)
+        self.assertEqual(r['counts']['pinned_required_predicates'],3259)
+        self.assertEqual(r['counts']['fully_bound_units'],808)
         self.assertEqual(self.target(r,'e2')['candidate_ids'],self.target(r,'e3')['candidate_ids'])
         self.assertEqual(self.target(r,'symptom')['state'],'missing_source_candidate')
         self.assertEqual(self.target(r,'e1')['state'],'missing_source_candidate')
         self.assertEqual(next(t for t in r['targets'] if t['unit_id']=='ims.voice.caller-cancel')['state'],
+                         'missing_source_candidate')
+        self.assertEqual(next(t for t in r['targets'] if t['unit_id']=='time.int.aggregation-window-gap')['state'],
                          'missing_logical_route')
         self.assertEqual(len(draft['selected_sources']),4)
         self.assertEqual(len(draft['reviewed_targets']),2)
