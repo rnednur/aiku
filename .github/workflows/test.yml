@@ -135,3 +135,7 @@ jobs:
       - run: python scripts/build_ran_evidence_v027.py --check
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.13.yaml
       - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.27.json /tmp/aiku-logical-coverage.json
+      - run: python scripts/build_dl_calculation_v028.py --check
+      - run: |
+          aiku calculate-evidence --definition examples/evidence-calculation/definition.json --snapshot examples/evidence-calculation/congestion.json --overlay examples/evidence-calculation/overlay.json --request examples/evidence-calculation/request.json --pack knowledge/packs/nr-dl-throughput --bindings examples/evidence-bindings/nr-dl-throughput-v023-catalog.yaml --capabilities examples/capabilities/telecom-v0.9.yaml > /tmp/aiku-calculation-report.json
+          python -c 'import json; r=json.load(open("/tmp/aiku-calculation-report.json")); assert [x["unit_id"] for x in r["replay"]["assessments"] if x["all_required_supported"]] == ["nr.dl.prb-congestion"]; assert not r["collection_authorized"] and not r["execution_authorized"]'

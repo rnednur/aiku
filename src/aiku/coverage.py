@@ -33,6 +33,32 @@ def load_corpus(pack_root):
     return packs, units
 
 
+def resolve_overlay_routes(overlay, catalog, *, include_contract=False):
+    """Resolve a validated pack overlay against its exact capability catalog."""
+    validate_capability_bindings(overlay, catalog)
+    pin = overlay['capability_catalog']
+    caps = {c['id']: c for c in catalog['capabilities']}
+    routes = defaultdict(dict)
+    for row in overlay['bindings']:
+        uid, eid = row['unit_id'], row['evidence_id']
+        if eid in routes[uid]:
+            raise PackError(f'Duplicate pinned route: {uid}/{eid}')
+        routes[uid][eid] = {
+            'recipe_id': row['recipe_id'], 'recipe_version': row['recipe_version'],
+            'capability_id': row['capability_id'], 'capability_version': row['capability_version'],
+            'catalog_id': pin['id'], 'catalog_version': pin['version'],
+        }
+        if include_contract:
+            cap = caps[row['capability_id']]
+            routes[uid][eid].update({
+                'binding_id': overlay['binding_id'], 'binding_version': overlay['version'],
+                'output_metric': row['metric'], 'unit': row['unit'],
+                'scope_fields': [dict(f) for f in cap['scope']],
+                'source_contracts': [dict(r) for r in cap['sources']],
+            })
+    return dict(routes)
+
+
 def pinned_bindings(packs, binding_root, catalog_root, *, include_contract=False):
     """Load all pinned overlays and resolve each against its exact catalog.
 
@@ -60,25 +86,11 @@ def pinned_bindings(packs, binding_root, catalog_root, *, include_contract=False
         cat = catalogs.get((pin['id'], pin['version']))
         if cat is None:
             raise PackError(f'Missing pinned catalog: {pin}')
-        validate_capability_bindings(overlay, cat)
-        for row in overlay['bindings']:
-            uid, eid = row['unit_id'], row['evidence_id']
-            if eid in routes[uid]:
-                raise PackError(f'Duplicate pinned route: {uid}/{eid}')
-            routes[uid][eid] = {
-                'recipe_id': row['recipe_id'], 'recipe_version': row['recipe_version'],
-                'capability_id': row['capability_id'],
-                'capability_version': row['capability_version'],
-                'catalog_id': pin['id'], 'catalog_version': pin['version'],
-            }
-            if include_contract:
-                cap = next(c for c in cat['capabilities'] if c['id'] == row['capability_id'])
-                routes[uid][eid].update({
-                    'binding_id': overlay['binding_id'], 'binding_version': overlay['version'],
-                    'output_metric': row['metric'], 'unit': row['unit'],
-                    'scope_fields': [dict(f) for f in cap['scope']],
-                    'source_contracts': [dict(s) for s in cap['sources']],
-                })
+        for uid, predicates in resolve_overlay_routes(overlay, cat, include_contract=include_contract).items():
+            for eid, route in predicates.items():
+                if eid in routes[uid]:
+                    raise PackError(f'Duplicate pinned route: {uid}/{eid}')
+                routes[uid][eid] = route
     return dict(routes)
 
 
