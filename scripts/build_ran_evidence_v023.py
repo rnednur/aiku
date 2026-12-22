@@ -55,10 +55,9 @@ def _dump(value):
     return yaml.safe_dump(value,sort_keys=False,allow_unicode=True,width=120)
 
 
-def build():
-    plan=read_yaml(AUTH/'plan.yaml')
-    definitions=read_yaml(AUTH/'sources.yaml')
-    if plan['schema_version']!='0.1' or plan['mode']!='synthetic' or set(plan['packs'])!=DIRECTIONS.keys():
+def compile_expansion(plan, definitions, directions, *, prior_profiles=None, release='023'):
+    # Prior profiles are immutable; introduce only new source definitions.
+    if plan['schema_version']!='0.1' or plan['mode']!='synthetic' or set(plan['packs'])!=directions.keys():
         raise PackError('Unexpected RAN authoring scope')
     base=read_yaml(EX/'capabilities'/f'telecom-v{plan["catalog_base"].rsplit(".",1)[0]}.yaml')
     if base['version']!=plan['catalog_base']:
@@ -67,6 +66,27 @@ def build():
     scope=[{'id':name,'type':typ} for name,typ,*_ in SCOPE]
     keys=[_field(name, 'timestamp' if typ=='timestamp' else 'string',unit,agg,desc) for name,typ,unit,agg,desc in SCOPE]
     profiles=[]
+    existing_codes=set()
+    if prior_profiles is not None:
+        validate_data(prior_profiles,'source-profile-library')
+        if (prior_profiles['capability_catalog']!={'id':base['catalog_id'],'version':base['version']}
+                or prior_profiles['scope']!=scope):
+            raise PackError('Prior normalized profiles must pin the exact base catalog and scope')
+        base_sources={s['id']:s for s in base['sources']}
+        base_capabilities={c['id']:c for c in base['capabilities']}
+        for profile in prior_profiles['profiles']:
+            source=profile['source']
+            code=source['id'].removeprefix('synthetic.ran_comparison.')
+            primitive=base_capabilities.get(_primitive(code))
+            if (source!=_pin(_source(code)) or source['id'] not in base_sources
+                    or _digest(base_sources[source['id']])!=profile['source_contract_digest']
+                    or primitive is None or primitive['version']!=VERSION
+                    or primitive['sources']!=[source] or primitive['scope']!=scope
+                    or code in existing_codes or code in definitions):
+                raise PackError('Prior source, profile or primitive pin conflict')
+            existing_codes.add(code)
+            profiles.append(profile)
+    allowed_codes=existing_codes|definitions.keys()
     for code,definition in sorted(definitions.items()):
         field_groups=definition['fields']
         description=f"Synthetic normalized comparison source: {definition['title']}. " + ' '.join(f'{k}: {v}' for k,v in field_groups.items())
@@ -105,13 +125,13 @@ def build():
                 if not e['required'] or (condition['unit'],condition['op'],condition['value'])!=('flag','eq',1):
                     raise PackError('Only required affirmative flag predicates supported')
                 codes=tuple(sorted({'ctx',*group.split()}))
-                if not set(codes)<=definitions.keys() or len(codes)<2:
+                if not set(codes)<=allowed_codes or len(codes)<2:
                     raise PackError('Unknown or empty authored evidence source group')
                 used.update(codes)
-                family=(DIRECTIONS[name],codes)
+                family=(directions[name],codes)
                 semantics[(family,condition['metric'])].add(e['description'])
                 rows.append((name,unit,e,family))
-    if used!=definitions.keys():
+    if not definitions.keys()<=used or (prior_profiles is None and used!=allowed_codes):
         raise PackError('Unused source definitions')
     composite={}; overlays={}
     for name,unit,e,family in rows:
@@ -142,18 +162,26 @@ def build():
         overlays[name]['bindings'].append({'unit_id':unit['id'],'unit_revision':unit['revision'],'evidence_id':e['id'],
             'metric':metric,'unit':'flag','recipe_id':recipe,'recipe_version':VERSION,'capability_id':cid,'capability_version':VERSION,
             'source_refs':[s['id'] for s in sources],'scope_fields':[f['id'] for f in scope]})
+    prior_cap_ids={cap['id'] for cap in base['capabilities']}
+    if prior_cap_ids & composite.keys():
+        raise PackError('Composite ID conflicts with existing catalog')
     for cid,cap in sorted(composite.items()):
         catalog['capabilities'].append({**cap,'outputs':[f for _,f in sorted(cap['outputs'].items())]})
     profiles_doc={'schema_version':'0.1','mode':'synthetic','library_id':'synthetic.ran.comparison.source-profiles',
-        'version':VERSION,'capability_catalog':{'id':catalog['catalog_id'],'version':catalog['version']},
+        'version':VERSION if prior_profiles is None else '0.2.0','capability_catalog':{'id':catalog['catalog_id'],'version':catalog['version']},
         'scope':scope,'profiles':profiles}
     validate_data(catalog,'data-capabilities')
     validate_data(profiles_doc,'source-profile-library')
-    result={EX/'capabilities'/'telecom-v0.9.yaml':catalog,EX/'source-profiles'/'ran-v0.23.yaml':profiles_doc}
+    catalog_file=f'telecom-v{catalog["version"].rsplit(".",1)[0]}.yaml'
+    result={EX/'capabilities'/catalog_file:catalog,EX/'source-profiles'/f'ran-v0.{release[1:]}.yaml':profiles_doc}
     for name,overlay in overlays.items():
         validate_data(overlay,'evidence-bindings')
-        result[EX/'evidence-bindings'/f'{name}-v023-catalog.yaml']=overlay
+        result[EX/'evidence-bindings'/f'{name}-v{release}-catalog.yaml']=overlay
     return result
+
+
+def build():
+    return compile_expansion(read_yaml(AUTH/'plan.yaml'),read_yaml(AUTH/'sources.yaml'),DIRECTIONS)
 
 
 def main(argv=None):

@@ -1,0 +1,79 @@
+# New normalized evidence families; v0.23 definitions remain immutable.
+mevent:
+  title: Effective measurement configuration and eligible event histories
+  fields:
+    measurement_event_context: Applicable connected or idle/inactive state, measurement identity, object/reference resource, quantity, filters, offsets, hysteresis, thresholds, time-to-trigger, priorities and eligible opportunities.
+    measurement_event_timeline: Existing authorized time-aligned raw and filtered quantities, candidate eligibility, entry/leave/reset, condition and report generation/delivery histories; preserve capture completeness and reference uncertainty.
+    candidate_selection_context: Effective restriction, relation, candidate validity/expiry, conditional storage/execution and actual serving/target lineage; distinguish observed from reconstructed events.
+proc:
+  title: Correlated control-plane transaction stage and endpoint outcomes
+  fields:
+    procedure_stage_records: Permitted transaction-scoped request/response, command, completion, rejection, timeout and cause-class metadata with actual interface, stage, role, direction and correlated endpoint timing.
+    endpoint_status_records: Qualified node processing/response and interface state, declared reset scope, endpoint association/availability, missing or observed message distinction and applicability.
+    procedure_scope_records: Exact transaction and involved serving/target/UE-context tokens, actual procedure type and ownership, expected stages and observed coverage; no signaling payload or credentials.
+rrc:
+  title: RRC state, procedures and applicable timer histories
+  fields:
+    rrc_procedure_records: Matched permissible UE/network RRC setup, reconfiguration, resume, release, re-establishment, AS security outcome and completion stages with context, state and request/result association; no security material.
+    rrc_timer_state_records: Effective applicable timer/counter identity, configured semantics, start/reset/expiry, UE radio state, actual recovery or fallback and observation completeness.
+    broadcast_context_records: Effective eligible system information, cell suitability, access barring/category evaluation, scheduled or on-demand acquisition and decode outcome; no customer identity.
+rach:
+  title: Mode-specific random access opportunity and stage outcomes
+  fields:
+    rach_opportunity_records: Actual eligible configured PRACH/response resource and beam/occasion, attempt and capture coverage, contention-based or contention-free mode, two-step or four-step applicability and fallback mapping.
+    rach_stage_records: Qualified paired transmit, preamble detection, response/grant receipt, initial payload or Msg3 reception, contention resolution or MsgB and completion/timeout outcomes with correlated attempt identity.
+    rach_pressure_records: Existing demand, opportunity occupancy, detected collisions or repeat/deferral history and response scheduling or processing context, distinguished from weak-link, missing response and missing observations.
+admission:
+  title: Qualified admission request and resource disposition
+  fields:
+    admission_request_records: Eligible requested UE/context/session/flow/bearer or target resource, actual scope, feature/service requirement, decision stage and permitted cause category.
+    admission_capacity_records: Time-aligned applicable context/resource quota, processing or radio resource state and explicit accept/reject/deferral disposition, including comparator scope and intended restrictions.
+    admission_policy_context: Effective approved eligibility and admission policy metadata and compatible cohort comparison; never imply that rejection is a capacity fault.
+budget:
+  title: Usable capacity, control accounting and effective service budget
+  fields:
+    resource_budget_records: Actual nominal and usable directional symbol/PRB/control/CCE/CORESET and processing opportunity, reserved or unavailable time, overhead classification and eligible resource denominator.
+    resource_cost_records: Matched occupied resource-time, new payload, retransmission/repetition, reference/control/reserved use, per-layer/per-cohort allocation and non-overlap accounting.
+    capacity_margin_records: Explicitly qualified observed demand/service margin, available resource classes, occupancy and context capacity limits, measurement scope, availability and comparison uncertainty; nominal idle resources do not establish transferability.
+core:
+  title: Core procedure, context and permitted service eligibility
+  fields:
+    core_procedure_records: Actual applicable NAS registration, authentication, identity, security, service request and PDU session stage outcomes, endpoint receipt, response, failure or timeout reason classes, and trace coverage; no keys, identifiers or authentication payloads.
+    session_resource_records: Correlated permitted session, bearer, QoS-flow and tunnel resource setup/change/release outcome, partial success and service path/context ownership.
+    core_eligibility_records: Effective approved eligibility and restriction context, procedure/timer/backoff semantics, area/service class and endpoint processing state; use non-identifying approved metadata only.
+paging:
+  title: Idle and inactive paging service-intent and response lineage
+  fields:
+    paging_scope_records: Authorized aggregate qualified service intent, paging request and actual core-idle versus RAN-inactive context owner, target scope and expected opportunity.
+    paging_stage_records: Existing correlated network/radio paging transmission, UE monitoring or receipt, movement/context and eligible response/resume outcome; distinguish successful other-cell resume and capture uncertainty.
+alarms:
+  title: Authoritative alarm state, events and collection coverage
+  fields:
+    alarm_state_records: Permitted alarm identity and scope, authoritative raise/clear state, effective timestamp and distinct episode, acknowledge/update semantics, duplicates, replay and ordering.
+    alarm_coverage_records: Independent alarm feed coverage, collection state, lineage and censoring, matched qualified independent operational/service comparison; absence requires known monitored scope.
+dep:
+  title: Actual infrastructure dependencies and scoped impairment
+  fields:
+    dependency_relationship_records: Effective verified serving-resource to node, component, association, power, transport or service dependency mapping, deployment applicability and shared dependency identity.
+    dependency_state_records: Independently observed dependency health/state, reset, outage or restoration intervals, affected and independent unaffected object membership; no inferred cause from coincidence.
+hproc:
+  title: Directional MAC transport-block lineage and decoding history
+  fields:
+    tb_identity_records: Actual direction, cell-group/BWP/carrier, process identifier, codeword/layer, NDI and applicable configuration/reset boundary, matched grant and distinct block or unresolved identity.
+    tb_attempt_records: Verified first/new, configured repetition, retransmission, RV, format/MCS/TBS, slot and allocation lineage, transmit/detect/CRC outcome, process occupancy/release and observed lifetime; distinguish unknown and DTX.
+    tb_delivery_records: Independently corroborated block or cross-layer delivery/recovery disposition and observation completeness, elapsed time, conditional recovery and rate-matching/CSI decision context; never infer a universal retry limit.
+hfb:
+  title: HARQ feedback obligation, mapping and control reception
+  fields:
+    feedback_mapping_records: Actual assignment-to-feedback obligation, codebook/bit/codeword association, applicable timing, bundling, multiplexing and eligibility including alternate PUCCH/PUSCH opportunity.
+    feedback_event_records: Independent UE data decode outcome, expected feedback transmission and network reception/decode disposition, ACK/NACK/DTX or ambiguous status, deferral and capture coverage; absent feedback is not failed data.
+rlm:
+  title: Link monitoring, failure trigger and recovery lineage
+  fields:
+    rlm_event_records: Applicable cell-group/resource, radio-link monitoring in-sync/out-of-sync indications, qualified counter and timer start/reset/expiry, declared failure trigger and trace coverage.
+    rlm_recovery_records: Actual restoration, beam/recovery/access/mobility stage and service follow-up; separate recovered monitoring episodes from failure declarations and independently qualify alternative triggers.
+drx:
+  title: Applicable UE monitoring and active-time state
+  fields:
+    monitoring_state_records: Effective applicable DRX and connected/idle/inactive monitoring context, active-time/timer state, configured opportunities and actual eligible monitored occasions.
+    monitoring_event_records: Matched scheduling, reception and retransmission/feedback occasion, intended inactivity, demand and handling of wake or state changes with independent observation coverage.

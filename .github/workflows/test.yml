@@ -124,4 +124,6 @@ jobs:
           aiku review-source-discovery --inventory examples/discovery/inventory.json --request examples/discovery/request.json --vendor-draft "$work/vendor.json" --review examples/discovery/review.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities --output "$work/binding-draft.json"
       - run: python scripts/build_ran_evidence_v023.py --check
       - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.9.yaml
-      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.23.json /tmp/aiku-logical-coverage.json
+      - run: python scripts/build_ran_evidence_v024.py --check
+      - run: aiku validate-capabilities --catalog examples/capabilities/telecom-v0.10.yaml
+      - run: aiku evidence-coverage --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities > /tmp/aiku-logical-coverage.json && diff examples/coverage/logical-v0.24.json /tmp/aiku-logical-coverage.json
