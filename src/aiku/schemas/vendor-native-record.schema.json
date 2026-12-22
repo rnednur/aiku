@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiku:0.21:vendor-native-record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "native_id",
+    "kind",
+    "software",
+    "unit",
+    "definition",
+    "object_scope",
+    "dependencies_known",
+    "dependencies",
+    "details"
+  ],
+  "properties": {
+    "native_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "counter",
+        "parameter",
+        "feature",
+        "state",
+        "record",
+        "aggregate"
+      ]
+    },
+    "software": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "object_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dependencies_known": {
+      "type": "boolean"
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "relation"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "requires",
+              "excludes"
+            ]
+          }
+        }
+      }
+    },
+    "details": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "aggregation",
+            "reset",
+            "denominator"
+          ],
+          "properties": {
+            "aggregation": {
+              "enum": [
+                "sum",
+                "delta",
+                "gauge",
+                "ratio",
+                "distribution",
+                "distinct",
+                "other"
+              ]
+            },
+            "reset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "denominator": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value_type"
+          ],
+          "properties": {
+            "value_type": {
+              "enum": [
+                "boolean",
+                "integer",
+                "number",
+                "enum",
+                "text"
+              ]
+            },
+            "allowed_values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "minimum": {
+              "type": "number"
+            },
+            "maximum": {
+              "type": "number"
+            },
+            "documented_default": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lifecycle"
+          ],
+          "properties": {
+            "lifecycle": {
+              "enum": [
+                "available",
+                "conditional",
+                "deprecated",
+                "unknown"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {}
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "counter",
+              "aggregate"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "details": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "aggregation",
+              "reset",
+              "denominator"
+            ],
+            "properties": {
+              "aggregation": {
+                "enum": [
+                  "sum",
+                  "delta",
+                  "gauge",
+                  "ratio",
+                  "distribution",
+                  "distinct",
+                  "other"
+                ]
+              },
+              "reset": {
+                "type": "string",
+                "minLength": 1
+              },
+              "denominator": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "parameter"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "details": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value_type"
+            ],
+            "properties": {
+              "value_type": {
+                "enum": [
+                  "boolean",
+                  "integer",
+                  "number",
+                  "enum",
+                  "text"
+                ]
+              },
+              "allowed_values": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "minimum": {
+                "type": "number"
+              },
+              "maximum": {
+                "type": "number"
+              },
+              "documented_default": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "feature"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "details": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lifecycle"
+            ],
+            "properties": {
+              "lifecycle": {
+                "enum": [
+                  "available",
+                  "conditional",
+                  "deprecated",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "record",
+              "state"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "details": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {}
+          }
+        }
+      }
+    }
+  ]
+}

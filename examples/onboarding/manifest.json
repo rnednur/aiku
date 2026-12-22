@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "batch_id": "synthetic.onboarding.pilot",
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "documents": [
+    {
+      "id": "synthetic.doc.dictionary",
+      "version": "1.0.0",
+      "title": "Invented dictionary_jsonl example",
+      "path": "dictionary.jsonl",
+      "sha256": "fbf94e466c0d1d4e3af259d79fbb1db6031b5a4dafe52c0293d070230944bc9f",
+      "format": "dictionary_jsonl",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      }
+    },
+    {
+      "id": "synthetic.doc.manual",
+      "version": "1.0.0",
+      "title": "Invented manual_text example",
+      "path": "manual.txt",
+      "sha256": "28ffed7d388dcd98fcd883e96b5ac623172af5256fc90427d3a161b8f9e93cf3",
+      "format": "manual_text",
+      "context": {
+        "vendor": "synthetic-fixture",
+        "product": "synthetic-fixture",
+        "software": "1.0.0",
+        "technology": "NR"
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "document": {
+        "id": "synthetic.doc.manual",
+        "version": "1.0.0"
+      },
+      "line_start": 2,
+      "line_end": 3,
+      "quote": "Synthetic grant event: records actual grants by eligible secondary leg, direction and session; no scheduled-intent-only rows.\nThe synthetic entry is scoped to software 1.0.0.",
+      "record": {
+        "native_id": "synthetic.grant.outcome",
+        "kind": "record",
+        "software": "1.0.0",
+        "unit": "record",
+        "definition": "Actual grants by eligible secondary leg, direction and session; no scheduled-intent-only rows.",
+        "object_scope": "synthetic secondary-leg and session",
+        "dependencies_known": true,
+        "dependencies": [
+          {
+            "target": "synthetic.feature.dual_leg",
+            "relation": "requires"
+          }
+        ],
+        "details": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,1269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiku:0.21:vendor-draft-overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "overlay_id",
+    "version",
+    "context",
+    "intake_digest",
+    "review_digest",
+    "candidate_reviews",
+    "source_mappings",
+    "evidence_targets",
+    "draft_only",
+    "collection_authorized",
+    "execution_authorized",
+    "synthetic_overlay",
+    "synthetic_export_blockers",
+    "draft_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "enum": [
+        "synthetic",
+        "private_review"
+      ]
+    },
+    "overlay_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vendor",
+        "product",
+        "software",
+        "technology"
+      ],
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "software": {
+          "type": "string",
+          "minLength": 1
+        },
+        "technology": {
+          "enum": [
+            "NR",
+            "LTE"
+          ]
+        },
+        "hardware": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "intake_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "review_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "candidate_reviews": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_id",
+          "native_id",
+          "decision",
+          "applicable",
+          "reasons",
+          "ready_for_draft"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "native_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "accept",
+              "reject",
+              "needs_info"
+            ]
+          },
+          "applicable": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "review": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate_id",
+              "decision",
+              "reason",
+              "reviewer"
+            ],
+            "properties": {
+              "candidate_id": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "decision": {
+                "enum": [
+                  "accept",
+                  "reject",
+                  "needs_info"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reviewer": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              }
+            }
+          },
+          "ready_for_draft": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "source_mappings": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "reasons",
+          "ready_for_draft"
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            }
+          },
+          "reasons": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "candidate_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "normalization_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewer": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "definitions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "record",
+                "provenance",
+                "applicable",
+                "document_context",
+                "semantic_digest",
+                "candidate_id"
+              ],
+              "properties": {
+                "record": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "native_id",
+                    "kind",
+                    "software",
+                    "unit",
+                    "definition",
+                    "object_scope",
+                    "dependencies_known",
+                    "dependencies",
+                    "details"
+                  ],
+                  "properties": {
+                    "native_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "kind": {
+                      "enum": [
+                        "counter",
+                        "parameter",
+                        "feature",
+                        "state",
+                        "record",
+                        "aggregate"
+                      ]
+                    },
+                    "software": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "definition": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "object_scope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "dependencies_known": {
+                      "type": "boolean"
+                    },
+                    "dependencies": {
+                      "type": "array",
+                      "minItems": 0,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "target",
+                          "relation"
+                        ],
+                        "properties": {
+                          "target": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "relation": {
+                            "enum": [
+                              "requires",
+                              "excludes"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "details": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "aggregation",
+                            "reset",
+                            "denominator"
+                          ],
+                          "properties": {
+                            "aggregation": {
+                              "enum": [
+                                "sum",
+                                "delta",
+                                "gauge",
+                                "ratio",
+                                "distribution",
+                                "distinct",
+                                "other"
+                              ]
+                            },
+                            "reset": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "denominator": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "value_type"
+                          ],
+                          "properties": {
+                            "value_type": {
+                              "enum": [
+                                "boolean",
+                                "integer",
+                                "number",
+                                "enum",
+                                "text"
+                              ]
+                            },
+                            "allowed_values": {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "minimum": {
+                              "type": "number"
+                            },
+                            "maximum": {
+                              "type": "number"
+                            },
+                            "documented_default": {
+                              "type": [
+                                "string",
+                                "boolean",
+                                "number"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "lifecycle"
+                          ],
+                          "properties": {
+                            "lifecycle": {
+                              "enum": [
+                                "available",
+                                "conditional",
+                                "deprecated",
+                                "unknown"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [],
+                          "properties": {}
+                        }
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "counter",
+                              "aggregate"
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "details": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "aggregation",
+                              "reset",
+                              "denominator"
+                            ],
+                            "properties": {
+                              "aggregation": {
+                                "enum": [
+                                  "sum",
+                                  "delta",
+                                  "gauge",
+                                  "ratio",
+                                  "distribution",
+                                  "distinct",
+                                  "other"
+                                ]
+                              },
+                              "reset": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "denominator": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "parameter"
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "details": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "value_type"
+                            ],
+                            "properties": {
+                              "value_type": {
+                                "enum": [
+                                  "boolean",
+                                  "integer",
+                                  "number",
+                                  "enum",
+                                  "text"
+                                ]
+                              },
+                              "allowed_values": {
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "minimum": {
+                                "type": "number"
+                              },
+                              "maximum": {
+                                "type": "number"
+                              },
+                              "documented_default": {
+                                "type": [
+                                  "string",
+                                  "boolean",
+                                  "number"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "feature"
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "details": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "lifecycle"
+                            ],
+                            "properties": {
+                              "lifecycle": {
+                                "enum": [
+                                  "available",
+                                  "conditional",
+                                  "deprecated",
+                                  "unknown"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "record",
+                              "state"
+                            ]
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "details": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [],
+                            "properties": {}
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "provenance": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "document",
+                    "document_sha256",
+                    "line_start",
+                    "line_end",
+                    "excerpt_sha256",
+                    "method"
+                  ],
+                  "properties": {
+                    "document": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "version"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "document_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "line_start": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "line_end": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "excerpt_sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "method": {
+                      "enum": [
+                        "structured_dictionary",
+                        "external_proposal"
+                      ]
+                    }
+                  }
+                },
+                "applicable": {
+                  "type": "boolean"
+                },
+                "document_context": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "vendor",
+                    "product",
+                    "software",
+                    "technology"
+                  ],
+                  "properties": {
+                    "vendor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "product": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "software": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "technology": {
+                      "enum": [
+                        "NR",
+                        "LTE"
+                      ]
+                    },
+                    "hardware": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "semantic_digest": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "candidate_id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          },
+          "ready_for_draft": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "evidence_targets": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "unit_revision",
+          "evidence_id",
+          "harness_recipe",
+          "route",
+          "required_sources",
+          "applicable",
+          "missing_or_blocked_sources",
+          "ready_for_draft"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "unit_revision": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "evidence_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "harness_recipe": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            }
+          },
+          "route": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "recipe_id",
+              "capability_id",
+              "catalog_id",
+              "binding_id",
+              "output_metric",
+              "recipe_version",
+              "capability_version",
+              "catalog_version",
+              "binding_version",
+              "unit",
+              "scope_fields",
+              "source_contracts"
+            ],
+            "properties": {
+              "recipe_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "capability_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "catalog_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "binding_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "output_metric": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "recipe_version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "capability_version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "catalog_version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "binding_version": {
+                "type": "string",
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              },
+              "unit": {
+                "const": "flag"
+              },
+              "scope_fields": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                    },
+                    "type": {
+                      "enum": [
+                        "opaque_token",
+                        "timestamp",
+                        "direction",
+                        "integer",
+                        "number",
+                        "enum",
+                        "text"
+                      ]
+                    }
+                  }
+                }
+              },
+              "source_contracts": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "version"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                    },
+                    "version": {
+                      "type": "string",
+                      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required_sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "applicable": {
+            "type": "boolean"
+          },
+          "missing_or_blocked_sources": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                }
+              ],
+              "items": false,
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "ready_for_draft": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "draft_only": {
+      "const": true
+    },
+    "collection_authorized": {
+      "const": false
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "synthetic_overlay": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "mode",
+            "overlay_id",
+            "version",
+            "context",
+            "documents",
+            "source_mappings",
+            "evidence_mappings"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "0.1"
+            },
+            "mode": {
+              "const": "synthetic"
+            },
+            "overlay_id": {
+              "type": "string",
+              "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "context": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "vendor",
+                "product",
+                "software",
+                "technology"
+              ],
+              "properties": {
+                "vendor": {
+                  "type": "string",
+                  "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                },
+                "product": {
+                  "type": "string",
+                  "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                },
+                "software": {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                "technology": {
+                  "enum": [
+                    "NR",
+                    "LTE"
+                  ]
+                },
+                "hardware": {
+                  "type": "string",
+                  "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                }
+              }
+            },
+            "documents": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "version",
+                  "title",
+                  "access"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                  },
+                  "version": {
+                    "type": "string",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "access": {
+                    "const": "synthetic_fixture"
+                  }
+                }
+              }
+            },
+            "source_mappings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "document",
+                  "locator",
+                  "native_fields",
+                  "normalization_notes"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      }
+                    }
+                  },
+                  "document": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      }
+                    }
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "native_fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "kind",
+                        "unit",
+                        "semantics"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                        },
+                        "kind": {
+                          "enum": [
+                            "counter",
+                            "parameter",
+                            "state",
+                            "record",
+                            "aggregate"
+                          ]
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "semantics": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    }
+                  },
+                  "normalization_notes": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "evidence_mappings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "unit_id",
+                  "unit_revision",
+                  "evidence_id",
+                  "route",
+                  "harness_recipe"
+                ],
+                "properties": {
+                  "unit_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                  },
+                  "unit_revision": {
+                    "type": "string",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                  },
+                  "evidence_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                  },
+                  "route": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "recipe_id",
+                      "capability_id",
+                      "catalog_id",
+                      "binding_id",
+                      "output_metric",
+                      "recipe_version",
+                      "capability_version",
+                      "catalog_version",
+                      "binding_version",
+                      "unit",
+                      "scope_fields",
+                      "source_contracts"
+                    ],
+                    "properties": {
+                      "recipe_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "capability_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "catalog_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "binding_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "output_metric": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                      },
+                      "recipe_version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      },
+                      "capability_version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      },
+                      "catalog_version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      },
+                      "binding_version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      },
+                      "unit": {
+                        "const": "flag"
+                      },
+                      "scope_fields": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "type"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                            },
+                            "type": {
+                              "enum": [
+                                "opaque_token",
+                                "timestamp",
+                                "direction",
+                                "integer",
+                                "number",
+                                "enum",
+                                "text"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "source_contracts": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "version"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+                            },
+                            "version": {
+                              "type": "string",
+                              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "harness_recipe": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "version"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+                      },
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "synthetic_export_blockers": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "draft_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "private_review"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "synthetic_overlay": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

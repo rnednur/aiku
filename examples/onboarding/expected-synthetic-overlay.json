@@ -1,0 +1,232 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "overlay_id": "synthetic.vendor.onboarded",
+  "version": "0.1.0",
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "documents": [
+    {
+      "id": "synthetic.doc.dictionary",
+      "version": "1.0.0",
+      "title": "Invented dictionary_jsonl example",
+      "access": "synthetic_fixture"
+    },
+    {
+      "id": "synthetic.doc.manual",
+      "version": "1.0.0",
+      "title": "Invented manual_text example",
+      "access": "synthetic_fixture"
+    }
+  ],
+  "source_mappings": [
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.dictionary",
+        "version": "1.0.0"
+      },
+      "locator": "lines 2-2 (05d16d4c0e38a248d43215f74f14459b9c22c16740b6315733d7fb3efc8fcdfd)",
+      "native_fields": [
+        {
+          "id": "synthetic.bearer.leg_role",
+          "kind": "parameter",
+          "unit": "enum",
+          "semantics": "Effective secondary-leg eligibility by bearer role."
+        }
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness."
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.dictionary",
+        "version": "1.0.0"
+      },
+      "locator": "lines 4-4 (955ed1f35f77e281c33131c8416b85c61a416a8281952616012d39f9e69b2ee4)",
+      "native_fields": [
+        {
+          "id": "synthetic.delivery.unique",
+          "kind": "counter",
+          "unit": "byte",
+          "semantics": "Unique useful payload; duplicates excluded."
+        }
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness."
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.dictionary",
+        "version": "1.0.0"
+      },
+      "locator": "lines 3-3 (03b7068e5c515975f811450ae20f0db45746e61d2b35e4fbbffee1dd2e8eee53)",
+      "native_fields": [
+        {
+          "id": "synthetic.eligible.backlog",
+          "kind": "aggregate",
+          "unit": "byte",
+          "semantics": "Eligible backlog for the effective leg at sampled time."
+        }
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness."
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.manual",
+        "version": "1.0.0"
+      },
+      "locator": "lines 2-3 (3109c0c80fcf2bc6d554ebe42ea9d16a9d5221a91de5dd3befe51d0a247bdc4d)",
+      "native_fields": [
+        {
+          "id": "synthetic.grant.outcome",
+          "kind": "record",
+          "unit": "record",
+          "semantics": "Actual grants by eligible secondary leg, direction and session; no scheduled-intent-only rows."
+        }
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness."
+    }
+  ],
+  "evidence_mappings": [
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.correlate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_corroboration",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.discriminate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_discriminator",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "intake_digest": "8b33e00dc671ff64249e97a862885e55f9da5663cf360d8ea3faa4bd78bf5ec4",
+  "overlay_id": "synthetic.vendor.onboarded",
+  "overlay_version": "0.1.0",
+  "decisions": [
+    {
+      "candidate_id": "632a84696e04b2c9404c814390bffdd07fcc4429c8836b8836df31c36f9f5338",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "a1603ca450a449385dbfde74ab9a7853108c2959ed91c83c96dd8584d192295e",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "8394c7a5d9547394928666b3043ec3c58ae6843b3a2cd5cd0b64cc0f91d80492",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "12260c8a2b1d7afdf2baa0010ba1c884644eb3e3589ab8978ec18acf5182a589",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "651fbce69bbd83934f9bf7ea560a7c49ec2aeb46fe9f759c05c286749201c96e",
+      "decision": "reject",
+      "reason": "Invented reviewer resolves semantic conflict or inapplicability.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "cb7db3521454dd5e0fab3214061cadf017b3785d46723be2f5e8ee9419da4ff4",
+      "decision": "reject",
+      "reason": "Invented reviewer resolves semantic conflict or inapplicability.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "1e101ef380298eacde074932ba91b340ac2bef2e61693ab32b451c9737fe50c3",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "candidate_id": "50e8bdee176c1be20a95a15ce88c01c552e80759ebb72c6aa3ac9d760b880d53",
+      "decision": "accept",
+      "reason": "Invented reviewer attests to candidate definition; no operational approval.",
+      "reviewer": "synthetic.reviewer"
+    }
+  ],
+  "source_mappings": [
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "candidate_ids": [
+        "a1603ca450a449385dbfde74ab9a7853108c2959ed91c83c96dd8584d192295e"
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "candidate_ids": [
+        "8394c7a5d9547394928666b3043ec3c58ae6843b3a2cd5cd0b64cc0f91d80492"
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "candidate_ids": [
+        "50e8bdee176c1be20a95a15ce88c01c552e80759ebb72c6aa3ac9d760b880d53"
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness.",
+      "reviewer": "synthetic.reviewer"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "candidate_ids": [
+        "12260c8a2b1d7afdf2baa0010ba1c884644eb3e3589ab8978ec18acf5182a589"
+      ],
+      "normalization_notes": "Synthetic manual review; validate object, release, time window, grain and quality in the external harness.",
+      "reviewer": "synthetic.reviewer"
+    }
+  ],
+  "evidence_targets": [
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e2",
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      },
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.correlate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_corroboration",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e3",
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      },
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.discriminate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_discriminator",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      }
+    }
+  ]
+}

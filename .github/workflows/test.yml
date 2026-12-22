@@ -111,3 +111,9 @@ jobs:
       - run: aiku validate-overlay --overlay examples/integration/vendor-overlay.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
       - run: aiku compile-evidence --overlay examples/integration/vendor-overlay.json --request examples/integration/request.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
       - run: aiku replay-evidence --overlay examples/integration/vendor-overlay.json --request examples/integration/request.json --results examples/integration/results.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+      - run: |
+          work=$(mktemp -d)
+          aiku vendor-intake --manifest examples/onboarding/manifest.json --documents-root examples/onboarding/documents --output "$work/intake.json"
+          aiku review-vendor-intake --manifest examples/onboarding/manifest.json --documents-root examples/onboarding/documents --review examples/onboarding/review.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities --output "$work/draft.json" --synthetic-overlay-output "$work/overlay.json"
+          diff examples/onboarding/expected-synthetic-overlay.json "$work/overlay.json"
+          aiku validate-overlay --overlay "$work/overlay.json" --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities

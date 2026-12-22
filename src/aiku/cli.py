@@ -12,6 +12,7 @@ from .coverage import audit_coverage, load_corpus
 from .evaluation import score_files
 from .investigation import plan_files
 from .integration import integration_files
+from .onboarding import onboarding_files
 
 
 def main(argv=None):
@@ -83,8 +84,34 @@ def main(argv=None):
             integration.add_argument('--request', required=True)
         if name == 'replay-evidence':
             integration.add_argument('--results', required=True)
+    for name, description in (
+        ('vendor-intake', 'Extract a local document dictionary and anchor candidate claims'),
+        ('review-vendor-intake', 'Review local source claims and propose draft vendor mappings'),
+    ):
+        intake_parser = commands.add_parser(name, help=description)
+        intake_parser.add_argument('--manifest', required=True)
+        intake_parser.add_argument('--documents-root', required=True)
+        intake_parser.add_argument('--output', required=True)
+        if name == 'review-vendor-intake':
+            intake_parser.add_argument('--review', required=True)
+            intake_parser.add_argument('--packs-root', required=True)
+            intake_parser.add_argument('--bindings-root', required=True)
+            intake_parser.add_argument('--catalog-root', required=True)
+            intake_parser.add_argument('--synthetic-overlay-output', help='Optional synthetic-only v0.20 overlay export')
     args = parser.parse_args(argv)
     try:
+        if args.command in ('vendor-intake', 'review-vendor-intake'):
+            # Do not print errors that may include real document text, names or paths.
+            try:
+                summary = onboarding_files(args.manifest, args.documents_root, args.output,
+                    getattr(args, 'review', None), getattr(args, 'packs_root', None),
+                    getattr(args, 'bindings_root', None), getattr(args, 'catalog_root', None),
+                    getattr(args, 'synthetic_overlay_output', None))
+            except (PackError, ValueError, OSError, TypeError, KeyError):
+                print('AIKU: local onboarding failed; check input schemas, file rights, pins, exact excerpts, review and output paths. Input values withheld.', file=sys.stderr)
+                return 2
+            print(json.dumps(summary, indent=2))
+            return 0
         if args.command in ('validate-overlay', 'compile-evidence', 'replay-evidence'):
             print(json.dumps(integration_files(args.overlay, args.packs_root, args.bindings_root,
                 args.catalog_root, getattr(args, 'request', None), getattr(args, 'results', None)),
