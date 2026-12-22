@@ -1,0 +1,676 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiku:0.31:calculation-definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mode",
+    "definition_id",
+    "version",
+    "catalog",
+    "overlay_digest",
+    "criteria",
+    "sources",
+    "targets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "mode": {
+      "const": "synthetic"
+    },
+    "definition_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "overlay_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "values"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^synthetic[._-][a-zA-Z0-9_.-]+$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bin_seconds",
+            "min_eligible_samples_per_bin",
+            "min_rf_samples_per_bin",
+            "throughput_drop_fraction",
+            "sustained_bin_fraction",
+            "prb_utilization_floor",
+            "backlog_time_fraction_floor",
+            "dl_symbol_fraction_drop",
+            "normal_cqi_cdf_distance_max",
+            "low_cqi_cutoff",
+            "low_cqi_share_increase",
+            "median_cqi_drop",
+            "rsrp_median_drop_db",
+            "bler_increase",
+            "bler_normal_abs_delta_max",
+            "harq_resource_fraction_increase",
+            "feedback_invalid_fraction_increase",
+            "ul_control_decode_failure_increase",
+            "scheduler_relative_drop",
+            "scheduler_peer_ratio_max",
+            "control_occupancy_increase",
+            "control_headroom_floor",
+            "prb_headroom_floor",
+            "rlc_retx_ratio_increase",
+            "rlc_expiry_fraction_increase",
+            "pdcp_discard_fraction_increase",
+            "pdcp_queue_age_ratio_increase",
+            "grant_wait_increase_ms",
+            "pdcp_reordering_wait_increase_ms",
+            "path_delay_diff_increase_ms",
+            "min_events_per_bin",
+            "min_wait_samples_per_bin",
+            "mcs_median_delta",
+            "rank_median_drop",
+            "beam_event_impairment_excess",
+            "beam_gap_increase_db",
+            "beam_serving_drop_db",
+            "csi_age_increase_ms",
+            "csi_freshness_limit_ms",
+            "channel_change_increase_db",
+            "active_bwp_relative_deficit",
+            "scell_inactive_fraction_floor",
+            "scell_rsrp_floor_dbm",
+            "scell_rsrp_drop_limit_db",
+            "peer_goodput_stability_limit",
+            "device_drop_excess",
+            "device_ceiling_relative_deficit",
+            "dc_aligned_fraction_floor",
+            "scell_sinr_floor_db",
+            "scell_sinr_drop_limit_db",
+            "sinr_median_drop_db",
+            "rsrp_stability_limit_db",
+            "neighbor_corr_abs_min",
+            "neighbor_load_range_min",
+            "neighbor_matched_range_max",
+            "tdd_clock_uncertainty_max_us",
+            "tdd_opposite_pattern_floor",
+            "tdd_overlap_impairment_excess",
+            "drx_impairment_excess",
+            "measurement_gap_impairment_excess",
+            "ho_interruption_excess",
+            "min_mobility_ue_seconds_per_bin",
+            "ho_rate_increase_per_ue_hour",
+            "pingpong_window_seconds",
+            "pingpong_fraction_increase",
+            "mobility_position_uncertainty_max_m",
+            "mobility_speed_uncertainty_max_mps",
+            "mobility_speed_upper_mps",
+            "mobility_displacement_upper_m",
+            "mobility_low_sample_fraction"
+          ],
+          "properties": {
+            "bin_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 86400
+            },
+            "min_eligible_samples_per_bin": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "min_rf_samples_per_bin": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "throughput_drop_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "sustained_bin_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "prb_utilization_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "backlog_time_fraction_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "dl_symbol_fraction_drop": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "normal_cqi_cdf_distance_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "low_cqi_cutoff": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 15
+            },
+            "low_cqi_share_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "median_cqi_drop": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 15
+            },
+            "rsrp_median_drop_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "bler_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "bler_normal_abs_delta_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "harq_resource_fraction_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "feedback_invalid_fraction_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "ul_control_decode_failure_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "scheduler_relative_drop": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "scheduler_peer_ratio_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "control_occupancy_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "control_headroom_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "prb_headroom_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "rlc_retx_ratio_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10,
+              "exclusiveMinimum": 0
+            },
+            "rlc_expiry_fraction_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "pdcp_discard_fraction_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "pdcp_queue_age_ratio_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "grant_wait_increase_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "pdcp_reordering_wait_increase_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "path_delay_diff_increase_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "min_events_per_bin": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            },
+            "min_wait_samples_per_bin": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "mcs_median_delta": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            },
+            "rank_median_drop": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "beam_event_impairment_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "beam_gap_increase_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "beam_serving_drop_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "csi_age_increase_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "csi_freshness_limit_ms": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "channel_change_increase_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 200,
+              "exclusiveMinimum": 0
+            },
+            "active_bwp_relative_deficit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "scell_inactive_fraction_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "scell_rsrp_floor_dbm": {
+              "type": "number",
+              "minimum": -200,
+              "maximum": 100
+            },
+            "scell_rsrp_drop_limit_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "peer_goodput_stability_limit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "device_drop_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "device_ceiling_relative_deficit": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "dc_aligned_fraction_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "scell_sinr_floor_db": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "scell_sinr_drop_limit_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "sinr_median_drop_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "rsrp_stability_limit_db": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "neighbor_corr_abs_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "neighbor_load_range_min": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "neighbor_matched_range_max": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "tdd_clock_uncertainty_max_us": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "tdd_opposite_pattern_floor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "tdd_overlap_impairment_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "drx_impairment_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "measurement_gap_impairment_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "ho_interruption_excess": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "min_mobility_ue_seconds_per_bin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000,
+              "exclusiveMinimum": 0
+            },
+            "ho_rate_increase_per_ue_hour": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000,
+              "exclusiveMinimum": 0
+            },
+            "pingpong_window_seconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 86400,
+              "exclusiveMinimum": 0
+            },
+            "pingpong_fraction_increase": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            },
+            "mobility_position_uncertainty_max_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "mobility_speed_uncertainty_max_mps": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "mobility_speed_upper_mps": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "exclusiveMinimum": 0
+            },
+            "mobility_displacement_upper_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 10000,
+              "exclusiveMinimum": 0
+            },
+            "mobility_low_sample_fraction": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "contract_digest"
+        ],
+        "properties": {
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            }
+          },
+          "contract_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 140,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit_id",
+          "unit_revision",
+          "evidence_id",
+          "route_digest",
+          "predicate_digest",
+          "capability_digest",
+          "calculator"
+        ],
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "unit_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+          },
+          "route_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "predicate_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "capability_digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "calculator": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

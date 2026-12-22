@@ -105,6 +105,11 @@ def _field_value(value, kind):
         return isinstance(value, str) and value.startswith('synthetic-')
     if kind in ('hist','mcs_hist'):
         return isinstance(value,list) and len(value)==(16 if kind=='hist' else 32) and all(type(v) is int and 0<=v<=10**9 for v in value)
+    if kind in ('binary_vector','direction_vector'):
+        allowed=(0,1) if kind=='binary_vector' else (0,1,2)
+        return isinstance(value,list) and 0<len(value)<=10000 and all(type(v) is int and v in allowed for v in value)
+    if kind == 'fraction_samples':
+        return isinstance(value,list) and 0<len(value)<=10000 and all(type(v) in (int,float) and 0<=v<=1 for v in value)
     if kind == 'rank_hist':
         return isinstance(value,list) and len(value)==8 and all(type(v) is int and 0<=v<=10**9 for v in value)
     if kind == 'integer_vector':
@@ -427,6 +432,9 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.4.0':
+        from .calculation_v031 import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
     if isinstance(definition,dict) and definition.get('version')=='0.3.0':
         from .calculation_v030 import FAMILY
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
