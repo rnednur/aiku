@@ -103,10 +103,18 @@ def _field_value(value, kind):
         return type(value) in ((int,) if kind == 'int' else (int, float)) and 0 <= value <= 10**15 and (value == 0 or value >= 0.000001)
     if kind == 'token':
         return isinstance(value, str) and value.startswith('synthetic-')
-    if kind == 'hist':
-        return isinstance(value, list) and len(value) == 16 and all(type(v) is int and 0 <= v <= 10**9 for v in value)
-    return (isinstance(value, list) and 0 < len(value) <= 10000 and
-            all(type(v) in (int,float) and -200 <= v <= 100 for v in value))
+    if kind in ('hist','mcs_hist'):
+        return isinstance(value,list) and len(value)==(16 if kind=='hist' else 32) and all(type(v) is int and 0<=v<=10**9 for v in value)
+    if kind == 'mcs_indices':
+        return (isinstance(value,list) and 0<len(value)<=32 and
+                all(type(v) is int and 0<=v<=31 for v in value) and sorted(set(value))==value)
+    if kind == 'rsrp':
+        return (isinstance(value,list) and 0<len(value)<=10000 and
+                all(type(v) in (int,float) and -200<=v<=100 for v in value))
+    if kind == 'ms_samples':
+        return (isinstance(value,list) and 0<len(value)<=10000 and
+                all(type(v) in (int,float) and 0<=v<=10**9 and (v==0 or v>=0.000001) for v in value))
+    return False
 
 
 def load_pilot_contracts(pack_path, binding_path, catalog_path):
@@ -118,9 +126,11 @@ def load_pilot_contracts(pack_path, binding_path, catalog_path):
     return {(pack.manifest['pack_id'],pack.manifest['version']):pack}, routes, catalog
 
 
-def _validate_definition(definition, overlay, packs, routes, catalog):
-    validate_data(definition, 'calculation-definition')
-    if definition['version'] != VERSION or definition['catalog'] != {
+def _validate_definition(definition, overlay, packs, routes, catalog, *,
+                         definition_version=VERSION, definition_schema='calculation-definition',
+                         target_map=TARGETS, required_map=REQUIRED, metrics=METRICS, fields=FIELDS):
+    validate_data(definition, definition_schema)
+    if definition['version'] != definition_version or definition['catalog'] != {
             'id':catalog['catalog_id'],'version':catalog['version']}:
         raise PackError('Calculation definition version or exact catalog pin mismatch')
     if definition['overlay_digest'] != _digest(overlay):
@@ -131,23 +141,23 @@ def _validate_definition(definition, overlay, packs, routes, catalog):
     declared = _index(definition['sources'], lambda s:_key(s['source']), 'calculation source')
     targets = _index(definition['targets'], lambda t:(t['unit_id'],t['evidence_id']), 'calculation target')
     mappings = _index(overlay['evidence_mappings'], lambda m:(m['unit_id'],m['evidence_id']), 'overlay mapping')
-    if targets.keys() != TARGETS.keys() or mappings.keys() != targets.keys():
-        raise PackError('Definition must enumerate the exact v0.28 pilot target set')
+    if targets.keys() != target_map.keys() or mappings.keys() != targets.keys():
+        raise PackError('Definition must enumerate the exact versioned calculation target set')
     used = set()
     for (uid,eid), t in targets.items():
         unit = units.get(uid)
         route = routes.get(uid,{}).get(eid)
         predicate = next((e for e in unit['evidence'] if e['id']==eid),None) if unit else None
-        calc = TARGETS[(uid,eid)]
+        calc = target_map[(uid,eid)]
         if (not unit or not route or not predicate or t['unit_revision']!=unit['revision']
                 or t['route_digest']!=_digest(route) or t['predicate_digest']!=_digest(predicate)
                 or t['capability_digest']!=_digest(caps[route['capability_id']])
                 or t['calculator']!={'id':CALC_PREFIX+calc,'version':VERSION}
-                or route['output_metric'] != METRICS[calc]
+                or route['output_metric'] != metrics[calc]
                 or mappings[(uid,eid)]['harness_recipe']!=t['calculator']):
             raise PackError(f'Exact calculation target, predicate, capability or recipe mismatch: {uid}/{eid}')
         required = {_key(s) for s in route['source_contracts']}
-        expected = {(PREFIX+s,VERSION) for s in REQUIRED[calc]}
+        expected = {(PREFIX+s,VERSION) for s in required_map[calc]}
         if required != expected:
             raise PackError(f'Calculator source contracts differ from route: {uid}/{eid}')
         used |= required
@@ -160,7 +170,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog):
         if s['contract_digest'] != _digest(sources[k]):
             raise PackError('Calculation source contract digest mismatch')
         code=k[0].removeprefix(PREFIX)
-        expected={'synthetic.calc.'+code+'.'+field:spec[0] for field,spec in FIELDS[code].items()}
+        expected={'synthetic.calc.'+code+'.'+field:spec[0] for field,spec in fields[code].items()}
         actual={f['id']:f['unit'] for f in source_mappings[k]['native_fields']}
         if actual != expected:
             raise PackError('Synthetic field mappings differ from typed calculator inputs')
@@ -169,7 +179,8 @@ def _validate_definition(definition, overlay, packs, routes, catalog):
 
 class QualifiedBins:
     """Exact fixed closed comparison windows; bins are disjoint [start,end)."""
-    def __init__(self, snapshot, plan, definition, declared):
+    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS):
+        self.fields=fields
         validate_data(snapshot,'calculation-snapshot')
         if (snapshot['plan_digest']!=plan['plan_digest'] or snapshot['definition_digest']!=_digest(definition)
                 or snapshot['context']!=plan['context']):
@@ -212,7 +223,7 @@ class QualifiedBins:
                     raise PackError('Unexpected, overlapping or duplicate source bin')
                 records[phase,pair]=record
                 for field,datum in record['values'].items():
-                    spec=FIELDS[code].get(field)
+                    spec=self.fields[code].get(field)
                     if spec is None or datum['unit']!=spec[0] or not _field_value(datum['value'],spec[1]):
                         raise PackError(f'Invalid typed source field: {code}/{field}')
 
@@ -236,7 +247,7 @@ class QualifiedBins:
             values={}
             for f in fields:
                 value=record['values'][f]['value']
-                values[f]=_q(value) if FIELDS[code][f][1] in ('num','int') else value
+                values[f]=_q(value) if self.fields[code][f][1] in ('num','int') else value
             result.append(values)
         return result
 
@@ -410,16 +421,27 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
-    targets,declared=_validate_definition(definition,overlay,packs,routes,catalog)
+    if isinstance(definition,dict) and definition.get('version')=='0.2.0':
+        from .calculation_v029 import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
+    return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog)
+
+
+def _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,*,
+                      definition_version=VERSION,definition_schema='calculation-definition',
+                      target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS):
+    targets,declared=_validate_definition(definition,overlay,packs,routes,catalog,
+        definition_version=definition_version,definition_schema=definition_schema,target_map=target_map,
+        required_map=required_map,metrics=metrics,fields=fields)
     plan=compile_plan(overlay,request,packs,routes)
-    bins=QualifiedBins(snapshot,plan,definition,declared)
+    bins=QualifiedBins(snapshot,plan,definition,declared,fields)
     definition_digest=_digest(definition)
     snapshot_digest=_digest(snapshot)
     run_token='synthetic-calculation-'+_digest({'definition':definition_digest,'snapshot':snapshot_digest,'plan':plan['plan_digest']})
     results=[]
     traces=[]
     for row in plan['requests']:
-        calc=TARGETS[(row['unit_id'],row['evidence_id'])]
+        calc=target_map[(row['unit_id'],row['evidence_id'])]
         pins=row['route']['source_contracts']
         trace_refs=[{'source':pin,'trace_token':bins.sources[_key(pin)]['trace_token']}
                     for pin in pins if _key(pin) in bins.sources]
@@ -429,7 +451,7 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
         details={}
         try:
             bins.qualify_sources(row)
-            supported,details=CALCULATORS[calc](bins)
+            supported,details=calculators[calc](bins)
             result['state']='supported' if supported else 'refuted'
             result['observed_at']=min((bins.sources[_key(pin)]['observed_at'] for pin in pins),key=_stamp)
         except Unqualified as exc:
