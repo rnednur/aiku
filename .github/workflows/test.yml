@@ -108,3 +108,6 @@ jobs:
             aiku evidence-plan knowledge/packs/investigation-intelligence --unit "$unit" --observation "examples/evidence-bindings/$slug-unresolved.yaml" --bindings "$binding" --capabilities examples/capabilities/telecom-v0.8.yaml
           done
       - run: aiku investigation-plan --input examples/investigation/queue-snapshot.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+      - run: aiku validate-overlay --overlay examples/integration/vendor-overlay.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+      - run: aiku compile-evidence --overlay examples/integration/vendor-overlay.json --request examples/integration/request.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities
+      - run: aiku replay-evidence --overlay examples/integration/vendor-overlay.json --request examples/integration/request.json --results examples/integration/results.json --packs-root knowledge/packs --bindings-root examples/evidence-bindings --catalog-root examples/capabilities

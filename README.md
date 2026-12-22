@@ -217,3 +217,7 @@ aiku investigation-plan --input examples/investigation/queue-snapshot.json --pac
 ```
 
 The caller owns scoped trigger and candidate selection, policy and live execution. The snapshot planner validates exact revisions, prioritizes eligible cases, defers exact duplicates or budget-blocked cases, and proposes only unknown required evidence metadata for unresolved compatible candidates. It never authorizes collection or dispatch; see [contract and examples](docs/investigation-planning.md).
+
+### v0.20 synthetic vendor overlay and typed evidence handoff
+
+[Vendor overlay and evidence-result integration](docs/vendor-overlay-integration.md) introduces exact-pinned source-native metadata, versioned harness recipe mappings, typed evidence requests, safe collection grouping and deterministic result replay. The [synthetic pilot](examples/integration) exercises a partially bound multi-connectivity AIKU and a fully bound energy AIKU. It validates six evidence requests and ten logical source mappings; no actual vendor documents, connectors, execution engine or network data are provided. The 914 draft units and existing logical binding coverage are unchanged. Use `aiku validate-overlay`, `aiku compile-evidence` and `aiku replay-evidence` as described in the integration guide.

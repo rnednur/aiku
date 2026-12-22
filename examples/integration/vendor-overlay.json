@@ -1,0 +1,660 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "overlay_id": "synthetic.vendor.pilot",
+  "version": "0.1.0",
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "documents": [
+    {
+      "id": "synthetic.doc.ran",
+      "version": "1.0.0",
+      "title": "Invented RAN field dictionary (not a vendor manual)",
+      "access": "synthetic_fixture"
+    },
+    {
+      "id": "synthetic.doc.energy",
+      "version": "1.0.0",
+      "title": "Invented energy field dictionary (not a vendor manual)",
+      "access": "synthetic_fixture"
+    }
+  ],
+  "source_mappings": [
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.ran",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.bearer.leg_role",
+      "native_fields": [
+        {
+          "id": "synthetic.bearer.leg_role",
+          "kind": "parameter",
+          "unit": "enum",
+          "semantics": "Effective bearer placement and secondary-leg eligibility; not simply configured state."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.ran",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.eligible.backlog",
+      "native_fields": [
+        {
+          "id": "synthetic.eligible.backlog",
+          "kind": "aggregate",
+          "unit": "byte",
+          "semantics": "Eligible per-leg backlog in the same observation window."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.ran",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.grant.outcome",
+      "native_fields": [
+        {
+          "id": "synthetic.grant.outcome",
+          "kind": "record",
+          "unit": "record",
+          "semantics": "Actual grant records joined by eligible leg and direction."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.ran",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.delivery.unique",
+      "native_fields": [
+        {
+          "id": "synthetic.delivery.unique",
+          "kind": "counter",
+          "unit": "byte",
+          "semantics": "Unique useful delivered bytes after excluding duplicates."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_meter_intervals",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.meter.interval_energy",
+      "native_fields": [
+        {
+          "id": "synthetic.meter.interval_energy",
+          "kind": "counter",
+          "unit": "kWh",
+          "semantics": "Qualified interval energy; no overlapping meter totals."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_asset_meter_hierarchy",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.meter.parent_role",
+      "native_fields": [
+        {
+          "id": "synthetic.meter.parent_role",
+          "kind": "parameter",
+          "unit": "enum",
+          "semantics": "Effective-time meter hierarchy and physical scope."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_unique_delivery_aggregates",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.site.delivery_unique",
+      "native_fields": [
+        {
+          "id": "synthetic.site.delivery_unique",
+          "kind": "aggregate",
+          "unit": "GB",
+          "semantics": "Unique delivered decimal GB in the matched boundary and interval."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_demand_aggregates",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.site.offered_demand",
+      "native_fields": [
+        {
+          "id": "synthetic.site.offered_demand",
+          "kind": "aggregate",
+          "unit": "GB",
+          "semantics": "Qualified offered demand, separate from completed delivery."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_protected_service_aggregates",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.service.qualified_outcome",
+      "native_fields": [
+        {
+          "id": "synthetic.service.qualified_outcome",
+          "kind": "aggregate",
+          "unit": "record",
+          "semantics": "Scoped protected-service and coverage obligations."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_energy_comparators",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.doc.energy",
+        "version": "1.0.0"
+      },
+      "locator": "Invented section: synthetic.baseline.energy_per_gb",
+      "native_fields": [
+        {
+          "id": "synthetic.baseline.energy_per_gb",
+          "kind": "aggregate",
+          "unit": "kWh/GB",
+          "semantics": "Approved comparable reference for an identical accounting boundary."
+        }
+      ],
+      "normalization_notes": "Fixture mapping only. Verify definition, effective release, scope, completeness and denominator in the private harness; not an executable transform."
+    }
+  ],
+  "evidence_mappings": [
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.correlate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_corroboration",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.scg_service_gap",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.discriminate_leg_service",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.1.0",
+        "binding_id": "synthetic.mc.evidence",
+        "binding_version": "0.2.0",
+        "output_metric": "mc_scg_active_no_data_discriminator",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "session_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          },
+          {
+            "id": "cell_group_id",
+            "type": "opaque_token"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.bearer_inventory",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.scheduler_events",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.delivery_outcomes",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.scg-service-gap",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.site_energy_energy_per_gb",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.site_energy_assert_energy_per_gb",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.7.0",
+        "binding_id": "synthetic.site_energy_energy_per_gb.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "site_energy_anomaly_observed",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "boundary_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "service_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.site_energy_meter_intervals",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_asset_meter_hierarchy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_unique_delivery_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_resource_demand_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_protected_service_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_energy_comparators",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.site-energy-per-gb",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.site_energy_energy_per_gb",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.site_energy_assert_energy_per_gb",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.7.0",
+        "binding_id": "synthetic.site_energy_energy_per_gb.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "site_energy_energy_per_gb_observation",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "boundary_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "service_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.site_energy_meter_intervals",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_asset_meter_hierarchy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_unique_delivery_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_resource_demand_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_protected_service_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_energy_comparators",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.site-energy-per-gb",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.site_energy_energy_per_gb",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.site_energy_assert_energy_per_gb",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.7.0",
+        "binding_id": "synthetic.site_energy_energy_per_gb.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "site_energy_energy_per_gb_corroboration",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "boundary_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "service_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.site_energy_meter_intervals",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_asset_meter_hierarchy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_unique_delivery_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_resource_demand_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_protected_service_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_energy_comparators",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.site-energy-per-gb",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.site_energy_energy_per_gb",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.site_energy_assert_energy_per_gb",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.7.0",
+        "binding_id": "synthetic.site_energy_energy_per_gb.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "site_energy_energy_per_gb_discriminator",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "boundary_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "service_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.site_energy_meter_intervals",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_asset_meter_hierarchy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_unique_delivery_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_resource_demand_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_protected_service_aggregates",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.site_energy_energy_comparators",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.okf.site-energy-per-gb",
+        "version": "0.1.0"
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@ from .data_capabilities import load_capabilities
 from .coverage import audit_coverage, load_corpus
 from .evaluation import score_files
 from .investigation import plan_files
+from .integration import integration_files
 
 
 def main(argv=None):
@@ -68,8 +69,27 @@ def main(argv=None):
     inv.add_argument('--packs-root', required=True)
     inv.add_argument('--bindings-root', required=True)
     inv.add_argument('--catalog-root', required=True)
+    for name, help_text in (
+        ('validate-overlay', 'Validate exact-pinned synthetic vendor mappings'),
+        ('compile-evidence', 'Compile a synthetic read-only evidence handoff'),
+        ('replay-evidence', 'Validate and evaluate a synthetic evidence-result envelope'),
+    ):
+        integration = commands.add_parser(name, help=help_text)
+        integration.add_argument('--overlay', required=True)
+        integration.add_argument('--packs-root', required=True)
+        integration.add_argument('--bindings-root', required=True)
+        integration.add_argument('--catalog-root', required=True)
+        if name != 'validate-overlay':
+            integration.add_argument('--request', required=True)
+        if name == 'replay-evidence':
+            integration.add_argument('--results', required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command in ('validate-overlay', 'compile-evidence', 'replay-evidence'):
+            print(json.dumps(integration_files(args.overlay, args.packs_root, args.bindings_root,
+                args.catalog_root, getattr(args, 'request', None), getattr(args, 'results', None)),
+                indent=2, allow_nan=False))
+            return 0
         if args.command == 'investigation-plan':
             print(json.dumps(plan_files(args.input,args.packs_root,args.bindings_root,args.catalog_root), indent=2, allow_nan=False))
             return 0
