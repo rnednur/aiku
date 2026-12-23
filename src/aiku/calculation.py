@@ -201,8 +201,9 @@ class QualifiedBins:
             raise PackError('Snapshot plan, definition or equipment context mismatch')
         rows = plan['requests']
         self.scope = rows[0]['scope']
-        if any(r['scope'] != self.scope for r in rows) or self.scope['direction']!=direction:
-            raise PackError(f'Calculation requires one exact {direction} comparison scope')
+        allowed=(direction,) if isinstance(direction,str) else direction
+        if any(r['scope'] != self.scope for r in rows) or self.scope['direction'] not in allowed:
+            raise PackError(f'Calculation requires one exact {direction} comparison scope' if isinstance(direction,str) else f'Calculation requires one exact comparison scope with direction in {allowed}')
         self.as_of = _stamp(plan['as_of'])
         self.criteria = definition['criteria']['values']
         start,end = (_stamp(self.scope['window_'+k]) for k in ('start','end'))
@@ -435,6 +436,9 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.11.0':
+        from .calculation_v038 import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
     if isinstance(definition,dict) and definition.get('version')=='0.10.0':
         from .calculation_v037 import FAMILY
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
