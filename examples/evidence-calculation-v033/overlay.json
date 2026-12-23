@@ -1,0 +1,4284 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "overlay_id": "synthetic.ul.calculation.overlay.v033",
+  "version": "0.6.0",
+  "context": {
+    "vendor": "synthetic-fixture",
+    "product": "synthetic-fixture",
+    "software": "1.0.0",
+    "technology": "NR"
+  },
+  "documents": [
+    {
+      "id": "synthetic.calc.v033.normalization",
+      "version": "0.6.0",
+      "title": "Invented normalized UL calculation fixture definition",
+      "access": "synthetic_fixture"
+    }
+  ],
+  "source_mappings": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.conf",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, conf",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.conf.resource_definition",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact eligible UL PRB-symbol denominator including unavailable symbols and overhead exclusions."
+        },
+        {
+          "id": "synthetic.calc.conf.resources_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for resources."
+        },
+        {
+          "id": "synthetic.calc.conf.resources_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for resources."
+        },
+        {
+          "id": "synthetic.calc.conf.resources_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for resources; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctrl",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, ctrl",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.ctrl.sr_events",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct SR-applicable new-backlog episodes, complete qualified follow-up."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_pending_ms",
+          "kind": "record",
+          "unit": "ms",
+          "semantics": "Time from applicable SR pending onset to resolved SR procedure completion on paired episodes."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_grant_pending_ms",
+          "kind": "record",
+          "unit": "ms",
+          "semantics": "SR pending duration on same queue-to-useful-grant episodes; included in measured queue delay."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_grant_events",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Reconciled completed SR/grant episode count."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_age_ms",
+          "kind": "record",
+          "unit": "ms",
+          "semantics": "Actual decoded BSR age at matched grant/queue decision per LCG observation."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_lcg_applicable",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Reported LCG identity and mapping applicable to independent scoped queue; false means known incompatible context."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_lower_bytes",
+          "kind": "record",
+          "unit": "bytes",
+          "semantics": "Decoded inclusive lower bound of applicable finite BSR quantization range per matched observation."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_upper_bytes",
+          "kind": "record",
+          "unit": "bytes",
+          "semantics": "Decoded inclusive finite upper bound; open-ended range must be unqualified."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_bounds_valid",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Applicable BSR format/table and finite bounds decoded, timing uncertainty accounted in bounds."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_observed_queue_delta_bytes",
+          "kind": "record",
+          "unit": "bytes",
+          "semantics": "Qualified conservative additional absolute byte uncertainty for each timing-aligned queue comparison."
+        },
+        {
+          "id": "synthetic.calc.ctrl.decoded_grants",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct relevant issued grants confirmed received/decoded by UE."
+        },
+        {
+          "id": "synthetic.calc.ctrl.failed_grants",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct relevant issued grants verified not received/decoded by UE, not inferred from absent PUSCH."
+        },
+        {
+          "id": "synthetic.calc.ctrl.unresolved_grants",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Unresolved paired UE grant outcomes."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for sr."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for sr."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for sr; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.ctrl.sr_grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for sr_grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for bsr."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for bsr."
+        },
+        {
+          "id": "synthetic.calc.ctrl.bsr_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for bsr; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.ctrl.missed_grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for missed_grant."
+        },
+        {
+          "id": "synthetic.calc.ctrl.missed_grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for missed_grant."
+        },
+        {
+          "id": "synthetic.calc.ctrl.missed_grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for missed_grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, ctx",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.ctx.comparison_eligible",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent attestation of comparable eligible UL cohort, measurement boundary and window."
+        },
+        {
+          "id": "synthetic.calc.ctx.baseline_approved",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent attestation that matched UL reference is approved normal."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.demand",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, demand",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.demand.backlogged_bearer_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Independently observed UL new-payload backlogged eligible bearer time."
+        },
+        {
+          "id": "synthetic.calc.demand.eligible_bearer_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Independently observed eligible UL bearer time."
+        },
+        {
+          "id": "synthetic.calc.demand.controlled_transfer_absent",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Existing separate controlled-transfer demand alternative known absent; cannot infer from no queue."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_authorized",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent authorized UE queue observation or trustworthy equivalent."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_eligible_opportunities",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct eligible new-data scheduling opportunities independently observed at UE."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_backlogged_opportunities",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Subset with independently observed new UL bytes available."
+        },
+        {
+          "id": "synthetic.calc.demand.multiue_backlogged_occupied_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Actual simultaneous exposure to occupied resources and at least two independently backlogged distinct UEs."
+        },
+        {
+          "id": "synthetic.calc.demand.multiue_eligible_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Eligible cell-time under matched population and actual usable resources."
+        },
+        {
+          "id": "synthetic.calc.demand.grant_backlogged_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Qualified new-payload backlogged UE-time in the grant comparison."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_start_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Aggregate queue bytes at start of identical qualified paired headroom episodes."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_end_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Aggregate queue bytes at end of those same episodes; cohort membership conserved."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_opportunities",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct paired queue observation opportunities under actual resource headroom."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_new_backlog_events",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct SR-applicable new-backlog episodes with complete eligible procedure follow-up."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_grant_events",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct matched SR-applicable new-backlog episodes with complete first-useful grant follow-up."
+        },
+        {
+          "id": "synthetic.calc.demand.bsr_queue_bytes",
+          "kind": "record",
+          "unit": "bytes",
+          "semantics": "Independent actual new-data queue bytes at matched decision time for each LCG observation."
+        },
+        {
+          "id": "synthetic.calc.demand.bsr_queue_valid",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent queue timestamp, LCG and accounted payload/LCG membership resolved; not BSR used as queue proxy."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for ue_queue."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for ue_queue."
+        },
+        {
+          "id": "synthetic.calc.demand.ue_queue_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for ue_queue; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.multiue_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for multiue."
+        },
+        {
+          "id": "synthetic.calc.demand.multiue_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for multiue."
+        },
+        {
+          "id": "synthetic.calc.demand.multiue_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for multiue; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for grant."
+        },
+        {
+          "id": "synthetic.calc.demand.grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for grant."
+        },
+        {
+          "id": "synthetic.calc.demand.grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for queue_headroom."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for queue_headroom."
+        },
+        {
+          "id": "synthetic.calc.demand.queue_headroom_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for queue_headroom; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for sr."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for sr."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for sr; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.demand.sr_grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for sr_grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.demand.bsr_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for bsr."
+        },
+        {
+          "id": "synthetic.calc.demand.bsr_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for bsr."
+        },
+        {
+          "id": "synthetic.calc.demand.bsr_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for bsr; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.harq",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, harq",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.harq.first_attempts",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct first PUSCH attempts with outcome classification."
+        },
+        {
+          "id": "synthetic.calc.harq.first_crc_ok",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct successfully decoded first transmissions."
+        },
+        {
+          "id": "synthetic.calc.harq.first_crc_fail",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct observed transmitted but unsuccessfully decoded first transmissions."
+        },
+        {
+          "id": "synthetic.calc.harq.first_dtx",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Separately resolved DTX/no-transmission first occasions; excluded from decoding failure denominator."
+        },
+        {
+          "id": "synthetic.calc.harq.first_unresolved",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Unresolved/ambiguous outcomes, never treated as decoding failure."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_new",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Unique allocated new-data first-attempt PUSCH resources."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_repeat",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Unique actual HARQ retransmission resources, excluding configured repetitions."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_configured_repetition",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Separate configured repetition resource population."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_other",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Other resolved allocated resource; partitions mutually exclusive."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_unresolved",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Unresolved resources after duplicate and overlap resolution."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_new",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Joint comparison new-data allocated resource."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_repeat",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Joint comparison actual HARQ retransmission resource."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_repetition",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Joint comparison configured repetition resource."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_other",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Joint comparison other resolved allocated resource."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_unresolved",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Joint comparison unresolved allocated resource."
+        },
+        {
+          "id": "synthetic.calc.harq.first_tx_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for first_tx."
+        },
+        {
+          "id": "synthetic.calc.harq.first_tx_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for first_tx."
+        },
+        {
+          "id": "synthetic.calc.harq.first_tx_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for first_tx; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for retx."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for retx."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for retx; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.harq.retx_payload_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for retx_payload; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.interf",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, interf",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.interf.interference_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Calibrated interference or noise-plus-interference received power; matched exact bandwidth/resources and method."
+        },
+        {
+          "id": "synthetic.calc.interf.signal_interference_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Independent same-exposure interference measurement paired with desired signal and TX power."
+        },
+        {
+          "id": "synthetic.calc.interf.interference_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for interference."
+        },
+        {
+          "id": "synthetic.calc.interf.interference_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for interference."
+        },
+        {
+          "id": "synthetic.calc.interf.interference_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for interference; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.interf.signal_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for signal."
+        },
+        {
+          "id": "synthetic.calc.interf.signal_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for signal."
+        },
+        {
+          "id": "synthetic.calc.interf.signal_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for signal; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.power",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, power",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.power.tx_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Actual or authorized reconstructed total PUSCH transmit power per aligned affected occasion."
+        },
+        {
+          "id": "synthetic.calc.power.tx_ceiling_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Applicable effective PUSCH maximum per same occasion, includes effective reductions, not nominal class."
+        },
+        {
+          "id": "synthetic.calc.power.tx_actual_qualified",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Actual or authorized reconstructed calibrated PUSCH TX and applicable effective ceiling; same occasion/scope."
+        },
+        {
+          "id": "synthetic.calc.power.phr_db",
+          "kind": "record",
+          "unit": "dB",
+          "semantics": "Decoded actual applicable PUSCH PH in dB, not report index or virtual report."
+        },
+        {
+          "id": "synthetic.calc.power.phr_age_ms",
+          "kind": "record",
+          "unit": "ms",
+          "semantics": "Age of each report at matched PUSCH occasion after clock alignment."
+        },
+        {
+          "id": "synthetic.calc.power.phr_tx_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Independent actual aligned PUSCH TX power."
+        },
+        {
+          "id": "synthetic.calc.power.phr_ceiling_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Actual applicable effective configured maximum for same report and PUSCH occasion."
+        },
+        {
+          "id": "synthetic.calc.power.phr_actual_applicable",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "All reports actual, applicable, decoded, correct serving cell/type, and no intervening invalidating allocation/pathloss change."
+        },
+        {
+          "id": "synthetic.calc.power.psd_small_tx_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Matched small-allocation actual total TX power samples."
+        },
+        {
+          "id": "synthetic.calc.power.psd_large_tx_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Matched large-allocation actual total TX power samples."
+        },
+        {
+          "id": "synthetic.calc.power.psd_large_ceiling_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Matched large-allocation actual applicable maximum output power."
+        },
+        {
+          "id": "synthetic.calc.power.signal_tx_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Actual matched total UE TX power for desired-signal comparison."
+        },
+        {
+          "id": "synthetic.calc.power.tx_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for tx."
+        },
+        {
+          "id": "synthetic.calc.power.tx_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for tx."
+        },
+        {
+          "id": "synthetic.calc.power.tx_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for tx; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.power.phr_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for phr."
+        },
+        {
+          "id": "synthetic.calc.power.phr_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for phr."
+        },
+        {
+          "id": "synthetic.calc.power.phr_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for phr; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.power.psd_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for psd."
+        },
+        {
+          "id": "synthetic.calc.power.psd_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for psd."
+        },
+        {
+          "id": "synthetic.calc.power.psd_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for psd; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.power.signal_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for signal."
+        },
+        {
+          "id": "synthetic.calc.power.signal_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for signal."
+        },
+        {
+          "id": "synthetic.calc.power.signal_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for signal; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rate",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, rate",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.rate.unique_payload_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Distinct useful successfully delivered UL payload bytes, excludes repeat/duplicate bytes at fixed boundary."
+        },
+        {
+          "id": "synthetic.calc.rate.eligible_active_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Sum of nonoverlapping eligible UL active bearer seconds, never average UE throughput."
+        },
+        {
+          "id": "synthetic.calc.rate.eligible_samples",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Independent qualified eligible samples for UL payload observation."
+        },
+        {
+          "id": "synthetic.calc.rate.payload_definition",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact versioned UL payload inclusion and observation boundary."
+        },
+        {
+          "id": "synthetic.calc.rate.time_definition",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact versioned UL active-time denominator."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_pairs",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Independent distinct paired allocation observation count."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_small_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Distinct delivered useful UL payload across paired smaller allocations."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_large_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Distinct delivered useful UL payload across paired larger allocations."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_small_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Eligible observed active time of matched smaller allocations."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_large_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Eligible observed active time of matched larger allocations."
+        },
+        {
+          "id": "synthetic.calc.rate.retx_payload_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Distinct successfully delivered new UL useful payload in joint qualified allocated resource population."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for psd."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for psd."
+        },
+        {
+          "id": "synthetic.calc.rate.psd_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for psd; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.rate.retx_payload_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.rate.retx_payload_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.rate.retx_payload_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for retx_payload; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rf",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, rf",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.rf.rx_sinr_db",
+          "kind": "record",
+          "unit": "dB",
+          "semantics": "Calibrated gNB PUSCH SINR for same actual resource/beam/cohort; never DL RSRP or CQI."
+        },
+        {
+          "id": "synthetic.calc.rf.psd_small_dbm_per_prb",
+          "kind": "record",
+          "unit": "dBm/PRB",
+          "semantics": "Measured desired received power per PRB for paired smaller allocations, calibrated identical method."
+        },
+        {
+          "id": "synthetic.calc.rf.psd_large_dbm_per_prb",
+          "kind": "record",
+          "unit": "dBm/PRB",
+          "semantics": "Measured desired received power per PRB for paired larger allocations."
+        },
+        {
+          "id": "synthetic.calc.rf.signal_desired_dbm",
+          "kind": "record",
+          "unit": "dBm",
+          "semantics": "Calibrated desired PUSCH received power under matched allocation, beam, and TX power."
+        },
+        {
+          "id": "synthetic.calc.rf.psd_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for psd."
+        },
+        {
+          "id": "synthetic.calc.rf.psd_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for psd."
+        },
+        {
+          "id": "synthetic.calc.rf.psd_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for psd; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.rf.receive_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for receive."
+        },
+        {
+          "id": "synthetic.calc.rf.receive_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for receive."
+        },
+        {
+          "id": "synthetic.calc.rf.receive_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for receive; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.rf.signal_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for signal."
+        },
+        {
+          "id": "synthetic.calc.rf.signal_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for signal."
+        },
+        {
+          "id": "synthetic.calc.rf.signal_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for signal; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.sched",
+        "version": "0.1.0"
+      },
+      "document": {
+        "id": "synthetic.calc.v033.normalization",
+        "version": "0.6.0"
+      },
+      "locator": "invented UL normalization fields, sched",
+      "native_fields": [
+        {
+          "id": "synthetic.calc.sched.resource_definition",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Same actual eligible UL resource definition."
+        },
+        {
+          "id": "synthetic.calc.sched.allocated_prb_symbols",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Observed total allocated eligible UL PRB-symbols."
+        },
+        {
+          "id": "synthetic.calc.sched.available_prb_symbols",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Actual eligible UL PRB-symbols after unavailable symbols and overhead exclusions."
+        },
+        {
+          "id": "synthetic.calc.sched.multiue_eligible_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Independent same multi-UE observation duration."
+        },
+        {
+          "id": "synthetic.calc.sched.multiue_occupied_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Subset of eligible cell-time with qualified saturation envelope occupied."
+        },
+        {
+          "id": "synthetic.calc.sched.grant_backlogged_seconds",
+          "kind": "aggregate",
+          "unit": "s",
+          "semantics": "Independently reconciled matched backlogged UE exposure."
+        },
+        {
+          "id": "synthetic.calc.sched.grant_new_payload_capacity_bytes",
+          "kind": "aggregate",
+          "unit": "bytes",
+          "semantics": "Actual usable new-data UL grant payload capacity in the qualified backlogged population, excludes retransmissions/repetition/overhead."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_opportunities",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Independent distinct opportunity count for exactly the paired queue episodes."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_allocated",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Actual allocated eligible resource in those paired headroom episodes."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_available",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Actual available resource in the same headroom episodes."
+        },
+        {
+          "id": "synthetic.calc.sched.tx_eligible_occasions",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct affected actual PUSCH occasions in paired power observation."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_small_prbs",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Actual small allocation PRBs in matched pairs, same numerology and symbol duration."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_large_prbs",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Actual larger allocation PRBs in matched pairs, same numerology and symbol duration."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_pairs",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct qualified paired allocation observations, exact same count across inputs."
+        },
+        {
+          "id": "synthetic.calc.sched.signal_prbs",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Actual PRB count in matched interference/desired-signal comparison."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_allocated",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Independent total allocated PUSCH resource for HARQ comparison."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_payload_allocated",
+          "kind": "aggregate",
+          "unit": "prb_symbol",
+          "semantics": "Independent total allocated PUSCH for joint useful payload/retransmission comparison."
+        },
+        {
+          "id": "synthetic.calc.sched.sr_grant_events",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Independent reconciled completed matched first-useful-grant episode count."
+        },
+        {
+          "id": "synthetic.calc.sched.sr_grant_delay_ms",
+          "kind": "record",
+          "unit": "ms",
+          "semantics": "Queue-to-first-useful-new-data-grant delay per observed episode; excludes unrelated grants."
+        },
+        {
+          "id": "synthetic.calc.sched.issued_grants",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Distinct relevant actual dynamic grants issued with complete paired UE outcome follow-up."
+        },
+        {
+          "id": "synthetic.calc.sched.no_tx_after_failed_grant",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Verified failed DCI occasions without corresponding UE actual PUSCH transmission after complete follow-up."
+        },
+        {
+          "id": "synthetic.calc.sched.failed_grant_tx",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Verified failed DCI occasions with corresponding UE transmit observation."
+        },
+        {
+          "id": "synthetic.calc.sched.failed_grant_unresolved",
+          "kind": "aggregate",
+          "unit": "count",
+          "semantics": "Verified failed DCI occasions with unresolved PUSCH outcome; never treated as no transmission."
+        },
+        {
+          "id": "synthetic.calc.sched.resources_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for resources."
+        },
+        {
+          "id": "synthetic.calc.sched.resources_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for resources."
+        },
+        {
+          "id": "synthetic.calc.sched.resources_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for resources; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.multiue_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for multiue."
+        },
+        {
+          "id": "synthetic.calc.sched.multiue_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for multiue."
+        },
+        {
+          "id": "synthetic.calc.sched.multiue_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for multiue; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for grant."
+        },
+        {
+          "id": "synthetic.calc.sched.grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for grant."
+        },
+        {
+          "id": "synthetic.calc.sched.grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for queue_headroom."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for queue_headroom."
+        },
+        {
+          "id": "synthetic.calc.sched.queue_headroom_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for queue_headroom; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.tx_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for tx."
+        },
+        {
+          "id": "synthetic.calc.sched.tx_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for tx."
+        },
+        {
+          "id": "synthetic.calc.sched.tx_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for tx; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for psd."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for psd."
+        },
+        {
+          "id": "synthetic.calc.sched.psd_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for psd; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.signal_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for signal."
+        },
+        {
+          "id": "synthetic.calc.sched.signal_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for signal."
+        },
+        {
+          "id": "synthetic.calc.sched.signal_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for signal; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for retx."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for retx."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for retx; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_payload_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_payload_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for retx_payload."
+        },
+        {
+          "id": "synthetic.calc.sched.retx_payload_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for retx_payload; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.sr_grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.sched.sr_grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for sr_grant."
+        },
+        {
+          "id": "synthetic.calc.sched.sr_grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for sr_grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        },
+        {
+          "id": "synthetic.calc.sched.missed_grant_context",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Exact source-independent matched UL population, physical measurement method, accounting boundary and comparator identity for missed_grant."
+        },
+        {
+          "id": "synthetic.calc.sched.missed_grant_lineage",
+          "kind": "aggregate",
+          "unit": "token",
+          "semantics": "Unique per-bin independently reconciled aligned observation identity for missed_grant."
+        },
+        {
+          "id": "synthetic.calc.sched.missed_grant_complete",
+          "kind": "aggregate",
+          "unit": "flag",
+          "semantics": "Independent complete qualified UL observation for missed_grant; distinct identity, paired order and any applicable follow-up/eligibility requirements resolved."
+        }
+      ],
+      "normalization_notes": "Fabricated prequalified UL records, not native vendor counters, physical queries or operator policy."
+    }
+  ],
+  "evidence_mappings": [
+    {
+      "unit_id": "nr.ul.power-limited",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.power-limited",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_power_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_tx_near_ceiling",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.power",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.tx_near_ceiling",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.power-limited",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_power_rate_rf_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_allocation_psd_tradeoff",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.power",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rf",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.allocation_psd_tradeoff",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.power-limited",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_power",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_phr_limited",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.power",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.phr_limited",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.power-limited",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e4",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_demand_present",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.demand_present",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.ul-prb-congestion",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.ul-prb-congestion",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.conf_ctx_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_prb_saturation",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.conf",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.prb_saturation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.ul-prb-congestion",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_multiue_backlog",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.multiue_backlog",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.ul-prb-congestion",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_demand_present",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.demand_present",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.grant-underallocation",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.grant-underallocation",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_new_grant_shortfall",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.new_grant_shortfall",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.grant-underallocation",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_queue_growth_with_headroom",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.queue_growth_with_headroom",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.grant-underallocation",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_actual_ue_backlog",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.actual_ue_backlog",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.grant-underallocation",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e4",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.conf_ctx_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_prb_headroom",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.conf",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.prb_headroom",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.interference",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.interference",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_interf",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_interference_rise",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.interf",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.interference_rise",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.interference",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_interf_power_rf_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_desired_signal_stable",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.interf",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.power",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rf",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.desired_signal_stable",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.interference",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rf",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_rx_quality_low",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rf",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.rx_quality_low",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.interference",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e4",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_demand_present",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.demand_present",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.harq-retransmission",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.harq-retransmission",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_harq_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_harq_retx_share_high",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.harq",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.harq_retx_share_high",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.harq-retransmission",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_harq_rate_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_new_payload_share_low",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.harq",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.new_payload_share_low",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.harq-retransmission",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_harq",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_first_tx_bler_high",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.harq",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.first_tx_bler_high",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.harq-retransmission",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e4",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_demand_present",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.demand_present",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.sr-delay",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.sr-delay",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_sr_pending_long",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.sr_pending_long",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.sr-delay",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_demand_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_sr_grant_latency",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.sr_grant_latency",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.sr-delay",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_actual_ue_backlog",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.actual_ue_backlog",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.bsr-stale",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.bsr-stale",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_bsr_context_stale",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.bsr_context_stale",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.bsr-stale",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_bsr_queue_mismatch",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.bsr_queue_mismatch",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.bsr-stale",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_actual_ue_backlog",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.actual_ue_backlog",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.missed-ul-grant",
+      "unit_revision": "0.4.0",
+      "evidence_id": "symptom",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_rate",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_throughput_below_baseline",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.rate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.throughput_drop",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.missed-ul-grant",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e1",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_dci_reception_missing",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.dci_reception_missing",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.missed-ul-grant",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e2",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctrl_ctx_sched",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_grant_no_tx",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctrl",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.sched",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.grant_no_tx",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.ul.missed-ul-grant",
+      "unit_revision": "0.4.0",
+      "evidence_id": "e3",
+      "route": {
+        "recipe_id": "synthetic.ran_comparison_recipe.ul",
+        "recipe_version": "0.1.0",
+        "capability_id": "synthetic.ran_assert.ul.ctx_demand",
+        "capability_version": "0.1.0",
+        "catalog_id": "synthetic.telecom.data-capabilities",
+        "catalog_version": "0.9.0",
+        "binding_id": "synthetic.ran.ul.comparison.binding",
+        "binding_version": "0.1.0",
+        "output_metric": "ul_actual_ue_backlog",
+        "unit": "flag",
+        "scope_fields": [
+          {
+            "id": "anchor_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "cohort_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "area_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "frequency_scope_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "measurement_context_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "window_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "window_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_token",
+            "type": "opaque_token"
+          },
+          {
+            "id": "baseline_start",
+            "type": "timestamp"
+          },
+          {
+            "id": "baseline_end",
+            "type": "timestamp"
+          },
+          {
+            "id": "direction",
+            "type": "direction"
+          }
+        ],
+        "source_contracts": [
+          {
+            "id": "synthetic.ran_comparison.ctx",
+            "version": "0.1.0"
+          },
+          {
+            "id": "synthetic.ran_comparison.demand",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "harness_recipe": {
+        "id": "synthetic.calculator.ul.actual_ue_backlog",
+        "version": "0.1.0"
+      }
+    }
+  ]
+}

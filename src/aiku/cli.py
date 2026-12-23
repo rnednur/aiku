@@ -67,7 +67,7 @@ def main(argv=None):
     evaluation.add_argument('--packs-root', required=True)
     energy = commands.add_parser('energy-accounting', help='Compute scoped synthetic energy ratios from qualified aggregates (no data access)')
     energy.add_argument('--input', required=True)
-    calculation = commands.add_parser('calculate-evidence', help='Compute and replay pinned synthetic DL evidence (offline only)')
+    calculation = commands.add_parser('calculate-evidence', help='Compute and replay pinned synthetic DL or UL evidence (offline only)')
     for flag in ('definition','snapshot','overlay','request','pack','bindings','capabilities'):
         calculation.add_argument('--'+flag, required=True)
     inv = commands.add_parser('investigation-plan', help='Propose a budgeted synthetic investigation review snapshot (no dispatch)')

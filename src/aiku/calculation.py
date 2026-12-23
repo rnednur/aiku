@@ -141,7 +141,8 @@ def load_pilot_contracts(pack_path, binding_path, catalog_path):
 
 def _validate_definition(definition, overlay, packs, routes, catalog, *,
                          definition_version=VERSION, definition_schema='calculation-definition',
-                         target_map=TARGETS, required_map=REQUIRED, metrics=METRICS, fields=FIELDS):
+                         target_map=TARGETS, required_map=REQUIRED, metrics=METRICS, fields=FIELDS,
+                         calculator_prefix=CALC_PREFIX):
     validate_data(definition, definition_schema)
     if definition['version'] != definition_version or definition['catalog'] != {
             'id':catalog['catalog_id'],'version':catalog['version']}:
@@ -165,7 +166,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
         if (not unit or not route or not predicate or t['unit_revision']!=unit['revision']
                 or t['route_digest']!=_digest(route) or t['predicate_digest']!=_digest(predicate)
                 or t['capability_digest']!=_digest(caps[route['capability_id']])
-                or t['calculator']!={'id':CALC_PREFIX+calc,'version':VERSION}
+                or t['calculator']!={'id':calculator_prefix+calc,'version':VERSION}
                 or route['output_metric'] != metrics[calc]
                 or mappings[(uid,eid)]['harness_recipe']!=t['calculator']):
             raise PackError(f'Exact calculation target, predicate, capability or recipe mismatch: {uid}/{eid}')
@@ -192,7 +193,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
 
 class QualifiedBins:
     """Exact fixed closed comparison windows; bins are disjoint [start,end)."""
-    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot'):
+    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot', *, direction='DL'):
         self.fields=fields
         validate_data(snapshot,snapshot_schema)
         if (snapshot['plan_digest']!=plan['plan_digest'] or snapshot['definition_digest']!=_digest(definition)
@@ -200,8 +201,8 @@ class QualifiedBins:
             raise PackError('Snapshot plan, definition or equipment context mismatch')
         rows = plan['requests']
         self.scope = rows[0]['scope']
-        if any(r['scope'] != self.scope for r in rows) or self.scope['direction']!='DL':
-            raise PackError('Calculation requires one exact DL comparison scope')
+        if any(r['scope'] != self.scope for r in rows) or self.scope['direction']!=direction:
+            raise PackError(f'Calculation requires one exact {direction} comparison scope')
         self.as_of = _stamp(plan['as_of'])
         self.criteria = definition['criteria']['values']
         start,end = (_stamp(self.scope['window_'+k]) for k in ('start','end'))
@@ -434,6 +435,9 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.6.0':
+        from .calculation_v033 import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
     if isinstance(definition,dict) and definition.get('version')=='0.5.0':
         from .calculation_v032 import FAMILY
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
@@ -451,12 +455,13 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
 
 def _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,*,
                       definition_version=VERSION,definition_schema='calculation-definition',snapshot_schema='calculation-snapshot',
-                      target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS):
+                      target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS,
+                      calculator_prefix=CALC_PREFIX,direction='DL'):
     targets,declared=_validate_definition(definition,overlay,packs,routes,catalog,
         definition_version=definition_version,definition_schema=definition_schema,target_map=target_map,
-        required_map=required_map,metrics=metrics,fields=fields)
+        required_map=required_map,metrics=metrics,fields=fields,calculator_prefix=calculator_prefix)
     plan=compile_plan(overlay,request,packs,routes)
-    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema)
+    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema,direction=direction)
     definition_digest=_digest(definition)
     snapshot_digest=_digest(snapshot)
     run_token='synthetic-calculation-'+_digest({'definition':definition_digest,'snapshot':snapshot_digest,'plan':plan['plan_digest']})
