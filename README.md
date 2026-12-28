@@ -337,3 +337,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.49 — NR mobility neighbor and preparation intelligence
 
 [Ten additional mobility hypotheses](docs/evidence-calculation-v049.md) add 40 routes and 30 calculator IDs for directed neighbor relation/identity, Xn/NG signaling and rejection, admission/context compatibility, timeout and relation asymmetry. Mobility: **80/240 (33.3%)**, 20/60 complete hypotheses. Overall **863/3,671 (23.5%)**, 212/914 complete hypotheses and 574 calculator IDs. Synthetic and read-only.
+
+### v0.50 — NR mobility execution and continuity intelligence
+
+[Ten further mobility hypotheses](docs/evidence-calculation-v050.md) add 40 required routes and 30 calculator IDs across source command loss, synchronization, target random access, contention, UL power margin, T304, completion, path switch, forwarding and interruption. Mobility: **120/240 (50%)**, 30/60 hypotheses. Overall **903/3,671 (24.6%)**, 222/914 hypotheses, 604 calculator IDs. All mappings remain synthetic and execution stays unauthorized.

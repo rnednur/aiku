@@ -63,7 +63,7 @@ def build(release):
     new=R.slugs[start:];scenarios=(*new,*(() if release==48 else (R.slugs[0],R.slugs[start-1])), 'normal','normal-ul','incomplete','missing-observation')
     summary={};manifest={}
     for scenario in scenarios:
-        direction='UL' if scenario=='normal-ul' else 'DL';snap=make_snapshot(release,scenario,plans[direction],definition,direction)
+        direction='UL' if scenario in ('normal-ul','target-ul-limited') else 'DL';snap=make_snapshot(release,scenario,plans[direction],definition,direction)
         report=calculate_evidence(definition,snap,overlay,requests[direction],packs,routes,catalog)
         supported=sorted(a['unit_id'] for a in report['replay']['assessments'] if a['all_required_supported'])
         intended=['nr.mob.'+scenario] if scenario in R.slugs else []
