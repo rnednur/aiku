@@ -1,0 +1,144 @@
+"""Generate or expand digest-pinned synthetic reliability snapshots for a release."""
+from datetime import timedelta
+from pathlib import Path
+import argparse
+import importlib
+import json
+from aiku.calculation import VERSION,PREFIX,load_pilot_contracts,calculate_evidence
+from aiku.integration import _digest,_key,compile_plan
+from aiku.core import _stamp,PackError
+ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'examples'
+CTX={'vendor':'synthetic-fixture','product':'synthetic-fixture','software':'1.0.0','technology':'NR'}
+SCOPE={'anchor_token':'synthetic-serving-cell','cohort_token':'synthetic-matched-reliability-cohort','area_token':'synthetic-service-area',
+       'frequency_scope_token':'synthetic-reliability-resource','measurement_context_token':'synthetic-procedure-context',
+       'window_start':'2026-12-23T11:45:00Z','window_end':'2026-12-23T12:00:00Z',
+       'baseline_token':'synthetic-approved-reliability-reference','baseline_start':'2026-12-22T11:45:00Z','baseline_end':'2026-12-22T12:00:00Z'}
+def registry(release):return importlib.import_module('aiku.calculation_v'+str(release).zfill(3)).R
+def output_folder(release):return EX/('evidence-calculation-v'+str(release).zfill(3))
+def load():return load_pilot_contracts(ROOT/'knowledge/packs/nr-reliability',EX/'evidence-bindings/nr-reliability-v024-catalog.yaml',EX/'capabilities/telecom-v0.10.yaml')
+def schemas(release):
+    r=registry(release);d=ROOT/'src/aiku/schemas';base=json.loads((d/'calculation-definition-v043.schema.json').read_text())
+    base['$id']='urn:aiku:0.'+str(release)+':calculation-definition';v=base['properties']['criteria']['properties']['values']
+    props={}
+    for k,value in r.criteria.items():
+        if k in ('sustained_bin_fraction','adverse_floor','deficit_increase','admission_pressure','loss_fraction'):
+            props[k]={'type':'number','exclusiveMinimum':0,'maximum':1}
+        elif k in ('bin_seconds','min_events','min_crossings'):props[k]={'type':'integer','minimum':1,'maximum':86400}
+        else:props[k]={'type':'number','exclusiveMinimum':0,'maximum':10000000}
+    v['required']=list(props);v['properties']=props;base['properties']['targets']['maxItems']=248
+    path=d/('calculation-definition-v'+str(release).zfill(3)+'.schema.json');path.write_text(json.dumps(base,indent=2)+'\n')
+    base=json.loads((d/'calculation-snapshot-v046.schema.json').read_text());base['$id']='urn:aiku:0.'+str(release)+':calculation-snapshot'
+    (d/('calculation-snapshot-v'+str(release).zfill(3)+'.schema.json')).write_text(json.dumps(base,indent=2)+'\n')
+def build(release):
+    R=registry(release);F=R.family;targets=F['target_map'];version=F['definition_version'];label='v'+str(release).zfill(3)
+    packs,routes,catalog=load();pack=next(iter(packs.values()));sources={_key(s):s for s in catalog['sources']};caps={c['id']:c for c in catalog['capabilities']}
+    required=sorted({_key(s) for uid,eid in targets for s in routes[uid][eid]['source_contracts']})
+    document={'id':'synthetic.calc.'+label+'.normalization','version':version,'title':'Invented normalized reliability calculation fixture definition','access':'synthetic_fixture'}
+    overlay={'schema_version':'0.1','mode':'synthetic','overlay_id':'synthetic.reliability.calculation.overlay.'+label,'version':version,'context':CTX,'documents':[document],'source_mappings':[],'evidence_mappings':[]}
+    definition={'schema_version':'0.1','mode':'synthetic','definition_id':'synthetic.reliability.calculation.definition.'+label,
+        'version':version,'catalog':{'id':catalog['catalog_id'],'version':catalog['version']},
+        'criteria':{'id':'synthetic.reliability.illustrative.criteria.'+label,'version':version,'values':R.criteria},'sources':[],'targets':[]}
+    for k in required:
+        pin={'id':k[0],'version':k[1]};code=k[0].removeprefix(PREFIX)
+        definition['sources'].append({'source':pin,'contract_digest':_digest(sources[k])})
+        overlay['source_mappings'].append({'source':pin,'document':{'id':document['id'],'version':version},
+            'locator':'invented normalized reliability observations '+code,'native_fields':[
+            {'id':'synthetic.calc.'+code+'.'+field,'kind':'record' if spec[1].endswith('vector') or spec[1] in ('rsrp','fraction_samples') else 'aggregate',
+             'unit':spec[0],'semantics':R.defs.get(code,{}).get(field,'Independently verified comparison context or approved baseline.')} for field,spec in R.fields[code].items()],
+             'normalization_notes':'Fabricated independently prequalified reliability observations; not vendor fields or queries.'})
+    for (uid,eid),calc in targets.items():
+        unit=pack.units[uid];predicate=next(e for e in unit['evidence'] if e['id']==eid);route=routes[uid][eid]
+        pin={'id':F['calculator_prefix']+calc,'version':VERSION}
+        definition['targets'].append({'unit_id':uid,'unit_revision':unit['revision'],'evidence_id':eid,'route_digest':_digest(route),'predicate_digest':_digest(predicate),
+            'capability_digest':_digest(caps[route['capability_id']]),'calculator':pin})
+        overlay['evidence_mappings'].append({'unit_id':uid,'unit_revision':unit['revision'],'evidence_id':eid,'route':route,'harness_recipe':pin})
+    definition['overlay_digest']=_digest(overlay);outputs={'definition.json':definition,'overlay.json':overlay}
+    requests={};plans={}
+    for direction in ('DL','UL'):
+        scope={**SCOPE,'direction':direction};request={'schema_version':'0.1','mode':'synthetic','observation_id':'synthetic-reliability-'+label+'-'+direction.lower(),
+            'as_of':'2026-12-23T12:05:00Z','overlay':{'id':overlay['overlay_id'],'version':version},'context':CTX,'requests':[]}
+        for uid,eid in targets:request['requests'].append({'request_id':'synthetic-'+uid+'-'+eid,'unit_id':uid,'unit_revision':pack.units[uid]['revision'],'evidence_id':eid,'scope':scope})
+        requests[direction]=request;plans[direction]=compile_plan(overlay,request,packs,routes);outputs['request-'+direction.lower()+'.json']=request
+    start=0 if release==54 else len(registry(release-1).slugs)
+    new=R.slugs[start:];scenarios=(*new,*(() if release==54 else (R.slugs[0],R.slugs[start-1])), 'normal','normal-ul','incomplete','missing-observation')
+    summary={};manifest={}
+    for scenario in scenarios:
+        direction='UL' if scenario in ('normal-ul','preamble-undetected','msg3-incomplete','rrc-request-unseen') else 'DL';snap=make_snapshot(release,scenario,plans[direction],definition,direction)
+        report=calculate_evidence(definition,snap,overlay,requests[direction],packs,routes,catalog)
+        supported=sorted(a['unit_id'] for a in report['replay']['assessments'] if a['all_required_supported'])
+        intended=['nr.rel.'+scenario] if scenario in R.slugs else []
+        if supported!=intended:
+            data={t['evidence_id']:(t['state'],t['reason']) for t in report['traces'] if t['unit_id']=='nr.rel.'+scenario}
+            raise PackError('Synthetic reliability scenario '+scenario+' did not reconcile: '+str(supported)+' '+str(data))
+        store=scenario==new[0]
+        manifest[scenario]={'digest':_digest(snap),'snapshot_id':snap['snapshot_id'],'direction':direction,'stored':store}
+        if store:outputs[scenario+'.json']=snap
+        summary[scenario]={'direction':direction,'fully_supported':supported,'predicate_states':{t['unit_id']+'/'+t['evidence_id']:t['state'] for t in report['traces']},
+            'result_counts':{s:sum(t['state']==s for t in report['traces']) for s in ('supported','refuted','unknown')}}
+    outputs['expected-summary.json']=summary;outputs['scenario-manifest.json']=manifest;return outputs
+def records(release,scenario,phase,i):
+    R=registry(release);r={c:{} for c in R.fields};r['ctx']={'comparison_eligible':True,'baseline_approved':True}
+    for op,codes in R.groups.items():
+        slug=op.rsplit('_',1)[0].replace('_','-')
+        normal,changes=R.samples.get(slug,({},{}));on=phase=='current' and (scenario==slug or scenario=='missing-observation' and slug==R.slugs[0])
+        for code in codes:
+            r[code].update({op+'_context':'synthetic-'+op+'-scope',op+'_lineage':'synthetic-'+op+'-'+phase+'-'+str(i),op+'_complete':True})
+            for field in R.keys[op][code]:
+                unit,kind=R.fields[code][op+'_'+field]
+                if kind=='token':
+                    if field=='anchor':value=SCOPE['anchor_token']
+                    elif field=='resource_context':value=SCOPE['frequency_scope_token']
+                    elif field=='cohort_context':value=SCOPE['cohort_token']
+                    elif field=='procedure_context':value=SCOPE['measurement_context_token']
+                    elif field in normal:
+                        value='synthetic-'+str(changes.get(field,normal[field]) if on else normal[field])
+                    else:value='synthetic-'+slug+'-'+field
+                elif field=='qualified':value=[1]*10
+                elif field=='sample_id':value=[i*10+j+1 for j in range(10)]
+                elif op=='anomaly':
+                    value=[10]*10 if field=='eligible_count' else [8]*10 if phase=='current' and (scenario in R.slugs or scenario=='missing-observation') else [0]*10
+                else:
+                    if field not in normal:raise PackError('Missing explicit normal fixture field: '+slug+'/'+field)
+                    value=[changes.get(field,normal[field]) if on and j<8 else normal[field] for j in range(10)]
+                r[code][op+'_'+field]=value
+    return r
+def make_snapshot(release,scenario,plan,definition,direction):
+    R=registry(release);label='v'+str(release).zfill(3);scope={**SCOPE,'direction':direction}
+    snapshot={'schema_version':'0.1','mode':'synthetic','snapshot_id':'synthetic-'+label+'-'+scenario,'plan_digest':plan['plan_digest'],
+              'definition_digest':_digest(definition),'context':CTX,'sources':[]}
+    populated={(phase,i):records(release,scenario,phase,i) for phase in ('current','baseline') for i in range(3)}
+    for source in definition['sources']:
+        code=source['source']['id'].removeprefix(PREFIX)
+        if scenario=='incomplete' and code not in ('ctx','availability'):continue
+        entry={**source,'scope':scope,'observed_at':'2026-12-23T12:01:00Z','trace_token':'synthetic-'+label+'-'+scenario+'-'+code,'records':[]}
+        for phase,start in [('current',scope['window_start']),('baseline',scope['baseline_start'])]:
+            for i in range(3):
+                when=_stamp(start)+timedelta(seconds=300*i);end=when+timedelta(seconds=300)
+                values=populated[phase,i][code];assert values.keys()==R.fields[code].keys(),code
+                if phase=='baseline':values={k:v for k,v in values.items() if code=='ctx' or k.startswith('anomaly_')}
+                if scenario=='missing-observation' and phase=='current' and code=='access':values={k:v for k,v in values.items() if not k.endswith('_complete')}
+                entry['records'].append({'phase':phase,'start':when.isoformat().replace('+00:00','Z'),'end':end.isoformat().replace('+00:00','Z'),
+                    'quality':'qualified','values':{k:{'unit':R.fields[code][k][0],'value':v} for k,v in values.items()}})
+        snapshot['sources'].append(entry)
+    return snapshot
+def expand(release,scenario,path):
+    out=output_folder(release);read=lambda n:json.loads((out/(n+'.json')).read_text())
+    definition,overlay,manifest=read('definition'),read('overlay'),read('scenario-manifest')[scenario]
+    packs,routes,_=load();request=read('request-'+manifest['direction'].lower())
+    snap=make_snapshot(release,scenario,compile_plan(overlay,request,packs,routes),definition,manifest['direction'])
+    if _digest(snap)!=manifest['digest']:raise PackError('Expanded scenario digest mismatch')
+    path.write_text(json.dumps(snap,separators=(',',':'),allow_nan=False)+'\n')
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--release',type=int,required=True,choices=(54,55,56,57,58,59,60));ap.add_argument('--check',action='store_true')
+    ap.add_argument('--schemas',action='store_true');ap.add_argument('--expand');ap.add_argument('--output',type=Path);a=ap.parse_args()
+    if a.schemas:schemas(a.release);return
+    if a.expand:expand(a.release,a.expand,a.output);return
+    out=output_folder(a.release);out.mkdir(exist_ok=True)
+    data=build(a.release)
+    for name,obj in data.items():
+        value=(json.dumps(obj,separators=(',',':'),allow_nan=False) if 'snapshot_id' in obj else json.dumps(obj,indent=2,allow_nan=False))+'\n'
+        if a.check:
+            if (out/name).read_text()!=value:raise PackError('Stale reliability artifact: '+name)
+        else:(out/name).write_text(value)
+    print('Synthetic reliability scenarios reconciled:',len(data['scenario-manifest.json']),'; routes:',len(registry(a.release).family['target_map']))
+if __name__=='__main__':main()

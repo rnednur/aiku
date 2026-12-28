@@ -353,3 +353,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.53 — NR mobility trajectory, steering and evidence quality (mobility complete)
 
 [Ten additional mobility hypotheses](docs/evidence-calculation-v053.md) add 40 routes and 30 calculator IDs. Mobility: **240/240 (100.0%)**, 60/60 hypotheses; overall **1023/3,671 (27.9%)**, 252/914 complete hypotheses and 694 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
+
+### v0.54 — NR reliability initial access and RRC establishment
+
+[Ten reliability hypotheses](docs/evidence-calculation-v054.md) add 40 routes and 31 calculator IDs. Reliability: **40/248 (16.1%)**, 10/62 hypotheses; overall **1,063/3,671 (29.0%)**, 262/914 complete hypotheses and 725 distinct calculator IDs. Qualified synthetic replays, read-only.
