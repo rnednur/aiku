@@ -397,3 +397,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.64 — NR HARQ HARQ timing, process pressure and RLC receive state
 
 [10 additional hypotheses](docs/evidence-calculation-v064.md) add 40 required routes. HARQ: **160/224 (71.4%)**, 40/56 hypotheses; overall **1,431/3,671 (39.0%)**, 354/914 complete hypotheses and 1002 distinct calculator IDs. Synthetic and read-only.
+
+### v0.65 — NR HARQ RLC, PDCP, radio-link and mobility recovery
+
+[10 additional hypotheses](docs/evidence-calculation-v065.md) add 40 required routes. HARQ: **200/224 (89.3%)**, 50/56 hypotheses; overall **1,471/3,671 (40.1%)**, 364/914 complete hypotheses and 1032 distinct calculator IDs. Synthetic and read-only.
