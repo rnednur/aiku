@@ -349,3 +349,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.52 — NR mobility idle, inter-system and conditional mobility
 
 [Ten additional mobility hypotheses](docs/evidence-calculation-v052.md) add 40 routes and 30 calculator IDs. Mobility: **200/240 (83.3%)**, 50/60 hypotheses; overall **983/3,671 (26.8%)**, 242/914 complete hypotheses and 664 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
+
+### v0.53 — NR mobility trajectory, steering and evidence quality (mobility complete)
+
+[Ten additional mobility hypotheses](docs/evidence-calculation-v053.md) add 40 routes and 30 calculator IDs. Mobility: **240/240 (100.0%)**, 60/60 hypotheses; overall **1023/3,671 (27.9%)**, 252/914 complete hypotheses and 694 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
