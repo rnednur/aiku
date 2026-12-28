@@ -63,7 +63,7 @@ def build(release):
     new=R.slugs[start:];scenarios=(*new,*(() if release==48 else (R.slugs[0],R.slugs[start-1])), 'normal','normal-ul','incomplete','missing-observation')
     summary={};manifest={}
     for scenario in scenarios:
-        direction='UL' if scenario in ('normal-ul','target-ul-limited') else 'DL';snap=make_snapshot(release,scenario,plans[direction],definition,direction)
+        direction='UL' if scenario in ('normal-ul','target-ul-limited','rlf-ul-access') else 'DL';snap=make_snapshot(release,scenario,plans[direction],definition,direction)
         report=calculate_evidence(definition,snap,overlay,requests[direction],packs,routes,catalog)
         supported=sorted(a['unit_id'] for a in report['replay']['assessments'] if a['all_required_supported'])
         intended=['nr.mob.'+scenario] if scenario in R.slugs else []
@@ -126,7 +126,7 @@ def expand(release,scenario,path):
     if _digest(snap)!=manifest['digest']:raise PackError('Expanded scenario digest mismatch')
     path.write_text(json.dumps(snap,separators=(',',':'),allow_nan=False)+'\n')
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--release',type=int,required=True,choices=(48,49,50));ap.add_argument('--check',action='store_true')
+    ap=argparse.ArgumentParser();ap.add_argument('--release',type=int,required=True,choices=(48,49,50,51,52,53));ap.add_argument('--check',action='store_true')
     ap.add_argument('--schemas',action='store_true');ap.add_argument('--expand');ap.add_argument('--output',type=Path);a=ap.parse_args()
     if a.schemas:schemas(a.release);return
     if a.expand:expand(a.release,a.expand,a.output);return

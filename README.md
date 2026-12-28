@@ -341,3 +341,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.50 — NR mobility execution and continuity intelligence
 
 [Ten further mobility hypotheses](docs/evidence-calculation-v050.md) add 40 required routes and 30 calculator IDs across source command loss, synchronization, target random access, contention, UL power margin, T304, completion, path switch, forwarding and interruption. Mobility: **120/240 (50%)**, 30/60 hypotheses. Overall **903/3,671 (24.6%)**, 222/914 hypotheses, 604 calculator IDs. All mappings remain synthetic and execution stays unauthorized.
+
+### v0.51 — NR mobility handover failure and radio-link recovery
+
+[Ten additional mobility hypotheses](docs/evidence-calculation-v051.md) add 40 routes and 30 calculator IDs. Mobility: **160/240 (66.7%)**, 40/60 hypotheses; overall **943/3,671 (25.7%)**, 232/914 complete hypotheses and 634 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
