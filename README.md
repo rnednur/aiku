@@ -401,3 +401,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.65 — NR HARQ RLC, PDCP, radio-link and mobility recovery
 
 [10 additional hypotheses](docs/evidence-calculation-v065.md) add 40 required routes. HARQ: **200/224 (89.3%)**, 50/56 hypotheses; overall **1,471/3,671 (40.1%)**, 364/914 complete hypotheses and 1032 distinct calculator IDs. Synthetic and read-only.
+
+### v0.66 — NR HARQ Cohort normalization, trace integrity and prediction residuals (HARQ complete)
+
+[6 additional hypotheses](docs/evidence-calculation-v066.md) add 24 required routes. HARQ: **224/224 (100.0%)**, 56/56 hypotheses; overall **1,495/3,671 (40.7%)**, 370/914 complete hypotheses and 1050 distinct calculator IDs. Synthetic and read-only.
