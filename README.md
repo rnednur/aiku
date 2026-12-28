@@ -329,3 +329,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.47 — NR RF measurement and model intelligence (RF complete)
 
 [Measurement, sampling, cohort, location, spatial and model residual calculations](docs/evidence-calculation-v047.md) add 32 required routes and 24 calculator IDs across the final eight RF hypotheses. RF is now **248/248 (100%)**, 62/62 complete hypotheses and 187 calculator IDs. Across completed NR DL throughput, UL throughput, capacity and RF, AIKU reaches **783/3,671 required routes (21.3%)**, 192/914 complete hypotheses and 513 distinct calculator IDs. Seventeen [digest-pinned synthetic scenarios](examples/evidence-calculation-v047/scenario-manifest.json) cover actual classification reconciliation, explicit censoring, fixed-composition reweighting, independent location, spatial deterioration, coherent signed model residuals and held-out calibration artifacts. Missing actual CSI/beam evidence, uncertain or sparse observations and conflicting measurement lineage fail closed; no model or network execution is authorized.
+
+### v0.48 — NR mobility measurement and decision intelligence
+
+[Ten mobility hypotheses](docs/evidence-calculation-v048.md) with 40 evidence routes and 31 calculator IDs cover A3/A5, TTT, filtering, hysteresis, measurement gap/object, quantity mismatch, report delivery and decision delay. Mobility: **40/240 (16.7%)**; overall **823/3,671 (22.4%)**, 202/914 hypotheses and 544 distinct calculator IDs. Synthetic, qualification-gated and read-only.
