@@ -369,3 +369,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.57 — NR reliability PDU sessions, QoS flows and bearer establishment
 
 [Ten reliability hypotheses](docs/evidence-calculation-v057.md) add 40 routes and 30 calculator IDs. Reliability: **160/248 (64.5%)**, 40/62 hypotheses; overall **1,183/3,671 (32.2%)**, 292/914 complete hypotheses and 815 distinct calculator IDs. Qualified synthetic replays, read-only.
+
+### v0.58 — NR reliability retainability and shared signaling dependencies
+
+[Ten reliability hypotheses](docs/evidence-calculation-v058.md) add 40 routes and 30 calculator IDs. Reliability: **200/248 (80.6%)**, 50/62 hypotheses; overall **1,223/3,671 (33.3%)**, 302/914 complete hypotheses and 845 distinct calculator IDs. Qualified synthetic replays, read-only.

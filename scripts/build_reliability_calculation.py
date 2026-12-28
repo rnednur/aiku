@@ -28,6 +28,7 @@ def schemas(release):
     v['required']=list(props);v['properties']=props;base['properties']['targets']['maxItems']=248
     path=d/('calculation-definition-v'+str(release).zfill(3)+'.schema.json');path.write_text(json.dumps(base,indent=2)+'\n')
     base=json.loads((d/'calculation-snapshot-v046.schema.json').read_text());base['$id']='urn:aiku:0.'+str(release)+':calculation-snapshot'
+    base['properties']['sources']['items']['properties']['records']['items']['properties']['values']['maxProperties']=max(1024,max(map(len,r.fields.values())))
     (d/('calculation-snapshot-v'+str(release).zfill(3)+'.schema.json')).write_text(json.dumps(base,indent=2)+'\n')
 def build(release):
     R=registry(release);F=R.family;targets=F['target_map'];version=F['definition_version'];label='v'+str(release).zfill(3)
@@ -96,7 +97,7 @@ def records(release,scenario,phase,i):
                 elif field=='qualified':value=[1]*10
                 elif field=='sample_id':value=[i*10+j+1 for j in range(10)]
                 elif op=='anomaly':
-                    value=[10]*10 if field=='eligible_count' else [8]*10 if phase=='current' and (scenario in R.slugs or scenario=='missing-observation') else [0]*10
+                    value=[10]*10 if field=='eligible_count' else [8]*10 if phase=='current' and (scenario in R.slugs or scenario=='missing-observation') and not (code=='service' and scenario in ('intentional-release','release-denominator','alarm-artifact')) else [0]*10
                 else:
                     if field not in normal:raise PackError('Missing explicit normal fixture field: '+slug+'/'+field)
                     value=[changes.get(field,normal[field]) if on and j<8 else normal[field] for j in range(10)]
