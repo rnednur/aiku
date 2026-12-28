@@ -357,3 +357,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.54 — NR reliability initial access and RRC establishment
 
 [Ten reliability hypotheses](docs/evidence-calculation-v054.md) add 40 routes and 31 calculator IDs. Reliability: **40/248 (16.1%)**, 10/62 hypotheses; overall **1,063/3,671 (29.0%)**, 262/914 complete hypotheses and 725 distinct calculator IDs. Qualified synthetic replays, read-only.
+
+### v0.55 — NR reliability RRC context, paging and control-plane reachability
+
+[Ten reliability hypotheses](docs/evidence-calculation-v055.md) add 40 routes and 30 calculator IDs. Reliability: **80/248 (32.3%)**, 20/62 hypotheses; overall **1,103/3,671 (30.0%)**, 272/914 complete hypotheses and 755 distinct calculator IDs. Qualified synthetic replays, read-only.
