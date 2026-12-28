@@ -385,3 +385,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.61 — NR HARQ DL block delivery, feedback and initial UL CRC
 
 [10 additional hypotheses](docs/evidence-calculation-v061.md) add 40 required routes. HARQ: **40/224 (17.9%)**, 10/56 hypotheses; overall **1,311/3,671 (35.7%)**, 324/914 complete hypotheses and 912 distinct calculator IDs. Synthetic and read-only.
+
+### v0.62 — NR HARQ UL transmission, retransmission and MCS adaptation
+
+[10 additional hypotheses](docs/evidence-calculation-v062.md) add 40 required routes. HARQ: **80/224 (35.7%)**, 20/56 hypotheses; overall **1,351/3,671 (36.8%)**, 334/914 complete hypotheses and 942 distinct calculator IDs. Synthetic and read-only.
