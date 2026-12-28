@@ -345,3 +345,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.51 — NR mobility handover failure and radio-link recovery
 
 [Ten additional mobility hypotheses](docs/evidence-calculation-v051.md) add 40 routes and 30 calculator IDs. Mobility: **160/240 (66.7%)**, 40/60 hypotheses; overall **943/3,671 (25.7%)**, 232/914 complete hypotheses and 634 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
+
+### v0.52 — NR mobility idle, inter-system and conditional mobility
+
+[Ten additional mobility hypotheses](docs/evidence-calculation-v052.md) add 40 routes and 30 calculator IDs. Mobility: **200/240 (83.3%)**, 50/60 hypotheses; overall **983/3,671 (26.8%)**, 242/914 complete hypotheses and 664 distinct calculator IDs. Synthetic, read-only, with digest-pinned replays.
