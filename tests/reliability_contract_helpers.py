@@ -46,8 +46,8 @@ class ReliabilityContract:
     def test_routes_and_pins(self):
         f=self.R.family;targets=f['target_map'];required={(u,e['id']) for u,v in next(iter(self.packs.values())).units.items() for e in v['evidence'] if e['required']}
         self.assertEqual(len(required),248)
-        self.assertEqual(len(targets),40*(self.release-53))
-        self.assertEqual(len(self.R.calculators),1+30*(self.release-53))
+        self.assertEqual(len(targets),min(40*(self.release-53),248))
+        self.assertEqual(len(self.R.calculators),1+3*len(self.R.slugs))
         self.assertEqual(set(targets),{k for k in required if k[0].removeprefix('nr.rel.') in self.R.slugs})
         if self.release>54:
             old=json.loads((output_folder(self.release-1)/'definition.json').read_text())
@@ -57,7 +57,7 @@ class ReliabilityContract:
     def test_all_replays(self):
         for name,row in self.expected.items():
             with self.subTest(scenario=name):
-                r=self.report(name);self.assertEqual(len(r['traces']),40*(self.release-53))
+                r=self.report(name);self.assertEqual(len(r['traces']),min(40*(self.release-53),248))
                 self.assertEqual({t['unit_id']+'/'+t['evidence_id']:t['state'] for t in r['traces']},row['predicate_states'])
                 self.assertEqual(sorted(a['unit_id'] for a in r['replay']['assessments'] if a['all_required_supported']),row['fully_supported'])
                 self.assertEqual(r['replay'],replay_results(self.overlay,self.requests[row['direction']],r['evidence_results'],self.packs,self.routes))

@@ -377,3 +377,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.59 — NR reliability chronic faults, alarm lifecycle and recovery intelligence
 
 [Ten reliability hypotheses](docs/evidence-calculation-v059.md) add 40 routes and 30 calculator IDs. Reliability: **240/248 (96.8%)**, 60/62 hypotheses; overall **1,263/3,671 (34.4%)**, 312/914 complete hypotheses and 875 distinct calculator IDs. Qualified synthetic replays, read-only.
+
+### v0.60 — NR reliability change regression and trace censoring (reliability complete)
+
+[Final two reliability hypotheses](docs/evidence-calculation-v060.md) add 8 routes and 6 calculator IDs. Reliability: **248/248 (100%)**, 62/62 hypotheses, 187 calculator IDs; overall **1,271/3,671 (34.6%)**, 314/914 complete hypotheses and 881 distinct calculator IDs across six complete domains. Matched change/control comparisons are descriptive, not causal proof; explicitly reconciled missing endpoints are never observed failures. Synthetic, qualification-gated and read-only.

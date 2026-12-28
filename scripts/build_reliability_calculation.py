@@ -6,7 +6,7 @@ import importlib
 import json
 from aiku.calculation import VERSION,PREFIX,load_pilot_contracts,calculate_evidence
 from aiku.integration import _digest,_key,compile_plan
-from aiku.core import _stamp,PackError
+from aiku.core import _stamp,PackError,load_pack
 ROOT=Path(__file__).resolve().parents[1];EX=ROOT/'examples'
 CTX={'vendor':'synthetic-fixture','product':'synthetic-fixture','software':'1.0.0','technology':'NR'}
 SCOPE={'anchor_token':'synthetic-serving-cell','cohort_token':'synthetic-matched-reliability-cohort','area_token':'synthetic-service-area',
@@ -76,7 +76,35 @@ def build(release):
         if store:outputs[scenario+'.json']=snap
         summary[scenario]={'direction':direction,'fully_supported':supported,'predicate_states':{t['unit_id']+'/'+t['evidence_id']:t['state'] for t in report['traces']},
             'result_counts':{s:sum(t['state']==s for t in report['traces']) for s in ('supported','refuted','unknown')}}
-    outputs['expected-summary.json']=summary;outputs['scenario-manifest.json']=manifest;return outputs
+    outputs['expected-summary.json']=summary;outputs['scenario-manifest.json']=manifest
+    if release==60:outputs['coverage-summary.json']=coverage_summary(definition)
+    return outputs
+
+def coverage_summary(definition):
+    """Exact required route inventory across the 16 current public packs."""
+    covered=set();calculators=set();pins=[]
+    for version in (32,37,42,47,53,60):
+        d=definition if version==60 else json.loads((EX/f'evidence-calculation-v{version:03}'/'definition.json').read_text())
+        pins.append({'definition_id':d['definition_id'],'version':d['version'],'digest':_digest(d)})
+        covered.update((t['unit_id'],t['evidence_id']) for t in d['targets'])
+        calculators.update(t['calculator']['id'] for t in d['targets'])
+    required=set();domains=[]
+    for path in sorted((ROOT/'knowledge/packs').iterdir()):
+        if not (path/'pack.yaml').is_file():continue
+        pack=load_pack(path)
+        by_unit={u:{(u,e['id']) for e in v['evidence'] if e['required']} for u,v in pack.units.items()}
+        routes=set().union(*by_unit.values())
+        if required & routes:raise PackError('Duplicate required route identity across packs')
+        required.update(routes)
+        domains.append({'pack':path.name,'pack_id':pack.manifest['pack_id'],'pack_version':pack.manifest['version'],
+            'required_routes':len(routes),'implemented_routes':len(covered & routes),'hypotheses':len(by_unit),
+            'complete_hypotheses':sum(bool(r) and r<=covered for r in by_unit.values())})
+    if covered-required:raise PackError('Calculated target outside required corpus route inventory')
+    return {'release':'0.60.0','scope':'Synthetic calculated-evidence implementation coverage only; no vendor mapping or field validation.',
+        'definition_pins':pins,'required_routes':len(required),'implemented_routes':len(covered),
+        'hypotheses':sum(d['hypotheses'] for d in domains),'complete_hypotheses':sum(d['complete_hypotheses'] for d in domains),
+        'distinct_calculator_ids':len(calculators),'domains':domains}
+
 def records(release,scenario,phase,i):
     R=registry(release);r={c:{} for c in R.fields};r['ctx']={'comparison_eligible':True,'baseline_approved':True}
     for op,codes in R.groups.items():
@@ -97,7 +125,7 @@ def records(release,scenario,phase,i):
                 elif field=='qualified':value=[1]*10
                 elif field=='sample_id':value=[i*10+j+1 for j in range(10)]
                 elif op=='anomaly':
-                    value=[10]*10 if field=='eligible_count' else [8]*10 if phase=='current' and (scenario in R.slugs or scenario=='missing-observation') and not (code=='service' and scenario in ('intentional-release','release-denominator','alarm-artifact')) else [0]*10
+                    value=[10]*10 if field=='eligible_count' else [8]*10 if phase=='current' and (scenario in R.slugs or scenario=='missing-observation') and not (code=='service' and scenario in ('intentional-release','release-denominator','alarm-artifact','trace-censoring')) else [0]*10
                 else:
                     if field not in normal:raise PackError('Missing explicit normal fixture field: '+slug+'/'+field)
                     value=[changes.get(field,normal[field]) if on and j<8 else normal[field] for j in range(10)]
