@@ -333,3 +333,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.48 — NR mobility measurement and decision intelligence
 
 [Ten mobility hypotheses](docs/evidence-calculation-v048.md) with 40 evidence routes and 31 calculator IDs cover A3/A5, TTT, filtering, hysteresis, measurement gap/object, quantity mismatch, report delivery and decision delay. Mobility: **40/240 (16.7%)**; overall **823/3,671 (22.4%)**, 202/914 hypotheses and 544 distinct calculator IDs. Synthetic, qualification-gated and read-only.
+
+### v0.49 — NR mobility neighbor and preparation intelligence
+
+[Ten additional mobility hypotheses](docs/evidence-calculation-v049.md) add 40 routes and 30 calculator IDs for directed neighbor relation/identity, Xn/NG signaling and rejection, admission/context compatibility, timeout and relation asymmetry. Mobility: **80/240 (33.3%)**, 20/60 complete hypotheses. Overall **863/3,671 (23.5%)**, 212/914 complete hypotheses and 574 calculator IDs. Synthetic and read-only.
