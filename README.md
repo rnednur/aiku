@@ -381,3 +381,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.60 — NR reliability change regression and trace censoring (reliability complete)
 
 [Final two reliability hypotheses](docs/evidence-calculation-v060.md) add 8 routes and 6 calculator IDs. Reliability: **248/248 (100%)**, 62/62 hypotheses, 187 calculator IDs; overall **1,271/3,671 (34.6%)**, 314/914 complete hypotheses and 881 distinct calculator IDs across six complete domains. Matched change/control comparisons are descriptive, not causal proof; explicitly reconciled missing endpoints are never observed failures. Synthetic, qualification-gated and read-only.
+
+### v0.61 — NR HARQ DL block delivery, feedback and initial UL CRC
+
+[10 additional hypotheses](docs/evidence-calculation-v061.md) add 40 required routes. HARQ: **40/224 (17.9%)**, 10/56 hypotheses; overall **1,311/3,671 (35.7%)**, 324/914 complete hypotheses and 912 distinct calculator IDs. Synthetic and read-only.
