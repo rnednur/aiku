@@ -1,0 +1,45 @@
+"""Model versus measured residuals."""
+from .geo_calculation import *
+from .calculation_v103 import R as previous
+R=Registry(104,previous)
+register(R,'rsrp-residual',
+ (Q('model:model_snapshot_matched'),Residual('rf:observed_rsrp','model:predicted_rsrp'),),
+ (Q('survey:independent_holdout'),Q('model:model_snapshot_matched'),Residual('rf:observed_rsrp','model:predicted_rsrp'),),
+ (X('conf:effective_configuration_changed'),X('measurement:location_or_reference_mismatch'),X('rf:signal_type_mismatch'),))
+register(R,'rsrq-residual',
+ (Q('model:model_snapshot_matched'),Residual('rf:observed_rsrq','model:predicted_rsrq','db'),),
+ (Q('budget:resource_activity_matched'),Residual('rf:observed_rsrq','rf:independent_predicted_rsrq','db'),),
+ (X('measurement:rsrq_definition_mismatch'),X('rf:unmatched_bandwidth_or_activity'),))
+register(R,'sinr-residual',
+ (Q('model:model_snapshot_matched'),Residual('rf:observed_sinr','model:predicted_sinr','db'),),
+ (Q('budget:resource_activity_matched'),Q('interf:interference_context_matched'),Residual('rf:observed_sinr','rf:independent_predicted_sinr','db'),),
+ (X('measurement:sinr_reference_mismatch'),X('rf:unmatched_serving_beam'),))
+register(R,'dl-throughput-residual',
+ (Q('model:model_snapshot_matched'),Gap('rate:measured_bps','model:predicted_bps','fwa_rate'),),
+ (Q('budget:dl_resource_context_matched'),Q('rf:matched_rf'),Gap('flow:delivered_bps','flow:predicted_bps','fwa_rate'),),
+ (X('app:server_limit'),X('demand:inactive_demand'),X('measurement:rate_semantics_mismatch'),X('qclass:policy_limit'),))
+register(R,'ul-throughput-residual',
+ (Q('model:model_snapshot_matched'),Gap('rate:measured_bps','model:predicted_bps','fwa_rate'),),
+ (Q('rf:matched_ul_rf'),Q('sched:ul_resource_context_matched'),Gap('flow:delivered_bps','flow:predicted_bps','fwa_rate'),),
+ (X('measurement:rate_or_direction_mismatch'),X('paths:transport_limit'),X('qclass:policy_limit'),X('rate:application_limit'),))
+register(R,'latency-residual',
+ (Q('model:model_snapshot_matched'),Gap('pkt:measured_ms','model:predicted_ms','ms'),),
+ (Q('paths:matched_endpoint_path'),Q('service:matched_service_profile'),Gap('pkt:measured_ms','pkt:reference_predicted_ms','ms'),),
+ (X('measurement:clock_or_population_mismatch'),X('pkt:rtt_one_way_or_percentile_mismatch'),))
+register(R,'jitter-residual',
+ (Q('model:model_snapshot_matched'),Gap('pkt:measured_jitter_ms','model:predicted_jitter_ms','ms'),),
+ (Q('budget:load_context_matched'),Q('paths:matched_endpoint_path'),Gap('pkt:measured_jitter_ms','pkt:reference_predicted_jitter_ms','ms'),),
+ (X('measurement:clock_or_window_mismatch'),X('pkt:jitter_definition_mismatch'),))
+register(R,'prb-load-residual',
+ (Q('model:model_snapshot_matched'),FractionGap('budget:observed_utilization','model:predicted_utilization'),),
+ (Q('demand:matched_demand'),Q('rf:matched_carrier'),FractionGap('budget:observed_utilization','budget:reference_predicted_utilization'),),
+ (X('budget:resource_denominator_change'),X('measurement:direction_or_time_mismatch'),))
+register(R,'traffic-load-residual',
+ (Q('model:model_snapshot_matched'),Gap('demand:observed_bps','model:predicted_bps','fwa_rate'),),
+ (Q('exposure:matched_population'),Q('flow:unique_traffic_matched'),Gap('demand:observed_bps','demand:reference_predicted_bps','fwa_rate'),),
+ (X('demand:changed_eligible_demand'),X('measurement:volume_rate_or_window_mismatch'),))
+register(R,'offload-residual',
+ (Q('model:model_snapshot_matched'),FractionGap('mclink:observed_offload_fraction','model:predicted_offload_fraction'),),
+ (Q('demand:active_offload_demand'),FractionGap('mclink:observed_offload_fraction','mclink:reference_predicted_offload_fraction'),),
+ (X('mclink:changed_offload_policy'),X('measurement:unmatched_denominator'),))
+FAMILY=R.family

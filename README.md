@@ -553,3 +553,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.103 — Vertical context, venues and aggregate traffic
 
 [10 additional hypotheses](docs/evidence-calculation-v103.md) add 40 required routes. Geospatial: **160/320 (50.0%)**, 40/80 hypotheses; overall **2,855/3,671 (77.8%)**, 710/914 complete hypotheses and 2076 distinct calculator IDs. Synthetic and read-only.
+
+### v0.104 — Model versus measured residuals
+
+[10 additional hypotheses](docs/evidence-calculation-v104.md) add 40 required routes. Geospatial: **200/320 (62.5%)**, 50/80 hypotheses; overall **2,895/3,671 (78.9%)**, 720/914 complete hypotheses and 2106 distinct calculator IDs. Synthetic and read-only.
