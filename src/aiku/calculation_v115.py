@@ -1,0 +1,45 @@
+"""Business context, priority sensitivity and outcome feedback."""
+from .temporal_calculation import *
+from .calculation_v114 import R as previous
+R=Registry(115,previous)
+temporal_register(R,'priority-uncertainty-gap','business',
+ (Q('comparison:matched_estimand'),RankUnstable('business','policy'),),
+ (),
+ ())
+temporal_register(R,'benefit-risk-gap','business',
+ (Q('comparison:matched_authorized_scenarios'),RankUnstable('investment','investment'),),
+ (Q('change:comparable_intervention_lineage'),RankUnstable('investment','model'),),
+ (X('comparison:unsupported_causal_transfer'),X('exposure:omitted_protected_population'),X('policy:invalid_scenario'),))
+temporal_register(R,'business-criticality-gap','business',
+ (Q('business:approved_criticality_context'),Q('exposure:technically_comparable_impairment'),F('policy:effective_criticality_differs'),),
+ (Q('exposure:technically_comparable_impairment'),Q('service:actual_exposure_matched'),F('policy:effective_criticality_differs'),),
+ (X('business:inferred_identity_or_location'),X('measurement:unknown_entitlement'),X('policy:stale_policy'),))
+temporal_register(R,'contract-context-gap','business',
+ (Q('business:applicable_commitment_verified'),Q('service:actual_service_scope'),F('policy:classification_changes_under_effective_terms'),),
+ (Q('business:applicable_commitment_verified'),Q('measurement:independent_metric_reconciliation'),F('policy:classification_changes_under_effective_terms'),),
+ (X('exposure:assumed_individual_entitlement'),X('measurement:incompatible_kpi'),X('policy:unknown_contract'),))
+temporal_register(R,'cost-estimate-context-gap','business',
+ (Q('comparison:independent_cost_basis'),F('investment:incompatible_cost_horizon'),),
+ (Q('exposure:matched_eligible_scope'),Q('policy:approved_estimate_basis'),F('investment:incompatible_cost_horizon'),),
+ (X('investment:comparable_incremental_cost'),X('measurement:unknown_estimate_values'),))
+temporal_register(R,'post-change-benefit-gap','service',
+ (Q('change:effective_intervention_matched'),Q('comparison:network_kpi_improvement_verified'),Low('service:realized_benefit_events','service:eligible_benefit_targets'),),
+ (Q('comparison:independent_target_matched'),Q('exposure:matched_eligible_population'),Low('service:realized_benefit_events','service:eligible_benefit_targets'),),
+ (X('change:concurrent_change'),X('comparison:invalid_target'),X('temporal:immature_outcome_or_mixed_cohort'),))
+temporal_register(R,'risk-signal-v-outcome','forecast',
+ (Q('service:qualified_service_risk'),Q('forecast:forecast_label_verified'),F('business:risk_reported_as_actual_outcome'),),
+ (Q('exposure:matched_aggregate_population'),Q('feedback:independent_matured_outcome'),F('business:risk_reported_as_actual_outcome'),),
+ (X('comparison:unsupported_causal_attribution'),X('forecast:leakage'),X('measurement:unobserved_actual_outcome'),))
+temporal_register(R,'decision-feedback-gap','service',
+ (Q('change:effective_decision_scope'),Q('trace:recorded_decision_identity'),F('feedback:followup_link_missing_or_mismatched'),),
+ (Q('change:effective_decision_scope'),Q('trace:recorded_decision_identity'),F('service:independent_outcome_link_mismatch'),),
+ (X('change:unexecuted_or_concurrent_change'),X('feedback:censored_followup'),X('temporal:immature_outcome'),))
+temporal_register(R,'sla-window-gap','business',
+ (Q('exposure:eligible_commitment_time'),Q('policy:effective_commitment_verified'),Above('service:observed_burden_seconds','policy:allowed_burden_seconds','sec'),),
+ (Q('business:commitment_basis_verified'),Q('exposure:eligible_commitment_time'),Above('measurement:observed_burden_seconds','policy:allowed_burden_seconds','sec'),),
+ (X('measurement:incompatible_metric_or_unresolved_window'),X('policy:permitted_exclusion_or_unknown_policy'),X('temporal:incomplete_window'),))
+temporal_register(R,'scheduled-maintenance-gap','service',
+ (Q('change:executed_maintenance_verified'),Q('temporal:matched_maintenance_window'),FractionGap('service:actual_affected_share','service:planned_affected_share'),),
+ (Q('change:executed_maintenance_verified'),Q('dep:actual_work_scope_matched'),FractionGap('service:actual_affected_share','service:planned_affected_share'),),
+ (X('alarms:unrelated_fault'),X('measurement:missing_recovery_observation'),X('temporal:schedule_only_assumption'),))
+FAMILY=R.family

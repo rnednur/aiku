@@ -597,3 +597,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.114 — Forecasts, warning validation and time-held-out testing
 
 [10 additional hypotheses](docs/evidence-calculation-v114.md) add 40 required routes. Temporal: **280/320 (87.5%)**, 70/80 hypotheses; overall **3,295/3,671 (89.8%)**, 820/914 complete hypotheses and 2411 distinct calculator IDs. Synthetic and read-only.
+
+### v0.115 — Business context, priority sensitivity and outcome feedback (temporal route inventory complete)
+
+[10 additional hypotheses](docs/evidence-calculation-v115.md) add 40 required routes. Temporal: **320/320 (100.0%)**, 80/80 hypotheses; overall **3,335/3,671 (90.8%)**, 830/914 complete hypotheses and 2441 distinct calculator IDs. Synthetic and read-only.
