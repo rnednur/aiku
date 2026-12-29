@@ -1,0 +1,45 @@
+"""Vertical context, venues and aggregate traffic."""
+from .geo_calculation import *
+from .calculation_v102 import R as previous
+R=Registry(103,previous)
+register(R,'basement-gap',
+ (Q('geom:below_grade_verified'),Q('access:active_attempts'),RFDrop('rf:below_grade_dbm','rf:above_grade_dbm'),),
+ (Q('geom:below_grade_verified'),RFDrop('rf:below_grade_dbm','rf:above_grade_dbm'),High('service:failed_tests','service:eligible_tests'),),
+ (X('geoqual:floor_unknown'),X('measurement:unmatched_building_device'),X('wifi:local_link_limit'),))
+register(R,'high-rise-gap',
+ (Q('geom:floor_height_matched'),RFDrop('rf:upper_floor_dbm','rf:reference_floor_dbm'),High('service:failed_tests','service:eligible_tests'),),
+ (Q('geom:floor_height_matched'),RFDrop('rf:upper_floor_dbm','rf:reference_floor_dbm'),),
+ (X('exposure:floor_cohort_mix'),X('geoqual:height_uncertainty'),X('measurement:incomparable_indoor_test'),))
+register(R,'indoor-outdoor-gap',
+ (Q('geom:indoor_outdoor_context_verified'),RFDrop('rf:indoor_dbm','rf:outdoor_dbm'),High('service:failed_tests','service:eligible_tests'),),
+ (Q('geom:indoor_outdoor_context_verified'),RFDrop('rf:indoor_dbm','rf:outdoor_dbm'),),
+ (X('cap:device_capability_mismatch'),X('exposure:indoor_outdoor_cohort_mix'),X('measurement:unmatched_cell_band'),))
+register(R,'vertical-context-gap',
+ (Q('geom:height_context_matched'),FractionGap('service:height_conditioned_rate','service:pooled_rate'),),
+ (Q('geom:height_context_matched'),FractionGap('measurement:height_conditioned_rate','measurement:pooled_rate'),),
+ (X('cap:device_mix'),X('exposure:unsupported_floor_population'),X('measurement:height_measurement_uncertain'),))
+register(R,'dwell-hotspot-gap',
+ (Q('exposure:matched_dwell_cohort'),High('service:dwell_deficits','service:eligible_dwell_tests'),),
+ (Q('demand:active_dwell_demand'),Q('exposure:matched_dwell_cohort'),FractionGap('service:dwell_success','service:pass_through_success'),),
+ (X('exposure:repeated_user_weighting'),X('geoqual:unmatched_dwell_geometry'),X('measurement:duration_selection_bias'),))
+register(R,'venue-load-gap',
+ (Q('exposure:venue_population_matched'),Q('demand:active_venue_demand'),High('service:failed_venue_tests','service:eligible_venue_tests'),),
+ (Pressure('budget:used','budget:usable'),Q('demand:active_venue_demand'),Drop('flow:venue_actual_bps','flow:venue_reference_bps','fwa_rate'),),
+ (X('exposure:cohort_composition'),X('geoqual:venue_overlap'),X('measurement:unqualified_load_context'),))
+register(R,'small-cell-offload-gap',
+ (Q('demand:active_offload_demand'),Low('mclink:offloaded','mclink:eligible_offload'),),
+ (Q('access:small_cell_eligible'),Q('rf:small_cell_viable'),High('mob:missed_offload','mob:eligible_offload_attempts'),),
+ (X('cap:unsupported_small_cell'),X('demand:inactive_or_ineligible'),X('measurement:unmatched_offload_denominator'),))
+register(R,'displaced-load',
+ (Q('mclink:changed_serving_footprint'),Gap('demand:current_neighbor_load','demand:reference_neighbor_load','fwa_rate'),),
+ (Q('alarms:source_event_verified'),Q('conf:serving_change_matched'),F('mclink:measured_displacement_to_neighbor'),),
+ (X('demand:independent_demand_growth'),X('exposure:cohort_shift'),X('measurement:unmatched_window'),))
+register(R,'aggregate-flow-shift',
+ (Q('exposure:aggregate_population_matched'),FractionGap('flow:current_zone_share','flow:baseline_zone_share'),),
+ (Q('demand:aggregate_active_demand_matched'),Q('exposure:aggregate_population_matched'),FractionGap('service:current_zone_share','service:baseline_zone_share'),),
+ (X('exposure:population_definition_change'),X('measurement:individual_tracking_or_incomplete_capture'),))
+register(R,'diurnal-spatial-shift',
+ (Q('exposure:matched_local_time_cohort'),FractionGap('service:current_zone_share','service:reference_zone_share'),),
+ (Q('demand:active_demand_known'),Q('exposure:matched_local_time_cohort'),FractionGap('service:current_zone_share','service:reference_zone_share'),),
+ (X('exposure:holiday_or_event_mix'),X('measurement:unmatched_population'),X('sync:local_time_alignment_error'),))
+FAMILY=R.family
