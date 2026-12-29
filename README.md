@@ -417,3 +417,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.69 — QoS Shared radio resources, control progression and bearer lifecycle
 
 [10 additional hypotheses](docs/evidence-calculation-v069.md) add 40 required routes. QoS: **120/216 (55.6%)**, 30/54 hypotheses; overall **1,615/3,671 (44.0%)**, 400/914 complete hypotheses and 1141 distinct calculator IDs. Synthetic and read-only.
+
+### v0.70 — QoS Packet outcomes, mobility continuity and boundary-specific delay
+
+[10 additional hypotheses](docs/evidence-calculation-v070.md) add 40 required routes. QoS: **160/216 (74.1%)**, 40/54 hypotheses; overall **1,655/3,671 (45.1%)**, 410/914 complete hypotheses and 1171 distinct calculator IDs. Synthetic and read-only.
