@@ -501,3 +501,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.90 — NR multi-connectivity — RF, UL power, efficiency and mode integrity
 
 [10 additional hypotheses](docs/evidence-calculation-v090.md) add 40 required routes. NR multi-connectivity: **200/216 (92.6%)**, 50/54 hypotheses; overall **2,391/3,671 (65.1%)**, 594/914 complete hypotheses and 1726 distinct calculator IDs. Synthetic and read-only.
+
+### v0.91 — NR multi-connectivity — SA selection, registration, sessions and SA/NSA cohorts (MC inventory complete)
+
+[4 additional hypotheses](docs/evidence-calculation-v091.md) add 16 required routes. NR multi-connectivity: **216/216 (100.0%)**, 54/54 hypotheses; overall **2,407/3,671 (65.6%)**, 598/914 complete hypotheses and 1738 distinct calculator IDs. Synthetic and read-only.
