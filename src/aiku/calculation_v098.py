@@ -1,0 +1,45 @@
+"""FWA chronic, silent, intermittent and shared-dependency experience."""
+from .fwa_calculation import *
+from .calculation_v097 import R as previous
+R=Registry(98,previous)
+register(R,'chronic-service-degradation',
+ (Q('pkt:qualified_delay_context'),Q('rate:comparable_delivery_definition'),High('service:adverse_windows','service:eligible_windows')),
+ (Q('fwa:device_history_matched'),Q('measurement:historical_cohort_matched'),Q('paths:boundary_history_known'),Q('rf:radio_history_matched'),F('wifi:persistent_service_deficit')),
+ (X('demand:inactive_or_seasonal_mix'),X('measurement:selection_or_unknown_exposure'),X('service:plan_test_change')))
+register(R,'silent-service-degradation',
+ (Q('alarms:alarm_capture_complete'),F('alarms:matching_alarm_present',1,0),High('service:adverse_windows','service:eligible_windows')),
+ (Q('alarms:alarm_capture_complete'),F('alarms:matching_alarm_present',1,0),Q('demand:active_demand'),Q('paths:boundary_matched'),Q('rf:radio_evidence_known'),F('wifi:independent_service_deficit')),
+ (X('alarms:absent_alarm_telemetry'),X('measurement:test_semantics_change'),X('service:unknown_outcome_or_insufficient_demand')))
+register(R,'intermittent-outage',
+ (Q('availability:confirmed_loss_restoration'),High('service:interrupted_windows','service:eligible_windows')),
+ (Q('alarms:event_history_matched'),Q('paths:boundary_history_matched'),Q('rf:radio_event_history_matched'),F('wifi:independent_service_gap')),
+ (X('alarms:management_flap_or_duplicate_alarm'),X('demand:normal_idle'),X('measurement:unresolved_observations'),X('sync:clock_uncertainty')))
+register(R,'service-restoration-gap',
+ (Q('availability:device_network_state_recovered'),F('service:qualified_delivery_restored',1,0)),
+ (Q('paths:recovered_path_matched'),Q('wifi:local_outcome_known'),Drop('flow:unique_delivered_bytes','flow:reference_bytes','bytes')),
+ (X('demand:inactive_demand'),X('measurement:incomplete_collection'),X('paths:valid_transition_or_confirmed_restoration')))
+register(R,'unobserved-service-window',
+ (Q('service:classification_attempted'),Low('measurement:observed_windows','measurement:expected_windows')),
+ (Q('fwa:lifecycle_context_matched'),Low('measurement:observed_windows','measurement:expected_windows')),
+ (X('availability:verified_outage'),X('demand:verified_idle'),X('measurement:complete_observation_or_stale_identity')))
+register(R,'experience-risk-signal',
+ (Q('exposure:matched_eligible_population'),High('service:adverse_intervals','service:eligible_intervals')),
+ (Q('exposure:matched_eligible_population'),Q('paths:path_boundary_known'),Q('rf:radio_outcome_known'),Q('wifi:local_outcome_known'),High('flow:confirmed_deficit_intervals','flow:eligible_intervals')),
+ (X('demand:idle_demand'),X('measurement:observation_bias'),X('service:criteria_mismatch_or_causal_account_inference')))
+register(R,'shared-fwa-dependency',
+ (Q('fwa:eligible_premises_matched'),Q('dep:shared_dependency_verified'),High('service:deficit_premises','service:eligible_premises')),
+ (Q('dep:shared_dependency_verified'),Q('exposure:matched_nondependent_control'),High('service:deficit_premises','service:eligible_premises'),Low('service:control_deficit_premises','service:eligible_control_premises',normal=2,active=2)),
+ (X('cap:common_device_revision'),X('exposure:season_geography_bias'),X('measurement:unrelated_faults_or_stale_path')))
+register(R,'shared-gateway-tenant-gap',
+ (Q('dep:shared_gateway_verified'),Q('fwa:tenant_population_matched'),High('service:deficit_tenants','service:eligible_tenants')),
+ (Q('fwa:tenant_population_matched'),Q('paths:shared_wan_verified'),Q('wifi:tenant_local_boundary_matched'),High('flow:deficit_tenants','flow:eligible_tenants')),
+ (X('dep:shared_external_path'),X('measurement:changed_cohort_or_unsupported_architecture'),X('wifi:independent_tenant_issues')))
+register(R,'geographic-service-cluster',
+ (Q('geoqual:spatial_cohort_verified'),Q('exposure:eligible_exposure_matched'),High('service:deficit_premises','service:eligible_premises')),
+ (Q('dep:effective_dependency_matched'),Q('geom:geometry_context_verified'),High('service:deficit_premises','service:eligible_premises')),
+ (X('exposure:penetration_bias_or_demand_shift'),X('geoqual:geocoding_error'),X('measurement:device_mix_or_small_cohort')))
+register(R,'serving-cell-instability',
+ (Q('mob:qualified_serving_transitions'),High('service:interrupted_windows','service:eligible_windows')),
+ (Q('mob:qualified_serving_transitions'),Q('proc:matched_transition_stage'),High('flow:interrupted_windows','flow:eligible_windows')),
+ (X('demand:idle_reselection'),X('measurement:identity_reuse_wrong_device_censoring'),X('mob:intended_policy')))
+FAMILY=R.family

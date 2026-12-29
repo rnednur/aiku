@@ -529,3 +529,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.97 — FWA transport, application, DNS, delay and measurement boundaries
 
 [10 additional hypotheses](docs/evidence-calculation-v097.md) add 40 required routes. FWA: **240/288 (83.3%)**, 60/72 hypotheses; overall **2,647/3,671 (72.1%)**, 658/914 complete hypotheses and 1919 distinct calculator IDs. Synthetic and read-only.
+
+### v0.98 — FWA chronic, silent, intermittent and shared-dependency experience
+
+[10 additional hypotheses](docs/evidence-calculation-v098.md) add 40 required routes. FWA: **280/288 (97.2%)**, 70/72 hypotheses; overall **2,687/3,671 (73.2%)**, 668/914 complete hypotheses and 1949 distinct calculator IDs. Synthetic and read-only.
