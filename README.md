@@ -465,3 +465,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.81 — Routing, OAM, failover and measurement integrity
 
 [10 additional hypotheses](docs/evidence-calculation-v081.md) add 40 required routes. Transport/core: **120/264 (45.5%)**, 30/66 hypotheses; overall **2,047/3,671 (55.8%)**, 508/914 complete hypotheses and 1467 distinct calculator IDs. Synthetic and read-only.
+
+### v0.82 — GTP-U tunnel lifecycle and segment paths
+
+[10 additional hypotheses](docs/evidence-calculation-v082.md) add 40 required routes. Transport/core: **160/264 (60.6%)**, 40/66 hypotheses; overall **2,087/3,671 (56.9%)**, 518/914 complete hypotheses and 1497 distinct calculator IDs. Synthetic and read-only.
