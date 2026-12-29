@@ -37,7 +37,7 @@ class VoiceContract:
                 self.assertEqual(states,row['predicate_states'])
                 self.assertEqual(sorted(a['unit_id'] for a in report['replay']['assessments'] if a['all_required_supported']),row['fully_supported'])
                 if name.startswith('positive'):self.assertTrue(all(x=='supported' for x in states.values()))
-                if name.startswith('normal'):self.assertTrue(all(v=='refuted' for k,v in states.items() if k.endswith('/symptom')))
+                if name.startswith('normal'):self.assertTrue(all(v=='refuted' for k,v in states.items() if k.endswith(('/symptom','/e1','/e2'))))
                 if name.startswith('incomplete'):self.assertTrue(all(v=='unknown' for k,v in states.items() if k.endswith('/symptom')))
                 self.assertFalse(report['collection_authorized']);self.assertFalse(report['execution_authorized'])
                 validate_data(report['evidence_results'],'evidence-results')

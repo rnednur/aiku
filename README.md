@@ -445,3 +445,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.76 — IMS voice Packet quality, receiver accounting and radio continuity
 
 [10 additional hypotheses](docs/evidence-calculation-v076.md) add 40 required routes. IMS voice: **160/216 (74.1%)**, 40/54 hypotheses; overall **1,871/3,671 (51.0%)**, 464/914 complete hypotheses and 1334 distinct calculator IDs. Synthetic and read-only.
+
+### v0.77 — IMS voice Fallback, call continuity and measurement integrity
+
+[10 additional hypotheses](docs/evidence-calculation-v077.md) add 40 required routes. IMS voice: **200/216 (92.6%)**, 50/54 hypotheses; overall **1,911/3,671 (52.1%)**, 474/914 complete hypotheses and 1364 distinct calculator IDs. Synthetic and read-only.
