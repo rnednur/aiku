@@ -1,0 +1,45 @@
+"""FWA propagation, secondary radio, device/antenna and feature limitations."""
+from .fwa_calculation import *
+from .calculation_v092 import R as previous
+R=Registry(93,previous)
+register(R,'fr2-blockage-gap',
+ (Q('geom:verified_path_condition'),F('beam:beam_quality_degraded'),RFDrop('rf:measured_dbm','rf:matched_dbm')),
+ (F('beam:beam_quality_degraded'),Q('geom:verified_path_condition'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('fwa:cpe_movement'),X('interf:interference'),X('measurement:weather_or_unobserved_obstacle'),X('rf:serving_config_change')))
+register(R,'vegetation-seasonal-loss',
+ (Q('geom:vegetation_condition_verified'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm')),
+ (Q('geom:propagation_context_matched'),Q('measurement:matched_control_observed'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm')),
+ (X('beam:serving_beam_change'),X('geom:moisture_or_weather'),X('interf:interference'),X('measurement:movement_or_coverage_bias')))
+register(R,'rain-attenuation-gap',
+ (Q('geom:rain_path_condition_verified'),Q('model:applicable_sensitivity'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm')),
+ (Q('geom:rain_path_condition_verified'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm'),Q('service:comparable_service_context')),
+ (X('geom:wet_foliage_or_model_extrapolation'),X('measurement:load_or_demand_change'),X('rf:beam_change_or_interference')))
+register(R,'radio-coverage-gap',
+ (RFDrop('rf:measured_dbm','rf:matched_reference_dbm'),Q('service:eligible_service')),
+ (Q('conf:serving_reference_type_matched'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('demand:no_service_demand'),X('measurement:idle_active_or_device_bias'),X('rf:reference_or_beam_mismatch')))
+register(R,'radio-interference-gap',
+ (Q('rf:desired_strength_matched'),F('interf:measured_quality_degraded')),
+ (Q('budget:resource_context_matched'),Drop('flow:unique_payload','flow:reference_payload','bytes'),Q('rf:desired_strength_matched'),F('interf:measured_quality_degraded')),
+ (X('interf:unobserved_interference'),X('measurement:reference_definition_mismatch'),X('rf:receiver_or_load_semantics')))
+register(R,'beam-instability',
+ (Q('rf:matched_reference_context'),High('beam:degraded_beam_windows','beam:eligible_beam_windows'),Drop('service:useful_rate','service:reference_rate','fwa_rate')),
+ (High('beam:degraded_beam_windows','beam:eligible_beam_windows'),Q('ctrl:control_context_matched'),Q('rrc:beam_event_matched'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('beam:normal_sweep_or_sampling_mix'),X('demand:idle_demand'),X('fwa:cpe_relocation'),X('measurement:missing_outcome')))
+register(R,'cpe-placement-gap',
+ (Q('fwa:verified_placement_change'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm'),Q('service:comparable_load')),
+ (Q('fwa:verified_placement_change'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('beam:beam_cell_change'),X('cap:antenna_capability_change'),X('fwa:temperature_or_unobserved_move'),X('interf:transient_interference'),X('measurement:reference_mismatch')))
+register(R,'cpe-antenna-chain-gap',
+ (F('fwa:chain_imbalance_observed'),Q('rf:applicable_branch_context'),Drop('sched:realized_layers','sched:reference_layers',normal=4,active=1)),
+ (Q('cap:authorized_device_capability'),F('fwa:chain_imbalance_observed'),Drop('sched:realized_layers','sched:reference_layers',normal=4,active=1),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('cap:device_model_or_metric_unsupported'),X('measurement:incomparable_device'),X('rf:polarization_or_rank_limited_channel')))
+register(R,'cpe-rank-limited',
+ (Q('fwa:matched_active_service'),Drop('sched:realized_layers','sched:reference_layers',normal=4,active=1),Drop('rate:useful_rate','rate:reference_rate','fwa_rate')),
+ (Q('cap:configured_capability_verified'),Q('rf:channel_context_matched'),Drop('sched:realized_layers','sched:reference_layers',normal=4,active=1)),
+ (X('budget:bandwidth_load_change'),X('cap:device_capability_mismatch'),X('demand:demand_shift'),X('measurement:aggregation_or_estimate'),X('rf:poor_channel_rank')))
+register(R,'feature-negotiation-gap',
+ (Q('cap:applicable_capability_known'),Q('conf:assumed_config_known'),F('fwa:effective_feature_mismatch')),
+ (Q('cap:applicable_capability_known'),Q('conf:applied_config_known'),F('mclink:used_feature_mismatch')),
+ (X('cap:expected_fallback_or_unsupported'),X('demand:idle_feature'),X('measurement:stale_inventory_or_unknown_use')))
+FAMILY=R.family

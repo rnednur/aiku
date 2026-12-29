@@ -1,0 +1,151 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.fwa.session.qualification.definition",
+  "version": "0.65.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.4.0"
+  },
+  "criteria": {
+    "id": "synthetic.fwa.session.qualification.criteria",
+    "version": "0.65.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.fwa_service_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "646229cf4472edd12e083e2f0c29cd7b4c1d58b4b9b9376036d0df594b64c298"
+    },
+    {
+      "source": {
+        "id": "synthetic.fwa_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2dbf99241f346aaf453d0a4c50d60f27aebe0eccbdd434f59fb10615efd394b0"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be1b395dcd3e6a0e030da81d9942fe5078d2c4469ec61c2f2923cda789decd19"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    },
+    {
+      "source": {
+        "id": "synthetic.gateway_health_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b295da49d05396b3093c20a43cf317a1a07fe7ecd2a6839e1ca9166a687fff52"
+    },
+    {
+      "source": {
+        "id": "synthetic.home_link_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "5c3800f86b342b38bfadcb4fd4c6fef58ba8123b7d4decd3683fdee123eaf787"
+    },
+    {
+      "source": {
+        "id": "synthetic.session_path_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1f7ad07c3e25b469ce0d9ec6fa8be5a5a02ffaedf20e071593aec0b117754bb9"
+    },
+    {
+      "source": {
+        "id": "synthetic.transport_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "476ac5f83f470157e63b1d480a4cda4a24f600bb314f57119293e6bccfe98d7c"
+    },
+    {
+      "source": {
+        "id": "synthetic.premise_geometry",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8c6b0249d0b8bdb414c27e476f6ae23c49e5d2273f03c046572a9e2d23a1a8de"
+    },
+    {
+      "source": {
+        "id": "synthetic.fwa_qualification_forecasts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2dab455224861e720124bf9f0921fa87b10e057d4c6db382f828eb4d88898f0f"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.configuration",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c5f9233dc4696d012dfba767cee41e9ab7e47ee856806b608283163626dcde8c"
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "524439522715592a82bfa4be8790f50484c981bd95792198133d67f91660f698"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "fwa.exp.qualification-calibration-gap",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e2",
+      "route_digest": "656604797adf082936f8c09911fdeccdf04e0546c3c44953a52d778e05f53ab8",
+      "predicate_digest": "f6910b1ecc13dbda04f5f55445c62213265e17a98909ee8fb8cfa55b94ffeae7",
+      "capability_digest": "69f6ac10ea39c89486096b7cd4bc5798b86882e889a9dc7ff99c431350a1c73b",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.qualification_session_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "fwa.exp.qualification-calibration-gap",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e3",
+      "route_digest": "a1719ff7731d946e5339e04f6ba1dba66396e6132dcdb3304f937b526b5a9fb9",
+      "predicate_digest": "172f01a8c14080d5ef79498a5bb5ac33a502e62fc4619bfd8a61d8fa2ea780f1",
+      "capability_digest": "f56358bf3987499145efaee8e51486bb1dc1b164ecc467fb71be1691d4717d32",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.qualification_session_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "fa834a018135afc5e9ec8cfdcc53811dccbe441317bd99013620712b512a61e8"
+}
