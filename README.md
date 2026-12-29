@@ -533,3 +533,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.98 — FWA chronic, silent, intermittent and shared-dependency experience
 
 [10 additional hypotheses](docs/evidence-calculation-v098.md) add 40 required routes. FWA: **280/288 (97.2%)**, 70/72 hypotheses; overall **2,687/3,671 (73.2%)**, 668/914 complete hypotheses and 1949 distinct calculator IDs. Synthetic and read-only.
+
+### v0.99 — FWA cohort denominators and seasonal mix (FWA route inventory complete)
+
+[2 additional hypotheses](docs/evidence-calculation-v099.md) add 8 required routes. FWA: **288/288 (100.0%)**, 72/72 hypotheses; overall **2,695/3,671 (73.4%)**, 670/914 complete hypotheses and 1955 distinct calculator IDs. Synthetic and read-only.
