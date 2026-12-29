@@ -441,6 +441,12 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(73,74)):
+        from importlib import import_module
+        from .qos_calculation import family_for
+        release=int(definition['version'].split('.')[1])+27
+        R=import_module(f'aiku.calculation_v{release:03}').R
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family_for(R,packs,overlay['context']['technology']))
     if isinstance(definition,dict) and definition.get('version') in ('0.65.1','0.67.1','0.68.1'):
         from .fwa_session_calculation import family
         kind={'0.65.1':'qualification','0.67.1':'busy-hour','0.68.1':'wifi'}[definition['version']]

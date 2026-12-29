@@ -1,0 +1,44 @@
+"""Spatial data quality and geometry."""
+from .geo_calculation import *
+R=Registry(100)
+register(R,'coordinate-reference-gap',
+ (Q('geom:crs_transform_verified'),Above('geoqual:point_displacement','geom:allowed_displacement'),),
+ (Q('geom:crs_transform_verified'),Above('geoqual:point_displacement','geom:allowed_displacement'),),
+ (X('asset:actual_asset_relocation'),X('geoqual:location_uncertainty_explains'),X('measurement:mismatched_point_identity'),))
+register(R,'location-uncertainty',
+ (Above('geoqual:uncertainty_radius','geoqual:zone_resolution'),),
+ (Q('geom:boundary_intersection_verified'),Above('geoqual:uncertainty_radius','geoqual:zone_resolution'),),
+ (X('geoqual:wrong_crs'),X('measurement:actual_movement_or_stale_fix'),))
+register(R,'inventory-vintage-gap',
+ (Above('geoqual:inventory_age','asset:allowed_inventory_age','sec'),),
+ (Q('conf:effective_revision_known'),Above('sync:effective_age','asset:allowed_inventory_age','sec'),),
+ (X('geoqual:geometry_uncertainty'),X('measurement:unmatched_as_of'),))
+register(R,'geometry-overlap-gap',
+ (Excess('exposure:joined_total','geoqual:unique_total'),),
+ (Q('geom:overlap_verified'),Excess('exposure:joined_total','geoqual:unique_total'),),
+ (X('exposure:legitimate_multimembership_metric'),X('measurement:unmatched_eligible_population'),))
+register(R,'grid-parent-boundary-gap',
+ (Q('geom:parent_hierarchy_verified'),FractionGap('geoqual:assigned_weight','geom:intersection_weight'),),
+ (Q('geom:parent_hierarchy_verified'),FractionGap('geoqual:assigned_weight','geom:intersection_weight'),),
+ (X('exposure:nonadditive_measure'),X('geoqual:permitted_boundary_rule'),X('measurement:unmatched_grain'),))
+register(R,'grid-area-normalization-gap',
+ (Q('geoqual:area_metadata_matched'),F('exposure:raw_rank_differs_from_density'),),
+ (Q('geoqual:equal_units_equal_context'),DensityReverse('exposure','geom'),),
+ (X('geoqual:valid_raw_count_question'),X('measurement:incomparable_support'),))
+register(R,'grid-resolution-gap',
+ (Q('geoqual:matched_resolution'),FractionGap('exposure:fine_rate','exposure:coarse_rate'),),
+ (Q('survey:independent_support'),Q('geoqual:comparable_grid_extent'),FractionGap('measurement:fine_rate','measurement:coarse_rate'),),
+ (X('exposure:changed_eligible_population'),X('geoqual:wrong_grid_origin'),X('measurement:incomparable_metric'),))
+register(R,'poi-overlap-gap',
+ (Excess('exposure:venue_join_count','geoqual:unique_venue_count'),),
+ (Q('geom:overlapping_poi_verified'),Excess('exposure:venue_join_count','geoqual:unique_venue_count'),),
+ (X('exposure:intended_multi_label_measure'),X('measurement:identity_unresolved'),))
+register(R,'corridor-map-match-gap',
+ (Q('geom:route_topology_matched'),High('geoqual:ambiguous_matches','exposure:eligible_positions'),),
+ (Q('geom:route_topology_matched'),High('geoqual:ambiguous_matches','geoqual:eligible_matches'),),
+ (X('exposure:known_off_route_cohort'),X('geoqual:ambiguity_resolved'),))
+register(R,'pci-spatial-ambiguity',
+ (Q('topo:pci_frequency_matched'),High('geoqual:ambiguous_candidates','geoqual:eligible_candidate_sets'),),
+ (Q('mob:observed_pci_frequency_matched'),High('topo:multiple_plausible_cells','topo:eligible_pci_sets'),),
+ (X('asset:globally_unique_identity_known'),X('geoqual:location_excludes_alternatives'),X('measurement:stale_neighbor_map'),))
+FAMILY=R.family

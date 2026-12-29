@@ -537,3 +537,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.99 — FWA cohort denominators and seasonal mix (FWA route inventory complete)
 
 [2 additional hypotheses](docs/evidence-calculation-v099.md) add 8 required routes. FWA: **288/288 (100.0%)**, 72/72 hypotheses; overall **2,695/3,671 (73.4%)**, 670/914 complete hypotheses and 1955 distinct calculator IDs. Synthetic and read-only.
+
+### v0.100 — Spatial data quality and geometry
+
+[10 additional hypotheses](docs/evidence-calculation-v100.md) add 40 required routes. Geospatial: **40/320 (12.5%)**, 10/80 hypotheses; overall **2,735/3,671 (74.5%)**, 680/914 complete hypotheses and 1986 distinct calculator IDs. Synthetic and read-only.

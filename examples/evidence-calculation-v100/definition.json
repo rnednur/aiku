@@ -1,0 +1,593 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.geo.calculation.definition.v100",
+  "version": "0.73.0",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.12.0"
+  },
+  "criteria": {
+    "id": "synthetic.geo.illustrative.criteria.v100",
+    "version": "0.73.0",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.asset",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c740d7cd4843f96df3ff5623715c98fc23bba5f9c89653b0ad16d6e5ae75b1bc"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.conf",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8e214c620da457da7f0991a53943eceb0ee665f316d692a0b2525bb228d25869"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.exposure",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fab002adb9d66eedd6f28e480aef3ac39e999bdb12a87f05c1da63725dd6741e"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.geom",
+        "version": "0.1.0"
+      },
+      "contract_digest": "714ebdac7fbeecd439ead2888931e72d35b3f917027bc42827568fce4b48c76e"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.geoqual",
+        "version": "0.1.0"
+      },
+      "contract_digest": "e5c3f2d96ba87774e22f8758aae1b51fed91828ac3e6f8800c756a53cb76172c"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.measurement",
+        "version": "0.1.0"
+      },
+      "contract_digest": "05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.mob",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a3b042cb2710ad5ab5a41804b2d97e27f085edb7209edeb32acdf6637b8724e7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.service",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.survey",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49dc25d860e7c4d52c8dad01602776112528c8d24e86e1d0469ab25e45788f53"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.sync",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2b910bf6aee9c13c036d4135b0a4a8c037583bb2d0795eda4c052b0a287bab91"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.topo",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0d610a4e4b8451f3cf07ff0b4c779b5751378fdae7c0a31b0c09fdc07deed94"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "geo.int.coordinate-reference-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.coordinate-reference-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "8cef206bd34e929621e4b6f086005e2c0c3a0dacf69a0e684f78f0a7efa504b0",
+      "predicate_digest": "f07daff9d89a0d8d4dc98bf45fc745e9f990248cdedb57da27f2992d7ab7e9fd",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.coordinate_reference_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.coordinate-reference-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "bc1d9d488919396a9c24ef4ce0a998fa31275aeb413ed2aaf0878827ec7064ce",
+      "predicate_digest": "5e782da45ff7e49cd292e998a8522065abe5e3ce098f25f3147709b22db239e4",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.coordinate_reference_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.coordinate-reference-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "b102ed138ef94ecb846f11d3ba2cb85fb02b62b938da1c4ae7ab3b737481016a",
+      "predicate_digest": "6c6cc574772160b7d5c0cf1d59a9c158c8ce3860a39952bf0b62082854cc99b3",
+      "capability_digest": "45c1a1aa6bd5fcb694c96d973d8507695e724ca5e6937419e7f7ffd580907c37",
+      "calculator": {
+        "id": "synthetic.calculator.geo.coordinate_reference_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.location-uncertainty",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.location-uncertainty",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "5da993d2d73b1f140c4e5b76c29a44692bfcfbada08528d58157f276ce50645e",
+      "predicate_digest": "e6f54aff9fd35c6667010f6841688095a1796d6ade21b7ca7f01155923e7645a",
+      "capability_digest": "0e2e055e97edaf33526a5961a316f60a14147e5b2d268d7d835556d8d2df996d",
+      "calculator": {
+        "id": "synthetic.calculator.geo.location_uncertainty_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.location-uncertainty",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "3231217cbbc98676f5a951105ff01b9f0051c963594add6f598c318e52fe21b1",
+      "predicate_digest": "3ebb2c2e6cefdd1ed88dd717ab499c4045fce1e4e2b4a14b46f98c979e78158c",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.location_uncertainty_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.location-uncertainty",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "9781bfbded8ff009d03834647060d1683a92deec6b22a35295af749d9f7ade4d",
+      "predicate_digest": "8d4644d01411be12dc15d8c264ab2a68a873a46034b5a4d703c44d9560e3ff76",
+      "capability_digest": "07737faf12f3d1b10ae1c2524bbacc06a2ab1230a5b09d7d4be5745f7b61b578",
+      "calculator": {
+        "id": "synthetic.calculator.geo.location_uncertainty_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.inventory-vintage-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.inventory-vintage-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "062eb49e522e97f96e637fca56855802e6e6a4279c27c13bc0138732a9381f81",
+      "predicate_digest": "7016e286c2bd3008f70d94681c3962e44de2ba81b87ae97f68eecbcc9d89826c",
+      "capability_digest": "6bb80afe9ac09c48853bcb98adb4005e2203da64b1ac4d051d4d2c8730f06d61",
+      "calculator": {
+        "id": "synthetic.calculator.geo.inventory_vintage_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.inventory-vintage-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "718a05105598ac1eb6a899a52a3969e363b62ad4e65c344506add5f9c10fdf27",
+      "predicate_digest": "3f5035dabfd9845ab22abe32bad2e30aefd4cdbaacc591064b5f3be84ab15605",
+      "capability_digest": "b7ffa811e47eb1855ba4621a5f9f3057b090979f426d74864d393e28d9a12ac6",
+      "calculator": {
+        "id": "synthetic.calculator.geo.inventory_vintage_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.inventory-vintage-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "00b3369482fb72897fc0b7f20d06745ca957bc51fab35cd2f451d988c12ad25a",
+      "predicate_digest": "d45bc03614cb107b320df25cb328e7359704a2d8fdc1f1e75efe927bd6aec9c6",
+      "capability_digest": "07737faf12f3d1b10ae1c2524bbacc06a2ab1230a5b09d7d4be5745f7b61b578",
+      "calculator": {
+        "id": "synthetic.calculator.geo.inventory_vintage_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.geometry-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.geometry-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "78d17cd420dcb648f51dd470707b58db491f8657a8efd428bacce1a38887bebf",
+      "predicate_digest": "2a4369912f5b744075cf83e7cbfda62a998ab51b9ca4db9e7ae9e961d04f40b3",
+      "capability_digest": "9dd7a6c3ba1c5d3bc71537dace7bbe0754acd7da16266a263b1d6d1255ab89bd",
+      "calculator": {
+        "id": "synthetic.calculator.geo.geometry_overlap_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.geometry-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "1405073ba9aeee8edc851217a70ac6a67d4808ace4aa381d574b4819ceff53f4",
+      "predicate_digest": "7192adbec7213097523c32ac88fb7a09a2facc7d3e4b062dee3518cd7302e26e",
+      "capability_digest": "0775370255cbd04dc0d09bd3b57cae2a28186e90dad1e2779ada3e263df48e88",
+      "calculator": {
+        "id": "synthetic.calculator.geo.geometry_overlap_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.geometry-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "f26cc4f518ad4eb1bfa1d375f28f3c24f82e370a0432fe27f65318c44f940ab8",
+      "predicate_digest": "372373d0e60a168d8d47cb152a312181577742e4e9e6326259fbf2b442899bdf",
+      "capability_digest": "3c7867bec8376860a97178f1ea19a7fbc65866f1fbeb2c26fff35fd8fe99c958",
+      "calculator": {
+        "id": "synthetic.calculator.geo.geometry_overlap_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-parent-boundary-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-parent-boundary-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "ad552e619cb0c31ab41d56b10befc992e9aa0af7cdc2bc10b9e2206243c56b34",
+      "predicate_digest": "53408ebaf153c89bc97f8ddb202300a279a9bae953749935d6f6be923fb01c8d",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_parent_boundary_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-parent-boundary-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "313a04c955d3511b316561a5f6859ca917da5119aec4d6d7038635c4428bae63",
+      "predicate_digest": "9ea3da9aed0e365fa6b098f35cb0373b1a7a89acda2063bff04be9c33e39947d",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_parent_boundary_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-parent-boundary-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "ac09bd070648e48af062111f7d61d6592415eb003838072d51dad3513ccce788",
+      "predicate_digest": "f07c0d41b7b704d42f099a261b719201f78e995285ed26a2fda1e62bb16645f0",
+      "capability_digest": "dbecc3c7d18768d6106e6abc7eb5e5cc9dfc87759c1a421c36aafbd85eb7b9b4",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_parent_boundary_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-area-normalization-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-area-normalization-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "291c94ed3c30be9512a0a4d34d891c5f06187499cff99c64be50a254f2aa6b21",
+      "predicate_digest": "e50a4d87d7d2df67242de6ae8766ef79804ad9960be006c95f7617743bd1c040",
+      "capability_digest": "9dd7a6c3ba1c5d3bc71537dace7bbe0754acd7da16266a263b1d6d1255ab89bd",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_area_normalization_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-area-normalization-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "fa4e3c0aecf4bb053764bf65458998f6b26388cbbd5db0d6854ae5369c9ead13",
+      "predicate_digest": "3acd55a974d2a8d0970d6470f5426c790cacb04c7be08fdfa4e551307b132c15",
+      "capability_digest": "0775370255cbd04dc0d09bd3b57cae2a28186e90dad1e2779ada3e263df48e88",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_area_normalization_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-area-normalization-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "29a08125ed8a8f0d73ab62f458c9731d0612927a03a20f8bcaafd2b40ea84ca3",
+      "predicate_digest": "adf1dcaabb1481c13c533e32f838259f8083155fc7b914eb96c3518b1b18cda4",
+      "capability_digest": "07737faf12f3d1b10ae1c2524bbacc06a2ab1230a5b09d7d4be5745f7b61b578",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_area_normalization_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-resolution-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-resolution-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "7a421fb90b078a3e40aabcd658844511e242f43af6993b87aabb3ab80edb526c",
+      "predicate_digest": "f93ac5e21466ccbf5e76ba5915aa256d3b1d032723b2d609ee3e06cdf7a64909",
+      "capability_digest": "9dd7a6c3ba1c5d3bc71537dace7bbe0754acd7da16266a263b1d6d1255ab89bd",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_resolution_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-resolution-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "f92d81f2b2482d7eb4bc0b95f953ed307d96807a4297ee643ac2575d5e4eb716",
+      "predicate_digest": "298497d0c3bcf82d085353eb07bd720649a1a11aaddfed555244e5c6a7e96b54",
+      "capability_digest": "2564f5a364a5ec2ff3c4b49eb1702507b98920034defaefd9e11bff653253c9f",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_resolution_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.grid-resolution-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "dae4b2fbab6b7239a483bd9168ef63497e337b27a54ba2d2d099c82b1c6e3601",
+      "predicate_digest": "5f0013157c65652391c57dc4fa0917fe4d9908bd8ee5228129a1690060e154cf",
+      "capability_digest": "dbecc3c7d18768d6106e6abc7eb5e5cc9dfc87759c1a421c36aafbd85eb7b9b4",
+      "calculator": {
+        "id": "synthetic.calculator.geo.grid_resolution_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.poi-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.poi-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "2eca33305edb71f387dfcf8a347a4b9d780f2b4c45ce73fb8a2ec71e1131f4b9",
+      "predicate_digest": "3aac5d27a79b2cea58c917294d4474bb809b0f19981fc9df1ed82425070648ff",
+      "capability_digest": "9dd7a6c3ba1c5d3bc71537dace7bbe0754acd7da16266a263b1d6d1255ab89bd",
+      "calculator": {
+        "id": "synthetic.calculator.geo.poi_overlap_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.poi-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "dbdc98bf2bb335bfc97377f1cb4f44a12901421505709641ec4ff9872472d8ad",
+      "predicate_digest": "98f63b3c5640afa6c780b590fa02486161762a6d2005c144017fb4e59b42b153",
+      "capability_digest": "0775370255cbd04dc0d09bd3b57cae2a28186e90dad1e2779ada3e263df48e88",
+      "calculator": {
+        "id": "synthetic.calculator.geo.poi_overlap_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.poi-overlap-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "e730d2d9e95476feeaf221b02cb7555b37057d9b859bc6df43a522d51d985016",
+      "predicate_digest": "a15cd48f805077c532f90a06cab5be88403670453f886193d34511ae6691148a",
+      "capability_digest": "3c7867bec8376860a97178f1ea19a7fbc65866f1fbeb2c26fff35fd8fe99c958",
+      "calculator": {
+        "id": "synthetic.calculator.geo.poi_overlap_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.corridor-map-match-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.corridor-map-match-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "9453a55b0f9bb3d91ddf9cf62dd9f3d1bb78d408ae7efaf07310715721a61725",
+      "predicate_digest": "2a318f5a203f238a11645fcb8b2b137f23f500d69e7d202351e15a48e98bafbf",
+      "capability_digest": "0775370255cbd04dc0d09bd3b57cae2a28186e90dad1e2779ada3e263df48e88",
+      "calculator": {
+        "id": "synthetic.calculator.geo.corridor_map_match_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.corridor-map-match-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "9cea02287d6bd3cb5a6015ecea938de91137bcdc153ca070f5ad788cf52dc85d",
+      "predicate_digest": "816da2147c667ca4152406b7c617926f27b89eb5b0783c16091b10325edadeeb",
+      "capability_digest": "c912cc5588ba23da07c6f0f9303910b454c79dde7b441937e2ffcecdcc5d779e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.corridor_map_match_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.corridor-map-match-gap",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "6ff36ce5ef3d72deb21c4533744a8ef9a7baef77b9fd1c6285d1f1ff298faac8",
+      "predicate_digest": "41afceb794eebbb44ed4e6ac78089abad07814de77c48eef5d9b63751c36fcff",
+      "capability_digest": "9dd7a6c3ba1c5d3bc71537dace7bbe0754acd7da16266a263b1d6d1255ab89bd",
+      "calculator": {
+        "id": "synthetic.calculator.geo.corridor_map_match_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.pci-spatial-ambiguity",
+      "unit_revision": "0.15.0",
+      "evidence_id": "symptom",
+      "route_digest": "a5379dd06e00ce47eaca8d5ef916e3dd0de29f8ce75e20f3fbe68995e97b6072",
+      "predicate_digest": "35a9cb623bb465d97f6fdf4df78772ad20b9fdb15a523df3516242c5173d803f",
+      "capability_digest": "ab1b2dc29c8233c9066ba99a5eadb23882a82287c08615e56f7f3b8561526d02",
+      "calculator": {
+        "id": "synthetic.calculator.geo.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.pci-spatial-ambiguity",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e1",
+      "route_digest": "fc69d73becda99ebac2cf4695f1c4dfb4ed3020c23fb4c504b2af8503adf0793",
+      "predicate_digest": "5f1ecebd0d641587cdf2c5a14cf75a71cbc5ccad19e57ff3b17d50ca6f12ac3d",
+      "capability_digest": "339fafd56bd0198ff96d9860f2dee22f26b9034f7ee8f25c1f1c9f1a80f9311f",
+      "calculator": {
+        "id": "synthetic.calculator.geo.pci_spatial_ambiguity_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.pci-spatial-ambiguity",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "966df256c7357a766e3b23a9e8cf0bf3a85ef974f04543ff0568f76af50fff33",
+      "predicate_digest": "2dbe69cbb3a75babb4a2f0adc40c3e9e286744c0ed2a149ea45ce202c4443d02",
+      "capability_digest": "d5830f1166b463a46f2dca1c413c92960c0bcb652baad9ccc76b7e632b41b5ba",
+      "calculator": {
+        "id": "synthetic.calculator.geo.pci_spatial_ambiguity_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.pci-spatial-ambiguity",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "a473214983b5d103f70cc8f51ffcd0606a26c45df75a8c300eb5c3ce94067650",
+      "predicate_digest": "b0c476ac83ef06b13f0838990fb2852b544c8716b4e2ba3aaf9c7a1bda11fa9d",
+      "capability_digest": "45c1a1aa6bd5fcb694c96d973d8507695e724ca5e6937419e7f7ffd580907c37",
+      "calculator": {
+        "id": "synthetic.calculator.geo.pci_spatial_ambiguity_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "d815dd2e430e0add2e8419f80f443fc49d2e6b5461e2df1dd77dcf64d1694bd7"
+}
