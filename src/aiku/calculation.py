@@ -193,7 +193,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
 
 class QualifiedBins:
     """Exact fixed closed comparison windows; bins are disjoint [start,end)."""
-    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot', *, direction='DL',source_prefix=PREFIX,comparison=True):
+    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot', *, direction='DL',source_prefix=PREFIX,comparison=True,session_scope_fields=('session_token','window_start','window_end','direction')):
         self.fields=fields
         validate_data(snapshot,snapshot_schema)
         if (snapshot['plan_digest']!=plan['plan_digest'] or snapshot['definition_digest']!=_digest(definition)
@@ -213,7 +213,7 @@ class QualifiedBins:
             if after > start or (end-start)!=(after-before):
                 raise PackError('Current and baseline windows must be disjoint, ordered and equal duration')
             phases.append(('baseline',before,after))
-        elif set(self.scope)!={'session_token','window_start','window_end','direction'}:
+        elif set(self.scope)!=set(session_scope_fields):
             raise PackError('Session calculation requires the exact historical session scope')
         self.bins = {}
         step = timedelta(seconds=self.criteria['bin_seconds'])
@@ -441,6 +441,13 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.48.1':
+        from .voice_stream_calculation import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
+    if isinstance(definition,dict) and definition.get('version')=='0.48.0':
+        from .calculation_v075 import R
+        from .qos_calculation import family_for
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family_for(R,packs,overlay['context']['technology']))
     if isinstance(definition,dict) and definition.get('version')=='0.47.0':
         from .calculation_v074 import R
         from .qos_calculation import family_for
@@ -596,12 +603,12 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
 def _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,*,
                       definition_version=VERSION,definition_schema='calculation-definition',snapshot_schema='calculation-snapshot',
                       target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS,
-                      calculator_prefix=CALC_PREFIX,direction='DL',source_prefix=PREFIX,comparison=True):
+                      calculator_prefix=CALC_PREFIX,direction='DL',source_prefix=PREFIX,comparison=True,session_scope_fields=('session_token','window_start','window_end','direction')):
     targets,declared=_validate_definition(definition,overlay,packs,routes,catalog,
         definition_version=definition_version,definition_schema=definition_schema,target_map=target_map,
         required_map=required_map,metrics=metrics,fields=fields,calculator_prefix=calculator_prefix,source_prefix=source_prefix)
     plan=compile_plan(overlay,request,packs,routes)
-    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema,direction=direction,source_prefix=source_prefix,comparison=comparison)
+    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema,direction=direction,source_prefix=source_prefix,comparison=comparison,session_scope_fields=session_scope_fields)
     definition_digest=_digest(definition)
     snapshot_digest=_digest(snapshot)
     run_token='synthetic-calculation-'+_digest({'definition':definition_digest,'snapshot':snapshot_digest,'plan':plan['plan_digest']})

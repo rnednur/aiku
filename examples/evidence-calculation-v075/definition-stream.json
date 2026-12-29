@@ -1,0 +1,94 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.voice.session.stream.definition",
+  "version": "0.48.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.1.0"
+  },
+  "criteria": {
+    "id": "synthetic.voice.session.stream.criteria",
+    "version": "0.48.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.sip_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "ab7316562a2a7cc687f62f0054bf6e52f8a7a8a76d000a643fdef3a85a0db421"
+    },
+    {
+      "source": {
+        "id": "synthetic.media_negotiation",
+        "version": "0.1.0"
+      },
+      "contract_digest": "40cefc69088375b068a1324f19a39c9f3b7b3d7d11e3e6e3ec433c6ce13fc269"
+    },
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ddf55e328de72e27e183e7ff8b30eede849cbce1b35194d5b7032dc2e50689c"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    },
+    {
+      "source": {
+        "id": "synthetic.rtp_receiver_reports",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f947c41a5233ab6fd562528bfdebfdc731011c435d46f60c87b49fdfbdb693aa"
+    },
+    {
+      "source": {
+        "id": "synthetic.media_boundary_reports",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8974c96ef7015568c8968f4c5eb7acb10962e2dc8bf0aeef6d8d41327dd14c69"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "ims.voice.media-one-way",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e2",
+      "route_digest": "a840f1055f688d55d00c1e141e25e4efd93c0d4a32b603bd46ce7c59ef4b4efd",
+      "predicate_digest": "456ccd9b480b99eddffaf40efa59b8691c73b4dd9fe7a2fd91ea39b19ee6f913",
+      "capability_digest": "aeaab0a7ed9a72e3fcd05d1716f316fe33be4bf1970e920f27920ac1eea97775",
+      "calculator": {
+        "id": "synthetic.calculator.voice.stream_media_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.media-one-way",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e3",
+      "route_digest": "3e7c690b7ed49183997031dfc40b64633893c5777fe68ada5272298e07faabc0",
+      "predicate_digest": "b606045a21fda3537c198cee58f62f63f260cd04f3c16868156cf188299823ab",
+      "capability_digest": "51936101d9240855d0a5613c32c7308d0faea620c16e29c7c52c800958a2c61d",
+      "calculator": {
+        "id": "synthetic.calculator.voice.stream_media_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "ee7f526f4d1d7ae7f554eef70a8ed61320d1753cc7463da36931babe33c783c6"
+}

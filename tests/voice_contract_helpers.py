@@ -66,3 +66,32 @@ class VoiceContract:
         row2['values'].pop(op2+'_complete')
         r=self.run_case('positive',s);states={t['evidence_id']:t['state'] for t in r['traces'] if t['unit_id']=='ims.voice.'+slug}
         self.assertEqual(states['e1'],'unknown');self.assertEqual(states['e2'],'unknown')
+
+class StreamContract:
+    """Preserve historical stream contract without merging different scopes."""
+    def test_historical_stream_replays(self):
+        from scripts.build_voice_session import load as load_stream,snapshot
+        from aiku.core import PackError
+        f=output_folder(self.release)
+        read=lambda n:json.loads((f/(n+'.json')).read_text())
+        d,o=read('definition-stream'),read('overlay-stream')
+        requests={direction:read('request-'+direction.lower()+'-stream') for direction in ('DL','UL')}
+        expected=read('expected-stream-summary');packs,routes,catalog=load_stream()
+        if self.release>75:
+            prev=json.loads((output_folder(self.release-1)/'definition-stream.json').read_text())
+            self.assertEqual(d,prev)
+        for name,row in expected.items():
+            with self.subTest(stream=name):
+                req=requests[row['direction']]
+                s=read('positive-stream') if name=='positive' else snapshot(d,compile_plan(o,req,packs,routes),name,row['direction'])
+                self.assertEqual(_digest(s),row['digest'])
+                report=calculate_evidence(d,s,o,req,packs,routes,catalog)
+                self.assertEqual([t['state'] for t in report['traces']],row['states'])
+                self.assertFalse(any(a['all_required_supported'] for a in report['replay']['assessments']))
+                self.assertFalse(report['collection_authorized']);self.assertFalse(report['execution_authorized'])
+        req=requests['DL'];s=read('positive-stream')
+        s['sources'][0]['scope']['stream_token']='synthetic-other-stream'
+        with self.assertRaises(PackError):calculate_evidence(d,s,o,req,packs,routes,catalog)
+        s=read('positive-stream');s['sources'][0]['records'][0]['values']['sample_ids']['value']=[1]*10
+        r=calculate_evidence(d,s,o,req,packs,routes,catalog)
+        self.assertEqual([t['state'] for t in r['traces']],['unknown','unknown'])

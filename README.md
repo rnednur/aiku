@@ -437,3 +437,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.74 — IMS voice Call establishment and voice resource setup
 
 [10 additional hypotheses](docs/evidence-calculation-v074.md) add 40 required routes. IMS voice: **80/216 (37.0%)**, 20/54 hypotheses; overall **1,791/3,671 (48.8%)**, 444/914 complete hypotheses and 1274 distinct calculator IDs. Synthetic and read-only.
+
+### v0.75 — IMS voice QoS, radio service and media direction
+
+[10 additional hypotheses](docs/evidence-calculation-v075.md) add 40 required routes. IMS voice: **120/216 (55.6%)**, 30/54 hypotheses; overall **1,831/3,671 (49.9%)**, 454/914 complete hypotheses and 1304 distinct calculator IDs. Synthetic and read-only.
