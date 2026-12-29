@@ -1,0 +1,45 @@
+"""Coverage and radio geography."""
+from .geo_calculation import *
+from .calculation_v100 import R as previous
+R=Registry(101,previous)
+register(R,'confirmed-dead-zone',
+ (Q('access:qualified_active_attempt'),Q('rf:reference_signal_context_matched'),High('service:confirmed_failures','service:eligible_attempts'),),
+ (),
+ ())
+register(R,'coverage-discontinuity',
+ (Q('geoqual:adjacent_zones_matched'),RFDrop('rf:weak_zone_dbm','rf:reference_zone_dbm'),High('service:adverse_tests','service:eligible_tests'),),
+ (Q('geoqual:adjacent_zones_matched'),Q('survey:independent_samples'),RFDrop('rf:weak_zone_dbm','rf:reference_zone_dbm'),),
+ (X('exposure:cohort_mix'),X('geoqual:boundary_uncertainty'),X('measurement:clock_or_metric_mismatch'),))
+register(R,'inter-site-gap',
+ (Q('geoqual:between_site_geometry_verified'),Q('access:active_attempts'),Low('rf:viable_candidate_points','rf:eligible_points'),),
+ (Q('topo:both_sites_matched'),Q('access:access_context_matched'),Low('rf:viable_candidate_points','rf:eligible_points'),),
+ (X('exposure:indoor_only_selection'),X('geoqual:uncertain_position'),X('measurement:unobserved_alternate_cell'),))
+register(R,'terrain-shadow-gap',
+ (Q('geom:terrain_path_intersection_verified'),RFDrop('rf:obstructed_dbm','rf:unobstructed_dbm'),),
+ (Q('geom:terrain_path_intersection_verified'),Q('survey:matched_independent_paths'),RFDrop('rf:obstructed_dbm','rf:unobstructed_dbm'),),
+ (X('geoqual:height_or_location_uncertainty'),X('measurement:different_path_context'),X('rf:interference_only'),))
+register(R,'coverage-redundancy-gap',
+ (Q('access:active_demand_matched'),High('rf:single_viable_points','exposure:eligible_points'),),
+ (Q('cap:alternate_band_supported'),Q('access:alternate_access_tested'),High('rf:single_viable_points','rf:eligible_candidate_checks'),),
+ (X('access:qualified_alternate_access'),X('exposure:ineligible_devices'),X('measurement:incomplete_candidate_scan'),))
+register(R,'low-band-only-gap',
+ (Q('access:matched_band_capability'),High('rf:low_only_points','rf:eligible_band_tests'),),
+ (Q('conf:high_band_enabled'),High('rf:low_only_points','rf:eligible_band_tests'),),
+ (X('access:policy_fallback'),X('cap:unsupported_high_band'),X('measurement:incomplete_high_band_scan'),))
+register(R,'nr-beam-footprint-gap',
+ (Q('geoqual:beam_location_context_matched'),Low('beam:viable_beam_tests','service:eligible_beam_tests'),),
+ (Q('flow:active_delivery_demand'),Low('beam:viable_beam_tests','beam:eligible_beam_sweeps'),),
+ (X('exposure:ineligible_beam_devices'),X('measurement:beam_sweep_incomplete'),X('rf:wrong_carrier_or_spatial_context'),))
+register(R,'uplink-spatial-gap',
+ (Q('geoqual:matched_ul_dl_location'),Drop('rate:ul_actual_bps','rate:ul_reference_bps','fwa_rate'),Q('rf:qualified_dl_healthy'),),
+ (Q('power:ul_power_context_matched'),Q('sched:ul_allocation_context_matched'),F('rf:qualified_ul_link_deficit'),),
+ (X('measurement:direction_or_device_mismatch'),X('paths:nonradio_uplink_limit'),))
+register(R,'interference-footprint',
+ (Q('flow:active_delivery_demand'),Q('rf:adequate_signal_strength'),High('interf:degraded_quality_points','rf:eligible_points'),),
+ (Q('rf:adequate_signal_strength'),High('interf:degraded_quality_points','rf:eligible_points'),),
+ (X('demand:idle_or_load_only'),X('measurement:unmatched_rf_metric'),X('rf:weak_signal_only'),))
+register(R,'adjacent-channel-context',
+ (Q('interf:adjacent_activity_observed'),RFDrop('rf:quality_active_dbm','rf:quality_quiet_dbm'),),
+ (Q('interf:adjacent_activity_observed'),RFDrop('rf:quality_active_dbm','rf:quality_quiet_dbm'),),
+ (X('measurement:incomparable_rf_sample'),X('rf:cochannel_or_weak_signal'),X('sync:unmatched_activity_window'),))
+FAMILY=R.family

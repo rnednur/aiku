@@ -541,3 +541,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.100 — Spatial data quality and geometry
 
 [10 additional hypotheses](docs/evidence-calculation-v100.md) add 40 required routes. Geospatial: **40/320 (12.5%)**, 10/80 hypotheses; overall **2,735/3,671 (74.5%)**, 680/914 complete hypotheses and 1986 distinct calculator IDs. Synthetic and read-only.
+
+### v0.101 — Coverage and radio geography
+
+[10 additional hypotheses](docs/evidence-calculation-v101.md) add 40 required routes. Geospatial: **80/320 (25.0%)**, 20/80 hypotheses; overall **2,775/3,671 (75.6%)**, 690/914 complete hypotheses and 2016 distinct calculator IDs. Synthetic and read-only.
