@@ -441,6 +441,14 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.60.1':
+        from .mc_session_calculation import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(59,60)):
+        from importlib import import_module
+        release=int(definition['version'].split('.')[1])+27
+        R=import_module(f'aiku.calculation_v{release:03}').R
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**R.family)
     if isinstance(definition,dict) and definition.get('version') in ('0.53.1','0.56.1'):
         from .path_session_calculation import family
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family('upf' if definition['version']=='0.56.1' else 'boundary'))

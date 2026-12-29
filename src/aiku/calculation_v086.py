@@ -1,0 +1,44 @@
+"""NR multi-connectivity: eligibility and secondary-node addition stages."""
+from .mc_calculation import *
+R=Registry(86)
+register(R,'endc-eligibility',
+ (Q('cap:combination_eligible'),F('mclink:addition_initiated',1,0)),
+ (Q('cap:combination_eligible'),Q('topo:master_secondary_relation'),F('mclink:decision_deferred'),F('mevent:eligible_candidate')),
+ (X('conf:intended_suppression'),X('demand:no_demand'),X('mclink:other_architecture')))
+register(R,'capability-combination',
+ (F('cap:requested_combination_supported',1,0),Q('mclink:requested_composition_known')),
+ (F('cap:advertised_combination_supported',1,0),Q('cap:feature_set_transfer_complete')),
+ (X('cap:capability_filtered'),X('conf:network_constraint'),X('measurement:incomplete_transfer'),X('rf:rf_constraint')))
+register(R,'feature-set-limit',
+ (Q('cap:capability_headline_known'),Drop('mclink:used_layers','cap:headline_layers',normal=8,active=2)),
+ (Drop('cap:effective_feature_layers','cap:headline_layers',normal=8,active=2),Q('cap:feature_set_matched')),
+ (X('cap:device_proxy'),X('mclink:inactive_carrier'),X('rf:quality_limit'),X('sched:scheduler_choice')))
+register(R,'addition-not-attempted',
+ (Q('mevent:qualifying_candidate'),F('mclink:addition_initiated',1,0)),
+ (Q('cap:eligible_combination'),Q('conf:decision_policy_known'),F('mclink:opportunity_unaccounted')),
+ (X('cap:incompatible_combo'),X('conf:unknown_policy'),X('demand:no_demand'),X('proc:missing_signaling')))
+register(R,'measurement-addition-gap',
+ (Q('mclink:eligible_observation'),F('mevent:candidate_report_present',1,0)),
+ (Q('conf:report_opportunity_configured'),Q('measurement:report_capture_complete'),F('mevent:expected_report_received',1,0)),
+ (X('cap:unsupported_combo'),X('conf:configured_suppression'),X('measurement:aggregate_inference'),X('rf:no_eligible_candidate')))
+register(R,'sn-prep-reject',
+ (Q('mclink:valid_secondary_request'),F('proc:explicit_prep_reject')),
+ (Q('admission:target_context_matched'),F('proc:explicit_prep_reject'),Q('proc:applicable_cause_known')),
+ (X('measurement:unrelated_transaction'),X('proc:timeout'),X('rach:radio_failure_after_success')))
+register(R,'sn-prep-timeout',
+ (Q('mclink:prep_initiated'),F('proc:response_overdue')),
+ (Q('dep:endpoint_scope_verified'),Q('measurement:response_capture_complete'),F('proc:response_overdue')),
+ (X('measurement:censored_history'),X('proc:explicit_reject'),X('proc:delayed_success'),X('proc:reset')))
+register(R,'sn-ue-config-gap',
+ (Q('mclink:applicable_ue_configuration'),Q('proc:preparation_succeeded'),F('rrc:ue_config_complete',1,0)),
+ (Q('ctrl:message_delivery_context'),Q('proc:preparation_succeeded'),F('rrc:ue_config_complete',1,0)),
+ (X('measurement:missing_trace'),X('rach:access_failure_after_config'),X('rrc:normal_release')))
+register(R,'pscell-access-gap',
+ (Q('mclink:required_access_configured'),F('rach:access_completed',1,0)),
+ (Q('sync:target_timing_qualified'),F('rach:access_completed',1,0),Q('rrc:ue_result_matched')),
+ (X('mclink:access_not_required'),X('mclink:intended_release'),X('measurement:late_success'),X('rach:no_opportunity')))
+register(R,'sn-addition-latency',
+ (Q('mclink:comparable_addition'),Delay('proc:addition_ms','sync:reference_addition_ms')),
+ (Delay('proc:stage_wait_ms','sync:reference_stage_wait_ms'),Q('sync:clock_aligned')),
+ (X('measurement:incomplete_history'),X('proc:mix_change'),X('rf:target_rf_change'),X('sync:clock_offset')))
+FAMILY=R.family
