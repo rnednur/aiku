@@ -489,3 +489,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.87 — NR multi-connectivity — SCG activation, failure and recovery
 
 [10 additional hypotheses](docs/evidence-calculation-v087.md) add 40 required routes. NR multi-connectivity: **80/216 (37.0%)**, 20/54 hypotheses; overall **2,271/3,671 (61.9%)**, 564/914 complete hypotheses and 1636 distinct calculator IDs. Synthetic and read-only.
+
+### v0.88 — NR multi-connectivity — carrier aggregation and SCell scheduling
+
+[10 additional hypotheses](docs/evidence-calculation-v088.md) add 40 required routes. NR multi-connectivity: **120/216 (55.6%)**, 30/54 hypotheses; overall **2,311/3,671 (63.0%)**, 574/914 complete hypotheses and 1666 distinct calculator IDs. Synthetic and read-only.

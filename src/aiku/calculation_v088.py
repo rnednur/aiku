@@ -1,0 +1,45 @@
+"""CA configuration, carrier activation, scheduling and UL eligibility."""
+from .mc_calculation import *
+from .calculation_v087 import R as previous
+R=Registry(88,previous)
+register(R,'ca-config-gap',
+ (Q('availability:additional_carrier_available'),Q('cap:scell_eligible'),F('mclink:scell_configured',1,0)),
+ (Q('cap:scell_eligible'),Q('rf:qualifying_coverage'),F('conf:scell_configured',1,0)),
+ (X('cap:unsupported_combo'),X('demand:intended_low_demand'),X('mclink:scg_addition_or_unknown_config')))
+register(R,'ca-config-failure',
+ (Q('mclink:scell_config_attempt'),F('rrc:scell_config_success',1,0)),
+ (Q('cap:capability_matched'),Q('conf:config_transaction_matched'),F('rrc:scell_config_success',1,0)),
+ (X('mclink:successful_config_later_inactive'),X('measurement:missing_response'),X('rrc:unrelated_rrc_failure')))
+register(R,'ca-dormant-state',
+ (F('mclink:scell_dormant')),
+ (Q('conf:dormancy_configured'),Q('drx:monitoring_history_known'),F('mclink:scell_dormant')),
+ (X('cap:unsupported_dormancy'),X('demand:active_eligible_demand'),X('mclink:missing_activation_outcome'),X('sched:unexpected_missing_opportunity')))
+register(R,'scell-activation-gap',
+ (Q('mclink:activation_expected'),F('mclink:scell_active',1,0)),
+ (Q('ctrl:activation_control_matched'),Q('sync:timing_applicable'),F('mclink:scell_active',1,0)),
+ (X('conf:directly_active_config'),X('mclink:intentional_deactivation_or_dormancy'),X('measurement:missing_observation')))
+register(R,'scell-activation-latency',
+ (Q('mclink:completed_activation'),Delay('sync:activation_ms','sync:reference_activation_ms')),
+ (Q('conf:activation_mode_matched'),Q('ctrl:command_matched'),Q('rf:reference_readiness_known'),Delay('mclink:ue_activation_ms','mclink:reference_ue_activation_ms')),
+ (X('mclink:incomparable_mode'),X('measurement:censored_attempt'),X('sync:clock_ambiguity')))
+register(R,'scell-active-no-grants',
+ (Q('demand:scell_eligible_backlog'),Q('mclink:scell_active'),Low('sched:allocated_symbols','sched:usable_symbols','prb')),
+ (Q('ctrl:control_opportunity_verified'),Q('mclink:scell_active'),Low('sched:allocated_symbols','sched:usable_symbols','prb')),
+ (X('cap:feature_limit'),X('demand:no_backlog'),X('mclink:cross_carrier_misattribution'),X('power:power_limit'),X('rf:poor_rf')))
+register(R,'scell-deactivation-churn',
+ (Q('demand:eligible_demand'),High('mclink:transition_windows','mclink:eligible_windows')),
+ (High('mclink:transition_windows','mclink:eligible_windows'),Q('sched:activation_timing_matched'),Drop('rate:useful_payload','rate:reference_payload','bytes')),
+ (X('cap:unsupported_inference'),X('demand:intentional_inactivity'),X('mclink:expected_dormancy'),X('measurement:duplicate_message')))
+register(R,'scell-granted-low-goodput',
+ (Q('mclink:scell_used'),Q('sched:meaningful_resource_time'),Drop('rate:useful_payload','rate:reference_payload','bytes')),
+ (Q('hproc:repeat_history_matched'),Q('rf:quality_context_matched'),F('sched:low_payload_per_resource')),
+ (X('demand:low_offered_demand'),X('mclink:cross_carrier_misattribution'),X('measurement:aggregate_only'),X('pdcp:duplication')))
+register(R,'cross-carrier-control',
+ (Q('mclink:scheduled_cell_matched'),Q('sched:expected_secondary_opportunity'),F('ctrl:allocation_outcome_unmatched')),
+ (Q('conf:cross_carrier_mapping_verified'),F('ctrl:allocation_outcome_unmatched'),Q('mclink:scheduled_cell_matched')),
+ (X('mclink:self_scheduling_or_inactive'),X('measurement:collector_loss'),X('topo:erroneous_carrier_mapping')))
+register(R,'ul-ca-eligibility',
+ (Q('mclink:dl_multicarrier_use'),F('sched:eligible_ul_multicarrier_service',1,0)),
+ (Q('cap:ul_combination_matched'),Q('conf:ul_configuration_matched'),Q('power:power_context_known'),F('sched:eligible_ul_multicarrier_service',1,0)),
+ (X('cap:unsupported_context'),X('demand:no_ul_demand'),X('mclink:dl_only_expected'),X('measurement:missing_context')))
+FAMILY=R.family
