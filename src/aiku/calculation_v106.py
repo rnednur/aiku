@@ -1,0 +1,45 @@
+"""Spatial statistics, sampling and privacy."""
+from .geo_calculation import *
+from .calculation_v105 import R as previous
+R=Registry(106,previous)
+register(R,'interpolation-support-gap',
+ (Q('model:interpolation_method_matched'),Below('geoqual:independent_neighbors','model:minimum_neighbors'),),
+ (Q('survey:independent_observations'),Below('survey:independent_neighbors','model:minimum_neighbors'),),
+ (X('geoqual:unmatched_geometry'),X('measurement:unknown_sample_count'),X('model:explicit_outside_support'),))
+register(R,'scale-sensitivity',
+ (Q('geoqual:common_extent'),FractionGap('exposure:fine_rate','exposure:coarse_rate'),),
+ (Q('geoqual:common_extent'),Q('model:aggregation_rule_matched'),FractionGap('exposure:fine_rate','exposure:coarse_rate'),),
+ (X('exposure:changed_denominator'),X('measurement:incomparable_metric'),))
+register(R,'spatial-autocorrelation-gap',
+ (Q('geoqual:adjacency_weights_verified'),FractionGap('model:observed_same_sign_pairs','model:independent_reference_pairs'),),
+ (Q('survey:independent_holdout'),Q('geoqual:adjacency_weights_verified'),FractionGap('model:observed_same_sign_pairs','model:independent_reference_pairs'),),
+ (X('measurement:duplicate_or_shared_samples'),X('model:unmatched_spatial_null'),))
+register(R,'spatial-edge-gap',
+ (Q('geoqual:zone_edge_context_verified'),Low('model:observed_neighbor_weight','model:expected_neighbor_weight'),),
+ (Q('geoqual:zone_edge_context_verified'),Q('survey:independent_edge_check'),Low('model:observed_neighbor_weight','model:expected_neighbor_weight'),),
+ (X('geoqual:legitimate_boundary_rule'),X('measurement:unmatched_edge_support'),))
+register(R,'spatial-holdout-leakage',
+ (Q('geoqual:spatial_split_identity_verified'),High('model:overlapping_train_holdout','model:eligible_holdout'),),
+ (Q('geoqual:spatial_split_identity_verified'),Q('survey:holdout_assignment_verified'),High('model:overlapping_train_holdout','model:eligible_holdout'),),
+ (X('measurement:duplicate_count_artifact'),X('model:documented_independent_block'),))
+register(R,'spatial-multiple-testing',
+ (Q('geoqual:test_family_matched'),F('model:uncorrected_claim_observed'),),
+ (Q('survey:complete_test_family'),Multiplicity('model','model'),),
+ (Multiplicity('model','measurement'),))
+register(R,'measurement-selection-gap',
+ (Q('geoqual:matched_target_population'),RatioMismatch('measurement:reported_success','measurement:reported_population','measurement:target_success','measurement:target_population'),),
+ (Q('exposure:independent_eligible_population'),RatioMismatch('measurement:reported_success','measurement:reported_population','measurement:target_success','measurement:target_population'),),
+ (X('exposure:legitimate_target_redefinition'),X('service:actual_within_cohort_change'),))
+register(R,'small-sample-gap',
+ (Q('exposure:count_known'),Below('measurement:observed_support','measurement:minimum_support'),),
+ (Q('geoqual:grain_matched'),Below('exposure:observed_support','exposure:minimum_support'),),
+ (X('measurement:unknown_or_suppressed_count'),X('model:declared_alternate_support_rule'),))
+register(R,'privacy-suppression-gap',
+ (Q('exposure:suppression_rule_verified'),F('measurement:suppressed_rendered_as_zero'),),
+ (Q('exposure:suppression_rule_verified'),F('measurement:suppressed_rendered_as_zero'),),
+ (X('measurement:verified_observed_zero'),X('service:independent_observed_failure'),))
+register(R,'user-dedup-gap',
+ (Q('exposure:aggregate_dedup_rule_verified'),Excess('measurement:reported_count','exposure:unique_count'),),
+ (Q('exposure:aggregate_dedup_rule_verified'),Excess('measurement:reported_count','exposure:unique_count'),),
+ (X('geoqual:intended_multizone_measure'),X('measurement:unresolved_identity'),X('sync:window_mismatch'),))
+FAMILY=R.family
