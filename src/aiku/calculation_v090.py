@@ -1,0 +1,45 @@
+"""Secondary RF, resource efficiency, UL power, cohort and mode integrity."""
+from .mc_calculation import *
+from .calculation_v089 import R as previous
+R=Registry(90,previous)
+register(R,'secondary-interference',
+ (Q('mclink:secondary_cell_matched'),F('interf:elevated_measured_interference'),High('hproc:failed_blocks','hproc:eligible_blocks')),
+ (F('interf:elevated_measured_interference'),Q('rf:desired_signal_matched'),Q('sched:format_resource_controls_matched')),
+ (X('beam:beam_mismatch'),X('measurement:missing_receive_data'),X('power:low_ue_power'),X('rf:weak_desired_signal')))
+register(R,'weak-secondary-rf',
+ (Q('mclink:secondary_role_verified'),F('rf:desired_signal_below_matched_reference'),Drop('service:useful_payload','service:reference_payload','bytes')),
+ (Q('beam:beam_context_matched'),Q('mclink:secondary_role_verified'),F('rf:desired_signal_below_matched_reference'),Q('sched:resource_format_matched')),
+ (X('cap:unsupported_combo'),X('interf:interference_only'),X('measurement:reference_data_mismatch'),X('topo:unrelated_target')))
+register(R,'secondary-scheduler-gap',
+ (Q('demand:secondary_eligible_backlog'),Q('mclink:secondary_active'),Low('sched:allocated_resources','sched:usable_resources','prb')),
+ (Q('cap:feature_context_verified'),Q('ctrl:control_opportunity_verified'),Q('rf:usable_rf_verified'),Low('sched:allocated_resources','sched:usable_resources','prb')),
+ (X('conf:intended_policy'),X('interf:interference'),X('mclink:ineligible_or_dormant'),X('measurement:unknown_scheduler_decision')))
+register(R,'ul-shared-power',
+ (Q('mclink:simultaneous_ul'),F('power:measured_power_constrained'),F('rf:receive_quality_degraded')),
+ (Q('sched:matched_grant_size'),F('power:measured_power_constrained'),F('rf:receive_quality_degraded'),High('hproc:failed_ul_blocks','hproc:eligible_ul_blocks')),
+ (X('asset:hardware_issue'),X('interf:interference'),X('power:phr_only'),X('sync:nonoverlap')))
+register(R,'ca-rank-bandwidth',
+ (Q('mclink:aggregated_configuration_verified'),Drop('sched:used_prb_symbols','sched:nominal_prb_symbols','prb')),
+ (Q('cap:format_capability_verified'),Q('rf:quality_context_matched'),Drop('sched:used_prb_symbols','sched:nominal_prb_symbols','prb'),Q('rate:payload_efficiency_known')),
+ (X('budget:overhead'),X('cap:additive_maximum_assumption'),X('demand:demand_limited'),X('hproc:retransmissions')))
+register(R,'ca-experience-delta',
+ (Q('mclink:added_resource_use_verified'),Q('pkt:matched_latency_context'),Drop('rate:actual_useful_gain','rate:reference_useful_gain','bytes')),
+ (Q('budget:added_resource_time'),Q('mclink:carrier_delivery_matched'),Q('paths:service_boundary_verified'),Drop('flow:unique_useful_gain','flow:reference_gain','bytes')),
+ (X('cap:device_mismatch'),X('conf:bandwidth_mismatch'),X('demand:traffic_mix_change'),X('measurement:noncomparable_exposure'),X('model:predicted_peak_only'),X('qclass:qos_mismatch')))
+register(R,'ca-utilization-mix',
+ (Q('budget:resource_time_matched'),Q('mclink:state_conditioned_population'),Utilization()),
+ (Q('budget:resource_time_matched'),Q('mclink:state_conditioned_population'),Utilization()),
+ (X('budget:genuine_pressure'),X('demand:no_demand'),X('measurement:missing_state_or_unlike_aggregation')))
+register(R,'cohort-device-outlier',
+ (Q('cap:actual_device_capability_cohort'),Low('mclink:successful_outcomes','mclink:eligible_outcomes')),
+ (Q('cap:actual_device_capability_cohort'),Q('rf:rf_strata_matched'),Q('service:deployment_service_matched'),Low('mclink:successful_outcomes','mclink:eligible_outcomes')),
+ (X('cap:model_proxy'),X('measurement:sparse_observations'),X('spatial:route_bias'),X('survey:selection_bias')))
+register(R,'mode-misclassification',
+ (Q('core:attachment_known'),Q('mclink:master_secondary_state_known'),F('measurement:mode_label_conflict')),
+ (Q('core:attachment_known'),F('mclink:serving_label_conflict'),Q('proc:signaling_context_matched')),
+ (X('core:registration_only_assumed'),X('flow:traffic_assumed'),X('mclink:nr_availability_only'),X('sched:configured_not_active_confusion')))
+register(R,'mode-transition-interruption',
+ (Q('mclink:qualified_mode_transition'),Q('mob:transition_aligned'),Low('flow:timely_unique_payload','flow:eligible_unique_payload','bytes',normal=1000,active=100,total=1000)),
+ (Q('core:session_context_matched'),Q('paths:bearer_history_matched'),Q('proc:transition_stage_matched'),F('service:service_interrupted')),
+ (X('availability:nonradio_outage'),X('demand:intended_idle'),X('mclink:display_only_change'),X('measurement:missing_transition_trace')))
+FAMILY=R.family

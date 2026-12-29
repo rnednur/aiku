@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.mc.session.scg.definition",
+  "version": "0.60.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.1.0"
+  },
+  "criteria": {
+    "id": "synthetic.mc.session.scg.criteria",
+    "version": "0.60.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ddf55e328de72e27e183e7ff8b30eede849cbce1b35194d5b7032dc2e50689c"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe"
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "524439522715592a82bfa4be8790f50484c981bd95792198133d67f91660f698"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e2",
+      "route_digest": "b74137facf30586395f76935002ccb1d1e8992e08e9f7fa2635cb596ab71b230",
+      "predicate_digest": "dc086e676538929f739ac3caced543ffb3bb1cd25f8fe99d7e71cddb771bc858",
+      "capability_digest": "b2196dca184d3731bd09b0a550aef477c5d1d663aefd9ac1dc8a104f5498538b",
+      "calculator": {
+        "id": "synthetic.calculator.mc.session_scg_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "nr.mc.scg-active-no-data",
+      "unit_revision": "0.10.0",
+      "evidence_id": "e3",
+      "route_digest": "c42a55e0cf171bb2bbc4a2ce6378567870030077710ef3a6c209991e3cd68b27",
+      "predicate_digest": "ad271efb6be679e95ff58cda8b4a43a2637026786bfad79313ad7db245ea0e7a",
+      "capability_digest": "93221c19921234d369cd0e0a709e62f9b438799994b4c6349fe2d82558aa12bd",
+      "calculator": {
+        "id": "synthetic.calculator.mc.session_scg_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "bcd9d02500d6024781ff233290f553db1de5a74c8311ffd91aa06fd7e04f627c"
+}

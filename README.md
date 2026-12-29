@@ -497,3 +497,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.89 — NR multi-connectivity — split bearer, PDCP and inter-node boundaries
 
 [10 additional hypotheses](docs/evidence-calculation-v089.md) add 40 required routes. NR multi-connectivity: **160/216 (74.1%)**, 40/54 hypotheses; overall **2,351/3,671 (64.0%)**, 584/914 complete hypotheses and 1696 distinct calculator IDs. Synthetic and read-only.
+
+### v0.90 — NR multi-connectivity — RF, UL power, efficiency and mode integrity
+
+[10 additional hypotheses](docs/evidence-calculation-v090.md) add 40 required routes. NR multi-connectivity: **200/216 (92.6%)**, 50/54 hypotheses; overall **2,391/3,671 (65.1%)**, 594/914 complete hypotheses and 1726 distinct calculator IDs. Synthetic and read-only.
