@@ -100,7 +100,10 @@ def build(release):
         for name in ('expected-summary.json','scenario-manifest.json'):
             nr[name].update(lte.pop(name))
         nr.update(lte);definitions.append(nr['definition-lte.json'])
-    from scripts.build_path_session import build as build_session
+    try:
+        from scripts.build_path_session import build as build_session
+    except ModuleNotFoundError:
+        from build_path_session import build as build_session
     for kind,first in (('boundary',80),('upf',83)):
         if release>=first:
             historical=build_session(kind);nr.update(historical);definitions.append(historical['definition-'+kind+'.json'])

@@ -473,3 +473,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.83 — UPF, PFCP and core service dependencies
 
 [10 additional hypotheses](docs/evidence-calculation-v083.md) add 40 required routes. Transport/core: **200/264 (75.8%)**, 50/66 hypotheses; overall **2,127/3,671 (57.9%)**, 528/914 complete hypotheses and 1527 distinct calculator IDs. Synthetic and read-only.
+
+### v0.84 — Network slicing and cross-domain service attribution
+
+[10 additional hypotheses](docs/evidence-calculation-v084.md) add 40 required routes. Transport/core: **240/264 (90.9%)**, 60/66 hypotheses; overall **2,167/3,671 (59.0%)**, 538/914 complete hypotheses and 1557 distinct calculator IDs. Synthetic and read-only.
