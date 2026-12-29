@@ -444,7 +444,7 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     if isinstance(definition,dict) and definition.get('version') == '0.53.1':
         from .path_session_calculation import family
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family('upf' if definition['version']=='0.56.1' else 'boundary'))
-    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(52,54)):
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(52,55)):
         from importlib import import_module
         from .qos_calculation import family_for
         release=int(definition['version'].split('.')[1])+27

@@ -461,3 +461,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.80 — Transport queues, policy, loss and service quality
 
 [10 additional hypotheses](docs/evidence-calculation-v080.md) add 40 required routes. Transport/core: **80/264 (30.3%)**, 20/66 hypotheses; overall **2,007/3,671 (54.7%)**, 498/914 complete hypotheses and 1437 distinct calculator IDs. Synthetic and read-only.
+
+### v0.81 — Routing, OAM, failover and measurement integrity
+
+[10 additional hypotheses](docs/evidence-calculation-v081.md) add 40 required routes. Transport/core: **120/264 (45.5%)**, 30/66 hypotheses; overall **2,047/3,671 (55.8%)**, 508/914 complete hypotheses and 1467 distinct calculator IDs. Synthetic and read-only.
