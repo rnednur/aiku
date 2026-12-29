@@ -429,3 +429,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.72 — QoS PDB and denominator integrity (QoS route inventory complete)
 
 [4 additional hypotheses](docs/evidence-calculation-v072.md) add 16 required routes. QoS: **216/216 (100.0%)**, 54/54 hypotheses; overall **1,711/3,671 (46.6%)**, 424/914 complete hypotheses and 1213 distinct calculator IDs. Synthetic and read-only.
+
+### v0.73 — IMS voice Availability, registration and signaling
+
+[10 additional hypotheses](docs/evidence-calculation-v073.md) add 40 required routes. IMS voice: **40/216 (18.5%)**, 10/54 hypotheses; overall **1,751/3,671 (47.7%)**, 434/914 complete hypotheses and 1244 distinct calculator IDs. Synthetic and read-only.
