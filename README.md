@@ -589,3 +589,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.112 — Cohort exposure and customer experience
 
 [10 additional hypotheses](docs/evidence-calculation-v112.md) add 40 required routes. Temporal: **200/320 (62.5%)**, 50/80 hypotheses; overall **3,215/3,671 (87.6%)**, 800/914 complete hypotheses and 2350 distinct calculator IDs. Synthetic and read-only.
+
+### v0.113 — Change assessment, counterfactuals and causal uncertainty
+
+[10 additional hypotheses](docs/evidence-calculation-v113.md) add 40 required routes. Temporal: **240/320 (75.0%)**, 60/80 hypotheses; overall **3,255/3,671 (88.7%)**, 810/914 complete hypotheses and 2380 distinct calculator IDs. Synthetic and read-only.

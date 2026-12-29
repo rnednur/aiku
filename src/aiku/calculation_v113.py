@@ -1,0 +1,45 @@
+"""Change assessment, counterfactuals and causal uncertainty."""
+from .temporal_calculation import *
+from .calculation_v112 import R as previous
+R=Registry(113,previous)
+temporal_register(R,'change-regression','service',
+ (Q('change:effective_intervention_matched'),ChangeContrast('service','comparison'),),
+ (),
+ ())
+temporal_register(R,'change-improvement','service',
+ (Q('change:effective_intervention_matched'),ChangeContrast('service','comparison',True),),
+ (Q('change:effective_intervention_matched'),Q('exposure:matched_eligible_population'),ChangeContrast('service','service',True),),
+ (X('change:concurrent_change'),X('comparison:regression_to_mean_or_selection'),X('dep:protected_scope_harm'),X('temporal:seasonality'),))
+temporal_register(R,'spillover-regression','service',
+ (Q('change:effective_intervention_matched'),ChangeContrast('service','comparison'),),
+ (Q('dep:shared_dependency_matched'),Q('mob:aggregate_serving_shift_matched'),Q('paths:neighbor_boundary_matched'),ChangeContrast('service','service'),),
+ (X('alarms:unrelated_fault'),X('comparison:contaminated_control'),X('exposure:normal_migration_or_denominator_change'),))
+temporal_register(R,'rollback-validation-gap','service',
+ (Q('change:rollback_event_matched'),Q('conf:restored_config_verified'),High('service:residual_failed_tests','service:eligible_tests'),),
+ (Q('conf:restored_config_verified'),Q('dep:service_dependency_matched'),High('service:residual_failed_tests','service:eligible_tests'),),
+ (X('change:rollback_success_unresolved'),X('demand:changed_demand'),X('temporal:elapsed_reporting_delay'),))
+temporal_register(R,'control-contamination','service',
+ (Q('dep:shared_dependency_matched'),Q('change:effective_intervention_matched'),High('comparison:treated_control_exposure','comparison:eligible_controls'),),
+ (Q('dep:shared_dependency_matched'),Q('change:effective_intervention_matched'),High('service:treated_control_exposure','service:eligible_controls'),),
+ (X('change:unrelated_simultaneous_shock'),X('comparison:independent_control_verified'),X('temporal:incompatible_window'),))
+temporal_register(R,'concurrent-change-confounding','service',
+ (Q('comparison:matched_outcome_context'),Q('service:actual_shift_matched'),Above('change:effective_overlapping_changes','change:single_change_bound','n',1,3,1),),
+ (Q('exposure:matched_change_scope'),Q('sync:time_alignment_verified'),Above('change:effective_overlapping_changes','change:single_change_bound','n',1,3,1),),
+ (X('change:scheduled_not_effective'),X('dep:unrelated_scope'),X('measurement:uncertain_change_lineage'),))
+temporal_register(R,'causal-lag-gap','service',
+ (Q('change:effective_change_time_known'),Lag('service','temporal'),),
+ (Q('change:effective_change_time_known'),Q('dep:stage_dependency_matched'),Lag('comparison','comparison'),),
+ (X('change:concurrent_change'),X('comparison:posthoc_lag'),X('sync:clock_or_ingestion_error'),))
+temporal_register(R,'dependency-lag-gap','service',
+ (Q('dep:actual_dependency_change'),Lag('service','temporal'),),
+ (Q('alarms:fault_context_matched'),Q('budget:resource_context_matched'),Q('dep:actual_dependency_change'),Lag('service','service'),),
+ (X('change:concurrent_external_driver'),X('comparison:unrelated_colocation'),X('sync:clock_skew'),))
+temporal_register(R,'regression-to-mean','service',
+ (Q('temporal:prespecified_pretrend'),F('comparison:matched_untreated_extremes_reverted'),),
+ (Q('comparison:matched_pretrend_verified'),F('service:improvement_matches_untreated_reversion'),),
+ (X('change:genuine_new_state_change'),X('comparison:sustained_adjusted_improvement'),X('measurement:incomparable_pretrend'),))
+temporal_register(R,'baseline-contamination','service',
+ (Q('temporal:rolling_reference_membership_matched'),Q('model:baseline_update_lineage'),FractionRise('comparison:frozen_baseline_error','comparison:rolling_baseline_error'),),
+ (Q('temporal:rolling_reference_membership_matched'),Q('service:ongoing_deficit_verified'),FractionRise('comparison:frozen_baseline_error','comparison:rolling_baseline_error'),),
+ (X('change:actual_service_improvement'),X('measurement:metric_contract_change'),X('temporal:seasonal_shift'),))
+FAMILY=R.family
