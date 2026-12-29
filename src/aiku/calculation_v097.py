@@ -1,0 +1,45 @@
+"""FWA path, application, timing and measurement boundaries."""
+from .fwa_calculation import *
+from .calculation_v096 import R as previous
+R=Registry(97,previous)
+register(R,'transport-service-gap',
+ (Q('paths:verified_nonradio_segment'),Delay('pkt:segment_delay_ms','pkt:reference_segment_delay_ms'),Q('service:known_service_impact')),
+ (Q('core:path_context_verified'),Q('transport:measured_segment_matched'),Low('flow:egress_unique_bytes','flow:ingress_eligible_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('measurement:path_change_or_missing_coverage'),X('qclass:intended_policy'),X('rf:radio_loss'),X('wifi:local_loss')))
+register(R,'external-endpoint-gap',
+ (Q('app:matched_external_endpoint'),Q('paths:local_mobile_portion_qualified'),F('service:downstream_service_deficit')),
+ (F('appgw:external_boundary_deficit'),Q('paths:local_mobile_portion_qualified'),Q('flow:matched_mobile_delivery')),
+ (X('app:idle_or_endpoint_mismatch'),X('measurement:absent_downstream_observation'),X('rf:hidden_radio_loss'),X('transport:hidden_transport_loss'),X('wifi:hidden_local_loss')))
+register(R,'dns-resolution-gap',
+ (Q('app:eligible_startup'),F('dns:known_resolution_failure_or_delay')),
+ (Q('app:eligible_startup'),F('dns:known_resolution_failure_or_delay'),Q('paths:matched_resolver_client_path')),
+ (X('app:unrelated_app_delay'),X('dns:valid_cache_policy_or_retry'),X('measurement:missing_query_outcome')))
+register(R,'tcp-service-limitation',
+ (Q('pkt:transport_constraint_verified'),Drop('flow:tcp_goodput','service:available_service_rate','fwa_rate')),
+ (Q('paths:boundary_service_matched'),Q('pkt:flow_window_recovery_matched'),Drop('flow:tcp_goodput','flow:independent_available_rate','fwa_rate')),
+ (X('measurement:missing_flow_or_protocol_change'),X('qclass:sender_or_server_constraint'),X('rf:radio_bottleneck'),X('wifi:local_bottleneck')))
+register(R,'delay-sensitive-experience',
+ (Q('rate:comparable_throughput'),Q('service:qualifying_interaction'),Delay('pkt:interaction_delay_ms','pkt:reference_delay_ms')),
+ (Q('flow:boundary_delivery_matched'),Q('service:qualifying_interaction'),Delay('pkt:interaction_delay_ms','pkt:reference_delay_ms')),
+ (X('app:changed_endpoint'),X('demand:missing_demand'),X('measurement:universal_threshold_assumption'),X('pkt:rtt_jitter_one_way_mismatch')))
+register(R,'test-endpoint-mismatch',
+ (Q('app:test_metadata_verified'),F('measurement:incompatible_test_context')),
+ (Q('app:test_metadata_verified'),Q('flow:matched_service_measurement'),F('measurement:incompatible_test_context')),
+ (X('app:unsupported_endpoint_identity'),X('measurement:genuinely_matched_or_missing_metadata'),X('service:actual_network_degradation')))
+register(R,'short-test-burst-bias',
+ (Q('app:test_context_matched'),Q('measurement:duration_ramp_known'),Gap('rate:short_test_rate','rate:sustained_rate','fwa_rate')),
+ (Q('app:test_context_matched'),Q('measurement:duration_ramp_known'),Gap('flow:short_unique_rate','flow:sustained_unique_rate','fwa_rate')),
+ (X('app:endpoint_protocol_changed'),X('demand:genuine_sustained_change'),X('measurement:incomplete_samples'),X('rf:radio_load_shift')))
+register(R,'lan-wan-metric-mix',
+ (Q('paths:wan_boundary_verified'),Q('wifi:local_boundary_verified'),F('measurement:incompatible_measurement_semantics')),
+ (Q('paths:wan_boundary_verified'),Q('wifi:local_boundary_verified'),Q('flow:matched_boundary_records'),F('measurement:incompatible_measurement_semantics')),
+ (X('measurement:valid_normalization_or_missing_metadata'),X('service:genuine_service_change')))
+register(R,'deadline-loss-mix',
+ (OutcomeAccounting('measurement:reported_lost','pkt:known_lost','pkt:late','pkt:timely','pkt:unresolved','pkt:eligible')),
+ (Q('sync:matched_clock_scope'),Q('flow:independent_endpoint_outcome'),OutcomeAccounting('pkt:reported_lost','pkt:known_lost','pkt:late','pkt:timely','pkt:unresolved','pkt:eligible')),
+ (X('measurement:valid_declared_deadline_accounting'),X('pkt:distinct_loss_or_duplicate_or_unsupported_join')))
+register(R,'multi-boundary-impairment',
+ (F('paths:nonlocal_impairment'),F('wifi:local_impairment'),Q('service:matched_service_population')),
+ (Q('measurement:independent_boundary_provenance'),Q('paths:matched_distinct_boundaries'),High('flow:overlap_deficit_events','flow:eligible_events')),
+ (X('dep:shared_upstream_dependency'),X('measurement:clock_or_identity_mismatch'),X('paths:duplicate_event_or_correlation_only')))
+FAMILY=R.family

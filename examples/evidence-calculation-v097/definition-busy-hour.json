@@ -1,0 +1,151 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.fwa.session.busy-hour.definition",
+  "version": "0.67.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.4.0"
+  },
+  "criteria": {
+    "id": "synthetic.fwa.session.busy-hour.criteria",
+    "version": "0.67.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.fwa_service_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "646229cf4472edd12e083e2f0c29cd7b4c1d58b4b9b9376036d0df594b64c298"
+    },
+    {
+      "source": {
+        "id": "synthetic.fwa_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2dbf99241f346aaf453d0a4c50d60f27aebe0eccbdd434f59fb10615efd394b0"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be1b395dcd3e6a0e030da81d9942fe5078d2c4469ec61c2f2923cda789decd19"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    },
+    {
+      "source": {
+        "id": "synthetic.gateway_health_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b295da49d05396b3093c20a43cf317a1a07fe7ecd2a6839e1ca9166a687fff52"
+    },
+    {
+      "source": {
+        "id": "synthetic.home_link_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "5c3800f86b342b38bfadcb4fd4c6fef58ba8123b7d4decd3683fdee123eaf787"
+    },
+    {
+      "source": {
+        "id": "synthetic.session_path_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1f7ad07c3e25b469ce0d9ec6fa8be5a5a02ffaedf20e071593aec0b117754bb9"
+    },
+    {
+      "source": {
+        "id": "synthetic.transport_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "476ac5f83f470157e63b1d480a4cda4a24f600bb314f57119293e6bccfe98d7c"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.scheduler_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "524439522715592a82bfa4be8790f50484c981bd95792198133d67f91660f698"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_delivery",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a84c273c78fcba23134f052d27d8af83d8dde5ff942b1955a8d870b2c99ee365"
+    },
+    {
+      "source": {
+        "id": "synthetic.qos_profiles",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8fa6269e4e29d5776f1e5d9e0f6fd4f7f7a51e9141ee52b3a32cae87794467a3"
+    },
+    {
+      "source": {
+        "id": "synthetic.core_user_plane",
+        "version": "0.1.0"
+      },
+      "contract_digest": "e960eb2751ec3d670d8d960bdf158cf6e149691990c78e16a0e87299e628ed5d"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "fwa.exp.busy-hour-capacity",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e2",
+      "route_digest": "3b538de4644b4c00f240c695f0c267b6ad8066d99db1c193b67e8d3002ec5a98",
+      "predicate_digest": "ed4d5a2d1c8cd5c10e7309faf049edb29cef99c932c3855a789b28391086fa54",
+      "capability_digest": "06e032ee0194392c25309fd3f4a8109a2c5a32034a488aaf984fe3310211005f",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.busy_hour_session_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "fwa.exp.busy-hour-capacity",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e3",
+      "route_digest": "8e848d3e36afd220953e1d4a4d4e57864a60df197960da745ab96b482335f721",
+      "predicate_digest": "656185e4d20b41334cd222fce42c7eaa5f27bc9fa41061326b25d87e6f45d959",
+      "capability_digest": "84180fa46890d4430849a538b284855b3a036e5f9d7ba798cc696f8a94cc888c",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.busy_hour_session_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "c75b92b6f3a9dbb6227cf6830039aa71708c75afede75b8f453748752cc01a79"
+}
