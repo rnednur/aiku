@@ -573,3 +573,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.108 — Temporal data quality, alignment and measurement integrity
 
 [10 additional hypotheses](docs/evidence-calculation-v108.md) add 40 required routes. Temporal: **40/320 (12.5%)**, 10/80 hypotheses; overall **3,055/3,671 (83.2%)**, 760/914 complete hypotheses and 2228 distinct calculator IDs. Synthetic and read-only.
+
+### v0.109 — Chronic and silent service degradation
+
+[10 additional hypotheses](docs/evidence-calculation-v109.md) add 40 required routes. Temporal: **80/320 (25.0%)**, 20/80 hypotheses; overall **3,095/3,671 (84.3%)**, 770/914 complete hypotheses and 2258 distinct calculator IDs. Synthetic and read-only.

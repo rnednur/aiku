@@ -1,0 +1,45 @@
+"""Chronic and silent service degradation."""
+from .temporal_calculation import *
+from .calculation_v108 import R as previous
+R=Registry(109,previous)
+temporal_register(R,'silent-service-degradation','service',
+ (Q('temporal:matched_repeated_windows'),Q('alarms:collector_complete'),F('alarms:matching_alarm_present',1,0),High('service:failed_tests','service:eligible_tests'),),
+ (),
+ ())
+temporal_register(R,'chronic-cohort-degradation','service',
+ (Q('temporal:independent_windows'),Q('exposure:stable_aggregate_cohort'),High('service:failed_tests','service:eligible_tests'),),
+ (),
+ ())
+temporal_register(R,'chronic-access-degradation','service',
+ (Q('temporal:independent_windows'),High('access:failed_attempts','access:eligible_attempts'),),
+ (Q('conf:effective_config_matched'),Q('rf:qualified_access_rf'),High('access:failed_attempts','access:eligible_attempts'),),
+ (X('access:retry_duplication'),X('measurement:changed_eligibility_or_missing_attempts'),X('policy:legitimate_rejection'),))
+temporal_register(R,'chronic-throughput-degradation','service',
+ (Q('demand:active_comparable_demand'),Q('temporal:independent_windows'),Drop('rate:useful_bps','rate:reference_bps','fwa_rate'),),
+ (Q('budget:resource_context_matched'),Q('paths:delivery_boundary_matched'),Q('rf:rf_context_matched'),Drop('flow:actual_bps','flow:reference_bps','fwa_rate'),),
+ (X('app:endpoint_change'),X('demand:inactive_demand'),X('measurement:rate_definition_mismatch'),X('qclass:class_mix_or_rate_cap'),))
+temporal_register(R,'chronic-latency-degradation','service',
+ (Q('temporal:independent_windows'),Delay('pkt:actual_delay','pkt:reference_delay'),),
+ (Q('paths:matched_boundary'),Q('queue:queue_context_matched'),Delay('pkt:actual_delay','pkt:reference_delay'),),
+ (X('measurement:censored_sample_or_endpoint_change'),X('pkt:packet_mix_change'),X('sync:clock_skew'),))
+temporal_register(R,'chronic-mobility-degradation','service',
+ (Q('temporal:independent_windows'),High('mob:failed_transitions','mob:eligible_transitions'),),
+ (Q('conf:neighbor_policy_matched'),Q('proc:stage_matched'),Q('rf:source_target_rf_matched'),High('mob:failed_transitions','mob:eligible_transitions'),),
+ (X('exposure:seasonal_route_mix'),X('measurement:missing_stage_or_retry_duplicates'),X('mob:changed_target_eligibility'),))
+temporal_register(R,'chronic-retainability-degradation','service',
+ (Q('temporal:independent_windows'),Q('core:matched_session_scope'),High('rlm:unexpected_releases','rlm:eligible_connections'),),
+ (Q('core:matched_session_scope'),Q('paths:boundary_matched'),Q('service:actual_outcome_matched'),High('rlm:unexpected_releases','rlm:eligible_connections'),),
+ (X('core:intended_release'),X('measurement:censored_or_duplicate_lifetime'),X('mob:successful_mobility_completion'),))
+temporal_register(R,'gradual-degradation','service',
+ (Q('temporal:ordered_independent_windows'),Trend('service','comparison'),),
+ (Q('dep:service_boundary_matched'),Trend('service','comparison'),),
+ (X('exposure:cohort_composition_change'),X('measurement:metric_revision'),X('temporal:seasonal_baseline_drift'),))
+temporal_register(R,'persistent-service-step','service',
+ (Q('temporal:prespecified_onset_matched'),Step('service','comparison'),),
+ (Q('conf:effective_state_history'),Q('paths:boundary_matched'),Step('service','service'),),
+ (X('comparison:posthoc_multiple_testing'),X('exposure:selection_or_calendar_shift'),X('measurement:missing_interval'),))
+temporal_register(R,'tail-experience-degradation','service',
+ (Q('temporal:matched_distribution_window'),TailGap('measurement','pkt'),),
+ (Q('service:independent_delivery_support'),TailGap('measurement','pkt'),),
+ (X('exposure:population_shift'),X('measurement:small_sample_or_averaged_quantiles'),))
+FAMILY=R.family
