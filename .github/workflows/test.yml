@@ -387,3 +387,8 @@ jobs:
       - run: |
           aiku calculate-evidence --definition examples/evidence-calculation-v078/definition-stream.json --snapshot examples/evidence-calculation-v078/positive-stream.json --overlay examples/evidence-calculation-v078/overlay-stream.json --request examples/evidence-calculation-v078/request-dl-stream.json --pack knowledge/packs/ims-voice --bindings examples/evidence-bindings/ims-voice-catalog.yaml --capabilities examples/capabilities/telecom.yaml > /tmp/aiku-voice-stream.json
           python -c 'import json; r=json.load(open("/tmp/aiku-voice-stream.json")); assert [x["state"] for x in r["traces"]] == ["supported","supported"]; assert not any(x["all_required_supported"] for x in r["replay"]["assessments"]); assert not r["execution_authorized"] and not r["collection_authorized"]'
+
+      - name: Replay transport/core v0.79 synthetic evidence
+        run: |
+          aiku calculate-evidence --definition examples/evidence-calculation-v079/definition.json --snapshot examples/evidence-calculation-v079/positive.json --overlay examples/evidence-calculation-v079/overlay.json --request examples/evidence-calculation-v079/request-dl.json --pack knowledge/packs/transport-core --bindings examples/evidence-bindings/transport-core-v025-catalog.yaml --capabilities examples/capabilities/telecom-v0.11.yaml > /tmp/aiku-path-79.json
+          python -c 'import json; r=json.load(open("/tmp/aiku-path-79.json")); assert len(r["traces"]) == 40; assert all(t["state"] == "supported" for t in r["traces"]); assert not r["collection_authorized"] and not r["execution_authorized"]'

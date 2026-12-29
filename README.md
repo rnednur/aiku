@@ -453,3 +453,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.78 — IMS voice Cohort, recurrence and cross-domain ambiguity (IMS route inventory complete)
 
 [4 additional hypotheses](docs/evidence-calculation-v078.md) add 16 required routes. IMS voice: **216/216 (100.0%)**, 54/54 hypotheses; overall **1,927/3,671 (52.5%)**, 478/914 complete hypotheses and 1376 distinct calculator IDs. Synthetic and read-only.
+
+### v0.79 — Fronthaul, F1, synchronization and shared links
+
+[10 additional hypotheses](docs/evidence-calculation-v079.md) add 40 required routes. Transport/core: **40/264 (15.2%)**, 10/66 hypotheses; overall **1,967/3,671 (53.6%)**, 488/914 complete hypotheses and 1407 distinct calculator IDs. Synthetic and read-only.
