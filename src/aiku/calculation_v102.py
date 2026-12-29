@@ -1,0 +1,45 @@
+"""Serving footprints and spatial mobility."""
+from .geo_calculation import *
+from .calculation_v101 import R as previous
+R=Registry(102,previous)
+register(R,'corridor-mobility-gap',
+ (Q('geoqual:map_match_verified'),High('mob:failed_transitions','exposure:eligible_transitions'),),
+ (),
+ ())
+register(R,'highway-direction-gap',
+ (Q('geoqual:direction_verified'),High('mob:failed_directional_crossings','service:eligible_crossings'),),
+ (Q('rf:matched_opposite_direction_rf'),FractionGap('mob:direction_success','mob:reverse_success'),),
+ (X('exposure:directional_cohort_mix'),X('geoqual:map_match_error'),X('measurement:unmatched_speed_or_window'),))
+register(R,'rail-service-gap',
+ (Q('geoqual:rail_alignment_verified'),High('service:failed_tests','access:eligible_tests'),),
+ (Q('geoqual:rail_alignment_verified'),Q('rf:qualified_rail_rf'),High('mob:failed_crossings','mob:eligible_crossings'),),
+ (X('exposure:unmatched_train_cohort'),X('geoqual:route_ambiguity'),X('measurement:no_service_test_opportunity'),))
+register(R,'street-corner-transition',
+ (Q('geom:corner_geometry_matched'),Q('geoqual:crossing_position_verified'),High('mob:failed_crossings','mob:eligible_crossings'),),
+ (Q('rf:matched_corner_rf'),High('mob:failed_crossings','mob:eligible_crossings'),),
+ (X('exposure:stationary_cohort'),X('geoqual:location_uncertainty'),X('measurement:unmatched_crossing_speed'),))
+register(R,'insufficient-overlap',
+ (Q('mob:eligible_transition'),Below('rf:viable_overlap_m','rf:required_overlap_m','m'),),
+ (Q('proc:transition_attempt_matched'),Q('mob:eligible_transition'),Below('rf:viable_overlap_m','rf:required_overlap_m','m'),),
+ (X('cap:unsupported_target'),X('geoqual:position_uncertainty'),X('topo:wrong_neighbor'),))
+register(R,'excessive-overlap',
+ (Q('geoqual:overlap_geometry_verified'),Above('rf:overlap_m','rf:allowed_overlap_m'),High('mob:failed_or_unstable_crossings','mob:eligible_crossings'),),
+ (Above('rf:overlap_m','rf:allowed_overlap_m'),High('mob:failed_or_unstable_crossings','mob:eligible_crossings'),),
+ (X('conf:intended_redundancy'),X('measurement:healthy_mobility_or_unmatched'),X('topo:wrong_candidate_pair'),))
+register(R,'neighbor-eligibility-gap',
+ (Q('rf:viable_candidate_verified'),High('mob:ineligible_candidates','mob:eligible_candidate_checks'),),
+ (Q('conf:effective_neighbor_policy'),Q('proc:transition_opportunity_verified'),High('mob:ineligible_candidates','mob:eligible_candidate_checks'),),
+ (X('cap:unsupported_candidate'),X('measurement:unqualified_candidate'),X('topo:identity_ambiguity'),))
+register(R,'dominance-ambiguity',
+ (Q('geoqual:location_matched'),Below('rf:top_candidate_margin','rf:required_margin','db',10,1,3),),
+ (Q('mob:candidate_set_matched'),Below('rf:top_candidate_margin','rf:required_margin','db',10,1,3),),
+ (X('measurement:unmatched_signal_reference'),X('topo:identity_reuse'),))
+register(R,'serving-overshoot',
+ (Q('geoqual:position_matched'),Q('rf:serving_signal_qualified'),Above('topo:serving_distance','topo:planned_distance'),),
+ (Q('mclink:actual_serving_cell_mapped'),Q('rf:serving_signal_qualified'),Above('topo:serving_distance','topo:planned_distance'),),
+ (X('conf:intended_coverage_extension'),X('geoqual:location_uncertainty'),X('measurement:pci_identity_ambiguity'),))
+register(R,'unexpected-serving-footprint',
+ (Q('geoqual:location_matched'),Q('mclink:actual_serving_cell_mapped'),High('model:outside_prediction','model:eligible_predictions'),),
+ (Q('conf:effective_footprint_revision'),Q('topo:cell_identity_matched'),High('mclink:unexpected_serving_points','mclink:eligible_points'),),
+ (X('cap:band_capability_mismatch'),X('geoqual:coordinate_error'),X('measurement:unmatched_model_snapshot'),))
+FAMILY=R.family

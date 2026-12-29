@@ -545,3 +545,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.101 — Coverage and radio geography
 
 [10 additional hypotheses](docs/evidence-calculation-v101.md) add 40 required routes. Geospatial: **80/320 (25.0%)**, 20/80 hypotheses; overall **2,775/3,671 (75.6%)**, 690/914 complete hypotheses and 2016 distinct calculator IDs. Synthetic and read-only.
+
+### v0.102 — Serving footprints and spatial mobility
+
+[10 additional hypotheses](docs/evidence-calculation-v102.md) add 40 required routes. Geospatial: **120/320 (37.5%)**, 30/80 hypotheses; overall **2,815/3,671 (76.7%)**, 700/914 complete hypotheses and 2046 distinct calculator IDs. Synthetic and read-only.

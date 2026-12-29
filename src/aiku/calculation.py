@@ -441,11 +441,11 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
-    if isinstance(definition,dict) and definition.get('version') in ('0.74.1',):
+    if isinstance(definition,dict) and definition.get('version') in ('0.74.1', '0.75.1'):
         from .geo_session_calculation import family
-        kind={'0.74.1': 'coverage'}[definition['version']]
+        kind={'0.74.1': 'coverage', '0.75.1': 'corridor'}[definition['version']]
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family(kind))
-    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(73,75)):
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(73,76)):
         from importlib import import_module
         from .qos_calculation import family_for
         release=int(definition['version'].split('.')[1])+27
