@@ -585,3 +585,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.111 — Traffic, busy-hour capacity and calendar patterns
 
 [10 additional hypotheses](docs/evidence-calculation-v111.md) add 40 required routes. Temporal: **160/320 (50.0%)**, 40/80 hypotheses; overall **3,175/3,671 (86.5%)**, 790/914 complete hypotheses and 2319 distinct calculator IDs. Synthetic and read-only.
+
+### v0.112 — Cohort exposure and customer experience
+
+[10 additional hypotheses](docs/evidence-calculation-v112.md) add 40 required routes. Temporal: **200/320 (62.5%)**, 50/80 hypotheses; overall **3,215/3,671 (87.6%)**, 800/914 complete hypotheses and 2350 distinct calculator IDs. Synthetic and read-only.

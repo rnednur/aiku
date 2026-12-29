@@ -1,0 +1,45 @@
+"""Cohort exposure and customer experience."""
+from .temporal_calculation import *
+from .calculation_v111 import R as previous
+R=Registry(112,previous)
+temporal_register(R,'selective-cohort-loss','service',
+ (Q('temporal:matched_original_population'),Low('exposure:observed_cohort','exposure:original_eligible'),),
+ (Q('availability:independent_visibility'),Q('service:alternate_outcome_status_known'),Low('exposure:observed_cohort','exposure:original_eligible'),),
+ (X('demand:expected_inactivity'),X('exposure:changed_eligibility'),X('measurement:duplicate_count'),))
+temporal_register(R,'availability-censoring','service',
+ (Q('availability:reachability_context_matched'),Low('exposure:reachable_population','exposure:eligible_population'),F('measurement:observed_only_metric_improved'),),
+ (Q('access:independent_access_visibility'),Q('alarms:availability_event_matched'),Low('exposure:reachable_population','exposure:eligible_population'),),
+ (X('demand:healthy_demand_reduction'),X('measurement:collector_suppression'),X('service:actual_recovery'),))
+temporal_register(R,'cohort-mix-shift','service',
+ (Q('temporal:matched_time_strata'),CohortMix('exposure','service'),),
+ (Q('comparison:matched_strata'),CohortMix('exposure','measurement',True),),
+ (X('exposure:unknown_or_mismatched_population'),X('measurement:changed_metric_semantics'),X('service:within_stratum_degradation'),))
+temporal_register(R,'traffic-mix-shift','service',
+ (Q('qclass:class_mapping_verified'),CohortMix('exposure','service'),),
+ (Q('qclass:class_mapping_verified'),CohortMix('exposure','service',True),),
+ (X('exposure:denominator_shift'),X('measurement:within_class_degradation'),X('qclass:changed_class_mapping'),))
+temporal_register(R,'repeated-burden-gap','service',
+ (Q('temporal:matched_event_windows'),Excess('exposure:summed_affected_events','exposure:unique_affected_cohort'),),
+ (Q('measurement:aggregate_dedup_verified'),Excess('exposure:summed_affected_events','exposure:unique_affected_cohort'),),
+ (X('alarms:overlapping_fault_interval_unknown'),X('exposure:intended_event_burden'),X('measurement:privacy_suppression'),))
+temporal_register(R,'multi-service-burden','service',
+ (Q('temporal:matched_service_windows'),Q('exposure:aggregate_overlap_verified'),High('service:multiservice_affected','service:eligible_overlap'),),
+ (Q('dep:dependency_context_matched'),Q('paths:independent_service_boundaries'),High('service:multiservice_affected','service:eligible_overlap'),),
+ (X('exposure:disjoint_or_incompatible_denominators'),X('measurement:service_label_ambiguity'),))
+temporal_register(R,'complaint-lag-association','service',
+ (Q('temporal:prespecified_lag_window'),Q('service:qualified_service_deficit'),High('business:unique_complaints','business:eligible_exposure'),),
+ (Q('exposure:matched_aggregate_population'),Q('service:qualified_service_deficit'),High('business:unique_complaints','business:eligible_exposure'),),
+ (X('business:channel_or_policy_change'),X('measurement:duplicate_or_unrelated_complaints'),X('temporal:posthoc_lag_selection'),))
+temporal_register(R,'recovery-customer-experience-gap','service',
+ (Q('temporal:post_recovery_window'),Q('service:network_recovery_verified'),High('business:failed_experience_tests','business:eligible_experience_tests'),),
+ (Q('exposure:matched_eligible_population'),Q('service:network_recovery_verified'),High('service:failed_experience_tests','service:eligible_experience_tests'),),
+ (X('demand:inactive_demand'),X('exposure:changed_cohort_mix'),X('measurement:unresolved_service_visibility'),X('temporal:reporting_delay'),))
+temporal_register(R,'impact-exposure-gap','business',
+ (Q('service:qualified_burden_matched'),Q('business:approved_impact_basis'),Gap('exposure:reported_affected','exposure:reconciled_affected'),),
+ (Q('dep:matched_dependency'),Q('service:qualified_burden_matched'),Gap('exposure:reported_affected','exposure:reconciled_affected'),),
+ (X('business:unlike_estimand'),X('exposure:double_count_or_population_assumption'),X('measurement:suppressed_unknown_status'),))
+temporal_register(R,'commercial-context-confounding','service',
+ (Q('change:effective_context_change'),Q('service:qualified_network_outcome'),F('business:independent_nonnetwork_change'),),
+ (Q('exposure:matched_aggregate_population'),Q('service:qualified_network_outcome'),F('business:independent_nonnetwork_change'),),
+ (X('business:unsupported_competitor_or_individual_inference'),X('comparison:no_comparable_control'),X('exposure:selection_bias'),))
+FAMILY=R.family
