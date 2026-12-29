@@ -1,0 +1,43 @@
+"""FWA home-network and gateway-local boundary evidence."""
+from .fwa_calculation import *
+from .calculation_v094 import R as previous
+R=Registry(95,previous)
+register(R,'home-wifi-bottleneck',
+ (Q('fwa:gateway_wan_qualified'),Q('service:matched_wan_intact'),Drop('wifi:local_useful_rate','wifi:reference_local_rate','fwa_rate')))
+register(R,'wifi-coverage-gap',
+ (RFDrop('wifi:client_dbm','wifi:matched_client_dbm'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (Q('cap:client_capability_matched'),RFDrop('wifi:client_dbm','wifi:matched_client_dbm'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (X('demand:contention'),X('measurement:capability_or_missing_measurement'),X('wifi:backhaul_or_association_change')))
+register(R,'wifi-contention',
+ (Q('demand:active_local_demand'),High('wifi:busy_airtime','wifi:eligible_airtime'),Delay('wifi:loaded_delay_ms','wifi:reference_delay_ms')),
+ (High('wifi:busy_airtime','wifi:eligible_airtime'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (X('cap:client_capability'),X('fwa:gateway_bottleneck'),X('measurement:unrelated_channel'),X('paths:wan_bottleneck'),X('wifi:weak_signal_or_idle')))
+register(R,'wifi-band-association',
+ (Q('cap:eligible_association_capability'),F('wifi:unexpected_association'),Drop('service:local_rate','service:reference_rate','fwa_rate')),
+ (F('wifi:unexpected_association'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (X('cap:client_capability'),X('measurement:unknown_history'),X('wifi:intended_steering_or_unreachable_alternative')))
+register(R,'wifi-client-capability',
+ (Q('cap:effective_client_capability_verified'),F('wifi:negotiated_link_ceiling')),
+ (F('wifi:negotiated_link_ceiling'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (X('cap:nominal_phy_or_stale_inventory'),X('paths:wan_cap'),X('wifi:contention_or_weak_signal')))
+register(R,'wifi-roaming-gap',
+ (Q('wifi:verified_ap_transition'),F('service:local_delivery_interrupted')),
+ (Q('wifi:verified_ap_transition'),Q('paths:stable_wan'),Low('flow:timely_local_bytes','flow:eligible_local_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('demand:idle_movement'),X('measurement:duplicate_or_missing_followup'),X('wifi:intentionally_disconnected_or_wan_outage')))
+register(R,'mesh-backhaul-gap',
+ (Q('wifi:client_access_qualified'),Drop('flow:backhaul_unique_bytes','flow:reference_backhaul_bytes','bytes')),
+ (Q('demand:eligible_backhaul_demand'),Q('wifi:backhaul_topology_verified'),Drop('flow:backhaul_unique_bytes','flow:reference_backhaul_bytes','bytes')),
+ (X('cap:unsupported_topology'),X('measurement:unknown_boundary'),X('paths:shared_wan_bottleneck'),X('wifi:weak_client_or_transition')))
+register(R,'wired-link-limit',
+ (F('iface:wired_link_limited'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (F('iface:wired_link_limited'),Q('wifi:local_boundary_verified'),Drop('flow:local_unique_bytes','flow:reference_bytes','bytes')),
+ (X('cap:client_processing'),X('measurement:missing_interface_state'),X('qclass:wan_rate_policy'),X('queue:traffic_mix')))
+register(R,'multi-user-contention',
+ (Q('demand:verified_active_clients'),Q('wifi:shared_medium_contention'),Drop('service:per_active_client_rate','service:reference_client_rate','fwa_rate')),
+ (Q('queue:shared_queue_accounting'),Q('sched:shared_allocation_matched'),Q('wifi:shared_medium_contention'),Drop('flow:per_active_unique_bytes','flow:reference_client_bytes','bytes')),
+ (X('app:changed_endpoint'),X('demand:idle_connected_clients'),X('qclass:plan_cap'),X('rf:independent_radio_shift')))
+register(R,'local-wan-queue',
+ (Q('demand:active_service'),High('queue:occupied_slots','queue:available_slots'),Delay('pkt:loaded_delay_ms','pkt:reference_delay_ms')),
+ (High('queue:occupied_slots','queue:available_slots'),Delay('pkt:loaded_delay_ms','pkt:reference_delay_ms'),Q('flow:matched_ingress_egress')),
+ (X('app:unrelated_delay_or_endpoint'),X('measurement:rtt_oneway_mismatch'),X('paths:unknown_queue_location'),X('wifi:contention')))
+FAMILY=R.family

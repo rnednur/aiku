@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.fwa.session.wifi.definition",
+  "version": "0.68.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.4.0"
+  },
+  "criteria": {
+    "id": "synthetic.fwa.session.wifi.criteria",
+    "version": "0.68.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.fwa_service_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "646229cf4472edd12e083e2f0c29cd7b4c1d58b4b9b9376036d0df594b64c298"
+    },
+    {
+      "source": {
+        "id": "synthetic.fwa_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2dbf99241f346aaf453d0a4c50d60f27aebe0eccbdd434f59fb10615efd394b0"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be1b395dcd3e6a0e030da81d9942fe5078d2c4469ec61c2f2923cda789decd19"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    },
+    {
+      "source": {
+        "id": "synthetic.gateway_health_events",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b295da49d05396b3093c20a43cf317a1a07fe7ecd2a6839e1ca9166a687fff52"
+    },
+    {
+      "source": {
+        "id": "synthetic.home_link_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "5c3800f86b342b38bfadcb4fd4c6fef58ba8123b7d4decd3683fdee123eaf787"
+    },
+    {
+      "source": {
+        "id": "synthetic.session_path_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1f7ad07c3e25b469ce0d9ec6fa8be5a5a02ffaedf20e071593aec0b117754bb9"
+    },
+    {
+      "source": {
+        "id": "synthetic.transport_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "476ac5f83f470157e63b1d480a4cda4a24f600bb314f57119293e6bccfe98d7c"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_delivery",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a84c273c78fcba23134f052d27d8af83d8dde5ff942b1955a8d870b2c99ee365"
+    },
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ddf55e328de72e27e183e7ff8b30eede849cbce1b35194d5b7032dc2e50689c"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "fwa.exp.home-wifi-bottleneck",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e2",
+      "route_digest": "a2d719ff67a9acec0c743c935704df2621a96e0a21e85e8ccad092aed8740dee",
+      "predicate_digest": "a520be6af0d4423b1c95faabe8c2da94a0272a2e4ce1b74779de59703fc4e188",
+      "capability_digest": "fdcd0151ab170b3672dc09495a9da46bb10039007ae816c0072e212002edce2e",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.wifi_session_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "fwa.exp.home-wifi-bottleneck",
+      "unit_revision": "0.14.0",
+      "evidence_id": "e3",
+      "route_digest": "d2f34dab1d247bf6bad424e70a800a004cf1c7567f59117ac3f8de1cea7fe35b",
+      "predicate_digest": "27a008df19ee05dfd8f980c7d7868e76306f3de83f5f12b3c496bf4d847e4b08",
+      "capability_digest": "e8f50df4ff62ea2c0c2a94309fd2c92d914afe0ee1e208d21d954552f9230823",
+      "calculator": {
+        "id": "synthetic.calculator.fwa.wifi_session_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "be3556764874285c072e355e047dcfa6f78e78c47f74a8e07288a58f056d9dd9"
+}
