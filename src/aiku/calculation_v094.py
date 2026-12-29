@@ -1,0 +1,43 @@
+"""FWA busy-hour capacity, allocations, power, recovery, and policy."""
+from .fwa_calculation import *
+from .calculation_v093 import R as previous
+R=Registry(94,previous)
+register(R,'busy-hour-capacity',
+ (Q('demand:active_offered_demand'),Pressure('budget:used_resource','budget:usable_resource'),Drop('service:useful_rate','service:unconstrained_rate','fwa_rate')))
+register(R,'dl-resource-starvation',
+ (Q('demand:dl_eligible_backlog'),Low('sched:allocated_symbols','sched:usable_symbols','prb'),Drop('rate:delivered_rate','rate:reference_rate','fwa_rate')),
+ (Q('budget:service_resource_matched'),Low('sched:allocated_symbols','sched:usable_symbols','prb'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('app:small_app_demand'),X('demand:ineligible_resource'),X('qclass:rate_cap'),X('rf:poor_efficiency'),X('wifi:local_bottleneck')))
+register(R,'ul-resource-starvation',
+ (Q('demand:ul_eligible_backlog'),Low('sched:allocated_symbols','sched:usable_symbols','prb'),Drop('rate:delivered_rate','rate:reference_rate','fwa_rate')),
+ (Q('budget:service_resource_matched'),Low('sched:allocated_symbols','sched:usable_symbols','prb'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('demand:idle_or_local_client'),X('measurement:missing_bsr'),X('power:transmit_power_cap'),X('qclass:rate_policy')))
+register(R,'uplink-power-limited',
+ (F('power:measured_ul_power_limited'),Q('sched:eligible_allocation'),Drop('rate:delivered_rate','rate:reference_rate','fwa_rate')),
+ (F('power:measured_ul_power_limited'),Q('sched:matched_grants'),High('hproc:failed_blocks','hproc:eligible_blocks'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('conf:configured_grant_behavior'),X('demand:idle_or_low_allocation'),X('measurement:missing_power_report'),X('paths:nonradio_limitation')))
+register(R,'radio-recovery-gap',
+ (High('hproc:recovery_blocks','hproc:eligible_blocks'),Q('rlc:matched_recovery'),Delay('pkt:observed_delay_ms','pkt:reference_delay_ms')),
+ (High('hproc:recovery_blocks','hproc:eligible_blocks'),Q('rlc:matched_recovery'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('demand:successful_recovery_without_impact'),X('hfb:missing_feedback'),X('measurement:deliberate_repetition_or_overlap'),X('paths:nonradio_loss')))
+register(R,'carrier-combination-gap',
+ (Q('cap:applicable_combination_verified'),F('mclink:service_bearing_combo_mismatch'),Q('service:qualified_expectation')),
+ (Q('cap:applicable_combination_verified'),F('mclink:service_bearing_combo_mismatch'),Q('rrc:carrier_state_matched'),Q('sched:actual_grants_known'),Drop('flow:unique_payload','flow:reference_payload','bytes')),
+ (X('cap:unsupported_combination'),X('demand:idle_demand'),X('mclink:dormant_or_anchor_only'),X('measurement:missing_grants')))
+register(R,'sector-cohort-imbalance',
+ (Q('demand:constrained_active_demand'),Pressure('budget:constrained_used','budget:constrained_usable'),Low('budget:alternative_used','budget:alternative_usable','prb'),Drop('service:useful_rate','service:reference_rate','fwa_rate')),
+ (Q('demand:constrained_active_demand'),Pressure('budget:constrained_used','budget:constrained_usable'),Low('budget:alternative_used','budget:alternative_usable','prb'),Q('exposure:eligible_alternative_population'),Q('topo:alternative_reachable')),
+ (X('cap:unsupported_alternative'),X('mclink:policy_constraint'),X('measurement:unmatched_exposure'),X('rf:unreachable_alternative')))
+register(R,'service-profile-cap',
+ (RateCap('rate:useful_rate','qclass:effective_limit','demand:offered_rate')),
+ (RateCap('flow:forwarded_rate','qclass:effective_limit','flow:boundary_offered_rate'),Q('qclass:enforcement_verified')),
+ (X('app:short_test'),X('measurement:averaging_or_plan_label'),X('paths:transport_bottleneck'),X('rf:radio_bottleneck'),X('wifi:local_bottleneck')))
+register(R,'uplink-downlink-asymmetry',
+ (Drop('rate:directional_rate','rate:own_direction_reference','fwa_rate'),Q('service:other_direction_qualified')),
+ (Drop('flow:directional_payload','flow:own_direction_reference','bytes'),Q('paths:directional_boundary_matched'),Q('rf:directional_radio_matched'),Q('wifi:local_direction_matched')),
+ (X('app:mismatched_test'),X('demand:unobserved_or_expected_traffic_difference'),X('measurement:ul_dl_conflation'),X('qclass:expected_directional_policy')))
+register(R,'idle-demand-confusion',
+ (Low('demand:offered_bytes','demand:eligible_capacity_bytes','bytes',normal=1000,active=100,total=1000),Drop('rate:observed_rate','rate:reference_rate','fwa_rate')),
+ (Q('queue:empty_queue_verified'),Q('sched:unused_eligible_opportunity'),Low('flow:offered_bytes','flow:eligible_capacity_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('demand:active_backlog'),X('flow:stalled_source'),X('measurement:missing_or_unrepresentative_demand')))
+FAMILY=R.family

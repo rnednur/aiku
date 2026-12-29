@@ -513,3 +513,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.93 — FWA propagation, RF, beam, CPE antenna and feature limitations
 
 [10 additional hypotheses](docs/evidence-calculation-v093.md) add 40 required routes. FWA: **80/288 (27.8%)**, 20/72 hypotheses; overall **2,487/3,671 (67.7%)**, 618/914 complete hypotheses and 1799 distinct calculator IDs. Synthetic and read-only.
+
+### v0.94 — FWA radio capacity, allocation, power, recovery and profile limits
+
+[10 additional hypotheses](docs/evidence-calculation-v094.md) add 40 required routes. FWA: **120/288 (41.7%)**, 30/72 hypotheses; overall **2,527/3,671 (68.8%)**, 628/914 complete hypotheses and 1829 distinct calculator IDs. Synthetic and read-only.
