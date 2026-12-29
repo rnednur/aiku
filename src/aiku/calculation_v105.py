@@ -1,0 +1,45 @@
+"""Spatial model validation and calibration."""
+from .geo_calculation import *
+from .calculation_v104 import R as previous
+R=Registry(105,previous)
+register(R,'residual-spatial-cluster',
+ (Q('geoqual:independent_adjacent_zones'),High('model:same_signed_residual_pairs','model:eligible_adjacent_pairs'),),
+ (),
+ ())
+register(R,'dominance-residual',
+ (Q('model:matched_candidate_predictions'),FractionGap('rf:observed_dominance','model:predicted_dominance'),),
+ (Q('survey:independent_holdout'),Q('model:matched_candidate_predictions'),FractionGap('rf:observed_dominance','model:predicted_dominance'),),
+ (X('conf:effective_config_change'),X('measurement:uncertain_location'),X('topo:cell_identity_ambiguity'),))
+register(R,'handover-boundary-residual',
+ (Q('model:qualified_transition_prediction'),Above('mob:boundary_displacement_m','model:allowed_displacement_m'),),
+ (Q('mevent:actual_transition_matched'),Q('rf:matched_crossing_rf'),Above('mob:boundary_displacement_m','mob:reference_allowed_displacement_m'),),
+ (X('geoqual:location_uncertainty'),X('measurement:incomparable_transition_event'),X('topo:wrong_candidate_pair'),))
+register(R,'indoor-penetration-residual',
+ (Q('geom:indoor_outdoor_pair_matched'),Residual('rf:observed_loss_db','model:predicted_loss_db','db'),),
+ (Q('geom:indoor_outdoor_pair_matched'),Q('survey:independent_holdout'),Residual('rf:observed_loss_db','rf:reference_predicted_loss_db','db'),),
+ (X('exposure:building_cohort_shift'),X('geoqual:mislocated_measurements'),X('measurement:unmatched_signal_reference'),))
+register(R,'coverage-probability-gap',
+ (Q('exposure:eligible_trials_matched'),IntervalMiss('exposure','model'),),
+ (Q('survey:independent_reporting_trials'),IntervalMiss('exposure','model'),),
+ (X('measurement:nonreporters_counted_as_failure'),X('model:probability_target_mismatch'),))
+register(R,'uncertainty-calibration-gap',
+ (Q('survey:independent_holdout'),IntervalMiss('survey','model'),),
+ (Q('geoqual:location_uncertainty_matched'),IntervalMiss('survey','model'),),
+ (X('measurement:biased_holdout_or_unknown_outcome'),X('model:changed_interval_definition'),))
+register(R,'model-target-mismatch',
+ (Q('measurement:metric_definition_verified'),F('model:prediction_target_differs'),),
+ (Q('measurement:metric_definition_verified'),Q('service:actual_target_verified'),F('model:prediction_target_differs'),),
+ (X('conf:intended_conversion_documented'),X('measurement:unverified_target_definition'),))
+register(R,'model-v-network-gap',
+ (Q('rf:qualified_rf_observation'),Q('service:actual_service_context'),Q('model:applicable_snapshot'),Residual('rf:observed_rsrp','model:predicted_rsrp'),),
+ (Q('paths:qualified_delivery_boundary'),Q('service:actual_service_context'),Q('model:applicable_snapshot'),Residual('rf:observed_rsrp','model:predicted_rsrp'),),
+ (X('conf:known_network_change'),X('measurement:model_and_observation_not_matched'),X('model:causal_attribution_unverified'),))
+register(R,'model-drift',
+ (Q('measurement:matched_holdout'),FractionGap('model:current_error_share','model:reference_error_share'),),
+ (Q('conf:effective_version_matched'),Q('survey:independent_holdout'),FractionGap('model:current_error_share','model:reference_error_share'),),
+ (X('exposure:sampling_population_shift'),X('measurement:changed_metric_or_holdout'),))
+register(R,'capacity-forecast-gap',
+ (Q('model:applicable_forecast'),Q('demand:active_demand'),Gap('budget:observed_capacity','model:predicted_capacity','fwa_rate'),),
+ (Q('paths:matched_service_boundary'),Q('service:actual_delivery_context'),Gap('budget:observed_capacity','budget:reference_forecast_capacity','fwa_rate'),),
+ (X('demand:changed_offered_load'),X('paths:nonradio_bottleneck'),X('qclass:policy_change'),X('rf:changed_radio_context'),))
+FAMILY=R.family

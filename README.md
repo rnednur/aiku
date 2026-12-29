@@ -557,3 +557,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.104 — Model versus measured residuals
 
 [10 additional hypotheses](docs/evidence-calculation-v104.md) add 40 required routes. Geospatial: **200/320 (62.5%)**, 50/80 hypotheses; overall **2,895/3,671 (78.9%)**, 720/914 complete hypotheses and 2106 distinct calculator IDs. Synthetic and read-only.
+
+### v0.105 — Spatial model validation and calibration
+
+[10 additional hypotheses](docs/evidence-calculation-v105.md) add 40 required routes. Geospatial: **240/320 (75.0%)**, 60/80 hypotheses; overall **2,935/3,671 (80.0%)**, 730/914 complete hypotheses and 2136 distinct calculator IDs. Synthetic and read-only.

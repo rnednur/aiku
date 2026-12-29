@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.geo.session.coverage.definition",
+  "version": "0.74.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.5.0"
+  },
+  "criteria": {
+    "id": "synthetic.geo.session.coverage.criteria",
+    "version": "0.74.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.spatial_grid_definitions",
+        "version": "0.1.0"
+      },
+      "contract_digest": "04a6179b0c8534ee60d4842c415c2edb2477f0222e8aa76508137e9aa298fe23"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_observation_index",
+        "version": "0.1.0"
+      },
+      "contract_digest": "985059ecf0842d4541938a7c94ef5b6bc3593cc32e23a06df7194420292eb6cb"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "da46a45d05208edd4d3b85b3f62a052b7cab7770f3446fdc8d70e91dd38e4c5a"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_exposure_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8eec58375d6cd076cdc32a2d441288cc6fb0617aa79c7981275bfe0269febba1"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_context_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "374b42797eea463a150a45583776f1bbc349924b0b66fcba10b63783c038fc68"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.topology",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c0ee1049c0333d5be9241d60a47bfd542c9cfa90d2efc55b443353002226c6f9"
+    },
+    {
+      "source": {
+        "id": "synthetic.configuration",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c5f9233dc4696d012dfba767cee41e9ab7e47ee856806b608283163626dcde8c"
+    },
+    {
+      "source": {
+        "id": "synthetic.availability",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4d82782c7a70cdf059112bf3255ae1662f8a9904662396f26ca2d59641b861a0"
+    },
+    {
+      "source": {
+        "id": "synthetic.faults",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2170703209f362fc95b2d17d84d357de56843bf5c1cdfabe0fc65320b43d7e1e"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "geo.int.confirmed-dead-zone",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "b254e10ac0ae8c4f53f79b420e63a3adc20706178f69cb451bed2a4f8edc13bf",
+      "predicate_digest": "57bc5690966903c6e15a5ebc0ffe8d3efa2a98290acc304d84b40f2253b318dc",
+      "capability_digest": "492c6789b504c5da40c1fc3f9c5e4b8da350dbdb08bd38c21ac79173542dd59e",
+      "calculator": {
+        "id": "synthetic.calculator.geo.coverage_historical_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.confirmed-dead-zone",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "e5b2f4fab3c9826e5cd905fb9b3ceecf26e7be4ea47b343e5acdfb4457196a0c",
+      "predicate_digest": "ffcf61168e1e7304d4b07cadd2340d0f48cea784f65a629eb4671171b8f6670c",
+      "capability_digest": "055bd6eec51ea3c5586d59387ea68e0b8310f10205598ef162e9e11b77721cf5",
+      "calculator": {
+        "id": "synthetic.calculator.geo.coverage_historical_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "f08b9f4c0a1b49222754572cf7ac673bc3d10895a19d410b7711bd458a962fe4"
+}
