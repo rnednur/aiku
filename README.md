@@ -505,3 +505,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.91 — NR multi-connectivity — SA selection, registration, sessions and SA/NSA cohorts (MC inventory complete)
 
 [4 additional hypotheses](docs/evidence-calculation-v091.md) add 16 required routes. NR multi-connectivity: **216/216 (100.0%)**, 54/54 hypotheses; overall **2,407/3,671 (65.6%)**, 598/914 complete hypotheses and 1738 distinct calculator IDs. Synthetic and read-only.
+
+### v0.92 — FWA qualification, location, material, geometry and capacity forecasts
+
+[10 additional hypotheses](docs/evidence-calculation-v092.md) add 40 required routes. FWA: **40/288 (13.9%)**, 10/72 hypotheses; overall **2,447/3,671 (66.7%)**, 608/914 complete hypotheses and 1769 distinct calculator IDs. Synthetic and read-only.

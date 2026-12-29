@@ -1,0 +1,42 @@
+"""FWA qualification, address and geometry sensitivity, calibration and capacity."""
+from .fwa_calculation import *
+R=Registry(92)
+register(R,'address-location-uncertain',
+ (Q('fwaqual:validated_location_uncertainty'),Gap('geoqual:candidate_a_rate','geoqual:candidate_b_rate','fwa_rate')),
+ (Q('geom:geometry_metadata_verified'),Q('geoqual:plausible_locations'),Gap('model:scenario_a_rate','model:scenario_b_rate','fwa_rate')),
+ (X('fwaqual:verified_exact_install'),X('geom:stale_geometry'),X('geoqual:identical_outcomes_or_incomparable_models')))
+register(R,'building-geometry-gap',
+ (Q('fwaqual:qualified_scenario'),Q('geom:verified_geometry_gap'),Gap('model:original_rate','model:revised_rate','fwa_rate')),
+ (Q('geom:verified_geometry_gap'),Gap('model:original_rate','model:revised_rate','fwa_rate')),
+ (X('geom:unverified_obstruction'),X('geoqual:wrong_coordinate_reference'),X('model:intended_2d_or_other_model_change')))
+register(R,'install-scenario-mismatch',
+ (Q('fwa:actual_install_known'),F('fwaqual:modeled_actual_scenario_mismatch')),
+ (Q('fwa:actual_install_known'),Q('rf:matched_rf_verified'),F('service:actual_service_scenario_mismatch')),
+ (X('fwa:stale_install'),X('fwaqual:intended_or_uncertain_scenario'),X('geom:identical_effective_path')))
+register(R,'material-assumption-gap',
+ (Q('fwaqual:approved_scenario_set'),Q('geom:material_context_known'),Gap('model:material_a_rate','model:material_b_rate','fwa_rate')),
+ (Q('geom:material_context_known'),Gap('model:material_a_rate','model:material_b_rate','fwa_rate')),
+ (X('geom:verified_material_or_other_obstruction'),X('measurement:unqualified_loss_model'),X('rf:unknown_install_position')))
+register(R,'qualification-calibration-gap',
+ (Q('fwaqual:forecast_applicable'),ForecastRange('service:measured_rate','model:forecast_lower_rate','model:forecast_upper_rate')))
+register(R,'qualification-capacity-gap',
+ (Q('fwaqual:scenario_eligible'),Low('budget:usable_resource','demand:required_resource','prb')),
+ (Q('demand:active_resource_demand'),Low('budget:usable_resource','demand:required_resource','prb'),Q('service:actual_service_context')),
+ (X('measurement:inactive_or_wrong_candidate'),X('model:guaranteed_speed_assumption'),X('qclass:stale_policy'),X('rf:inaccessible_resources')))
+register(R,'concurrency-forecast-gap',
+ (Q('fwaqual:forecast_scope_matched'),Gap('model:expected_active','demand:actual_active')),
+ (Q('budget:resource_context_matched'),Q('service:service_cohort_matched'),Gap('demand:forecast_active','demand:actual_active')),
+ (X('measurement:season_or_denominator_mismatch'),X('model:intentionally_conservative_policy'),X('topo:network_change')))
+register(R,'candidate-serving-mismatch',
+ (Q('fwaqual:predicted_candidate_verified'),F('mclink:traffic_candidate_mismatch')),
+ (Q('conf:serving_config_known'),Q('core:session_mapping_matched'),F('mclink:traffic_candidate_mismatch'),Q('service:actual_service_known')),
+ (X('mclink:anchor_or_fallback'),X('mob:load_balance_or_transition'),X('topo:pci_ambiguity')))
+register(R,'terrain-obstruction',
+ (Q('geom:obstruction_context_verified'),Q('model:qualified_path_sensitivity'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm')),
+ (Q('geom:obstruction_context_verified'),RFDrop('rf:measured_dbm','rf:matched_reference_dbm')),
+ (X('beam:wrong_beam'),X('fwa:indoor_loss'),X('measurement:height_or_model_bias'),X('topo:unverified_other_path')))
+register(R,'building-entry-loss',
+ (Q('fwa:actual_placement_matched'),Q('geom:indoor_outdoor_geometry_matched'),RFDrop('rf:indoor_dbm','rf:outdoor_reference_dbm')),
+ (Q('fwa:actual_placement_matched'),Q('geom:indoor_outdoor_geometry_matched'),RFDrop('rf:indoor_dbm','rf:outdoor_reference_dbm')),
+ (X('beam:different_beam_or_cell'),X('demand:temporal_load_change'),X('fwa:antenna_orientation_or_placement_unknown'),X('measurement:outdoor_reference_mismatch'),X('rf:reference_gain_mismatch')))
+FAMILY=R.family
