@@ -1,0 +1,116 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.temporal.session.silent.definition",
+  "version": "0.82.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.6.0"
+  },
+  "criteria": {
+    "id": "synthetic.temporal.session.silent.criteria",
+    "version": "0.82.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.temporal_metric_series",
+        "version": "0.1.0"
+      },
+      "contract_digest": "805bc8fe39cf3e3e379b10a5cc2aeac95761b4add324bd8a8bf1a5b1bcbacca6"
+    },
+    {
+      "source": {
+        "id": "synthetic.temporal_collection_metadata",
+        "version": "0.1.0"
+      },
+      "contract_digest": "058880c4934d09f2a4c768a847412a96151509c7046c70390a902abf75e1d601"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.temporal_baseline_artifacts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1d0d4f24df1f8abe9d4f27480a2c8108bde4b03197b41175bdf123a2493caa91"
+    },
+    {
+      "source": {
+        "id": "synthetic.temporal_cohort_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cdd63a813805aef3edec324e163015ca4d13211822b976c6c2830463b0591c62"
+    },
+    {
+      "source": {
+        "id": "synthetic.availability",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4d82782c7a70cdf059112bf3255ae1662f8a9904662396f26ca2d59641b861a0"
+    },
+    {
+      "source": {
+        "id": "synthetic.faults",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2170703209f362fc95b2d17d84d357de56843bf5c1cdfabe0fc65320b43d7e1e"
+    },
+    {
+      "source": {
+        "id": "synthetic.topology",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c0ee1049c0333d5be9241d60a47bfd542c9cfa90d2efc55b443353002226c6f9"
+    },
+    {
+      "source": {
+        "id": "synthetic.changes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c4e1f6dd83735c5c362b5bf607d4ded8e1dd60a71a70b598e73019a2bb790e31"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "time.int.silent-service-degradation",
+      "unit_revision": "0.16.0",
+      "evidence_id": "e2",
+      "route_digest": "2fe0981e1058a16d8dd4a87fdcd8b3fbdaf37172ac30f2c278d3527195340f71",
+      "predicate_digest": "65075c9a8313e5e29673a194049a4385f12729e86c3ad4c9afb4fdf05610a73a",
+      "capability_digest": "8632bb5bde137d900f3329de2c1c44fd509f98659bf25a62581d8ad783c71592",
+      "calculator": {
+        "id": "synthetic.calculator.temporal.silent_historical_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "time.int.silent-service-degradation",
+      "unit_revision": "0.16.0",
+      "evidence_id": "e3",
+      "route_digest": "4f1d448ab157feaf72bcb02f53d2793b63cb17e48e527d5d69827d9982cc476b",
+      "predicate_digest": "15833ff32d7a8566c7c172c1976e6a08b5fc8058eb4101363f97c8b2b6b2f9f7",
+      "capability_digest": "1c0ff568b77dbcde1c759f5627cabcfcd758239294caaa45b8290d04c3774687",
+      "calculator": {
+        "id": "synthetic.calculator.temporal.silent_historical_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "58ee2e51c2b07d188b93c303fb49bea0e5217a009dfb25c78aa36793139f9d7b"
+}

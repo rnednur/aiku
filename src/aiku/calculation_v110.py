@@ -1,0 +1,45 @@
+"""Interruption, alarm lifecycle and recovery."""
+from .temporal_calculation import *
+from .calculation_v109 import R as previous
+R=Registry(110,previous)
+temporal_register(R,'alarm-flapping','alarm',
+ (Q('temporal:distinct_complete_intervals'),High('alarms:valid_state_transitions','alarms:eligible_state_checks'),),
+ (),
+ ())
+temporal_register(R,'false-flap-reporting','alarm',
+ (Q('temporal:collection_gap_alignment'),Excess('alarms:reported_toggles','measurement:verified_transitions'),),
+ (Q('measurement:independent_continuity'),Excess('alarms:reported_toggles','measurement:verified_transitions'),),
+ (X('alarms:actual_clear_reraise'),X('measurement:independent_visibility_missing'),X('service:actual_recurrent_impairment'),))
+temporal_register(R,'duplicate-alarm-events','alarm',
+ (Q('temporal:episode_scope_matched'),Excess('alarms:notifications','alarms:unique_episodes'),),
+ (Q('measurement:independent_lifecycle_reconciled'),Excess('alarms:notifications','alarms:unique_episodes'),),
+ (X('alarms:real_clear_reraise_or_id_reuse'),X('dep:distinct_managed_object'),))
+temporal_register(R,'alarm-service-divergence','service',
+ (Q('temporal:alignment_verified'),FractionGap('service:actual_failure_share','alarms:alarm_affected_share'),),
+ (Q('alarms:complete_lifecycle'),FractionGap('service:actual_failure_share','alarms:alarm_affected_share'),),
+ (X('dep:wrong_service_boundary'),X('measurement:missing_visibility'),X('sync:propagation_delay'),))
+temporal_register(R,'burst-degradation','service',
+ (WindowGap('service','temporal'),),
+ (Q('budget:matched_resource_event'),Q('paths:matched_path_event'),WindowGap('service','temporal'),),
+ (X('measurement:tiny_sample_or_collection_gap'),X('temporal:chronic_impairment_or_posthoc_window'),))
+temporal_register(R,'periodic-interruption','service',
+ (Q('service:distinct_failures_and_recoveries'),Period('service','temporal'),),
+ (Q('change:effective_config_history'),Q('dep:matched_dependency'),Period('sync','sync'),),
+ (X('demand:periodic_demand'),X('measurement:periodic_reporting_artifact'),X('temporal:posthoc_period_selection'),))
+temporal_register(R,'recurrent-service-interruption','service',
+ (Q('temporal:separated_episode_windows'),High('service:verified_failed_then_recovered','service:eligible_episodes'),),
+ (Q('alarms:independent_episode_history'),Q('dep:service_dependency_matched'),High('service:verified_failed_then_recovered','service:eligible_episodes'),),
+ (X('measurement:duplicate_or_missing_interval'),X('temporal:continuous_unresolved_outage'),))
+temporal_register(R,'outage-duration-gap','service',
+ (Q('exposure:eligible_outage_scope'),Censor('alarms','temporal'),),
+ (Q('dep:matched_dependency_history'),Censor('service','temporal'),),
+ (X('alarms:duplicate_notifications'),X('exposure:independent_nonoverlapping_episodes'),X('measurement:unknown_capture_boundary'),))
+temporal_register(R,'partial-recovery','service',
+ (Q('temporal:post_recovery_window'),Q('availability:restoration_verified'),High('service:residual_failed_tests','service:eligible_tests'),),
+ (Q('dep:matched_dependency'),Q('paths:current_delivery_boundary'),High('service:residual_failed_tests','service:eligible_tests'),),
+ (X('demand:inactive_demand'),X('exposure:changed_cohort'),X('measurement:late_or_censored_outcome'),))
+temporal_register(R,'recovery-lag-gap','service',
+ (Q('dep:restoration_verified'),Lag('service','temporal'),),
+ (Q('access:independent_access_restoration'),Q('core:session_restoration_matched'),Lag('service','service'),),
+ (X('measurement:reporting_lateness'),X('sync:clock_uncertainty'),X('temporal:unresolved_partial_failure'),))
+FAMILY=R.family
