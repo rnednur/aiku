@@ -1,0 +1,45 @@
+"""FWA gateway lifecycle, hardware, access, resource and entitlement."""
+from .fwa_calculation import *
+from .calculation_v095 import R as previous
+R=Registry(96,previous)
+register(R,'cpe-processing-gap',
+ (F('fwa:verified_resource_pressure'),Drop('flow:forwarded_unique_bytes','flow:reference_bytes','bytes')),
+ (F('fwa:verified_resource_pressure'),Q('queue:resource_queue_matched'),Drop('flow:forwarded_unique_bytes','flow:reference_bytes','bytes')),
+ (X('measurement:invalid_telemetry_or_workload'),X('paths:wan_congestion'),X('qclass:rate_policy'),X('wifi:local_wifi_limit')))
+register(R,'cpe-reboot-gap',
+ (F('fwa:confirmed_reboot'),F('service:service_interrupted')),
+ (F('fwa:confirmed_reboot'),Q('core:session_recovery_known'),Q('wifi:local_recovery_known'),F('service:service_interrupted')),
+ (X('fwa:normal_planned_or_unrelated_device'),X('measurement:counter_or_collector_reset_missing_followup')))
+register(R,'cpe-power-gap',
+ (Q('fwa:gateway_identity_matched'),F('powerstate:confirmed_power_loss'),F('service:service_interrupted')),
+ (Q('fwa:gateway_identity_matched'),F('powerstate:confirmed_power_loss'),Q('paths:local_wan_outcome_matched')),
+ (X('core:core_loss'),X('measurement:missing_telemetry_or_reboot_only'),X('transport:transport_loss')))
+register(R,'cpe-thermal-limitation',
+ (Q('fwa:device_state_matched'),F('powerstate:thermal_protection_active'),Drop('service:effective_service_rate','service:reference_rate','fwa_rate')),
+ (Q('fwa:device_state_matched'),F('powerstate:thermal_protection_active'),Drop('flow:forwarded_unique_bytes','flow:reference_bytes','bytes')),
+ (X('cap:firmware_capability_difference'),X('demand:load_change'),X('measurement:unrelated_temperature_or_missing_state'),X('rf:rf_change')))
+register(R,'cpe-software-change',
+ (Q('conf:verified_deployment_change'),Q('fwa:gateway_identity_matched'),Gap('service:post_change_rate','service:pre_change_rate','fwa_rate')),
+ (Q('conf:verified_deployment_change'),Q('fwa:gateway_identity_matched'),Q('measurement:unaffected_comparable_control'),Gap('service:post_change_rate','service:pre_change_rate','fwa_rate')),
+ (X('conf:simultaneous_network_change'),X('demand:season_or_demand_shift'),X('measurement:selection_or_semantic_change')))
+register(R,'gateway-telemetry-gap',
+ (Q('fwa:expected_reporting'),Low('measurement:received_samples','measurement:expected_samples')),
+ (Q('fwa:expected_reporting'),Q('paths:management_path_verified'),Q('service:independent_service_state_known'),F('fwa:management_sample_gap_verified')),
+ (X('fwa:known_customer_outage'),X('measurement:reporting_policy_or_stale_scope'),X('powerstate:verified_power_or_reboot')))
+register(R,'household-association-change',
+ (Q('asset:effective_inventory_time_known'),F('fwa:historical_gateway_premise_mismatch')),
+ (Q('asset:effective_inventory_time_known'),F('fwa:historical_gateway_premise_mismatch'),Q('service:independent_relationship_history')),
+ (X('fwa:valid_replacement_or_shared_architecture'),X('measurement:unknown_mapping_or_duplicate')))
+register(R,'access-registration-gap',
+ (Q('access:required_access_initiated'),F('core:required_registration_completed',1,0)),
+ (F('core:required_registration_completed',1,0),Q('fwa:device_serving_state_matched'),Q('proc:independent_access_outcome_known')),
+ (X('access:idle_no_attempt'),X('core:intended_detach_or_later_success'),X('fwa:unsupported_architecture'),X('measurement:missing_capture')))
+register(R,'session-resource-gap',
+ (Q('service:active_service_request'),F('core:required_resource_established',1,0)),
+ (F('core:required_resource_established',1,0),Q('flow:subsequent_data_outcome_known'),Q('paths:session_boundary_matched'),Q('proc:applied_resource_stage_matched')),
+ (X('core:existing_resource_or_later_success'),X('demand:intentional_no_request'),X('measurement:incomplete_or_unrelated_session')))
+register(R,'profile-activation-gap',
+ (Q('conf:approved_profile_known'),Q('fwa:gateway_context_matched'),F('qclass:effective_profile_mismatch')),
+ (Q('conf:approved_profile_known'),Q('core:control_resource_matched'),Q('flow:observed_forwarding_policy_matched'),F('qclass:effective_profile_mismatch')),
+ (X('conf:legitimate_deferral'),X('measurement:unknown_state_missing_followup'),X('qclass:intended_rate_or_entitlement_change')))
+FAMILY=R.family
