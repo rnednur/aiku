@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.geo.session.residual.definition",
+  "version": "0.78.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.5.0"
+  },
+  "criteria": {
+    "id": "synthetic.geo.session.residual.criteria",
+    "version": "0.78.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.spatial_grid_definitions",
+        "version": "0.1.0"
+      },
+      "contract_digest": "04a6179b0c8534ee60d4842c415c2edb2477f0222e8aa76508137e9aa298fe23"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_observation_index",
+        "version": "0.1.0"
+      },
+      "contract_digest": "985059ecf0842d4541938a7c94ef5b6bc3593cc32e23a06df7194420292eb6cb"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "da46a45d05208edd4d3b85b3f62a052b7cab7770f3446fdc8d70e91dd38e4c5a"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_exposure_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8eec58375d6cd076cdc32a2d441288cc6fb0617aa79c7981275bfe0269febba1"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_context_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "374b42797eea463a150a45583776f1bbc349924b0b66fcba10b63783c038fc68"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_prediction_snapshots",
+        "version": "0.1.0"
+      },
+      "contract_digest": "32ac455b6546e470372db0ef17478106aa42e0da8a06214a00a9fc0bae105624"
+    },
+    {
+      "source": {
+        "id": "synthetic.configuration",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c5f9233dc4696d012dfba767cee41e9ab7e47ee856806b608283163626dcde8c"
+    },
+    {
+      "source": {
+        "id": "synthetic.changes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c4e1f6dd83735c5c362b5bf607d4ded8e1dd60a71a70b598e73019a2bb790e31"
+    },
+    {
+      "source": {
+        "id": "synthetic.baseline_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fe1bc47f4c3803b2693a8f62ae20ddf8472020f5d4289fa16387d1732c66ba83"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "geo.int.residual-spatial-cluster",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "1fa7c6c1d19e9ed47cb44d112c5cdc73a18d0fbb93c995392bb9d36fe6b3bcad",
+      "predicate_digest": "d0d37865dbef06de745b88731c5bbd356d17b0de5baa1524077403b2b980c9df",
+      "capability_digest": "cfa99017a9651576c6b9fa6ed67b29f8bb39bfb02638ee117c988bf87f9d3eb9",
+      "calculator": {
+        "id": "synthetic.calculator.geo.residual_historical_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.residual-spatial-cluster",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "edfe021f405213be0b81ef6fc91aff5f38c0680897cb01e032bb0e0d4b1ca919",
+      "predicate_digest": "d30bfb4bad5031c3faa26eca8416911046ec5283ab52d8dfc1888b1837996b15",
+      "capability_digest": "bcd3fb05bf0f1b11988746fcea492498ecc8556231867d0f18272a541ef6530d",
+      "calculator": {
+        "id": "synthetic.calculator.geo.residual_historical_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "d4ae6988ad1aa51900775e25e49382621c2acbb62fd310ed29b241758b79336f"
+}

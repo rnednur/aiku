@@ -1,0 +1,45 @@
+"""Exposure, dependency and temporal experience."""
+from .geo_calculation import *
+from .calculation_v106 import R as previous
+R=Registry(107,previous)
+register(R,'outage-exposure',
+ (Q('dep:matched_dependency'),High('service:confirmed_failed_population','exposure:eligible_population'),),
+ (),
+ ())
+register(R,'outage-duration-censoring',
+ (Q('service:confirmed_interruption'),Censor('alarms','sync'),),
+ (Q('service:confirmed_interruption'),Censor('alarms','sync'),),
+ (X('alarms:verified_complete_duration'),X('measurement:unknown_capture_boundary'),X('sync:clock_alignment_unverified'),))
+register(R,'shared-dependency-gap',
+ (Q('dep:shared_dependency_matched'),High('service:confirmed_deficits','exposure:eligible_population'),),
+ (Q('alarms:matching_fault_verified'),Q('dep:shared_dependency_matched'),High('service:confirmed_deficits','service:matched_eligible_population'),Low('service:nondependent_deficits','service:eligible_controls',normal=1,active=1),),
+ (X('dep:stale_dependency'),X('exposure:unmatched_control_population'),X('measurement:independent_faults'),))
+register(R,'alternate-service-gap',
+ (Q('access:alternate_access_applicable'),Low('service:alternate_success','exposure:eligible_alternate_attempts'),),
+ (Q('dep:alternate_dependency_verified'),Q('access:alternate_access_applicable'),Low('service:alternate_success','service:matched_alternate_attempts'),),
+ (X('cap:alternate_not_supported'),X('exposure:inactive_demand'),X('measurement:unknown_alternate_outcome'),))
+register(R,'complaint-hotspot',
+ (Q('exposure:eligible_population_matched'),High('service:unique_complaints','exposure:eligible_population'),),
+ (Q('exposure:eligible_population_matched'),High('service:unique_complaints','exposure:eligible_population'),),
+ (X('exposure:reporting_propensity_shift'),X('measurement:duplicates_or_unknown_denominator'),))
+register(R,'recurrent-experience-gap',
+ (Q('exposure:repeated_eligible_windows_matched'),High('service:adverse_windows','service:eligible_windows'),),
+ (Q('paths:matched_boundary'),Q('rf:qualified_rf_context'),High('service:adverse_windows','service:eligible_windows'),),
+ (X('exposure:seasonal_or_cohort_shift'),X('measurement:selection_or_repeated_event'),))
+register(R,'cohort-composition-gap',
+ (CohortMix('exposure','measurement'),),
+ (Q('measurement:matched_common_support'),CohortMix('exposure','service',True),),
+ (X('exposure:unmatched_population'),X('measurement:actual_within_cohort_change'),))
+register(R,'exposure-denominator-gap',
+ (RatioMismatch('measurement:reported_adverse','measurement:reported_population','exposure:unique_adverse','exposure:unique_population'),),
+ (RatioMismatch('measurement:reported_adverse','measurement:reported_population','exposure:unique_adverse','exposure:unique_population'),),
+ (X('exposure:legitimate_denominator_redefinition'),X('geoqual:unmatched_area'),X('sync:unmatched_window'),))
+register(R,'temporal-alignment-gap',
+ (Above('sync:timestamp_offset','measurement:allowed_offset','ms'),),
+ (Q('alarms:event_anchor_verified'),Q('asset:effective_revision_time_known'),Above('sync:timestamp_offset','sync:reference_allowed_offset','ms'),),
+ (X('measurement:actual_ordered_change'),X('sync:offset_unverified'),))
+register(R,'temporal-change-point',
+ (Q('model:prespecified_split_verified'),FractionGap('service:post_change_rate','service:pre_change_rate'),),
+ (Q('conf:change_record_matched'),Q('sync:time_alignment_verified'),FractionGap('service:post_change_rate','service:pre_change_rate'),),
+ (X('exposure:cohort_or_season_mix'),X('measurement:posthoc_split_or_missing_window'),))
+FAMILY=R.family

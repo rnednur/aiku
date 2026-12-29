@@ -565,3 +565,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.106 — Spatial statistics, sampling and privacy
 
 [10 additional hypotheses](docs/evidence-calculation-v106.md) add 40 required routes. Geospatial: **280/320 (87.5%)**, 70/80 hypotheses; overall **2,975/3,671 (81.0%)**, 740/914 complete hypotheses and 2166 distinct calculator IDs. Synthetic and read-only.
+
+### v0.107 — Exposure, dependency and temporal experience (geospatial route inventory complete)
+
+[10 additional hypotheses](docs/evidence-calculation-v107.md) add 40 required routes. Geospatial: **320/320 (100.0%)**, 80/80 hypotheses; overall **3,015/3,671 (82.1%)**, 750/914 complete hypotheses and 2196 distinct calculator IDs. Synthetic and read-only.

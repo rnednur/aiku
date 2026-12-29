@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.geo.session.outage.definition",
+  "version": "0.80.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.5.0"
+  },
+  "criteria": {
+    "id": "synthetic.geo.session.outage.criteria",
+    "version": "0.80.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.spatial_grid_definitions",
+        "version": "0.1.0"
+      },
+      "contract_digest": "04a6179b0c8534ee60d4842c415c2edb2477f0222e8aa76508137e9aa298fe23"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_observation_index",
+        "version": "0.1.0"
+      },
+      "contract_digest": "985059ecf0842d4541938a7c94ef5b6bc3593cc32e23a06df7194420292eb6cb"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_service_observations",
+        "version": "0.1.0"
+      },
+      "contract_digest": "da46a45d05208edd4d3b85b3f62a052b7cab7770f3446fdc8d70e91dd38e4c5a"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_exposure_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8eec58375d6cd076cdc32a2d441288cc6fb0617aa79c7981275bfe0269febba1"
+    },
+    {
+      "source": {
+        "id": "synthetic.cell_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2c178b096a6ba9b748f6dd71cd62ca87b3591bd255eea3af6b84182441013e11"
+    },
+    {
+      "source": {
+        "id": "synthetic.spatial_dependencies",
+        "version": "0.1.0"
+      },
+      "contract_digest": "0a142a6233c10a1de0f944ee78d896fec585fe5a1ec63df2c2a7b51558ba88e5"
+    },
+    {
+      "source": {
+        "id": "synthetic.availability",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4d82782c7a70cdf059112bf3255ae1662f8a9904662396f26ca2d59641b861a0"
+    },
+    {
+      "source": {
+        "id": "synthetic.faults",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2170703209f362fc95b2d17d84d357de56843bf5c1cdfabe0fc65320b43d7e1e"
+    },
+    {
+      "source": {
+        "id": "synthetic.topology",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c0ee1049c0333d5be9241d60a47bfd542c9cfa90d2efc55b443353002226c6f9"
+    },
+    {
+      "source": {
+        "id": "synthetic.transport_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "476ac5f83f470157e63b1d480a4cda4a24f600bb314f57119293e6bccfe98d7c"
+    },
+    {
+      "source": {
+        "id": "synthetic.baseline_metrics",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fe1bc47f4c3803b2693a8f62ae20ddf8472020f5d4289fa16387d1732c66ba83"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "geo.int.outage-exposure",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e2",
+      "route_digest": "2d2b4fc71a2e548bc16c79963cb2ccb4ee686161674c208259e520b711b4f324",
+      "predicate_digest": "86f2ec6e59e90d62a54833a85b471862e682d91c67f9d472a0f790c47a24d7d9",
+      "capability_digest": "b6e7615c33aea8fbf2702af9041db36428bfae187437b1b65feb23f2f07e5f1b",
+      "calculator": {
+        "id": "synthetic.calculator.geo.outage_historical_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "geo.int.outage-exposure",
+      "unit_revision": "0.15.0",
+      "evidence_id": "e3",
+      "route_digest": "108a687f08a2fe0f9e689c281a64e0a70f56965fa25976ad9af8a12e7c5453ce",
+      "predicate_digest": "e5ee0177bdc85cc7eff6ff6ec8d7ec251c80151bf3cd42253d93d794d08a7e90",
+      "capability_digest": "469bc37b0d8a10b9a0b3d1a8314ab4ef74c84e2cc8253192fc600ce8b520cf5a",
+      "calculator": {
+        "id": "synthetic.calculator.geo.outage_historical_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "050cfaf1fbc6d702dd6d22ed7ce36e1f74f899bf6fe346346eec6376b16ad72f"
+}
