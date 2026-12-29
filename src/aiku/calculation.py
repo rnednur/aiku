@@ -441,6 +441,10 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.47.0':
+        from .calculation_v074 import R
+        from .qos_calculation import family_for
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family_for(R,packs,overlay['context']['technology']))
     if isinstance(definition,dict) and definition.get('version')=='0.46.0':
         from .calculation_v073 import R
         from .qos_calculation import family_for
