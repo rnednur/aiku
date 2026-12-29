@@ -1,0 +1,201 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.voice.calculation.definition.v076-lte",
+  "version": "0.49.0",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.12.0"
+  },
+  "criteria": {
+    "id": "synthetic.voice.illustrative.criteria.v076-lte",
+    "version": "0.49.0",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.core",
+        "version": "0.1.0"
+      },
+      "contract_digest": "d06860417d63cf124cda3cb75dc25d54ad9d59b9ecdeee7150cddaddbd44492f"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ims",
+        "version": "0.1.0"
+      },
+      "contract_digest": "27f6a4f59cfe5b2857da94fac059e8fe9d28679e4cc45cd8fbc1f598d16f5257"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.measurement",
+        "version": "0.1.0"
+      },
+      "contract_digest": "05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.media",
+        "version": "0.1.0"
+      },
+      "contract_digest": "89d3567809447d378b39fa7c5db608c88e9eb13b9e84dc0fe03d9710e678bec8"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.mob",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a3b042cb2710ad5ab5a41804b2d97e27f085edb7209edeb32acdf6637b8724e7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.proc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "293114d72a1d20216f799c5e00bd4ab8fdf47257066c5c2c6d4b777e54580dae"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.qclass",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6292fa609ff70f8f2dce9d0969afaa69d1b3644c15f13d7eaa1da6fb53ae9292"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rrc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "ecd39a7269e6ebb9b3e1282fea5c1b3bb86433d0450200f2b86273e757a199f9"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.service",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.voicequal",
+        "version": "0.1.0"
+      },
+      "contract_digest": "ad5e6d86770b0441838dda740fa99ed1237f4b3249632dc34977a61d81b0350d"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "ims.voice.volte-bearer-setup-gap",
+      "unit_revision": "0.11.0",
+      "evidence_id": "symptom",
+      "route_digest": "34d49807ca18f8ad753385db8e82a7ca56730e738fe0dee78885067f60503ddc",
+      "predicate_digest": "501d8a24f8a2270679cd9b7b3bfc8f1512657bd1db74f2d6d9cb0c5c34770bb9",
+      "capability_digest": "2d2b125b5f0dfc82b36769178878b5dce2276563583b33e31720a5b17f0ce871",
+      "calculator": {
+        "id": "synthetic.calculator.voice.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-setup-gap",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e1",
+      "route_digest": "995cc963ed3ec106b3f559eab4cfe4eb5b51d244bae7b488afcfd525ad06bcc4",
+      "predicate_digest": "218134c9980d62833ea3050ef3baf04a123e966500c68455067382e711cd8126",
+      "capability_digest": "0c8594e2c54abec953f7e2411ea1df725c0f7a19fe3f2fd75f2f135de2682db6",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_setup_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-setup-gap",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e2",
+      "route_digest": "b51e91ee2f52e7bb4aee13ffe21ab8ceac9261ff3ce1380395886b4496b21a47",
+      "predicate_digest": "10f11d1b09df8a09380faf5d3e5583b87e5b38713f3170525c2251a6113ab1da",
+      "capability_digest": "a56de6fa8bc648f99cff8b38ca34b197f0025f46d49aa8c6c0ea2fba7cf42935",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_setup_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-setup-gap",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e3",
+      "route_digest": "57de17340da48fac23b130f2f5cf67f471d0c4a1da756f1b9f74675cfc4b96cc",
+      "predicate_digest": "e95a43c865c0644beb2da3639761d3ca5392ab59b2961dd5eb8293f5baa7f289",
+      "capability_digest": "b58aec8b86a9ce4b88d82303fba0e990127463a247497c2433d87dadaa74cb9d",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_setup_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-release",
+      "unit_revision": "0.11.0",
+      "evidence_id": "symptom",
+      "route_digest": "34d49807ca18f8ad753385db8e82a7ca56730e738fe0dee78885067f60503ddc",
+      "predicate_digest": "501d8a24f8a2270679cd9b7b3bfc8f1512657bd1db74f2d6d9cb0c5c34770bb9",
+      "capability_digest": "2d2b125b5f0dfc82b36769178878b5dce2276563583b33e31720a5b17f0ce871",
+      "calculator": {
+        "id": "synthetic.calculator.voice.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-release",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e1",
+      "route_digest": "ee01d22d265cec8e4f8ad8719cee42ac4f5708b53317521d22a0e8254ec88629",
+      "predicate_digest": "4e3506d55c9aee9fea8e1d86af6d4e4e1e8e41c003d0f205707ee47cf65103db",
+      "capability_digest": "d1b1bf54ac051b0ffa4c5278b75edc9025d246a33c0a78b9895672386f107e25",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_release_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-release",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e2",
+      "route_digest": "62dc8a0e5b0bfd4d3fe8fdc8088c7e373a0931e6afa7f2bd400e8a67a3291842",
+      "predicate_digest": "1d6291b6a8120a2cde79b75ada5134f8bef5696165968cf58ff373bf416c9092",
+      "capability_digest": "4af4e7257ed2c1dcda87669b565029e3851168a2aab1a385e14bdeb0249b4906",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_release_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "ims.voice.volte-bearer-release",
+      "unit_revision": "0.11.0",
+      "evidence_id": "e3",
+      "route_digest": "cd9a7d97bf378b204ff346de8ce620aa3f5ab1c09a0319fbaffa5808634816ac",
+      "predicate_digest": "48bbe16b8c6998c6b67ae400792d6cb0f5809382a76e4d995883dec53046ea0d",
+      "capability_digest": "e6b6d5572bedb32b07490f8fa55a6c6bba257a2efc4d5d19002046bb8df88323",
+      "calculator": {
+        "id": "synthetic.calculator.voice.volte_bearer_release_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "d3d41da887919349cbbf6d418577d40afe03f8b48d3ea905cc388b261f353a67"
+}
