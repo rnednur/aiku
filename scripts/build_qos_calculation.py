@@ -93,7 +93,14 @@ def build(release):
     for name in ('expected-summary.json','scenario-manifest.json'):
         nr[name].update(lte.pop(name))
     nr.update(lte)
-    nr['coverage-summary.json']=coverage_summary([nr['definition.json'],nr['definition-lte.json']],release)
+    definitions=[nr['definition.json'],nr['definition-lte.json']]
+    if release==72:
+        try:
+            from scripts.build_qos_session import build as build_session
+        except ModuleNotFoundError:
+            from build_qos_session import build as build_session
+        historical=build_session();nr.update(historical);definitions.append(historical['definition-pdb.json'])
+    nr['coverage-summary.json']=coverage_summary(definitions,release)
     return nr
 
 def coverage_summary(definitions,release):

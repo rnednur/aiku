@@ -1,0 +1,2711 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.qos.calculation.definition.v072",
+  "version": "0.45.0",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.11.0"
+  },
+  "criteria": {
+    "id": "synthetic.qos.illustrative.criteria.v072",
+    "version": "0.45.0",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.access",
+        "version": "0.1.0"
+      },
+      "contract_digest": "9342d3b931c4a260f8b44594e2e63639df755f54c3def0af3f7c2ce0ad8dc1d7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.admission",
+        "version": "0.1.0"
+      },
+      "contract_digest": "110e9682168be02a9932f9ef5bffe1335764f275f3f5bdb6d8cb7ec053f25c09"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.app",
+        "version": "0.1.0"
+      },
+      "contract_digest": "996a32e88edf0500defef602fea3af04c9aa2d5fecb44d4f656b170bab002c43"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.budget",
+        "version": "0.1.0"
+      },
+      "contract_digest": "e95b988a3b0a311226d2b17f577c12a820c5e6b47dbb52c43008b1c0698955e3"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.conf",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8e214c620da457da7f0991a53943eceb0ee665f316d692a0b2525bb228d25869"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.core",
+        "version": "0.1.0"
+      },
+      "contract_digest": "d06860417d63cf124cda3cb75dc25d54ad9d59b9ecdeee7150cddaddbd44492f"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctrl",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2e17cf4111d4c2d2a2050e56c50217ebd00a9260fb4ea1ac80f61234ee469b4c"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "88d44c53b320737d451bd5fb0b8d1ef28c17ff52ba443eb7ae9a0a6bbf61d0e3"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.drx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1ebf693cff2453552792c2582d5eb75df68721c021820ae354c0ed10e4475e1a"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.flow",
+        "version": "0.1.0"
+      },
+      "contract_digest": "d8b7986c4a971e9c1c51a777687854f4fbf85e0d1b7e466663f3d9d3521d0717"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.hproc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b5ee2a2a28b8c9f1f3b9a377b525b95bfcaa9196efb8363cd509145f83866ce3"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.iface",
+        "version": "0.1.0"
+      },
+      "contract_digest": "d8ce94fc91e2dc9ba01a19aaccec1d80ff3fffadf095e1bdc403262289ac5370"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.measurement",
+        "version": "0.1.0"
+      },
+      "contract_digest": "05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.media",
+        "version": "0.1.0"
+      },
+      "contract_digest": "89d3567809447d378b39fa7c5db608c88e9eb13b9e84dc0fe03d9710e678bec8"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.mob",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a3b042cb2710ad5ab5a41804b2d97e27f085edb7209edeb32acdf6637b8724e7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.paths",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cb7a1e35f29d8a11aa7d62bd2fddf5c06bbd2d255b00d048dfdf7dc269c6d493"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.pdcp",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fe2bf8273e8fc6491f65f21fc34769f263022e139b282de7553084555a2c95e2"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.pkt",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fa69eb2d2298c4811d77235fe279ebe63cbdfaaa096e97aa2006863ff0dbfafd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.power",
+        "version": "0.1.0"
+      },
+      "contract_digest": "48acfb7a67fa456edf72b3555f80333315c2aec58de0cb1bc6d2e01d96a08d18"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.proc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "293114d72a1d20216f799c5e00bd4ab8fdf47257066c5c2c6d4b777e54580dae"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.qclass",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6292fa609ff70f8f2dce9d0969afaa69d1b3644c15f13d7eaa1da6fb53ae9292"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.qos",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6167dd2b46f46c3e96d4c914bbc53241013a6825359a5301f491d5c24dfc8793"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.queue",
+        "version": "0.1.0"
+      },
+      "contract_digest": "ac08f6b8a8747df997dec0304f5c249711e20dfbcd85751e0e239be2e19ee1b5"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rate",
+        "version": "0.1.0"
+      },
+      "contract_digest": "463a63bf5b3aecfc77be6df6ded056aa3f0b3c9a51519e737939a41b1d9ad2fe"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rf",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c2851c6455c3c8eb8d2b984c3412930794839f73e6187943115f3bcdab42cf03"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rlc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "9714f29f4ff9c5757a7d87fc607e2a6fde42cd32411b07bbf8654d05c4505d78"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.route",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4bc221f1a5eb87b560f53c85f855b3827955440a62562f3f2eef658fc75e585f"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rrc",
+        "version": "0.1.0"
+      },
+      "contract_digest": "ecd39a7269e6ebb9b3e1282fea5c1b3bb86433d0450200f2b86273e757a199f9"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.sched",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f851310a227095853fd82b0aac8ed087a7c5cf91dd86d8121a286c6dc6cde486"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.service",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.spatial",
+        "version": "0.1.0"
+      },
+      "contract_digest": "388a56e2cd44bcccb1802bcde075c541d1cbadd1741175ea0fc630d305292f2a"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.survey",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49dc25d860e7c4d52c8dad01602776112528c8d24e86e1d0469ab25e45788f53"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.sync",
+        "version": "0.1.0"
+      },
+      "contract_digest": "2b910bf6aee9c13c036d4135b0a4a8c037583bb2d0795eda4c052b0a287bab91"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.transport",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49970ce28463b24a3d6e6a1c64bf51979a83e0821c85ec76fb4787222e94aeca"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.tunnel",
+        "version": "0.1.0"
+      },
+      "contract_digest": "64bc666043da5b18831590311b03704b09da9b6dfe28f8f631ba7c9b85f047a5"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.upf",
+        "version": "0.1.0"
+      },
+      "contract_digest": "315e96c61a0c63884e91ade205df7b216c49e85054f57c5a18438c1681d1f4d8"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "qos.lat.class-label-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-label-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "6d9553827b2b35792173cbc1264224b8c3d1942c6691ee3ddb05c382612b5cdf",
+      "predicate_digest": "9905e3bccb2f7bafa9fb6a8706a2bda89e8cf10fdb4f653d3e70adfa2aea26a3",
+      "capability_digest": "27a7284b6c333c3bbce6a216e9de7f6f9fb41288d9accc008a58b8029799191a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_label_mix_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-label-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "845e3946a81ae1c1632fb27b63a40ad84d95ba530d1bad4632e7d15ac5081eb5",
+      "predicate_digest": "efa8854b1ab834f2e4cf22b9bcca03ebc81b04769763c3202dc0d99731bedda7",
+      "capability_digest": "52a90c7f29e4acfe027ef0bf91591fc45694257aee780cfb6901e70a05588211",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_label_mix_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-label-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "63c23dc9e7c31705c30cb35a2c10c3bfefc3b6a51a84b1762649db43bcd1d4c4",
+      "predicate_digest": "0fcfdc58ba230e267a7771bad8d8808bf52e6bd2464e173d6efce2f50eb7e843",
+      "capability_digest": "5d1230944c8217d99c274cddb288f19aeb4b2f1b19aa86b1de3c9ae60b939981",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_label_mix_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.custom-5qi-profile",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.custom-5qi-profile",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "56654d08cb2bdc286f5df8dfe4909aa04741e93b70a6966e68d9bc010859ca45",
+      "predicate_digest": "24aeb9f4d3634f89fd3eaa2c53c60bec234cfc4afec6b5b7de13af915a52be3c",
+      "capability_digest": "27a7284b6c333c3bbce6a216e9de7f6f9fb41288d9accc008a58b8029799191a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.custom_5qi_profile_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.custom-5qi-profile",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "fd8a68f6ccf8ecb97babf2d024b28733bf8f69055a04db22cacfa0433ae6958c",
+      "predicate_digest": "2fea5b4202dcb4ed59048f922d0c2b8c9604916ab413c0130a2ca9fb1da9fa07",
+      "capability_digest": "52a90c7f29e4acfe027ef0bf91591fc45694257aee780cfb6901e70a05588211",
+      "calculator": {
+        "id": "synthetic.calculator.qos.custom_5qi_profile_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.custom-5qi-profile",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "49f43b0f6ebb156b70f1b9cd62dbde5b96a399cbc02f336269d45fba2be7d05e",
+      "predicate_digest": "5f0b68738a59a5f0cfab52db3e6cc4b44279a2e85f4dad10e1353d8487aa2a48",
+      "capability_digest": "6f748bc8f95a500415d524cbb92dff8abcad7ecf1e60eeea57d5e0a6707a877f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.custom_5qi_profile_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qfi-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qfi-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "2211d1c4a29543fd03d3b97607fb6f3dd4d02caa00022483b3fa0a879fdad353",
+      "predicate_digest": "1418cc9ca0bbdb76485f27980e9e3bc67cefb29f0b79961e1e49cd73ac767713",
+      "capability_digest": "3440d522ca25ee5637a1dced38b7a42c42f789e70868a53ab550316997d5fc6d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qfi_scope_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qfi-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "4ed5d31c9f5a521155594a54e1da05781c87fbfdcb74903af93f8a9a7f4d9bf8",
+      "predicate_digest": "c7b2dcdc26c2215303170d752199fe4ddae5ab24c261847bd5451f5a63d57b02",
+      "capability_digest": "64ff515fcf7393710fd61dc3165d5de725501890d8f5bd5d42a49115576d7672",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qfi_scope_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qfi-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "a92f14abacebf649d95f7073ad083c60b3fa63a2163cf6c7cce9721b4d939c3f",
+      "predicate_digest": "1af81a64d0095d9e34b29fdaaedbae627dda8920282c3807c0b4dae47ae795e7",
+      "capability_digest": "92f324c5aec122bfab17615e2756897dfdccbb3ff6eff5c336aafad9a2ace3e1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qfi_scope_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.sdap-mapping-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.sdap-mapping-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "99be0e00c9703049eb524bc5c78694a48ce445363e172db3d32d3f5524501cae",
+      "predicate_digest": "34845621af01a73c752f4eb59792b4b9a253147aa94bc26679b48638c24766df",
+      "capability_digest": "1b08dab673fe165db228f2c72b788b4bc72bfddde583871109463f04e20c9eb6",
+      "calculator": {
+        "id": "synthetic.calculator.qos.sdap_mapping_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.sdap-mapping-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "d722a8e75be80ef01448fb87f51a16c9707e93d03b6a3983711d8d4a650c1fb7",
+      "predicate_digest": "9cf58c4578e976c8158121a071657844d938b621cf32e6596066b157815199d0",
+      "capability_digest": "b36eca20f79791077f281085d65af729b4930c599e5c58a2f9cab0ac9b0a6682",
+      "calculator": {
+        "id": "synthetic.calculator.qos.sdap_mapping_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.sdap-mapping-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "14ba0857a6cbd1bfe023d229287afd378da1415bb347d292ac8d6a4e75b07c64",
+      "predicate_digest": "b92210a801f01c9d5a2d5d7ca7eb5ff4a3ee241e450cdf5434316230cbb28157",
+      "capability_digest": "3440d522ca25ee5637a1dced38b7a42c42f789e70868a53ab550316997d5fc6d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.sdap_mapping_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drb-aggregation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drb-aggregation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "90ce04453cf5d46f350c3767ea58f9bee2fe5fc423665dc6a69c199902601278",
+      "predicate_digest": "0d65665c99c58a656648d37e2ed6b6079243bfadb2af7e1f310e23bc62e553c9",
+      "capability_digest": "3440d522ca25ee5637a1dced38b7a42c42f789e70868a53ab550316997d5fc6d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drb_aggregation_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drb-aggregation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "b6913799d568115d33a52ff337cb26c5fb437a38de06e69574d4cafc1ed88010",
+      "predicate_digest": "37568edc0266bbe8e1dec8a29aeb007e9b0a6e72f6ff606f5ba2991be236c7da",
+      "capability_digest": "e07894ca5845c91642b40c65a2761e686f619e847ebb09896167fdf8a3620f15",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drb_aggregation_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drb-aggregation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "1f9826c1a07f72f1f077e77947f6899d0554d030c5125f21580e8e39dfa07c2e",
+      "predicate_digest": "300a51a111b8e269ba486f2329d7f351a135e9287bdf022d5e6e24e28da6f039",
+      "capability_digest": "c66dae6f033826cd0a22729ef7f00015c14a53985006d621ba99740cd3519403",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drb_aggregation_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "df0464952e42b548d65ab24f04465270b7f7cd64a058ee0f363c26c776753ea2",
+      "predicate_digest": "7a2dd077f7b58e62f3d723adb0a16c0ed117808aea402eb468bfbd9948102228",
+      "capability_digest": "64ff515fcf7393710fd61dc3165d5de725501890d8f5bd5d42a49115576d7672",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_rule_mismatch_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "e22f0062a6f4f69949a90a648611fe63bb8a3630076f993aab3730a29da9dcb0",
+      "predicate_digest": "62630809cc691b7345d4426730fd80832e209bd4e2f16d2612bdd1b7b1a97d57",
+      "capability_digest": "0d4a3008fc1a171f27078b90399e6f12654378f84ac8553dad3779a05f260b48",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_rule_mismatch_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "e21001f09c8c9361973f0ab870f69e4d646687efee37e49bbdcf5b5e22efb0af",
+      "predicate_digest": "846f70c8206ee808b393139df0e4fce2ab402d416448db228f4d9baf5949aa16",
+      "capability_digest": "3440d522ca25ee5637a1dced38b7a42c42f789e70868a53ab550316997d5fc6d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_rule_mismatch_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.interworking-class-map",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.interworking-class-map",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "76e893e9dc144157adbc29d9f80e42dc9ca6717c23b0498af3dcc62f104b09db",
+      "predicate_digest": "f7d2c2532dbd61e1686eba03e8cdbc661bebf2f9e05730906fe0a3bb2e9831c6",
+      "capability_digest": "81ad86c4f393b5091944cecb2bd97679f7418670161073485f0b7a7623c82f18",
+      "calculator": {
+        "id": "synthetic.calculator.qos.interworking_class_map_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.interworking-class-map",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "1c3cbd7fa108f30928fe5e57bfbf6ffe598bf906254ba7be1d52cf9ac95fe478",
+      "predicate_digest": "ae90116d4cd9fc3267f834961abff9328b85041c4d6da5828b2364741a2fe625",
+      "capability_digest": "0d4a3008fc1a171f27078b90399e6f12654378f84ac8553dad3779a05f260b48",
+      "calculator": {
+        "id": "synthetic.calculator.qos.interworking_class_map_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.interworking-class-map",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "8b0798e449c0b7f1f868be6437d3f08a4c2ac4fa27f3caa455c4674f5f4d67e0",
+      "predicate_digest": "8b33c655ace13754d8f2bae990b5e963b6eeac26c03cf08506af8801e4f40766",
+      "capability_digest": "7a367a0ce8b4008444c32a0f7457a29ee41e9ecf69a5d07df50c808381c095a0",
+      "calculator": {
+        "id": "synthetic.calculator.qos.interworking_class_map_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-treatment-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-treatment-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "313f14f4deaf345651fed583eb0853899cb2260f4c6fc0e1e8b9bb6e85f73234",
+      "predicate_digest": "7ce1ce4011a663e71ad4b31e085039381c0db2e7c7b7007a4435ee12e31ebfbc",
+      "capability_digest": "d1cdbebf979a3b32a5607e8b0b7fad66f501af6afa510d0a913977b5f7308ff6",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_treatment_mismatch_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-treatment-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "04bfd8967b4f2cc7621225b2b9e27858f7d14d50cf85f6d63a8179ac4f1f1283",
+      "predicate_digest": "c47a5f704035a73962d2bd2e9786a6ba3b15bcfdf8dac525e3a99d35bda3a9b3",
+      "capability_digest": "f92c05772f754a49f0f82658bf62f6ba3f73879494d1a9b4c83e91bef71250e5",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_treatment_mismatch_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-treatment-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "4960aefa417fa2656a6c4c15ee4d2e19554624da8dc77486d379c9f6e8e10661",
+      "predicate_digest": "6feeeebbf892a670e6b277c95096d310d81336902694ddb67dab6ce65312037c",
+      "capability_digest": "4f53131a9b840b1da6442e143f3d0035a6a36bc98a405196da73b7a677a6ecef",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_treatment_mismatch_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-admission-reject",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-admission-reject",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "b088fb05c34d3fa3b342bde541c67e8734388b4901ed959c4d43dd3aab5170a0",
+      "predicate_digest": "3a8bf8202920ad161492f6074f4bd3018404fc8b4b1484f228ec2670c3484387",
+      "capability_digest": "0330d51df3582665ca2c2cf2f3ce7b61406d2aead79e079540174e53e4eddd40",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_admission_reject_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-admission-reject",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "f366fc26031486ea59fc5a822ef1d2fe590cc63d5aab3b94a08830cf590358a4",
+      "predicate_digest": "73761b41ba06a785ce969766a206bbc3da7a063a3cfd9f0b5c342c693da1ca5a",
+      "capability_digest": "2a4e112fa0f4e12abb87be26405b7cf04be156db85aa79958c2d77c9394179c4",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_admission_reject_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-admission-reject",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "ff3b1b00b509afe20f9f86bf46349ae195d86caeccff4d2a19ddc0059d43d941",
+      "predicate_digest": "ed44523e0b2ab908245ff5a5d7eba92498ffd7025a42f675bb1ecaddc7d51307",
+      "capability_digest": "92f324c5aec122bfab17615e2756897dfdccbb3ff6eff5c336aafad9a2ace3e1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_admission_reject_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-rate-shortfall",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-rate-shortfall",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "a0a7de4a2ff5cedaafd62c87ec05b93842cc4eab755edaa56346330337096660",
+      "predicate_digest": "d9d1d85cbabf8972970c608f01c5e139b15a3cb41848c313d5b7008fa2ffbcae",
+      "capability_digest": "b70f64140bded70c94b941957bc468f7cd8d4717740924365d25a8b1678b091f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_rate_shortfall_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-rate-shortfall",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "6d5f19ca27ef08c3cd647da7fdebf9fd48f157cc31a1f59a8abf5178682afb8f",
+      "predicate_digest": "e450bbeebfce37e511706873d9dfc0abe296547f94ea3868c007ebfeb0b36059",
+      "capability_digest": "b6cf340351446e173c654f7fe4cff2f994823cd59e159c5f4e93f62bbc6a98fd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_rate_shortfall_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-rate-shortfall",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "05a475d7de47f3cb20595cbc572c5b75b30dcdebd59d4a411061f7c965d8ccdb",
+      "predicate_digest": "1c6f7bb1ccf4139da23d48a87bee347ef59e2a28233f8a2f68e2cda65b465958",
+      "capability_digest": "eff28ce2d94e3bbb5a382ebea364269485b8182c614b940c1f7410a9180a7069",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_rate_shortfall_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.non-gbr-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.non-gbr-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "67ba01ac14fee23b0ff2554235aab36e6255fb1e9da3db306cec48678d603612",
+      "predicate_digest": "08dd0e40fa2c3548dc2e1e51e7cfea95f3c8b46e38452ed8be05d4c011b4b85b",
+      "capability_digest": "088d69499e0b0d8c888058f5e8fff3334036555c0ffddf9c29b2c24df5cb6ddc",
+      "calculator": {
+        "id": "synthetic.calculator.qos.non_gbr_service_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.non-gbr-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "e315943a43d16374c662f16412f95e179803f5535831590b7c81f0b06661fdb0",
+      "predicate_digest": "e6b0254a7225a3338ab5c70184dbe47987e20f1cc42e57762b00083fbdf1b455",
+      "capability_digest": "71a46de7e3ce7a22c5e4127ec6e14f8981056f43055736882c0387e8dd1685ca",
+      "calculator": {
+        "id": "synthetic.calculator.qos.non_gbr_service_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.non-gbr-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "25b3e9233aa40422d06f1a6ebc2990611178c020b84eceaa3cc228853fde3874",
+      "predicate_digest": "b794758604fdd78dcc56d593c3052dd17e1a3fbf9230208a6bb43c04364c2836",
+      "capability_digest": "3157ae901885f3dd2e8957fa741cdf679d7d6f231043c404d428dcf6feb49b85",
+      "calculator": {
+        "id": "synthetic.calculator.qos.non_gbr_service_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-cap-enforcement",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-cap-enforcement",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "3df486d8509d94b3485639107132c822ba1ca8e7ac13a29571d62845a74aed59",
+      "predicate_digest": "bd856fabfec25080ddce723ccce2e4ce1ac3a818f7d4398e46a622f24dde97c4",
+      "capability_digest": "b70f64140bded70c94b941957bc468f7cd8d4717740924365d25a8b1678b091f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_cap_enforcement_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-cap-enforcement",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "87c3883ed99193381560e4d401937cb4bdf5533fb06e71a12a453085271511fd",
+      "predicate_digest": "977cc5200aaa483328598dcecdbd96268820af3ac7cc18c7a89b3313cca387a2",
+      "capability_digest": "d8169d09b7d9b1bf65480c46ab06cfb2e04a47f7e4ede6175b4fccfb0679114e",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_cap_enforcement_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-cap-enforcement",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "44f90753ed1c943421e08ebe3a9d483c3672fea6eb6071c3029e3b904b358eb5",
+      "predicate_digest": "07bee2dbbdc83a4213c290d9ff28bf17f415947226fd8d943e928dd677e6ad2c",
+      "capability_digest": "c5db75749e126be80647925270f2aeaa72f0e301d36a8af328e545f56bc5fc3a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_cap_enforcement_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.aggregate-rate-cap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.aggregate-rate-cap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "8734ad679b49696934c029ede89ad762aea77c2aa3c15a8cb7c6c0c736b7dda8",
+      "predicate_digest": "341b644397a87fc9fede84cc51fd35d7433ade792b97b9597feea8dbd58f9af4",
+      "capability_digest": "c8f51ba802bd5f8acdeaf7713799f2f61655d8db8062d36f7ed9f915d2bd0749",
+      "calculator": {
+        "id": "synthetic.calculator.qos.aggregate_rate_cap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.aggregate-rate-cap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "d9d58e5a7694cbdd2ea9af3b4578c582f61821a8e517b792d9f2bd3f66495c9c",
+      "predicate_digest": "485b4d6cdc5da32fdd313fb9160c69b084753538d32e79b0cbb04677ee625d68",
+      "capability_digest": "afc584456af75c6761a647f0c6e8bc6755ca0f94ceedc8a0f2ba256af9f253ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.aggregate_rate_cap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.aggregate-rate-cap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "215358dba1d3594040c1b03a9cfa3cdf8075a7f3548877c84deb24d2d2ce333d",
+      "predicate_digest": "d2d6df4658fdfbfe648ff201968b6444fabfb54923c123a357c896648ae92c94",
+      "capability_digest": "2f926cfcf09539b1a53c2862d7c8f516bb2621cf1bee87f818ad7ffb8724f3c2",
+      "calculator": {
+        "id": "synthetic.calculator.qos.aggregate_rate_cap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.arp-preemption",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.arp-preemption",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ff582d2d457e760f6f4832c14e018d4047d61fb38874b46987985b82e2d82791",
+      "predicate_digest": "01b485685fc4af80067841ec070ca480c6f50de65f0a0e8c0a7b9e59471c9fe8",
+      "capability_digest": "0330d51df3582665ca2c2cf2f3ce7b61406d2aead79e079540174e53e4eddd40",
+      "calculator": {
+        "id": "synthetic.calculator.qos.arp_preemption_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.arp-preemption",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "697e4341f06d15307c411fab2f07a509767e6a693d61296dd7979f051ebc579b",
+      "predicate_digest": "2d9a818b8b706683120782f63a8616adef5d357c6ae42b077aca3195c71abb72",
+      "capability_digest": "db5f9f5ddc774de555077be4e268812c14488565d84235bdd8c58c3ea735ffab",
+      "calculator": {
+        "id": "synthetic.calculator.qos.arp_preemption_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.arp-preemption",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "45778298de20d886a05bddffecb1a30873a9213b3fc56956dd5d27d021ecdbc1",
+      "predicate_digest": "63cee9c06d14a111695e6ef839fb4670caa01d4edff4fe974e3b03ee927f8175",
+      "capability_digest": "100d763636ca399c6c71d50849e519e55ee8c9427dae2e63a87b3d1833af78a9",
+      "calculator": {
+        "id": "synthetic.calculator.qos.arp_preemption_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.policy-activation-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.policy-activation-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "3d12eacb746f0d79edcbb08a3cb4e5f74bbece5a17f6ccc80d6e91a76af6f935",
+      "predicate_digest": "135e0018f9d5fad68af728573ad937b31f7671592532e462096c091c72688658",
+      "capability_digest": "d1cdbebf979a3b32a5607e8b0b7fad66f501af6afa510d0a913977b5f7308ff6",
+      "calculator": {
+        "id": "synthetic.calculator.qos.policy_activation_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.policy-activation-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "a224dbe5b8276cb858f44c99c25fb1c5922d8fbbfd86f7b7e66d87dd4baeda9c",
+      "predicate_digest": "5cebb6ce4b12554c6a048501f4c66f29c61cbbf34abef94c5b32606984d8cfb2",
+      "capability_digest": "b7b690fa817265d7498696968362f2889d9f593be21bb87d2c97aa43028804d7",
+      "calculator": {
+        "id": "synthetic.calculator.qos.policy_activation_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.policy-activation-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "8a3639879668aed8e99044798de58105a40761b324a01e7e77dba2731788adc1",
+      "predicate_digest": "8b38659c1d773761f43dfe5b23d43e7e9d41ca432e75493e2b0a154086962cfe",
+      "capability_digest": "4f53131a9b840b1da6442e143f3d0035a6a36bc98a405196da73b7a677a6ecef",
+      "calculator": {
+        "id": "synthetic.calculator.qos.policy_activation_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-burst",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-burst",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "df3f172ab926d2ec9d9dc09b1bf8a58aa8fab8497274f55574ef28baefa64d1e",
+      "predicate_digest": "3ff423c2b4b7771a2cc6a6048074fa9ab511772f6664bc5abfcc73fd4122727b",
+      "capability_digest": "60acb0c0f5e514cbb81ecce725d15c8b409743cb1449dc503f5703e58fd6f74b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_burst_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-burst",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "3fa4af114646ebdb68dc36743c5cba8ff18b7b447cba7090fd91458aa35de2b6",
+      "predicate_digest": "bd4bbb73b4aa1be557974f6508f5fe744a82dd421611316aa0891e139df25bb0",
+      "capability_digest": "ad64cf466d68cc46f188e0ffbd49ad4070172c69bc1283135a8d00c910b9865b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_burst_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-burst",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "e062c2c8dc4e974af2e81e15e8da6f8eb2bc38863275728611b67ef9217f0aae",
+      "predicate_digest": "23634779ff496c5542bdbf1edf9c6c7578bd92485167ab7d4a878749ca3f61de",
+      "capability_digest": "63afdf7b009f5831edd67863fec767820b3c12c8c05bf2c55b184cc4738df3be",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_burst_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-averaging-window",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-averaging-window",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "cb048266eba526b7fa14bb19d98d156552f0b7487428ecbaea9e11f2f38dca25",
+      "predicate_digest": "bb4217b7c5a75d02efaa52e03a543c208e20ad48d09b29972adad5e2f6b0d310",
+      "capability_digest": "f6d60d2e1a6a06122330bc885a4cbd56657d8ebcfc97cb93fbdc70fc904f84e4",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_averaging_window_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-averaging-window",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "5cb8c3f4c80cfa7cfab8e647020be3de271db24f44fe4ab61d5ade8ace204731",
+      "predicate_digest": "b146a2382306681b28177455841b7ca2ef5901c948984d76606d987dc49ef86a",
+      "capability_digest": "f6d60d2e1a6a06122330bc885a4cbd56657d8ebcfc97cb93fbdc70fc904f84e4",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_averaging_window_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.gbr-averaging-window",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "51d9b4fc4fb8d64539dc2053b4d0537df23779c9b9dcde31e8cbf6923652739b",
+      "predicate_digest": "8242ffb05f21a4adaf868cf874e41dc68c04c0b30232491b056acddb172328ae",
+      "capability_digest": "a5bd15bfdc0931128f5efcf4bb317eed5e8d7e62184e584606ef0cf2a9fe4568",
+      "calculator": {
+        "id": "synthetic.calculator.qos.gbr_averaging_window_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-backlog",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-backlog",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "7ccea42bc1c9d0109486d4da7e1dde545a704f5c65afbba9c0ef381c0e85dbb5",
+      "predicate_digest": "90f43dd528baec26a19b55e9a741606e839ce3719a9cb0370d221b006be32cbb",
+      "capability_digest": "928ef0714b947a122e4e2849b026908aae835c25cd6fe474586098928569d9cb",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_backlog_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-backlog",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "5c6f70a77d3f4ee38629ef55ff000b243afa08be1e98cf3ccbccdd7ec85123a0",
+      "predicate_digest": "0ce8e2631c3100c9f91b1cce41387a513e245fa6380aed8c72feaa9d8e274edc",
+      "capability_digest": "170a76f6f24b57415bf5bdbbd55e66c600c18eae1a26bb765ebad648e58ecb22",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_backlog_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-backlog",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "2b5be4f0bf9e25a265a72407724e72ad4ba651487fb21281c1d509678e91966e",
+      "predicate_digest": "d5d9314bb4289df9b04c97d7e6cb20f161b231cd76aedc0bfabce9f58cc09ae0",
+      "capability_digest": "1e2d25efb7a7cb1fa32289b4d3386756fb34d6f8cb71705f50b59f4e08537778",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_backlog_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.priority-inversion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.priority-inversion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "c71db454ab72f63a8e7194fc7e2fd0c92b3afd5d2ba5afb6ae2d633a9758664e",
+      "predicate_digest": "98a3699cd0f8f5a9357833b4983bd541069eadb75e91137edd33f05e7fc6096b",
+      "capability_digest": "bfc07c23492277da622177c101c820a538373f01de8f9ed4f2275fb065fbb738",
+      "calculator": {
+        "id": "synthetic.calculator.qos.priority_inversion_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.priority-inversion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "189e93bf7224998c71dd845260f6e2c6757dc1353b44fef34e4d981cba9bd3a7",
+      "predicate_digest": "1dfdfb23475fe4f79beb0bbcb951050a4d2e54e28e94dff67e1c79ea2637f627",
+      "capability_digest": "cb3780b1948560cd701dcd40076422effd01580d6290ab1ee3ead1e9d793f819",
+      "calculator": {
+        "id": "synthetic.calculator.qos.priority_inversion_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.priority-inversion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "060b746d72d6eccc9377c10c2acf6ad8b199d99a7ab040138a94c3898c953394",
+      "predicate_digest": "fc4617358ff10ac5bd3a4a01e0b7c859f4ae52d9a9dee43d5a486b8504a5ee79",
+      "capability_digest": "4d6442ce633c3919f22d4e0f1d0ac53732aced0364f41f8f4860c900a4377a28",
+      "calculator": {
+        "id": "synthetic.calculator.qos.priority_inversion_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.shared-resource-pressure",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.shared-resource-pressure",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "081356b0bfc3e13647b97c3edfc0885a1c748c4d0eade6c76678ee37fde49676",
+      "predicate_digest": "ca6cbbaa0bc161e398c693b770800bfc60d79a23f3cc45ce0ef464f30e4f6627",
+      "capability_digest": "65a7055fc6b5b0c5e31440699b95c1bccfcf611fc450df36fb18be0110728a88",
+      "calculator": {
+        "id": "synthetic.calculator.qos.shared_resource_pressure_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.shared-resource-pressure",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "c4493055daf0cf70db5ae63ed815582e703a222499325a3fc781ba8cdf7c2d51",
+      "predicate_digest": "b00be706eebf35ca5fb582c1808ed34a22d8b41802a76befc54c9a4e77af4c84",
+      "capability_digest": "4b6ff366a38deacaa1b1c1d701092e94beeadbe1cb7344cfb6029f36bc6abe09",
+      "calculator": {
+        "id": "synthetic.calculator.qos.shared_resource_pressure_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.shared-resource-pressure",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "a15ca565142a9ea4baca0c13fc86a312fe457f0bc8ed71c9034f581895055a88",
+      "predicate_digest": "275e12f3496b1ef0b88a5bac04bda5cbeb1f42208ea589f36192a99ed622b79e",
+      "capability_digest": "c401b347e3a10b0e5f76410612cd27353122a0a93dbfad05670bc7415711e6ed",
+      "calculator": {
+        "id": "synthetic.calculator.qos.shared_resource_pressure_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.control-opportunity-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.control-opportunity-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "542e4502c7f0623ed341b9181fcbc2765d7ed90a536afae8e4e2d9f2cad65a9e",
+      "predicate_digest": "4292e9034b20abe1f79b37e67e2d6e9ea02008ae039c3422f72ca82ba5c65e07",
+      "capability_digest": "021a7f70ba64989552083a0eff23ae477eb382465b07384347fd438e4fabe849",
+      "calculator": {
+        "id": "synthetic.calculator.qos.control_opportunity_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.control-opportunity-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "40b2f3e08793c90f9c0d490ef4ddb74c7837928b78bf4aa3e2733716893b57a4",
+      "predicate_digest": "3dd228ef542d5d85763130808100bafdbf1bafaf8e529ab0b8b1c1cad4471b42",
+      "capability_digest": "676e2f4d9ba1733b8b2a7f58aed2e0ccbb3a5809795482e24875300645bb946a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.control_opportunity_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.control-opportunity-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "603fb7d569c4ea21deb5a8762f9185ad095ff056eb60204af74084d046921c6e",
+      "predicate_digest": "2d0ffd7dee21e84ec71d3203ceb8bf272927e65de48680b30ab3e4102d5867bc",
+      "capability_digest": "ce2f5d59b4ce6bd3b20cf80c6c75a387682344395853d7a43524eed9af765f8a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.control_opportunity_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.ul-demand-grant",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.ul-demand-grant",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "07da59ae3121bbd96562c7f533731fb807562d5f367647cea67eccbd762650f8",
+      "predicate_digest": "8d209ceeb234e4d66d9df20107e275d9aef821786054f204c9b2b71a3f033db5",
+      "capability_digest": "a4172933d342c1841d74197f8d4f367bc7401bcaee586ceb2e0e08d8a51290cd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.ul_demand_grant_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.ul-demand-grant",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "e85174a7c7df557442fd83bc0a0539e4a8ae906d8ad4dca8a106a3af699918f4",
+      "predicate_digest": "88e4e54b780c7a411bcc985ef006baa5da42cf668b9f0489b2b144c37fe6841e",
+      "capability_digest": "5f0d00a3441620aae6f06ca57ad52871142fa90a9a012dc4055559ed2821e63e",
+      "calculator": {
+        "id": "synthetic.calculator.qos.ul_demand_grant_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.ul-demand-grant",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "fb7ad68778de85a907cec3e69d1c2925a9f3d22f1071dc20da78ff93c9e2e9cb",
+      "predicate_digest": "44b722e0f13f7ab355087078c1e1a955bf17067d3d7f7acedb7c18f09f96a962",
+      "capability_digest": "0a16b4c368198b3a6fd9ced96d6ddd399948b27f914a9bdb88ccf2889858c1a1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.ul_demand_grant_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drx-first-packet",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drx-first-packet",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "733a47ceb0ffb937a5dc9df77574d9f43c7120a712f4235873aa8e1135c2bbd1",
+      "predicate_digest": "33d53603b68bd7744afab5111a8b859f1d91cef5bbfd1bc8a4be9c91acc57c66",
+      "capability_digest": "43da1720a9e525c56830015038723f8799cbe8fa73baf64c2b750e5f8166efb5",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drx_first_packet_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drx-first-packet",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "17de262818870552efd41856235dd7706fb32859413a5938732dd9de4baab45b",
+      "predicate_digest": "74c639d9edafc9d806409035b692bbbed9e45d1fd41cf653a96081042958417e",
+      "capability_digest": "4cedbddc5a0c9d411918f9be10b93df9718729367fdc391e685d9700ff4c636b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drx_first_packet_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.drx-first-packet",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "c14d6d3ac044d20e79bdd18973cb0ea4504e5fa56fa8cce6de417994eb6e872f",
+      "predicate_digest": "4c5a8f1db6950c59da7fa8c32ff76f4e9c2b7067f6920a8b80a3f9dc537c1299",
+      "capability_digest": "b1ac25bb2c944332da1ba1c76f431f23222719da758f7e5ef96d1d12f43d00c5",
+      "calculator": {
+        "id": "synthetic.calculator.qos.drx_first_packet_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-recovery-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-recovery-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "d2b250ce37be0ddca0cd3d753e10eafb5630007401439a45dc46719eb4cc7d40",
+      "predicate_digest": "5d68d669b39d347e9af73b526a20f9cdc1f5fb86330e46fb4d46194b87121a32",
+      "capability_digest": "47fc533e2708e61836866697453618abdad09bf9ebaebda9a900f159b9d2ec8b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_recovery_delay_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-recovery-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "ab532613157779b84abbe086efd109759014af99481a07230bf28151fccd9c97",
+      "predicate_digest": "2da570d2ecb32cb42984ce77cb685acc20fd9b01904fbbe16610711f13da5083",
+      "capability_digest": "e8ad9272dfe7dca392764e5094dd3e9dd0060cc0f50afb637ad74b4719ba2f12",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_recovery_delay_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-recovery-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "4911ca5de41390f36f928a935128d1ed5e8d9bf9155b5ed63fe35d74c0761500",
+      "predicate_digest": "1e47657ba1ed27adc7303ed68cf1c179769edc6f4cef9338a86accb7f7a834af",
+      "capability_digest": "67b0b23c6cc5c79e02fd78db55e4a3d022e1043511caaaaaf11f855cc2e924ac",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_recovery_delay_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.scheduler-format-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.scheduler-format-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "a0608ce5389b64720e6d24b26a067a2d77f5b7c18855b417122f94d6214c2f4d",
+      "predicate_digest": "ce075c0cb2142c7d1c680b7c4331cc3caa4a562030620e3f6154aaf819039489",
+      "capability_digest": "0b87ab3fc52c4b935a78441bf1a642459c00e9dca2a601b7d6f2082fbd7477bd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.scheduler_format_mix_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.scheduler-format-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "4d70fe7a2d77bff441e765cbb2c81563761bbbf706d1edf30a227310c178df04",
+      "predicate_digest": "cfb59d449c00fcf5b074661e42b10bfc12fab8cc1b257458ecb1e5b15535eba2",
+      "capability_digest": "e610a480a11809f736cbd81724d7e921deffe5e040deb4e008cbad446df6464b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.scheduler_format_mix_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.scheduler-format-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "4daa756bb15d290f69bbe204627a77bb4a8b18632c7d78caa1a655e45abef354",
+      "predicate_digest": "f45b3c35da26c070cabb586f977c00713584326fa627bb23096041db042e31c6",
+      "capability_digest": "d338638ed183c73b13bb272586b57fdc43527e3b949100ea6b364ed232c0a6bd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.scheduler_format_mix_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ec48a5b58a2283e3166711d37d5b1771c8ce02b409e2da1c562d82e04b23dfbf",
+      "predicate_digest": "30b62cf23c9e39e66761bf2fc3dd5a462a751636d398f29de6fca304bcbf76d4",
+      "capability_digest": "928ef0714b947a122e4e2849b026908aae835c25cd6fe474586098928569d9cb",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_discard_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "5377d32d0983b6b332b8e6fd8d717686d5153596881ba5125abb2ccc3e6f06a7",
+      "predicate_digest": "53b72aeb80c71ff91d619b109bfa9c3ae84a70332f1ea6dc98d1f9b61586c187",
+      "capability_digest": "f50bacccc001f70967823d0ad699f27e50c79184b30f9bd90951df09a67eee8f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_discard_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.queue-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "a2ee32ee6aec66fccd5ebe08eee0ee75994950b77b6c47702ccb8f7d6e76411e",
+      "predicate_digest": "7d418053143d2c2287c0e7f7525707df5c5cdaffb68aba882a6c5dee40658726",
+      "capability_digest": "1ec138d4c4f6b03a6a16d0dc6837730a0f39253b629cac00d23449c4dd38ddcf",
+      "calculator": {
+        "id": "synthetic.calculator.qos.queue_discard_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-setup-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-setup-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "b84241c58e89dd6d6171e8825ac0e1065bf86557bd60d5a017a4ccad765ad1e4",
+      "predicate_digest": "256fff0cfbb2dd99777f277a7e6a40989e1ae5e7e441f3c310c0d79476038713",
+      "capability_digest": "9383742cc96cb899f02f23a2fece7a478008db2bca8a5aabfdb748f467b4c42d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_setup_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-setup-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "49265503a9b23f77d9f60c1f95208401a66018a235b61aeeb3e696b52f77e2af",
+      "predicate_digest": "bacd479097185787d30577c07df3d5e828e837b90e6802e8c761cb4fde669edb",
+      "capability_digest": "4ee7918d2381deb623dd9190abb3ba1631f07c7f792a88c83145817d68dc7aba",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_setup_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-setup-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "bd13eb20a83c18391b5ab33152f6bcec7dd16ad865e46baa2b6f89e90de5c756",
+      "predicate_digest": "51181a8f6770b08ad992a21cb28555cc796c6fa261491c1159495f1a6f9021d2",
+      "capability_digest": "c0a861e246fe979c726214c9cb661d609af2ba66b9b4304cdd7328788f1551fc",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_setup_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-modification-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-modification-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "a91a73a818c320961fc65648761274fb3b8b191fd9aa4fb24191fd58ef1a5952",
+      "predicate_digest": "a73c21ceacb26fe9257452d7ea6c58f89ce5db9fa9925f4e227b227ebb4182aa",
+      "capability_digest": "a5cf18739575638d55d87a9d6401da30a95da8477dae5354ed80b0ac8e735ae2",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_modification_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-modification-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "7024c755d0cd6e162b4be613bb3e146faa59c93a12507b5a251b284afeaad7b2",
+      "predicate_digest": "06a97d40c322ff95142998c4a7b07c670d7fef64574c642ad4d4e6753b0f9d4c",
+      "capability_digest": "f1ece51d07dac38ce1fc4e5919eeb9c90a958178235284208d22d1c5cc01f0bf",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_modification_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-modification-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "3d42e7bc72d363c23e5fca9c7d50c87a6e626667d0a111db04871ae790fd9627",
+      "predicate_digest": "3ab27f9f9df8a528bcd52cd6575352522828b136c7879208413e53f1301fd7ef",
+      "capability_digest": "92f324c5aec122bfab17615e2756897dfdccbb3ff6eff5c336aafad9a2ace3e1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_modification_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-unexpected-release",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-unexpected-release",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ca385c2cb2648c419de242bd167bbbd584e933cc3df92680205bd255c6c8bca7",
+      "predicate_digest": "41dd1253b7b451847f5b84ce1aa56c1625ebeba39854f0f7eedd6331857f7e8e",
+      "capability_digest": "9139926635327545486a8c71fffe5e4c6e0d4aa73a2192a38f17566a07e342df",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_unexpected_release_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-unexpected-release",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "d589b073dd88ce32b9e58d7064e3232641ad4464b06c0c0e559717e3651e6078",
+      "predicate_digest": "de3d7cc635b73c7feedc0f3e935a9d875edc85f159c9f991b6ea0d8ec51d5fec",
+      "capability_digest": "16799bb9603e0a0542593e7aa8fbf1d420bc5cfa827d42a8c00fa4b0515adaad",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_unexpected_release_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.resource-unexpected-release",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "7e2a834a82a081ebda1cd134a890eb70c0b6632d52b031d087c793020386d5bd",
+      "predicate_digest": "1fe18d05977d3de414719f466b98c9f842e0b27c080db77b9d359171e8a26c44",
+      "capability_digest": "764797c7832b7e9c9aa70ba30ecccc00e9620181c6a52a711ef2347f4c6f0cfa",
+      "calculator": {
+        "id": "synthetic.calculator.qos.resource_unexpected_release_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-mobility-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-mobility-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "8677337cad23c1d081085f2f53101506fe4d1278890947addeb293f234b4ffb2",
+      "predicate_digest": "c35cb940e8cd88c2c8cadaa25e5f1588ccf3da62bb03d79bed71fce37a571739",
+      "capability_digest": "1137e45f6ed1e0e14c2f20366086a058da7191caa9db297a8df127cc2d02bb59",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_mobility_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-mobility-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "312193ca6e7ff3c3a45b28e0658f9699ed0734bc1cede46228d19b91d543afd7",
+      "predicate_digest": "e078b308613a0089690d62a1cf6ac62b66bbfd97d94d2abf81f9a8850e1c55db",
+      "capability_digest": "7246f2122979c85da087a2ef81aee573bad50d5a77fa1a493878238d3317d302",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_mobility_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.qos-mobility-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "f32b796d45d2bf48763f6514301467bcd4a1a2f9a87f8ca6e91eab2638f78463",
+      "predicate_digest": "7e6d8427122666b1a0fcda749aaa9bf483573c86f005f0ef4a458e1bd05bb38b",
+      "capability_digest": "2c28f30b4bd8d43eaf55bb212a8f99bd8734276cb616da21ee091038dd8253d7",
+      "calculator": {
+        "id": "synthetic.calculator.qos.qos_mobility_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-packet-loss",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-packet-loss",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "89d86be606652e53f0cb710be2c1776ee06f604f60307bdad4f3eda574bea70e",
+      "predicate_digest": "e07be264b01d3c7b1f371c45e82d12548cf811fe36e53d59b57d50e7adf2a745",
+      "capability_digest": "1f134c95073ce7a3d1b74e55dc9c7f96b827379e5b5f989671e2eb32f9d5899d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_packet_loss_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-packet-loss",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "aee15b4dccedfb249370c66d91eaa130ce56108f81fce661852f3cd4ead0fd7b",
+      "predicate_digest": "ff048d6bc72e62f35b2a366e32c2841c9745fe7f0531c1304d67930618dba37b",
+      "capability_digest": "d874e928b12b8662e658a52169dd79d07ff54af09a50965723c62a68609f4be9",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_packet_loss_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.radio-packet-loss",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "75cb62bf107097dd00de4ca7f4d6910acc0dc8ea537ef23ffd6cc5bae9c1a5d4",
+      "predicate_digest": "57a0de3cad3b83feb69a36171801da42774682e96db4d4ecf38a5cb82a7c9050",
+      "capability_digest": "3fa833dd8cbdacbaf820f573a4f3480c19c3bb7a8b0955063a309ed527fe7da1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.radio_packet_loss_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.late-delivery",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.late-delivery",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "20b17af0f11288a64cabef34ac9028c2172a9ac623e760c249c288b3490191a4",
+      "predicate_digest": "9592693309573c3472be7e0bc8a2d4858885baa61083ddb74a778dd4fe50eb63",
+      "capability_digest": "0d54ba003c9dbe87fca828a9ef97aef3334712812abe82d82b5b1655a5478c2a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.late_delivery_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.late-delivery",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "bf229bd02f5a49c23330119f5a0443a43af845ecd864da1679ff39504701c857",
+      "predicate_digest": "8ee366226e1882bd8a769b60473afb097d848a0fb362c951418136b00747a13f",
+      "capability_digest": "2499ce20397e37e2b563a1d3f5c8b528b75334aff073ee19564e455022b8cd62",
+      "calculator": {
+        "id": "synthetic.calculator.qos.late_delivery_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.late-delivery",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "2c59dcb34a8b4037a163c97dbfb2124f665642a60c21e1159bcb51ad12adeeaa",
+      "predicate_digest": "3ae029b574b6e0b2453c38808c1650c758caf9773d53dca3f40fdd28a7505a12",
+      "capability_digest": "1276e4460ae146204c0a6cc480bd78b06d20cc125d40f5a6856c3fb858731ccd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.late_delivery_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdcp-reorder-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdcp-reorder-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "8d53728cb3430b2c9d88446596c2571ee69d15a4c0969590b6f0a1af5b22d56b",
+      "predicate_digest": "42062a347ae46511a8f42b0f938e025a4bef9af807689f1fa87e421c3e82f062",
+      "capability_digest": "5d6e6313a29228b8bf48ee138de5ea7e634cab3edab6ea31a9b5f5438ef71822",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdcp_reorder_delay_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdcp-reorder-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "d4ae1fdbf0e6150ee297466b3bf23c1085255574774fa72245cc23a59a4bee8a",
+      "predicate_digest": "192e6cf7d4dcea0dbe828837a9a867c9d615da17546b9e128ea54fb07a35c8be",
+      "capability_digest": "e99df170dc01e14ddefd5b824fa3ba96bb54c022811f6d874aac4a4149a0ecaa",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdcp_reorder_delay_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdcp-reorder-delay",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "1c74b4ea5d528067917092d7b5b3efa73e42a6f55c4c86ae65dcab6fa2992feb",
+      "predicate_digest": "e413bbb5fe45c2b77cd4566e67ec70086ec1afec2116e29843feefd722977bd1",
+      "capability_digest": "a385a481e6f68dd57962eae5bd109cea5bf15aad3c3cfa73bbf274c307264018",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdcp_reorder_delay_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.duplication-overcount",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.duplication-overcount",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ff1252161a8ff68c8db0cfce282c2875e08de09b02d9a2d12772fdb8ae6e1b53",
+      "predicate_digest": "0b2647c5eed18a52efd59915fc18d00002ef73c39bd52cf2922ef018a2c90a87",
+      "capability_digest": "37d0c44041b5dbe652196c897888eed67e3371950d32a08479c1803284efbfdc",
+      "calculator": {
+        "id": "synthetic.calculator.qos.duplication_overcount_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.duplication-overcount",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "542104843f8032c64517de11edae96af249cfa81295ef9a2120534855ee8c831",
+      "predicate_digest": "94ff0b427519f67648d58ac241b90978d7bcc678573c21b5902f4dc5368e45f4",
+      "capability_digest": "037fe911482a917b0922e7fbd5287e4a97ef11f49ccf7d612452bf721b7bf839",
+      "calculator": {
+        "id": "synthetic.calculator.qos.duplication_overcount_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.duplication-overcount",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "fbddb8023b538691bd45a1b3dbd3d59f09257d6469c8e2cddd5a090dbdfadb7d",
+      "predicate_digest": "a210af8424ef52c8915e97adee937bd343bedc45f94ff0013bc11ccdaeb669a6",
+      "capability_digest": "a3391a5a12b6e8cc076a70fdadfd16309b4c7b79196388669f0e6636f8af0210",
+      "calculator": {
+        "id": "synthetic.calculator.qos.duplication_overcount_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.first-packet-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.first-packet-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "e7d34ccd0978ad574f75a82d6fe34dc54971c7dd00f2ae137fa6ea87db873bba",
+      "predicate_digest": "1212e1499d685f7114b90da7a9c233e40e8d3a1b12b6cb43a36e34e8b9eb9da3",
+      "capability_digest": "e1e787fe55fe9ad3c5b9d5dbcb2e95ef906318acb3316b562a3689ee2cc6bacd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.first_packet_service_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.first-packet-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "425aea4275d1c5a19ca0d28e26b3ba7ec22498cb3e13ce57a74a2dc310a7debf",
+      "predicate_digest": "bc8f15c84fd90eacc2a8bf77ff7142fdfb0c5d1e14e868771f47b682d844ed39",
+      "capability_digest": "d77ec5e058089b63beac1158ff14f5a22a7b9ca9f1ccc37f1078473b64826f62",
+      "calculator": {
+        "id": "synthetic.calculator.qos.first_packet_service_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.first-packet-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "ccede34bae9f7a6f9112176647852d11224ed8610a34a7c3a85dcdae14f7e5d3",
+      "predicate_digest": "73b6c3ffcdd5d9f87f23cddd669b0fde1a6a6c2c6c59d482d908e92ce93d2fc0",
+      "capability_digest": "46cf628358aaf7f2104c26d09cff1feb8c2490821dec0ac4fdf30d3479115564",
+      "calculator": {
+        "id": "synthetic.calculator.qos.first_packet_service_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "0eea19723e5ae46c65d0c33758f4f90116cb169656854afcea666109c0620a61",
+      "predicate_digest": "53a4d76ac2bc408624c9e679d11e3229f307cac2a579b95fa2f9e4f58413112e",
+      "capability_digest": "e25c3314a9ec2bac8eeb1612a127220ef17aecc5d1d5f1e44cfe8179d2d2be64",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdb_scope_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "8aaab648673a226112e0bb2dd4f545ca434e94aae54ceadd12d32a4859c3982f",
+      "predicate_digest": "2909beee3f8e10bf6d662badddc72f20fe16bdbf6cd8ccf1a2abb74172b60254",
+      "capability_digest": "0d54ba003c9dbe87fca828a9ef97aef3334712812abe82d82b5b1655a5478c2a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdb_scope_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-scope",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "9e2654fb69dc9f25005d21258dff24ffe01e17952a6d670de7c2ffcb73c166db",
+      "predicate_digest": "c9869e58d42a7bf81046c2802804b21f0ffe4055f70fd3d774e847f397c8cbc1",
+      "capability_digest": "e25c3314a9ec2bac8eeb1612a127220ef17aecc5d1d5f1e44cfe8179d2d2be64",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdb_scope_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.path-delay-split",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.path-delay-split",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "3afcc2966ec3699bb9abf554e98cc8280d93e091b69be9a29e2ed0bbb6f07b1a",
+      "predicate_digest": "fd4aca97a958b7e7b754a5d9a3835c73305d2dba7ff89931d80fbad7530dcda9",
+      "capability_digest": "f7a67d1fa65bf9edff0f293770eb30248e2c0d6bbd063faebbdb5e864fdb1b23",
+      "calculator": {
+        "id": "synthetic.calculator.qos.path_delay_split_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.path-delay-split",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "5632b50793e689b532ee1940b92cf37490e17f160e6412453afec1918a40c222",
+      "predicate_digest": "18e8e96ff492f78d80734a334e658245cabc3d0d110618bef2e09a9189d411f1",
+      "capability_digest": "9499424d28ce32fab335747aaf883a129f0d3882d67df1196c62def263bed595",
+      "calculator": {
+        "id": "synthetic.calculator.qos.path_delay_split_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.path-delay-split",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "7e78a5a293d5c730f3c509b406d606741903ee622b5599496932cb3b0ccebc67",
+      "predicate_digest": "2456ac5efa57c22e62f6392becc6004e9321054e7938d37f990558244079b2d8",
+      "capability_digest": "d9cae1215cb0568c9d3526bf19a3ae6796214f899feb7788c4e1240a3b76cdb2",
+      "calculator": {
+        "id": "synthetic.calculator.qos.path_delay_split_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.transport-class-treatment",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.transport-class-treatment",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "493050cd378471da286693dab8c68ea0e23241d7f0211eb38873cfc248b97a6e",
+      "predicate_digest": "5e3480f67d9a969046ae8ccfe7278379bd29d97df2ac8ed318bd0be003d5b612",
+      "capability_digest": "412407976b55fc39435d61004a93237f8b1ed5faf633966dac3fe4feb1e880b7",
+      "calculator": {
+        "id": "synthetic.calculator.qos.transport_class_treatment_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.transport-class-treatment",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "7d76cf47a512940b7bd5af620a5867737553a47d35d098b56298c8f381892e39",
+      "predicate_digest": "9725c505ebedaae770baa636c8b0066438bf16e1f87e4d5b40bb07219bcc7266",
+      "capability_digest": "cc7f15c4610cfe1bf397237383dc7d67a0e3da3db07ccd527790605ef0b20b47",
+      "calculator": {
+        "id": "synthetic.calculator.qos.transport_class_treatment_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.transport-class-treatment",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "bbbca4b8055499bb66ac07220217cd410eff447a9de9493cc3530a700bc92e88",
+      "predicate_digest": "1d11e5962b86161e7582945d4bd412e5a3c3b183dce2e6080cb34672d458b8d8",
+      "capability_digest": "916a598677b71ccee90c52ae30fe3bb88a17f2e5986f582e897359c75ba44c73",
+      "calculator": {
+        "id": "synthetic.calculator.qos.transport_class_treatment_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "a64866ade6a2440421cc5c2c2a83b2c1bc2b21e08cae0b7a9fa244b4f7e826d3",
+      "predicate_digest": "034df4f4fd84adcb7f87d4b70bd5b91c6e74d066ba26355ed0c567632cfacf7e",
+      "capability_digest": "a38248229490b6376a831cc5273a6a43e5d1c813ae03e91dde0bbb0bc9363ad0",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_rule_mismatch_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "3c4e4ffbac3f12b4c901e41c6065993a249540183d0feab997ea0d2ea8da8d64",
+      "predicate_digest": "4b04c78b3cc12a66796b2a7b49a19388720048501d2c46a88619e897410517c7",
+      "capability_digest": "2a6e0443bcc6430a75d23b93044d1cb23f9e5eac4d41feea59cebee9f2036e29",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_rule_mismatch_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-rule-mismatch",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "772cb561f568942e92dad62fc4d9314190e694202dc0db978bdccedf535292bf",
+      "predicate_digest": "89df441d4b57b6d0c672150a44bf8289b981be196855c979bc73d4495e0807d1",
+      "capability_digest": "c62bd46a7ac0761aad34e2ba7c8bfa6e254fa5aa5038d6b8a30dfeb27d0adb4d",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_rule_mismatch_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-packet-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-packet-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "476eb08226c67127e374aebfe6f9e727b80c78bbd8f3833b1995eb20e0793e1b",
+      "predicate_digest": "216bfef24ac80dee7503a9c39cf3dcc98eadca59c1ef79321567ec9bbd7e9c2b",
+      "capability_digest": "9cce383e136a5a7966e09ed83bf9f55b71f38444e06b08b1bc68e9ce2b052a9f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_packet_discard_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-packet-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "a07e7f2612614e98f7982c280e19d115b9131ca26a6335603a5322d28a50a744",
+      "predicate_digest": "d6b73542053db0ec023eb3ed40a9ecb8a6c42ee0735133e84cce11e2e7d504fc",
+      "capability_digest": "83874c6aa324cfeb3efa7c28a502e54ecad5037c922576036fe5457e299b60b3",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_packet_discard_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.upf-packet-discard",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "801245130bfea55f5e86ca1a36f9dc986f71183c3131f418255da851e50eef06",
+      "predicate_digest": "cd90786074a2a0ce3faebef091564a7f6361bc7f36e4e991b35180a49008053a",
+      "capability_digest": "74ab01004876a914f5f5f8a2ecc72ffa64c41af24f7b49c9ee81a0251e5cb254",
+      "calculator": {
+        "id": "synthetic.calculator.qos.upf_packet_discard_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rtt-oneway-confusion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rtt-oneway-confusion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "d96999a9cc88e3e62832e2701d494a358ec96dd012000d1ba95c9cd62f802fe3",
+      "predicate_digest": "ebfa880d63c1373417124bce6caf570a4b921ee909940ac1a42de76a40a15017",
+      "capability_digest": "e47e44335f10a03695c4028134b6e132c19431c00c2857a08a74e9c12bcbad6b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rtt_oneway_confusion_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rtt-oneway-confusion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "167ddfd33ac072f6f6c4d60e0eb1a0c170b6ffd1bc37175be268bb8d4caa9771",
+      "predicate_digest": "f8148c6cbcd57ed8b5aab04ca8df1b9983366298d81f0959f9aa727ce0b623d8",
+      "capability_digest": "1276e4460ae146204c0a6cc480bd78b06d20cc125d40f5a6856c3fb858731ccd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rtt_oneway_confusion_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rtt-oneway-confusion",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "bc8b019653a0167813253af7f3ca274761eac4d10b4ca22ce2125a150719ae3f",
+      "predicate_digest": "2bc10ce792f59d69a3bbb7c5bfca8833e32b379fda8aacb8fa24704620a0ea60",
+      "capability_digest": "9146f3512e49b69ad3772947cb210f2651f02956757b153e176ad18863fcaaaf",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rtt_oneway_confusion_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.clock-alignment-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.clock-alignment-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ecfd89923b4684155da5d15bede98672fefa0b604afb628078fca1499b8362ba",
+      "predicate_digest": "07a403ae1d5596c90016105445922d3da951061ca596b6d65b27f0c192b65209",
+      "capability_digest": "530ed6ca85f49deea0051af24ada7345a50901dc539e436caf9f74e4ee58b8e5",
+      "calculator": {
+        "id": "synthetic.calculator.qos.clock_alignment_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.clock-alignment-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "e8cd3afef592d2f364b64c58ec632315be6cf84467481010da9a96dece9af1a1",
+      "predicate_digest": "6c39fcfdd9a541bf34408e7daa4c9f7a2cf63d7b511ee91dbc7c392eead7794d",
+      "capability_digest": "1276e4460ae146204c0a6cc480bd78b06d20cc125d40f5a6856c3fb858731ccd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.clock_alignment_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.clock-alignment-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "9131a68efd833e426ba544c14144da6caa4a369bf398b9e71373006b647fbde1",
+      "predicate_digest": "201620336864c139c5697053f11a85f7245f914a7cf9faae9d503db934a083c7",
+      "capability_digest": "1276e4460ae146204c0a6cc480bd78b06d20cc125d40f5a6856c3fb858731ccd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.clock_alignment_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-variation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-variation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "c995f57c2ce8b7f157f4bb74d9965fe1e67e19c9d1cfd1937955e58ab736f1b1",
+      "predicate_digest": "485ef1ac1e1572cc1d30b1f460f53e953b22b335760da82ab1778391fe2a4ce1",
+      "capability_digest": "60cf3b93dcafdbf4472e4410eddc1e3c13a90ef740ded531f74668ac21c20b2f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_variation_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-variation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "2cb23ca75012983f4cde72840b9fbe84354696bd399e66d31b2aba8a1f7a4af3",
+      "predicate_digest": "da8e5b04e344516fe6d2972743c3918a8912672aea17f16a7d8cdcde6d0d9be4",
+      "capability_digest": "1276e4460ae146204c0a6cc480bd78b06d20cc125d40f5a6856c3fb858731ccd",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_variation_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-variation",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "89dbb845bd13cd45321a73cb79e02669bff14dc3252675a70b4426bc4008c1b4",
+      "predicate_digest": "b5f76b6c191f12254bae8ccb3ec1f5308f9bfbf03516d8628c74a42b73fb8c6e",
+      "capability_digest": "4dec35776cc21549eef4f5ba570b7856b811a30c2d3ff4b5a2ce9e1cfd5a666a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_variation_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "1f0b98a2269ad8710b4a8e0b43aa23dacce8ac576eb9ce9dba52cb591630d333",
+      "predicate_digest": "71ba6d22e183d2618d97d33bf754be4a48d03d29207d62fd5eeab96e0c42974e",
+      "capability_digest": "0d54ba003c9dbe87fca828a9ef97aef3334712812abe82d82b5b1655a5478c2a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_service_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "e35c74fd089c11348414b21b6e11e961b54a46cf9d30c70f76181f62d07aef23",
+      "predicate_digest": "8a531849427a7de69c501520e20ddd4d7be92bdd84377b6183d599014b1d02e7",
+      "capability_digest": "8ca8ce14defe229f99d03da984c6144b22e70084d7f017315491ee0466457bfc",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_service_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.delay-critical-service-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "cc4ace851307631f11832ee147e2563b57a37bcac21d2d8a3cfa7a2823b01dac",
+      "predicate_digest": "dad88155b6bda14078e2ec08198f5d3c9220ace3a43dc66851574e07166b0aa7",
+      "capability_digest": "ac9d99b4dab8e30bf089b60c96278ce769a7d5478cad01a4a7218fbd58f28458",
+      "calculator": {
+        "id": "synthetic.calculator.qos.delay_critical_service_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-geographic-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-geographic-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "af08c07df7fd694e6b48a511a0ad8e109ad42c4843b73bbaf440e1c80e1059ea",
+      "predicate_digest": "94469040a911c1867a8ba1a60cdebf59c299d20a24ccc00488e49b20606dab64",
+      "capability_digest": "fa1f79ec6b103f96bdb146440ff059a5bdf13633a8c0d17994ade1d76f01f392",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_geographic_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-geographic-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "14dd60795ae394fd824d41a163d3d4a31847830847f5c943d5888cdb69355579",
+      "predicate_digest": "afa2053b64fed5b4b81a064cd7ab880b7022a4e89c77bc67948bdb980f003b59",
+      "capability_digest": "c305eaf0616b96876db20102fae46f15bc17b6888dc88fd551e3e463df416a8f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_geographic_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-geographic-gap",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "0cbc1d8837388c9546d0d52c4780b518a492f7fa3af05d79beca3d296c7a5999",
+      "predicate_digest": "54882383237d5c945f1e30393a4859785e098a9b003708c74cd8518e5114ca59",
+      "capability_digest": "5e2e1fc525039a46e7dc21c42e61d8cd276184a92752fad5de1fd114e54884c1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_geographic_gap_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-mix-shift",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-mix-shift",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "b104ae37d367d2572fcb844575e077f312fa036c9765ae04828604ec3ce4e40a",
+      "predicate_digest": "417080c17c8ed05ec727aca058ea22f6fb80661243cad9c0756232e95ffed707",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_mix_shift_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-mix-shift",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "9f22e0037878df3cd85c05bdaacd4e04d27005ade361007552b4f883203afc5f",
+      "predicate_digest": "32eb2aa7bcdce021e0cce0cd0d2a7788c296d6c4984bcecc18e95cb6a16162fc",
+      "capability_digest": "4f53131a9b840b1da6442e143f3d0035a6a36bc98a405196da73b7a677a6ecef",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_mix_shift_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-mix-shift",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "ed4d72f6df9b4a2ce1844c3b3f1b2796ac0152b9610c1394dfbd98f7aa803e25",
+      "predicate_digest": "4aae6bbd1e961547a2e3de1a9a4944f2478fe187398f32427fb9b3628b00628b",
+      "capability_digest": "6f748bc8f95a500415d524cbb92dff8abcad7ecf1e60eeea57d5e0a6707a877f",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_mix_shift_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "da3eb611754535d0009823607b3a2dfecea39dd0e5f7891f6470c5b9935cfa6a",
+      "predicate_digest": "c71bf0c4272332199193b45cd478630d848db4fe234049acbe6f945d08a2fd34",
+      "capability_digest": "27a7284b6c333c3bbce6a216e9de7f6f9fb41288d9accc008a58b8029799191a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_denominator_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "c5844948137d1c84ae8dbbdf6e60729939e78e34e4d289dead4cc3905bd2ed80",
+      "predicate_digest": "6a9ab9c3f6bf64b959505a11f21b3f96f810a894da29eea46eb41e347c939be6",
+      "capability_digest": "27a7284b6c333c3bbce6a216e9de7f6f9fb41288d9accc008a58b8029799191a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_denominator_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.class-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "6adada9baa1df373d9b4db2fc318d4f8ec931a09f23831ea0a49881ff1fe0ca6",
+      "predicate_digest": "6fde4a72d7939bbb80136ac2212ad0efd45adddfa55f45255e79e81690d24bcc",
+      "capability_digest": "e26b97296814d811b8a6087a616549ce24bd7d9cacd71d13070408940be27684",
+      "calculator": {
+        "id": "synthetic.calculator.qos.class_denominator_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-exceedance",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.pdb-exceedance",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "05f25c90f7a3ea857ad328b57f9f9425fb49212252e7832ddfe28b4ecc29257f",
+      "predicate_digest": "0f52a9b48f905dc947da8a492a01248af0fd2d80a090e25c14cc1037b5d5f5c3",
+      "capability_digest": "0d54ba003c9dbe87fca828a9ef97aef3334712812abe82d82b5b1655a5478c2a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.pdb_exceedance_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "04be04433f8aab2128a0d97e91312c4a4f6e4372f61147c8e29bf3ede3d948c4",
+      "predicate_digest": "598bc9d14e9b15f69ae9a78ed9df583bac3000d2e309cf7834c84034db6afa1d",
+      "capability_digest": "f6d60d2e1a6a06122330bc885a4cbd56657d8ebcfc97cb93fbdc70fc904f84e4",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_denominator_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "c39bdd0e4defddd2c973c57acafbce592ca0248a634d66ebcf3cddaca75429e1",
+      "predicate_digest": "28011026f627b6719589189246e4791c9c9070303bbf74a99875bcb1e58336c0",
+      "capability_digest": "ccb4db1ff5fa1e322997bee450f6b894f5b24a9f309fbe37a5a2f7c5115e1391",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_denominator_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.rate-denominator",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "58f80c2cbc6f8bc1cb10226118c0bbe37c3a2e2d67bc55756dc1aae6b806b21d",
+      "predicate_digest": "5d1d5d59589b487c49946d7963d56f049a94dc9d43d84c39dd4777ccfd7a7af3",
+      "capability_digest": "b78937c9cd0848509eb36137daf7fb40639ad8e27ab617b4cfd2b9e6a5efa191",
+      "calculator": {
+        "id": "synthetic.calculator.qos.rate_denominator_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.tail-statistic-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.tail-statistic-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "f6ea7b41aa4bcdd24e1acdfcfd7c670a2396f126fe8e49fbeffbd30c27d197ff",
+      "predicate_digest": "533add57f276dd84e956e18b20067f4c5e817c6db1b05e7cdfccf832759b315b",
+      "capability_digest": "e47e44335f10a03695c4028134b6e132c19431c00c2857a08a74e9c12bcbad6b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.tail_statistic_mix_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.tail-statistic-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "f543047a8606a9af3f27cf70b1556272b017c36900c9a73dd17df23b977e5d85",
+      "predicate_digest": "40d4b098da024a765178e834ec00502965a76e4c4b3c6582a49af17dd6f969ae",
+      "capability_digest": "e47e44335f10a03695c4028134b6e132c19431c00c2857a08a74e9c12bcbad6b",
+      "calculator": {
+        "id": "synthetic.calculator.qos.tail_statistic_mix_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.tail-statistic-mix",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "f6fbe9aad12455d5e06d69d2e23be6827f77bf682ef120eb1f2a955832decf7a",
+      "predicate_digest": "78ef569acac57e183313762ca71095e5f1fc3e7878c68ab7e771db997bc236fb",
+      "capability_digest": "83d3949a5fffc20d3343f5274332f177acbc3a78486d402547a2f9d68591f84c",
+      "calculator": {
+        "id": "synthetic.calculator.qos.tail_statistic_mix_discriminator",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.deadline-accounting",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.deadline-accounting",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "ff9926e4761f8b5256681edcfc7bed58ddf805432f65deca7b87338a8462f8c8",
+      "predicate_digest": "adad78cee87f765088995e99d4cc94b0e0a90f8bac19ec9dca10ba5b0a7217e7",
+      "capability_digest": "e25c3314a9ec2bac8eeb1612a127220ef17aecc5d1d5f1e44cfe8179d2d2be64",
+      "calculator": {
+        "id": "synthetic.calculator.qos.deadline_accounting_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.deadline-accounting",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "cd6482dd52ad75e105944885a20ed9b54dcee7b8fc5222e193c1bfb9e11e5078",
+      "predicate_digest": "41d9ee88549df59c7694bd8d949de83681200b4ac718ec1d7fcbc1fea5629986",
+      "capability_digest": "0d54ba003c9dbe87fca828a9ef97aef3334712812abe82d82b5b1655a5478c2a",
+      "calculator": {
+        "id": "synthetic.calculator.qos.deadline_accounting_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.deadline-accounting",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "46c128e86d76f39071b90e22f829970e49f1e8b3b0dc8dff336a7907ba867135",
+      "predicate_digest": "931c9e291fc3cbeeb40e7ff6be5d1bb27325eef355fa7208f2669e5bcdb90a96",
+      "capability_digest": "1f8490702f4569402eaa30d6b6e5f0ab755ee5f91f89e58f9f58ea5da0851c18",
+      "calculator": {
+        "id": "synthetic.calculator.qos.deadline_accounting_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "d64ef88ff06b9fdc4020d7da4f3d365924e7938e950d6e6ef2f3e048f39e4bc7"
+}

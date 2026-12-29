@@ -142,7 +142,7 @@ def load_pilot_contracts(pack_path, binding_path, catalog_path):
 def _validate_definition(definition, overlay, packs, routes, catalog, *,
                          definition_version=VERSION, definition_schema='calculation-definition',
                          target_map=TARGETS, required_map=REQUIRED, metrics=METRICS, fields=FIELDS,
-                         calculator_prefix=CALC_PREFIX):
+                         calculator_prefix=CALC_PREFIX,source_prefix=PREFIX):
     validate_data(definition, definition_schema)
     if definition['version'] != definition_version or definition['catalog'] != {
             'id':catalog['catalog_id'],'version':catalog['version']}:
@@ -171,7 +171,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
                 or mappings[(uid,eid)]['harness_recipe']!=t['calculator']):
             raise PackError(f'Exact calculation target, predicate, capability or recipe mismatch: {uid}/{eid}')
         required = {_key(s) for s in route['source_contracts']}
-        expected = {(PREFIX+s,VERSION) for s in required_map[calc]}
+        expected = {(source_prefix+s,VERSION) for s in required_map[calc]}
         if required != expected:
             raise PackError(f'Calculator source contracts differ from route: {uid}/{eid}')
         used |= required
@@ -183,7 +183,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
     for k,s in declared.items():
         if s['contract_digest'] != _digest(sources[k]):
             raise PackError('Calculation source contract digest mismatch')
-        code=k[0].removeprefix(PREFIX)
+        code=k[0].removeprefix(source_prefix)
         expected={'synthetic.calc.'+code+'.'+field:spec[0] for field,spec in fields[code].items()}
         actual={f['id']:f['unit'] for f in source_mappings[k]['native_fields']}
         if actual != expected:
@@ -193,7 +193,7 @@ def _validate_definition(definition, overlay, packs, routes, catalog, *,
 
 class QualifiedBins:
     """Exact fixed closed comparison windows; bins are disjoint [start,end)."""
-    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot', *, direction='DL'):
+    def __init__(self, snapshot, plan, definition, declared, fields=FIELDS, snapshot_schema='calculation-snapshot', *, direction='DL',source_prefix=PREFIX,comparison=True):
         self.fields=fields
         validate_data(snapshot,snapshot_schema)
         if (snapshot['plan_digest']!=plan['plan_digest'] or snapshot['definition_digest']!=_digest(definition)
@@ -207,12 +207,17 @@ class QualifiedBins:
         self.as_of = _stamp(plan['as_of'])
         self.criteria = definition['criteria']['values']
         start,end = (_stamp(self.scope['window_'+k]) for k in ('start','end'))
-        before,after = (_stamp(self.scope['baseline_'+k]) for k in ('start','end'))
-        if after > start or (end-start)!=(after-before):
-            raise PackError('Current and baseline windows must be disjoint, ordered and equal duration')
+        phases=[('current',start,end)]
+        if comparison:
+            before,after = (_stamp(self.scope['baseline_'+k]) for k in ('start','end'))
+            if after > start or (end-start)!=(after-before):
+                raise PackError('Current and baseline windows must be disjoint, ordered and equal duration')
+            phases.append(('baseline',before,after))
+        elif set(self.scope)!={'session_token','window_start','window_end','direction'}:
+            raise PackError('Session calculation requires the exact historical session scope')
         self.bins = {}
         step = timedelta(seconds=self.criteria['bin_seconds'])
-        for phase,s,e in [('current',start,end),('baseline',before,after)]:
+        for phase,s,e in phases:
             if (e-s)%step or not 0<(e-s)//step<=288:
                 raise PackError('Window must partition exactly into 1–288 complete fixed bins')
             self.bins[phase] = [(s+step*i,s+step*(i+1)) for i in range((e-s)//step)]
@@ -228,13 +233,13 @@ class QualifiedBins:
             if source['trace_token'] in seen_traces:
                 raise PackError('Duplicate source trace token; source lineage must be explicit')
             seen_traces.add(source['trace_token'])
-            code=k[0].removeprefix(PREFIX)
+            code=k[0].removeprefix(source_prefix)
             self.sources[k]=source
             records={}
             self.records[code]=records
             for record in source['records']:
                 phase=record['phase']; pair=(_stamp(record['start']),_stamp(record['end']))
-                if pair not in self.bins[phase] or (phase,pair) in records:
+                if phase not in self.bins or pair not in self.bins[phase] or (phase,pair) in records:
                     raise PackError('Unexpected, overlapping or duplicate source bin')
                 records[phase,pair]=record
                 for field,datum in record['values'].items():
@@ -436,6 +441,13 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version')=='0.45.1':
+        from .qos_session_calculation import FAMILY
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
+    if isinstance(definition,dict) and definition.get('version')=='0.45.0':
+        from .calculation_v072 import R
+        from .qos_calculation import family_for
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family_for(R,packs,overlay['context']['technology']))
     if isinstance(definition,dict) and definition.get('version')=='0.44.0':
         from .calculation_v071 import R
         from .qos_calculation import family_for
@@ -576,12 +588,12 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
 def _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,*,
                       definition_version=VERSION,definition_schema='calculation-definition',snapshot_schema='calculation-snapshot',
                       target_map=TARGETS,required_map=REQUIRED,metrics=METRICS,fields=FIELDS,calculators=CALCULATORS,
-                      calculator_prefix=CALC_PREFIX,direction='DL'):
+                      calculator_prefix=CALC_PREFIX,direction='DL',source_prefix=PREFIX,comparison=True):
     targets,declared=_validate_definition(definition,overlay,packs,routes,catalog,
         definition_version=definition_version,definition_schema=definition_schema,target_map=target_map,
-        required_map=required_map,metrics=metrics,fields=fields,calculator_prefix=calculator_prefix)
+        required_map=required_map,metrics=metrics,fields=fields,calculator_prefix=calculator_prefix,source_prefix=source_prefix)
     plan=compile_plan(overlay,request,packs,routes)
-    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema,direction=direction)
+    bins=QualifiedBins(snapshot,plan,definition,declared,fields,snapshot_schema,direction=direction,source_prefix=source_prefix,comparison=comparison)
     definition_digest=_digest(definition)
     snapshot_digest=_digest(snapshot)
     run_token='synthetic-calculation-'+_digest({'definition':definition_digest,'snapshot':snapshot_digest,'plan':plan['plan_digest']})
