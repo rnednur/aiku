@@ -444,7 +444,7 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     if isinstance(definition,dict) and definition.get('version')=='0.60.1':
         from .mc_session_calculation import FAMILY
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**FAMILY)
-    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(59,60)):
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(59,61)):
         from importlib import import_module
         release=int(definition['version'].split('.')[1])+27
         R=import_module(f'aiku.calculation_v{release:03}').R

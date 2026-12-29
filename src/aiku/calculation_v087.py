@@ -1,0 +1,43 @@
+"""SCG configuration, access, failure, change, release, and recovery."""
+from .mc_calculation import *
+from .calculation_v086 import R as previous
+R=Registry(87,previous)
+register(R,'scg-config-failure',
+ (Q('mclink:scg_config_applicable'),F('rrc:scg_configuration_failure')),
+ (Q('cap:ue_capability_matched'),Q('conf:configuration_matched'),F('rrc:scg_configuration_failure')),
+ (X('measurement:missing_completion'),X('rach:pscell_access_failure'),X('rrc:ordinary_release')))
+register(R,'scg-ra-failure',
+ (Q('mclink:secondary_access_context'),F('rach:scg_access_failed'),F('rrc:scg_failure_report')),
+ (F('rach:scg_access_failed'),Q('rrc:failure_stage_matched'),Q('sync:target_timing_verified')),
+ (X('mclink:mcg_or_initial_access'),X('measurement:collection_gap'),X('rach:pending_opportunity')))
+register(R,'scg-rlf',
+ (Q('mclink:scg_context'),F('rlm:secondary_link_failure'),Q('rrc:failure_type_verified')),
+ (Q('mclink:leg_state_matched'),F('rrc:secondary_failure_report'),Q('flow:delivery_followup_known')),
+ (X('beam:unrelated_beam_event'),X('mclink:normal_release'),X('measurement:unobserved_service'),X('rlm:mcg_rlf')))
+register(R,'scg-rlc-exhaustion',
+ (Q('mclink:secondary_leg_matched'),F('rlc:am_max_retx_indication')),
+ (Q('mclink:secondary_leg_matched'),Q('paths:bearer_recovery_matched'),F('rrc:rlc_failure_type')),
+ (X('hproc:harq_inferred_limit'),X('mclink:mcg_entity'),X('rlc:unrelated_or_um')))
+register(R,'scg-intentional-release',
+ (Q('mclink:scg_removal_observed'),F('rrc:intended_release_cause')),
+ (Q('proc:release_procedure_matched'),F('rrc:intended_release_cause'),Q('service:service_followup_known')),
+ (X('mclink:prior_scg_failure'),X('measurement:incomplete_trace'),X('mob:transfer_to_other_node'),X('rlm:explicit_rlf')))
+register(R,'scg-change-failure',
+ (Q('mclink:secondary_change_initiated'),Q('mob:target_change_matched'),F('proc:required_change_completed',1,0)),
+ (F('proc:required_change_completed',1,0),Q('rach:applicable_access_outcome_known'),Q('rrc:reconfiguration_outcome_known')),
+ (X('measurement:missing_outcome'),X('mob:mcg_handover_or_readd'),X('rrc:cancelled_conditional_change')))
+register(R,'scg-churn',
+ (Q('demand:active_demand'),Q('mob:comparable_mobility'),High('mclink:transition_interrupted_windows','mclink:eligible_windows')),
+ (Q('proc:distinct_transition_history'),High('flow:transition_delivery_gap','mclink:eligible_windows')),
+ (X('core:unrelated_core'),X('demand:intentional_inactivity'),X('measurement:duplicate_or_censored'),X('mob:expected_mobility')))
+register(R,'scg-activation-gap',
+ (Q('demand:expected_activity'),F('mclink:scg_active',1,0)),
+ (Q('ctrl:applicable_activation_control'),F('mclink:scg_active',1,0)),
+ (X('cap:unsupported_activation'),X('conf:intentional_power_saving'),X('demand:no_demand'),X('mclink:scell_state_only')))
+register(R,'scg-active-no-data',
+ (Q('mclink:scg_leg_active'),Low('flow:unique_scg_payload','demand:eligible_scg_payload','bytes',normal=1000,active=100,total=1000)))
+register(R,'mcg-failure-secondary-survives',
+ (F('rlm:master_link_failure'),Q('mclink:secondary_context_available'),Q('rrc:master_failure_context')),
+ (F('rrc:master_failure_recovery'),Q('mclink:secondary_context_available'),Q('flow:leg_delivery_known')),
+ (X('cap:unsupported_recovery'),X('measurement:unproven_payload_routing'),X('paths:unmatched_bearer'),X('rlm:total_or_simultaneous_failure')))
+FAMILY=R.family
