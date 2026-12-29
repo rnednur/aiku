@@ -593,3 +593,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.113 — Change assessment, counterfactuals and causal uncertainty
 
 [10 additional hypotheses](docs/evidence-calculation-v113.md) add 40 required routes. Temporal: **240/320 (75.0%)**, 60/80 hypotheses; overall **3,255/3,671 (88.7%)**, 810/914 complete hypotheses and 2380 distinct calculator IDs. Synthetic and read-only.
+
+### v0.114 — Forecasts, warning validation and time-held-out testing
+
+[10 additional hypotheses](docs/evidence-calculation-v114.md) add 40 required routes. Temporal: **280/320 (87.5%)**, 70/80 hypotheses; overall **3,295/3,671 (89.8%)**, 820/914 complete hypotheses and 2411 distinct calculator IDs. Synthetic and read-only.

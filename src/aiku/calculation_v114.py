@@ -1,0 +1,45 @@
+"""Forecasts, warning validation and time-held-out testing."""
+from .temporal_calculation import *
+from .calculation_v113 import R as previous
+R=Registry(114,previous)
+temporal_register(R,'service-risk-forecast','forecast',
+ (Q('comparison:approved_reference_forecast'),Q('service:qualified_event_definition'),FractionRise('forecast:current_probability','forecast:reference_probability'),),
+ (),
+ ())
+temporal_register(R,'capacity-breach-forecast','forecast',
+ (Q('budget:defined_capacity_criterion'),Q('demand:matched_trajectory'),FractionRise('forecast:current_breach_probability','forecast:reference_breach_probability'),),
+ (Q('comparison:independent_calibration'),Q('budget:defined_capacity_criterion'),Q('demand:matched_trajectory'),FractionRise('forecast:current_breach_probability','forecast:reference_breach_probability'),),
+ (X('forecast:stale_inputs_or_out_of_domain'),X('measurement:denominator_or_horizon_mismatch'),))
+temporal_register(R,'forecast-calibration-gap','forecast',
+ (Calibration('forecast','comparison'),),
+ (Q('exposure:matured_holdout_population'),Calibration('forecast','comparison'),),
+ (X('forecast:leakage'),X('measurement:incomplete_outcome_or_selection'),))
+temporal_register(R,'forecast-baseline-skill-gap','forecast',
+ (Skill('forecast','comparison'),),
+ (Q('temporal:rolling_origin_holdout_matched'),Skill('forecast','comparison'),),
+ (X('forecast:unfair_baseline_or_leakage'),X('measurement:different_target_or_immature_outcome'),))
+temporal_register(R,'forecast-drift','forecast',
+ (Q('temporal:matured_later_holdout'),FractionRise('forecast:later_brier_loss','forecast:reference_brier_loss'),),
+ (Q('comparison:prespecified_reference'),Q('measurement:independent_matured_outcome'),FractionRise('forecast:later_brier_loss','forecast:reference_brier_loss'),),
+ (X('forecast:horizon_or_metric_change'),X('measurement:delayed_outcomes'),X('temporal:expected_seasonal_shift'),))
+temporal_register(R,'forecast-horizon-gap','forecast',
+ (ForecastHorizon('forecast','temporal'),),
+ (Q('temporal:independent_horizon_contract_matched'),ForecastHorizon('forecast','measurement'),),
+ (X('forecast:actual_bad_forecast'),X('measurement:immature_outcome'),X('sync:event_time_error'),))
+temporal_register(R,'forecast-leakage','forecast',
+ (Leakage('forecast','comparison'),),
+ (Q('trace:independent_time_split_lineage'),Leakage('forecast','comparison'),),
+ (X('forecast:legitimate_historical_feature'),X('measurement:independent_blocked_evaluation'),))
+temporal_register(R,'early-warning-false-negative','forecast',
+ (Q('trigger:complete_warning_ledger'),WarningError('forecast','service',True),),
+ (Q('temporal:matured_horizon'),WarningError('trigger','service',True),),
+ (X('exposure:unmonitored_scope'),X('forecast:unavailable_prediction_or_wrong_target'),X('trigger:threshold_or_horizon_mismatch'),))
+temporal_register(R,'early-warning-false-positive','forecast',
+ (Q('trigger:complete_warning_ledger'),WarningError('forecast','service'),),
+ (Q('temporal:matured_horizon'),WarningError('trigger','service'),),
+ (X('change:preventive_intervention'),X('exposure:incomplete_followup'),X('feedback:outcome_unresolved'),))
+temporal_register(R,'warning-outcome-censoring','forecast',
+ (Q('forecast:warning_target_matched'),Q('trigger:warning_ledger_matched'),Low('feedback:observed_targets','feedback:eligible_targets'),),
+ (Q('change:effective_intervention_context'),Q('temporal:target_window_matched'),Low('measurement:observed_targets','measurement:eligible_targets'),),
+ (X('feedback:fully_observed_outcome'),X('forecast:incompatible_target'),X('measurement:unknown_coverage_status'),))
+FAMILY=R.family
