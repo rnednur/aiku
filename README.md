@@ -405,3 +405,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.66 — NR HARQ Cohort normalization, trace integrity and prediction residuals (HARQ complete)
 
 [6 additional hypotheses](docs/evidence-calculation-v066.md) add 24 required routes. HARQ: **224/224 (100.0%)**, 56/56 hypotheses; overall **1,495/3,671 (40.7%)**, 370/914 complete hypotheses and 1050 distinct calculator IDs. Synthetic and read-only.
+
+### v0.67 — QoS Class identity, bearer mapping and GBR admission
+
+[10 additional hypotheses](docs/evidence-calculation-v067.md) add 40 required routes. QoS: **40/216 (18.5%)**, 10/54 hypotheses; overall **1,535/3,671 (41.8%)**, 380/914 complete hypotheses and 1081 distinct calculator IDs. Synthetic and read-only.
