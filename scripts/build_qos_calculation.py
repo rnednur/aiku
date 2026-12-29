@@ -26,9 +26,11 @@ def schemas(release):
         elif k in ('bin_seconds','min_events','min_crossings'):props[k]={'type':'integer','minimum':1,'maximum':86400}
         else:props[k]={'type':'number','exclusiveMinimum':0,'maximum':10000000}
     v['required']=list(props);v['properties']=props;base['properties']['targets']['maxItems']=216
+    base['properties']['sources']['maxItems']=max(34,len(r.fields))
     path=d/('calculation-definition-v'+str(release).zfill(3)+'.schema.json');path.write_text(json.dumps(base,indent=2)+'\n')
     base=json.loads((d/'calculation-snapshot-v046.schema.json').read_text());base['$id']='urn:aiku:0.'+str(release)+':calculation-snapshot'
     base['properties']['context']['properties']['technology']={'enum':['NR','LTE']}
+    base['properties']['sources']['maxItems']=max(34,len(r.fields))
     base['properties']['sources']['items']['properties']['records']['items']['properties']['values']['maxProperties']=max(1024,max(map(len,r.fields.values())))
     (d/('calculation-snapshot-v'+str(release).zfill(3)+'.schema.json')).write_text(json.dumps(base,indent=2)+'\n')
 def build_context(release,technology):

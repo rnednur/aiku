@@ -421,3 +421,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.70 — QoS Packet outcomes, mobility continuity and boundary-specific delay
 
 [10 additional hypotheses](docs/evidence-calculation-v070.md) add 40 required routes. QoS: **160/216 (74.1%)**, 40/54 hypotheses; overall **1,655/3,671 (45.1%)**, 410/914 complete hypotheses and 1171 distinct calculator IDs. Synthetic and read-only.
+
+### v0.71 — QoS UPF accounting, timing integrity, LTE cohorts and class normalization
+
+[10 additional hypotheses](docs/evidence-calculation-v071.md) add 40 required routes. QoS: **200/216 (92.6%)**, 50/54 hypotheses; overall **1,695/3,671 (46.2%)**, 420/914 complete hypotheses and 1201 distinct calculator IDs. Synthetic and read-only.
