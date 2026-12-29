@@ -80,7 +80,7 @@ def build_context(release,technology):
         if scenario.startswith('positive'):
             for t in report['traces']:
                 if t['state']!='supported':raise PackError('Positive predicate did not support: '+str(t['unit_id'])+'/'+t['evidence_id']+' '+t['reason'])
-        store=scenario.startswith('positive')
+        store=release==79 and scenario.startswith('positive')
         manifest[scenario]={'digest':_digest(snap),'snapshot_id':snap['snapshot_id'],'direction':direction,'technology':technology,'stored':store}
         if store:outputs[scenario+'.json']=snap
         summary[scenario]={'direction':direction,'fully_supported':supported,'predicate_states':{t['unit_id']+'/'+t['evidence_id']:t['state'] for t in report['traces']},

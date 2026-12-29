@@ -457,3 +457,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.79 — Fronthaul, F1, synchronization and shared links
 
 [10 additional hypotheses](docs/evidence-calculation-v079.md) add 40 required routes. Transport/core: **40/264 (15.2%)**, 10/66 hypotheses; overall **1,967/3,671 (53.6%)**, 488/914 complete hypotheses and 1407 distinct calculator IDs. Synthetic and read-only.
+
+### v0.80 — Transport queues, policy, loss and service quality
+
+[10 additional hypotheses](docs/evidence-calculation-v080.md) add 40 required routes. Transport/core: **80/264 (30.3%)**, 20/66 hypotheses; overall **2,007/3,671 (54.7%)**, 498/914 complete hypotheses and 1437 distinct calculator IDs. Synthetic and read-only.
