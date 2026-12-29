@@ -445,7 +445,7 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
         from .temporal_session_calculation import family
         kind={'0.82.1': 'silent', '0.82.2': 'cohort', '0.83.1': 'flapping'}[definition['version']]
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family(kind))
-    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(81,84)):
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(81,85)):
         from importlib import import_module
         from .qos_calculation import family_for
         release=int(definition['version'].split('.')[1])+27

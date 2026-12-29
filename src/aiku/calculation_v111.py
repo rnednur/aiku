@@ -1,0 +1,45 @@
+"""Traffic, busy-hour capacity and calendar patterns."""
+from .temporal_calculation import *
+from .calculation_v110 import R as previous
+R=Registry(111,previous)
+temporal_register(R,'busy-hour-capacity-gap','service',
+ (Q('temporal:recurring_peak_windows'),Q('demand:active_backlog'),Pressure('budget:used','budget:usable'),High('service:peak_failed_tests','service:eligible_tests'),),
+ (Q('rf:resource_rf_context_matched'),Pressure('budget:used','budget:usable'),Drop('flow:delivered_bps','flow:reference_bps','fwa_rate'),),
+ (X('demand:inactive_demand'),X('measurement:cohort_mix'),X('paths:transport_limit'),X('qclass:rate_cap'),X('wifi:local_bottleneck'),))
+temporal_register(R,'capacity-headroom-erosion','service',
+ (Q('demand:active_demand_matched'),Q('temporal:repeated_windows'),Drop('budget:free_resource','budget:reference_free_resource','prb'),),
+ (Q('flow:active_delivery'),Q('sched:allocation_context_matched'),Drop('budget:free_resource','budget:reference_free_resource','prb'),),
+ (X('budget:denominator_change'),X('conf:configured_resource_change'),X('measurement:sparse_support'),X('policy:intended_reserve_change'),))
+temporal_register(R,'quiet-hour-degradation','service',
+ (Q('temporal:matched_quiet_windows'),Q('demand:low_active_demand_verified'),High('service:failed_tests','service:eligible_tests'),),
+ (Q('access:qualified_attempts'),Q('alarms:fault_context_matched'),Q('conf:config_context_matched'),F('paths:independent_nondemand_limit'),),
+ (X('demand:incorrect_low_demand'),X('measurement:insufficient_attempts'),X('temporal:calendar_mismatch'),))
+temporal_register(R,'diurnal-demand-shift','service',
+ (Q('temporal:matched_independent_days'),Gap('demand:current_peak_bps','demand:reference_peak_bps','fwa_rate'),),
+ (Q('exposure:matched_eligible_population'),Q('budget:matched_resource_scope'),Gap('demand:current_peak_bps','demand:reference_peak_bps','fwa_rate'),),
+ (X('alarms:outage_displacement'),X('change:changed_config'),X('temporal:holiday_or_calendar_mismatch'),))
+temporal_register(R,'weekday-weekend-shift','service',
+ (Q('temporal:matched_calendar_strata'),FractionGap('service:weekday_success','comparison:weekend_success'),),
+ (Q('exposure:common_support'),Q('temporal:matched_calendar_strata'),FractionGap('service:weekday_success','service:weekend_success'),),
+ (X('change:topology_change'),X('measurement:selective_reporting'),X('temporal:holiday_event_exception'),))
+temporal_register(R,'seasonal-baseline-drift','service',
+ (Q('temporal:matched_season_classes'),FractionGap('comparison:current_season_success','comparison:reference_season_success'),),
+ (Q('demand:matched_long_window_demand'),Q('temporal:matched_season_classes'),FractionGap('service:current_season_success','service:reference_season_success'),),
+ (X('change:untracked_config_change'),X('comparison:contaminated_baseline'),X('measurement:permanent_trend_or_metric_change'),))
+temporal_register(R,'event-demand-surge','service',
+ (Q('temporal:documented_event_window'),Q('budget:matched_resource_scope'),Gap('demand:current_bps','demand:reference_bps','fwa_rate'),),
+ (Q('exposure:independent_eligible_population'),Q('budget:matched_resource_scope'),Gap('demand:current_bps','demand:reference_bps','fwa_rate'),),
+ (X('alarms:unrelated_outage'),X('change:topology_change'),X('temporal:ordinary_seasonality_or_assumed_attendance'),))
+temporal_register(R,'business-residential-shift','service',
+ (Q('geoqual:zone_class_matched'),Q('exposure:matched_population'),FractionGap('demand:business_share','demand:reference_business_share'),),
+ (Q('budget:matched_load_scope'),Q('exposure:matched_population'),FractionGap('demand:business_share','demand:reference_business_share'),),
+ (X('alarms:outage_redistribution'),X('geoqual:overlapping_zones'),X('measurement:reporting_gap'),))
+temporal_register(R,'load-displacement','service',
+ (Q('temporal:matched_before_after'),Q('exposure:eligible_demand_matched'),Drop('demand:source_bps','demand:source_reference_bps','fwa_rate'),Increase('demand:neighbor_bps','demand:neighbor_reference_bps','fwa_rate'),),
+ (Q('dep:connected_scope_matched'),Q('mob:aggregate_redistribution_verified'),F('service:opposing_load_shift_observed'),),
+ (X('exposure:independent_demand_rise'),X('measurement:censored_reporting'),X('temporal:ordinary_diurnal_migration'),))
+temporal_register(R,'fwa-home-time-degradation','service',
+ (Q('fwa:matched_premise_cohort'),Q('temporal:repeated_use_windows'),High('service:failed_tests','service:eligible_tests'),),
+ (Q('fwa:matched_premise_cohort'),Q('paths:wan_boundary_matched'),Q('wifi:local_link_context_matched'),High('service:failed_tests','service:eligible_tests'),),
+ (X('demand:inactive_demand'),X('exposure:seasonal_selection'),X('fwa:gateway_mix'),X('measurement:wan_local_boundary_confusion'),))
+FAMILY=R.family

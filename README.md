@@ -581,3 +581,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.110 — Interruption, alarm lifecycle and recovery
 
 [10 additional hypotheses](docs/evidence-calculation-v110.md) add 40 required routes. Temporal: **120/320 (37.5%)**, 30/80 hypotheses; overall **3,135/3,671 (85.4%)**, 780/914 complete hypotheses and 2289 distinct calculator IDs. Synthetic and read-only.
+
+### v0.111 — Traffic, busy-hour capacity and calendar patterns
+
+[10 additional hypotheses](docs/evidence-calculation-v111.md) add 40 required routes. Temporal: **160/320 (50.0%)**, 40/80 hypotheses; overall **3,175/3,671 (86.5%)**, 790/914 complete hypotheses and 2319 distinct calculator IDs. Synthetic and read-only.
