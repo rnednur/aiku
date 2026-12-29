@@ -449,3 +449,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.77 — IMS voice Fallback, call continuity and measurement integrity
 
 [10 additional hypotheses](docs/evidence-calculation-v077.md) add 40 required routes. IMS voice: **200/216 (92.6%)**, 50/54 hypotheses; overall **1,911/3,671 (52.1%)**, 474/914 complete hypotheses and 1364 distinct calculator IDs. Synthetic and read-only.
+
+### v0.78 — IMS voice Cohort, recurrence and cross-domain ambiguity (IMS route inventory complete)
+
+[4 additional hypotheses](docs/evidence-calculation-v078.md) add 16 required routes. IMS voice: **216/216 (100.0%)**, 54/54 hypotheses; overall **1,927/3,671 (52.5%)**, 478/914 complete hypotheses and 1376 distinct calculator IDs. Synthetic and read-only.
