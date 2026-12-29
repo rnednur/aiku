@@ -1,0 +1,44 @@
+"""Temporal data quality, alignment and measurement integrity."""
+from .temporal_calculation import *
+R=Registry(108)
+temporal_register(R,'event-time-gap','measurement',
+ (Q('measurement:event_lineage_matched'),Above('sync:ingestion_event_offset','temporal:allowed_offset','ms'),),
+ (Q('measurement:event_lineage_matched'),Above('sync:ingestion_event_offset','sync:reference_allowed_offset','ms'),),
+ (X('service:actual_delayed_response'),X('sync:clock_error_unresolved'),X('temporal:late_record_unresolved'),))
+temporal_register(R,'clock-jump-gap','measurement',
+ (Q('temporal:matched_event_order'),Above('sync:clock_discontinuity_ms','sync:allowed_uncertainty_ms','ms'),),
+ (Q('measurement:independent_time_quality'),Above('sync:clock_discontinuity_ms','sync:allowed_uncertainty_ms','ms'),),
+ (X('measurement:delayed_delivery'),X('sync:real_async_processing'),X('temporal:unbounded_timing_error'),))
+temporal_register(R,'late-window-gap','measurement',
+ (Q('measurement:late_arrivals_verified'),FractionGap('temporal:first_report_rate','temporal:matured_rate'),),
+ (Q('measurement:late_arrivals_verified'),FractionGap('temporal:first_report_rate','temporal:matured_rate'),),
+ (X('measurement:counter_reset_or_absent_telemetry'),X('sync:event_time_mismatch'),X('temporal:actual_service_change'),))
+temporal_register(R,'missing-telemetry-gap','measurement',
+ (Q('temporal:expected_reporting_matched'),F('measurement:missing_rendered_as_zero'),),
+ (Q('service:independent_boundary_observed'),F('measurement:missing_rendered_as_zero'),),
+ (X('demand:verified_inactive'),X('measurement:verified_true_zero'),))
+temporal_register(R,'counter-reset-gap','measurement',
+ (CounterDiscontinuity('measurement','temporal'),),
+ (Q('asset:wrap_or_reset_lifecycle_verified'),CounterDiscontinuity('measurement','measurement'),),
+ (X('measurement:actual_scope_swap_or_outage'),X('sync:incomparable_sampling_interval'),))
+temporal_register(R,'metric-revision-gap','measurement',
+ (Q('change:effective_definition_revision'),FractionGap('measurement:old_definition_rate','temporal:new_definition_rate'),),
+ (Q('comparison:compatible_reevaluation_verified'),FractionGap('measurement:old_definition_rate','measurement:new_definition_rate'),),
+ (X('change:actual_network_change'),X('measurement:counter_discontinuity'),))
+temporal_register(R,'timezone-calendar-gap','measurement',
+ (Q('sync:local_calendar_provenance'),FractionGap('temporal:unaligned_rate','temporal:aligned_rate'),),
+ (Q('measurement:independent_calendar_check'),FractionGap('temporal:unaligned_rate','temporal:aligned_rate'),),
+ (X('service:actual_daily_pattern_change'),X('sync:reporting_latency'),X('temporal:unresolved_repeated_hour'),))
+temporal_register(R,'aggregation-window-gap','service',
+ (WindowGap('measurement','temporal'),),
+ (Q('temporal:independently_supported_fine_window'),WindowGap('service','temporal'),),
+ (X('measurement:arbitrary_window_or_tiny_support'),X('temporal:ratio_averaging_bias'),))
+temporal_register(R,'ratio-aggregation-gap','measurement',
+ (Q('temporal:matched_eligible_windows'),WeightedRate('exposure','measurement'),),
+ (WeightedRate('exposure','measurement'),),
+ (X('exposure:intended_time_weighted_estimand'),X('measurement:incompatible_metric_revision'),))
+temporal_register(R,'exposure-time-denominator','measurement',
+ (Q('temporal:eligible_time_matched'),RatioMismatch('measurement:reported_events','measurement:reported_time','exposure:unique_events','exposure:eligible_time'),),
+ (RatioMismatch('measurement:reported_events','measurement:reported_time','exposure:unique_events','exposure:eligible_time'),),
+ (X('exposure:legitimate_alternate_estimand'),X('measurement:unknown_denominator'),X('temporal:overlapping_episodes'),))
+FAMILY=R.family
