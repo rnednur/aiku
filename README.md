@@ -413,3 +413,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.68 — QoS Rate guarantees, resource policy and queue pressure
 
 [10 additional hypotheses](docs/evidence-calculation-v068.md) add 40 required routes. QoS: **80/216 (37.0%)**, 20/54 hypotheses; overall **1,575/3,671 (42.9%)**, 390/914 complete hypotheses and 1111 distinct calculator IDs. Synthetic and read-only.
+
+### v0.69 — QoS Shared radio resources, control progression and bearer lifecycle
+
+[10 additional hypotheses](docs/evidence-calculation-v069.md) add 40 required routes. QoS: **120/216 (55.6%)**, 30/54 hypotheses; overall **1,615/3,671 (44.0%)**, 400/914 complete hypotheses and 1141 distinct calculator IDs. Synthetic and read-only.
