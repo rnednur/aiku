@@ -469,3 +469,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.82 — GTP-U tunnel lifecycle and segment paths
 
 [10 additional hypotheses](docs/evidence-calculation-v082.md) add 40 required routes. Transport/core: **160/264 (60.6%)**, 40/66 hypotheses; overall **2,087/3,671 (56.9%)**, 518/914 complete hypotheses and 1497 distinct calculator IDs. Synthetic and read-only.
+
+### v0.83 — UPF, PFCP and core service dependencies
+
+[10 additional hypotheses](docs/evidence-calculation-v083.md) add 40 required routes. Transport/core: **200/264 (75.8%)**, 50/66 hypotheses; overall **2,127/3,671 (57.9%)**, 528/914 complete hypotheses and 1527 distinct calculator IDs. Synthetic and read-only.

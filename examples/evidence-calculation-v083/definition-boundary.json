@@ -1,0 +1,115 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.path.session.boundary.definition",
+  "version": "0.53.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.3.0"
+  },
+  "criteria": {
+    "id": "synthetic.path.session.boundary.criteria",
+    "version": "0.53.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.session_path_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "1f7ad07c3e25b469ce0d9ec6fa8be5a5a02ffaedf20e071593aec0b117754bb9"
+    },
+    {
+      "source": {
+        "id": "synthetic.path_interface_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "5198744cc05123b397ec1826776a9836bedb7357ecacf0f0981c4e2065f8ee95"
+    },
+    {
+      "source": {
+        "id": "synthetic.transport_measurements",
+        "version": "0.1.0"
+      },
+      "contract_digest": "476ac5f83f470157e63b1d480a4cda4a24f600bb314f57119293e6bccfe98d7c"
+    },
+    {
+      "source": {
+        "id": "synthetic.delivery_outcomes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "418db017ea4ec0d2dec8774192fa2a5936b9c6fbf98a368e2f393fc26baf1528"
+    },
+    {
+      "source": {
+        "id": "synthetic.packet_timing",
+        "version": "0.1.0"
+      },
+      "contract_digest": "18a315616b9e85a6af0c765082382a8a48530548c53d8c7ecbd3b509a8007baa"
+    },
+    {
+      "source": {
+        "id": "synthetic.bearer_inventory",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ddf55e328de72e27e183e7ff8b30eede849cbce1b35194d5b7032dc2e50689c"
+    },
+    {
+      "source": {
+        "id": "synthetic.demand",
+        "version": "0.1.0"
+      },
+      "contract_digest": "019a45e7836128b75f0d1e650fec4066ebec65ef8642b5e193a61347680f9afe"
+    },
+    {
+      "source": {
+        "id": "synthetic.interface_traffic",
+        "version": "0.1.0"
+      },
+      "contract_digest": "143ebdc9ad33de7d15153b28e61ee2b12b586adfe4178b815846cb44ef2c9857"
+    },
+    {
+      "source": {
+        "id": "synthetic.radio_delivery",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a84c273c78fcba23134f052d27d8af83d8dde5ff942b1955a8d870b2c99ee365"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "net.path.transport-boundary-loss",
+      "unit_revision": "0.13.0",
+      "evidence_id": "e2",
+      "route_digest": "e700d16fa8fd00da254b0556f8fcae572aa943340cce005ff1b32b1687c41d24",
+      "predicate_digest": "be3bc0b37139a68c3a739c624c43a7ef39755bcec4e11301f1acc8c287130320",
+      "capability_digest": "e647f2d0793bf407669db86891a26ab831eebefae90e9713f96bcf5013cc395f",
+      "calculator": {
+        "id": "synthetic.calculator.path.boundary_session_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "net.path.transport-boundary-loss",
+      "unit_revision": "0.13.0",
+      "evidence_id": "e3",
+      "route_digest": "425db7815a40edea069af366142f2872a5457bd869492bafbbfb14d38c6c3ce2",
+      "predicate_digest": "8350e7529cdee5d886e48c59e629e7e37f0f69efd533cd54fc03e12136c2144d",
+      "capability_digest": "1fc5461379e376c7173e85e3a9122c915d56ae0c1af4a2b3ba0518f7254598bd",
+      "calculator": {
+        "id": "synthetic.calculator.path.boundary_session_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "bfdf88a67ce939e80b9920722915da368919e5abe72d7d0d58ff031716b08448"
+}

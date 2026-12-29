@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.path.calculation.definition.v083-lte",
+  "version": "0.56.0",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.11.0"
+  },
+  "criteria": {
+    "id": "synthetic.path.illustrative.criteria.v083-lte",
+    "version": "0.56.0",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.measurement",
+        "version": "0.1.0"
+      },
+      "contract_digest": "05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.paths",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cb7a1e35f29d8a11aa7d62bd2fddf5c06bbd2d255b00d048dfdf7dc269c6d493"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.pkt",
+        "version": "0.1.0"
+      },
+      "contract_digest": "fa69eb2d2298c4811d77235fe279ebe63cbdfaaa096e97aa2006863ff0dbfafd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.rf",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c2851c6455c3c8eb8d2b984c3412930794839f73e6187943115f3bcdab42cf03"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.route",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4bc221f1a5eb87b560f53c85f855b3827955440a62562f3f2eef658fc75e585f"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.service",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.tunnel",
+        "version": "0.1.0"
+      },
+      "contract_digest": "64bc666043da5b18831590311b03704b09da9b6dfe28f8f631ba7c9b85f047a5"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "net.path.s1u-s5s8-segment-gap",
+      "unit_revision": "0.13.0",
+      "evidence_id": "symptom",
+      "route_digest": "b289ab3f964c3ae3256bc53147a2e4e92c52a8510997dc5ffa59b06e4a014b54",
+      "predicate_digest": "bf26c7a14fb002236f31995ca8a268a9cd975a6b5c97e6d579902625952dfb08",
+      "capability_digest": "e2961366ef5654650d2a8ed599aaf1ba82abd0c1d6bbb09b31a908dfc93e9be8",
+      "calculator": {
+        "id": "synthetic.calculator.path.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "net.path.s1u-s5s8-segment-gap",
+      "unit_revision": "0.13.0",
+      "evidence_id": "e1",
+      "route_digest": "15c20848a0be64653c38439aa6556e6746f967f1a644f5d72ceab3f1143521e5",
+      "predicate_digest": "45444befd53b6332fdf5204427dd70bf75f09fac91edc8f5dbbe5ba186f6dbdc",
+      "capability_digest": "e0bf915ec7cfbaca3152f2a699bcbe30dbea6d924c54e49084e804e182aad4e3",
+      "calculator": {
+        "id": "synthetic.calculator.path.s1u_s5s8_segment_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "net.path.s1u-s5s8-segment-gap",
+      "unit_revision": "0.13.0",
+      "evidence_id": "e2",
+      "route_digest": "27d87142b4117631db87da1286a9817b3c722613c21bcac1016768166d04559d",
+      "predicate_digest": "583cd1a56f0219484b3be19cb93ac33bc41053318360416387826cff5dd5c983",
+      "capability_digest": "e0bf915ec7cfbaca3152f2a699bcbe30dbea6d924c54e49084e804e182aad4e3",
+      "calculator": {
+        "id": "synthetic.calculator.path.s1u_s5s8_segment_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "net.path.s1u-s5s8-segment-gap",
+      "unit_revision": "0.13.0",
+      "evidence_id": "e3",
+      "route_digest": "8f41307fde7e96cb56441258049c67e105b5d49d7372b6cf05dd8dd4b920a20f",
+      "predicate_digest": "b024542404b09b550d0d4805aac51beeaa1c6d9a66d98c392d89762a4b11d5a8",
+      "capability_digest": "cff6ef4e8b85e377e6b5df0c37b0f713511c72e5ba3e31d87c1e014fc802fe46",
+      "calculator": {
+        "id": "synthetic.calculator.path.s1u_s5s8_segment_gap_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "610a83d04ff80edf46a36de855ac6ec871e2bd64d4cc55948cf98bdbd053cc87"
+}
