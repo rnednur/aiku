@@ -1,0 +1,118 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.qos.calculation.definition.v068-lte",
+  "version": "0.41.0",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.11.0"
+  },
+  "criteria": {
+    "id": "synthetic.qos.illustrative.criteria.v068-lte",
+    "version": "0.41.0",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.core",
+        "version": "0.1.0"
+      },
+      "contract_digest": "d06860417d63cf124cda3cb75dc25d54ad9d59b9ecdeee7150cddaddbd44492f"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.ctx",
+        "version": "0.1.0"
+      },
+      "contract_digest": "b11e83bea1650e18bb3bc958a4c17db527fcaff1c477a4730721efaced4a42a7"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.measurement",
+        "version": "0.1.0"
+      },
+      "contract_digest": "05bbd1df4447d068570f0e1fd3ccb90a5c700cc838a09da5eac985fb2a4945bd"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.paths",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cb7a1e35f29d8a11aa7d62bd2fddf5c06bbd2d255b00d048dfdf7dc269c6d493"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.qclass",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6292fa609ff70f8f2dce9d0969afaa69d1b3644c15f13d7eaa1da6fb53ae9292"
+    },
+    {
+      "source": {
+        "id": "synthetic.ran_comparison.service",
+        "version": "0.1.0"
+      },
+      "contract_digest": "6b143f0423da4e6c579f1f93d75447b599151af1a3de302c6b65399b5f5235f7"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "qos.lat.eps-default-bearer",
+      "unit_revision": "0.12.0",
+      "evidence_id": "symptom",
+      "route_digest": "e76483f96e653a6f255c34ccd2aadace5ef02b63ab9e5ea7abd4d74460bcf905",
+      "predicate_digest": "e362064ff4ab7be93a9071bdef4eb002ec89540d9030a215d60ae99f1f7fd417",
+      "capability_digest": "cf8d3dce037f17708a5fcec7c7d05e5d6e6b84d35f56abd53d2ec1319d2d49ee",
+      "calculator": {
+        "id": "synthetic.calculator.qos.anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.eps-default-bearer",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e1",
+      "route_digest": "1f2a7625870e0bccff7f36c6823ff74ae0dab452a2d8608b71e429df3a62b9fe",
+      "predicate_digest": "476ab4a0c7eb6e6bc4610e59768e67a6928561fb05cec2c19f645b75bfd3bd60",
+      "capability_digest": "64ff515fcf7393710fd61dc3165d5de725501890d8f5bd5d42a49115576d7672",
+      "calculator": {
+        "id": "synthetic.calculator.qos.eps_default_bearer_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.eps-default-bearer",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e2",
+      "route_digest": "efacef76d1dc540736fb87f205310497b1e1922a9bbf5e8ff7233cca0eb65471",
+      "predicate_digest": "98f46d0e7c3b83e068d6e66803c54e58c7196159b035aa109879016bd730c967",
+      "capability_digest": "0d4a3008fc1a171f27078b90399e6f12654378f84ac8553dad3779a05f260b48",
+      "calculator": {
+        "id": "synthetic.calculator.qos.eps_default_bearer_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "qos.lat.eps-default-bearer",
+      "unit_revision": "0.12.0",
+      "evidence_id": "e3",
+      "route_digest": "7ab66d51dc8ef3e7c8135d931ba1ced3a5c30ec8efe05d6ebded9f535230127e",
+      "predicate_digest": "0ecb18ef5d352ec961c3ef89876c04fe4fb3934231aa9c91422f20e10a157fa5",
+      "capability_digest": "92f324c5aec122bfab17615e2756897dfdccbb3ff6eff5c336aafad9a2ace3e1",
+      "calculator": {
+        "id": "synthetic.calculator.qos.eps_default_bearer_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "40d67d35ff2b2e8b09c8734078a48be47b1f2af8d151df6f2022d73db9dd23e2"
+}

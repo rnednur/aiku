@@ -409,3 +409,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.67 — QoS Class identity, bearer mapping and GBR admission
 
 [10 additional hypotheses](docs/evidence-calculation-v067.md) add 40 required routes. QoS: **40/216 (18.5%)**, 10/54 hypotheses; overall **1,535/3,671 (41.8%)**, 380/914 complete hypotheses and 1081 distinct calculator IDs. Synthetic and read-only.
+
+### v0.68 — QoS Rate guarantees, resource policy and queue pressure
+
+[10 additional hypotheses](docs/evidence-calculation-v068.md) add 40 required routes. QoS: **80/216 (37.0%)**, 20/54 hypotheses; overall **1,575/3,671 (42.9%)**, 390/914 complete hypotheses and 1111 distinct calculator IDs. Synthetic and read-only.
