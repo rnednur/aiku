@@ -1,0 +1,45 @@
+"""Split bearer routing, PDCP and cross-node boundaries."""
+from .mc_calculation import *
+from .calculation_v088 import R as previous
+R=Registry(89,previous)
+register(R,'bearer-placement-mismatch',
+ (Q('mclink:configured_architecture_known'),F('paths:assumed_actual_termination_mismatch')),
+ (Q('conf:effective_configuration_known'),Q('mclink:configured_architecture_known'),F('paths:assumed_actual_termination_mismatch')),
+ (X('flow:temporary_forwarding'),X('measurement:outdated_inventory'),X('paths:mixed_architecture'),X('pdcp:duplicated_payload')))
+register(R,'split-bearer-routing',
+ (Q('mclink:split_bearer_verified'),Q('paths:secondary_leg_eligible'),Low('flow:secondary_unique_bytes','demand:secondary_eligible_bytes','bytes',normal=1000,active=100,total=1000)),
+ (Q('mclink:split_bearer_verified'),Q('sched:leg_scheduling_known'),Low('flow:secondary_unique_bytes','demand:secondary_eligible_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('conf:unknown_routing_policy'),X('demand:no_demand'),X('mclink:single_leg_bearer'),X('pdcp:duplication')))
+register(R,'split-bearer-recovery',
+ (Q('mclink:secondary_failure_removal'),Low('flow:confirmed_delivered_bytes','pdcp:unique_eligible_bytes','bytes',normal=1000,active=100,total=1000)),
+ (Q('paths:reroute_context_matched'),Q('rlc:sequence_history_matched'),Low('pdcp:recovered_unique_bytes','pdcp:unique_eligible_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('measurement:missing_trace'),X('pdcp:normal_duplicate_elimination'),X('pkt:expected_reordering'),X('transport:nonradio_delay')))
+register(R,'pdcp-reorder-leg',
+ (Q('mclink:leg_context_matched'),F('pdcp:reorder_wait_or_expiry'),Delay('pkt:differential_arrival_ms','pkt:reference_differential_ms')),
+ (Q('flow:leg_forwarding_matched'),F('pdcp:reorder_wait_or_expiry'),Q('rlc:sequence_outcome_matched')),
+ (X('measurement:missing_capture'),X('pdcp:duplicate_or_already_complete'),X('sync:clock_error')))
+register(R,'duplication-accounting',
+ (Q('mclink:duplication_context_verified'),Excess('flow:summed_leg_bytes','pdcp:unique_delivered_bytes','bytes')),
+ (Excess('flow:summed_leg_bytes','pdcp:unique_delivered_bytes','bytes'),Q('pdcp:duplicate_elimination_confirmed')),
+ (X('demand:changed_traffic'),X('flow:forwarding_overlap'),X('pdcp:sequence_reuse'),X('rlc:retransmissions')))
+register(R,'leg-traffic-attribution',
+ (Q('mclink:leg_role_matched'),Q('sched:eligible_grants_matched'),Gap('flow:attributed_bytes','flow:reconstructed_unique_bytes','bytes')),
+ (Q('mclink:leg_role_matched'),Q('paths:effective_path_verified'),Gap('measurement:reported_bytes','measurement:reconstructed_bytes','bytes')),
+ (X('ctrl:cross_carrier_grant'),X('mclink:mode_transition'),X('measurement:unknown_bearer_mapping'),X('pdcp:duplicate_bytes'),X('rlc:retransmitted_bytes')))
+register(R,'inter-node-association',
+ (Q('mclink:dependent_procedure_matched'),F('dep:association_interrupted'),High('proc:failed_add_modify','proc:eligible_add_modify')),
+ (F('dep:association_interrupted'),Q('transport:endpoint_reachability_verified'),High('proc:failed_add_modify','proc:eligible_add_modify')),
+ (X('admission:target_overload'),X('cap:per_ue_ineligibility'),X('dep:unrelated_association'),X('measurement:pm_gap')))
+register(R,'inter-node-userplane-gap',
+ (Q('mclink:secondary_service_deficit'),Q('paths:userplane_boundary_verified'),Low('flow:unique_egress_bytes','flow:unique_ingress_bytes','bytes',normal=1000,active=100,total=1000)),
+ (Q('rf:healthy_qualified_radio'),Q('transport:measured_boundary_verified'),Q('pkt:known_unique_outcomes'),Low('flow:unique_egress_bytes','flow:unique_ingress_bytes','bytes',normal=1000,active=100,total=1000)),
+ (X('demand:no_demand'),X('measurement:collector_gap'),X('paths:control_relation_only'),X('rf:radio_error')))
+register(R,'bearer-path-delay',
+ (Q('mclink:bearer_context_matched'),Q('paths:stage_boundary_verified'),Delay('pkt:latency_tail_ms','pkt:reference_tail_ms')),
+ (Q('flow:forwarding_matched'),Q('pdcp:reassembly_context_matched'),Q('rlc:radio_delivery_matched'),Delay('pkt:latency_tail_ms','pkt:reference_tail_ms')),
+ (X('app:application_delay'),X('core:core_delay'),X('demand:workload_change'),X('pdcp:duplicate_reorder_effect'),X('sync:clock_mismatch')))
+register(R,'anchor-control-bottleneck',
+ (Q('mclink:secondary_dependency_verified'),F('ctrl:control_opportunity_limited'),Drop('service:secondary_payload','service:reference_payload','bytes')),
+ (F('ctrl:control_opportunity_limited'),Q('mclink:secondary_dependency_verified'),Drop('flow:secondary_unique_bytes','flow:reference_unique_bytes','bytes')),
+ (X('budget:unrelated_master_congestion'),X('mclink:self_scheduled_secondary'),X('rf:secondary_radio_failure'),X('sched:independent_grants')))
+FAMILY=R.family

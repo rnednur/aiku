@@ -493,3 +493,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.88 — NR multi-connectivity — carrier aggregation and SCell scheduling
 
 [10 additional hypotheses](docs/evidence-calculation-v088.md) add 40 required routes. NR multi-connectivity: **120/216 (55.6%)**, 30/54 hypotheses; overall **2,311/3,671 (63.0%)**, 574/914 complete hypotheses and 1666 distinct calculator IDs. Synthetic and read-only.
+
+### v0.89 — NR multi-connectivity — split bearer, PDCP and inter-node boundaries
+
+[10 additional hypotheses](docs/evidence-calculation-v089.md) add 40 required routes. NR multi-connectivity: **160/216 (74.1%)**, 40/54 hypotheses; overall **2,351/3,671 (64.0%)**, 584/914 complete hypotheses and 1696 distinct calculator IDs. Synthetic and read-only.
