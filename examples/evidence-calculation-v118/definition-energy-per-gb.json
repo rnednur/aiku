@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.site_energy.session.energy-per-gb.definition",
+  "version": "0.90.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.7.0"
+  },
+  "criteria": {
+    "id": "synthetic.site_energy.session.energy-per-gb.criteria",
+    "version": "0.90.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.site_energy_meter_intervals",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ed677a88830ce8d207b1a0f14c9ea6095820bfbe18a66a4387e87daaacfece3"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_asset_meter_hierarchy",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49fcb0e67b8532f71e2d719ac848b22fec15e8dbc9959de011cf71e48ff527df"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_unique_delivery_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cf7729aa656856c60904adf68f60ec6a75b8aaa1445ff68b05481df485f4418c"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_demand_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "30766af8f745b13a8dabd2b5fce3156c024c8823980f2bc6882f9265bc8bfcc7"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_protected_service_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "0eea962b5872eac6ac5523a2264deee5c0417c156e7058fab563845cbfa006e5"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_energy_comparators",
+        "version": "0.1.0"
+      },
+      "contract_digest": "032d0961461fa3a877529e82e4fe623e5ec59cfe5cb2665e061cd55816363319"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "symptom",
+      "route_digest": "a2389ca3f37c42eb7626334f04d3d6b8d6b4e33acddbf67f8d98a23639dfce4e",
+      "predicate_digest": "de0cd53727e52c0412697b809981b3cff8d52b09f6ff01f6a945bfb04ab5aecb",
+      "capability_digest": "5fa20f1f9742187aabac50e805e4047c084c74a8365da7a4019280e3659dae04",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.energy_per_gb_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e1",
+      "route_digest": "d78f60f0919ecf2973a5f6885519ab30741793a9d022ca34dae10b77e7066847",
+      "predicate_digest": "be26a323322ab0aea29ebf7cde326f74433d10bd310ae30b24173a05f3086925",
+      "capability_digest": "5fa20f1f9742187aabac50e805e4047c084c74a8365da7a4019280e3659dae04",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.energy_per_gb_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e2",
+      "route_digest": "dc6217e7c9bb6b7888820a40faf69c8128572857c0b6ea6a4a517e15cfe8cbdc",
+      "predicate_digest": "443850c6cad1cdd4ccfab1693450131b9779b7fa5883edcb9ca86cd51f76140d",
+      "capability_digest": "5fa20f1f9742187aabac50e805e4047c084c74a8365da7a4019280e3659dae04",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.energy_per_gb_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.energy-per-gb",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e3",
+      "route_digest": "39e8cb8f3fc34e9f2947cc03e94e4ccf8a39de7f2c16fc84700e22b268cd6e10",
+      "predicate_digest": "af0d88e96bd78ad7a08e6cf579d627d5e8600b384670308a55a62983ffa2edb8",
+      "capability_digest": "5fa20f1f9742187aabac50e805e4047c084c74a8365da7a4019280e3659dae04",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.energy_per_gb_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "d865fa7b29774993b25e10167d563f90026ebbdb9d88b246a388f4e0295d84cf"
+}

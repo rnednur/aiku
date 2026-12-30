@@ -1,0 +1,37 @@
+# v0.118 — Capacity, coverage value and resilience
+
+Definition 0.91.0; 40 newly implemented required routes. Site Energy & Investment: **120/192 (62.5%)**, 30/48 hypotheses; overall **3,455/3,671 (94.1%)**, 860/914 complete hypotheses and 2540 distinct calculator IDs.
+
+New mechanisms:
+
+- `site.en.low-utilization`
+- `site.en.coverage-obligation`
+- `site.en.sector-band-imbalance`
+- `site.en.capacity-pressure`
+- `site.en.coverage-value-gap`
+- `site.en.neighbor-headroom-gap`
+- `site.en.legacy-resource-idle`
+- `site.en.temperature-constraint`
+- `site.en.coverage-regression`
+- `site.en.site-redundancy-gap`
+
+These are typed, read-only evidence recipes over independently qualified synthetic observations, exact scope and normalized meter, resource, delivery and scenario accounting. The comparison contracts use DL/UL as service-context scope, not an assignment or sum of site-wide energy by radio direction. The historical contracts intentionally have no direction field, preserving exact site or cluster meter boundaries and baseline windows. W × seconds / 3,600,000 gives kWh; decimal GB and window-distinct approved aggregate active-user counts are separate denominators. Upstream normalization, meter calibration, weather and coverage context, protected-service eligibility, comparator quality and scenario qualification are externally verified inputs, not supplied field measurements. Any residual is unattributed unless independently verified; missing, suppressed, censored or conflicting data never becomes zero. Thresholds and abstract score scenarios are invented illustrative criteria, not an actual tariff, ROI, investment ranking or operator policy. No energy-state activation, site control, coverage removal, investment decision or causal benefit claim is authorized. NR represents dual-compatible hypotheses; no real LTE/NR vendor mappings or production validation are claimed.
+
+Exact historical definition pins (four routes each, separate directionless replays): `meter-boundary-gap`, `energy-per-gb`, `energy-per-active-user`, `idle-baseload`, `cooling-overhead`, `low-utilization`, `coverage-obligation`, `sector-band-imbalance`.
+
+## Replay
+
+```bash
+python scripts/build_site_energy_calculation.py --release 118 --expand positive --output /tmp/aiku-site-118-dl-snapshot.json
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition.json --snapshot /tmp/aiku-site-118-dl-snapshot.json --overlay examples/evidence-calculation-v118/overlay.json --request examples/evidence-calculation-v118/request-dl.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-investment-v026-catalog.yaml --capabilities examples/capabilities/telecom-v0.12.yaml
+python scripts/build_site_energy_calculation.py --release 118 --expand positive-ul --output /tmp/aiku-site-118-ul-snapshot.json
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition.json --snapshot /tmp/aiku-site-118-ul-snapshot.json --overlay examples/evidence-calculation-v118/overlay.json --request examples/evidence-calculation-v118/request-ul.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-investment-v026-catalog.yaml --capabilities examples/capabilities/telecom-v0.12.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-meter-boundary-gap.json --snapshot examples/evidence-calculation-v118/positive-meter-boundary-gap.json --overlay examples/evidence-calculation-v118/overlay-meter-boundary-gap.json --request examples/evidence-calculation-v118/request-meter-boundary-gap.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-meter-boundary-gap-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-energy-per-gb.json --snapshot examples/evidence-calculation-v118/positive-energy-per-gb.json --overlay examples/evidence-calculation-v118/overlay-energy-per-gb.json --request examples/evidence-calculation-v118/request-energy-per-gb.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-energy-per-gb-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-energy-per-active-user.json --snapshot examples/evidence-calculation-v118/positive-energy-per-active-user.json --overlay examples/evidence-calculation-v118/overlay-energy-per-active-user.json --request examples/evidence-calculation-v118/request-energy-per-active-user.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-energy-per-active-user-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-idle-baseload.json --snapshot examples/evidence-calculation-v118/positive-idle-baseload.json --overlay examples/evidence-calculation-v118/overlay-idle-baseload.json --request examples/evidence-calculation-v118/request-idle-baseload.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-idle-baseload-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-cooling-overhead.json --snapshot examples/evidence-calculation-v118/positive-cooling-overhead.json --overlay examples/evidence-calculation-v118/overlay-cooling-overhead.json --request examples/evidence-calculation-v118/request-cooling-overhead.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-cooling-overhead-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-low-utilization.json --snapshot examples/evidence-calculation-v118/positive-low-utilization.json --overlay examples/evidence-calculation-v118/overlay-low-utilization.json --request examples/evidence-calculation-v118/request-low-utilization.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-low-utilization-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-coverage-obligation.json --snapshot examples/evidence-calculation-v118/positive-coverage-obligation.json --overlay examples/evidence-calculation-v118/overlay-coverage-obligation.json --request examples/evidence-calculation-v118/request-coverage-obligation.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-coverage-obligation-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+aiku calculate-evidence --definition examples/evidence-calculation-v118/definition-sector-band-imbalance.json --snapshot examples/evidence-calculation-v118/positive-sector-band-imbalance.json --overlay examples/evidence-calculation-v118/overlay-sector-band-imbalance.json --request examples/evidence-calculation-v118/request-sector-band-imbalance.json --pack knowledge/packs/site-energy-investment --bindings examples/evidence-bindings/site-energy-sector-band-imbalance-catalog.yaml --capabilities examples/capabilities/telecom-v0.7.yaml
+```
