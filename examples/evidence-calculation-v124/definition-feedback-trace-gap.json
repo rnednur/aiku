@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.feedback-trace-gap.definition",
+  "version": "0.97.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.feedback-trace-gap.criteria",
+    "version": "0.97.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_evidence_quality_lineage",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be80939b68ec9efafb1de149ee07bec1d28c979e2023b77c7deaa8f994fa74f2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_candidate_contracts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f46c19bd9a4923ebefa633d13b5836c26e6c4299f6479d74181988fc21e3960a"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_reviewed_outcome",
+        "version": "0.1.0"
+      },
+      "contract_digest": "bcf6bb6ec1a96665b5053f9c6e54ba52cd8cb8098e93ab78acac36d503c72182"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_investigation_trace_metadata",
+        "version": "0.1.0"
+      },
+      "contract_digest": "4739824973f2e5aa461af134edb11fd099b23971af40cfeed6dbedeba9aecdf8"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.feedback-trace-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "e53fded7b85facfe78386f483205f768df709764f2d39e521f5052cc3c8eec7e",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "499ff443d1936a5ef925b8d1f0054a418d0c1cb96ea08b152c6943e3e7ce714d",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.feedback_trace_gap_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.feedback-trace-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "2f35ec2f058a3aefff576238add7026883ad695f47fe7ca1ee9f2df82a4f2bbf",
+      "predicate_digest": "e61c397f68f8d3bfb0c858e84ffdda23ff252f5dc75b6b15c6b74f1fa040ea14",
+      "capability_digest": "499ff443d1936a5ef925b8d1f0054a418d0c1cb96ea08b152c6943e3e7ce714d",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.feedback_trace_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.feedback-trace-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "ecb9be29375acf6ffc124724c3d45cd2ba1d9591b12bd38d79d30897dfc009dd",
+      "predicate_digest": "71908e748b72d79e49f1677722b15ec4a3eeba5b5c306bb837fcc39e2975acdf",
+      "capability_digest": "499ff443d1936a5ef925b8d1f0054a418d0c1cb96ea08b152c6943e3e7ce714d",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.feedback_trace_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.feedback-trace-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "4b482087b2b80d9d9b6cf6e20269489c5c3eda12f9e70e96a101e0b052a719f7",
+      "predicate_digest": "4658195f781bb8be3db5d1d92aa48d307da53b53b342805d5932858ef61d567b",
+      "capability_digest": "499ff443d1936a5ef925b8d1f0054a418d0c1cb96ea08b152c6943e3e7ce714d",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.feedback_trace_gap_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "bfc31ba1615b051de12f8a511782e0977ea9f8455b4604922fd79458a924777f"
+}

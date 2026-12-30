@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.budget-exhaustion.definition",
+  "version": "0.96.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.budget-exhaustion.criteria",
+    "version": "0.96.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_queue_budget",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8ee747956c36e2f1a7cffeb25474eea16cf400488a50b13b13a6f7e69c1cd436"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_candidate_contracts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f46c19bd9a4923ebefa633d13b5836c26e6c4299f6479d74181988fc21e3960a"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.budget-exhaustion",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "42fa409b630b6d90d11814f409f79791eb302c6d70759514387cde73f29bae7a",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "987e0d63adf1681bbbe1e620245bf0c47a51ec49f69677ed711ecfb5dc68017a",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.budget_exhaustion_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.budget-exhaustion",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "f25bad8aa41cbb2752314e310fd1e80d0770cf1f07b4bfca85ce036136bb3d76",
+      "predicate_digest": "3001413ee65d8430398008a029a5a51112fbf3ef12f23f21239b1971ce1138f5",
+      "capability_digest": "987e0d63adf1681bbbe1e620245bf0c47a51ec49f69677ed711ecfb5dc68017a",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.budget_exhaustion_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.budget-exhaustion",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "888990f96e7faac66710df7b564a1a92bcd177f8631d7722f8ca4bdfd53a0995",
+      "predicate_digest": "93317d69dcc5e1e067da9c4dc6804cf4b08786953ea90c340b5ad7c61b28008e",
+      "capability_digest": "987e0d63adf1681bbbe1e620245bf0c47a51ec49f69677ed711ecfb5dc68017a",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.budget_exhaustion_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.budget-exhaustion",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "7929b19bf26718cb66e573e8b12a5485ac8105f8dbc53b12a0d9e7908d6a683c",
+      "predicate_digest": "824cc98ac96ad0e964f1f0c08e7c9febd153555d7f6f62bcaa0742773fd4a337",
+      "capability_digest": "987e0d63adf1681bbbe1e620245bf0c47a51ec49f69677ed711ecfb5dc68017a",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.budget_exhaustion_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "bd02d9012898adee3b3238ccaaecc2161abaabd351b843d66f1ef9ddaf2e5fda"
+}

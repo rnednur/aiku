@@ -633,3 +633,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.123 — Planning constraints, stopping and independent review
 
 [10 additional hypotheses](docs/evidence-calculation-v123.md) add 40 required routes. Investigation: **120/144 (83.3%)**, 30/36 hypotheses; overall **3,647/3,671 (99.3%)**, 908/914 complete hypotheses and 2698 distinct calculator IDs. Synthetic and read-only.
+
+### v0.124 — Feedback provenance, validation and version integrity (existing catalog route inventory complete)
+
+[6 additional hypotheses](docs/evidence-calculation-v124.md) add 24 required routes. Investigation: **144/144 (100.0%)**, 36/36 hypotheses; overall **3,671/3,671 (100.0%)**, 914/914 complete hypotheses and 2717 distinct calculator IDs. Synthetic and read-only.

@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.protected-scope.definition",
+  "version": "0.96.3",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.protected-scope.criteria",
+    "version": "0.96.3",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_effective_scope_relationships",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0489eb57122b40f63e5efd5ed0bc1de9cc7a5089d193bcb3d6d331b7e0c7779"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_aggregate_impact",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8a88d56f21cd1657ad5d7dac5e0ddb7494d813f3283a220c1db7f1b6f5d359bb"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.protected-scope",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "e3c96244eadf57d149d2ee85ee9e452c98aa38e39f0a8139d82d2629b654168f",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "a6e7ae29ea6b6e2c05f34d3c7e49ea9a7736ad7cd392dc787c54987f9f48b710",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.protected_scope_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.protected-scope",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "b1ad7312af8b17993a42ac05b8ba4c1ab0614b2631da994faeb0d019992c949e",
+      "predicate_digest": "bf6a19c295b4279e350014607a3a31a5b08ffcbaed559ab332fd465680e2b0cc",
+      "capability_digest": "a6e7ae29ea6b6e2c05f34d3c7e49ea9a7736ad7cd392dc787c54987f9f48b710",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.protected_scope_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.protected-scope",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "052a9356c2309c99424ac859c57b4e80da45be52fccb81d313b9de0fb9db7878",
+      "predicate_digest": "d89e8ac6b31b2d5b335e720d572252863d8ed00378de9f43354a3fbdbdbd93c0",
+      "capability_digest": "a6e7ae29ea6b6e2c05f34d3c7e49ea9a7736ad7cd392dc787c54987f9f48b710",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.protected_scope_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.protected-scope",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "e9ab1c122f5dcda1fdb1e96e2c0991379888577eed32d490ff419d540919de24",
+      "predicate_digest": "a6f59ba4e60d0d84a796795bac9e86f8e08f48f8c210faad83a299d08dd1c273",
+      "capability_digest": "a6e7ae29ea6b6e2c05f34d3c7e49ea9a7736ad7cd392dc787c54987f9f48b710",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.protected_scope_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "6d67126ec720cd4fe317921f03ada9907493e9612183fb268ee4dec80851f4a6"
+}

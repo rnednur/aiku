@@ -1,0 +1,112 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.stop-premature.definition",
+  "version": "0.96.5",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.stop-premature.criteria",
+    "version": "0.96.5",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_effective_scope_relationships",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0489eb57122b40f63e5efd5ed0bc1de9cc7a5089d193bcb3d6d331b7e0c7779"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_evidence_quality_lineage",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be80939b68ec9efafb1de149ee07bec1d28c979e2023b77c7deaa8f994fa74f2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_candidate_contracts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f46c19bd9a4923ebefa633d13b5836c26e6c4299f6479d74181988fc21e3960a"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.stop-premature",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "7020f66691d74cc300e1219b1f0904cd55792acd6359011c45d905154531065f",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "1b172abc4fb109afa9da20e1ce8901d20a494a6deea40978583d8ada7fce4e3f",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.stop_premature_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.stop-premature",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "1c393fcf41b5e95bb00a53d65c487b15849678ea9a28a279669e3aad33b4a2de",
+      "predicate_digest": "218b8035f466be6d0a1fadc652b338c09f18d521f0b643d8acd9fd061aaa4406",
+      "capability_digest": "1b172abc4fb109afa9da20e1ce8901d20a494a6deea40978583d8ada7fce4e3f",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.stop_premature_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.stop-premature",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "4c0641e072aae5f2abe47087dea044abd0de54708508a901f4f6cdc5583335cc",
+      "predicate_digest": "16f6377e6ce3c5ca604ea5e49220b0eb3b7676245451f316177f97344a94a657",
+      "capability_digest": "1b172abc4fb109afa9da20e1ce8901d20a494a6deea40978583d8ada7fce4e3f",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.stop_premature_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.stop-premature",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "a4a2d050fab2b6766448aac3d075a8ed5e09384101328402c88436c565ed31e5",
+      "predicate_digest": "eb9e285f0a2034ad91822fdb3f5d87c368ee7ea561cd02818ab9db74784b529f",
+      "capability_digest": "1b172abc4fb109afa9da20e1ce8901d20a494a6deea40978583d8ada7fce4e3f",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.stop_premature_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "b5b175f2492f24dd18b0f10b807905e5cabdf62d21f90105bc425f9a116f49f3"
+}

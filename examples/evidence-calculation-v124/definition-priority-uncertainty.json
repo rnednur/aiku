@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.priority-uncertainty.definition",
+  "version": "0.96.2",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.priority-uncertainty.criteria",
+    "version": "0.96.2",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_aggregate_impact",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8a88d56f21cd1657ad5d7dac5e0ddb7494d813f3283a220c1db7f1b6f5d359bb"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_queue_budget",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8ee747956c36e2f1a7cffeb25474eea16cf400488a50b13b13a6f7e69c1cd436"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.priority-uncertainty",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "be581953f9c17eedc3b9e291cd10fb5074427b65cd020b133bb008d85f32557b",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "896801261668b725236cae3cf6421474eb85f9aa6d2b2576247ffbea3503cb2e",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.priority_uncertainty_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.priority-uncertainty",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "8c2ad7f8f87ae241b11d660a57c081f21c8438fa60355842f7eb491b3f878622",
+      "predicate_digest": "b067d2ba2f7d5189be22ade690bea0b8c6bc1e5a48fa9965938d9a6ab84ade31",
+      "capability_digest": "896801261668b725236cae3cf6421474eb85f9aa6d2b2576247ffbea3503cb2e",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.priority_uncertainty_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.priority-uncertainty",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "f5b0f294be55a9cb0f62a5e2efcb498907467185c5db110e9347d6b3d7ddb20a",
+      "predicate_digest": "9079ec25f0fd920c6102426122d1ce57b6d608be8da1f32141f22d44bc186069",
+      "capability_digest": "896801261668b725236cae3cf6421474eb85f9aa6d2b2576247ffbea3503cb2e",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.priority_uncertainty_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.priority-uncertainty",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "a169edbcf1082d1aaf558b6823a35a6db76fa3873d6ac95a22d00e418ea6fd6e",
+      "predicate_digest": "8a017edc88dbc950df38bc23226da4a409f4c95a4476de0a3b1aecab7009ee9c",
+      "capability_digest": "896801261668b725236cae3cf6421474eb85f9aa6d2b2576247ffbea3503cb2e",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.priority_uncertainty_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "a32e0d8d8404b38b04b8344ce34d8de93701862e7f0221e03104c0b2ad207c16"
+}
