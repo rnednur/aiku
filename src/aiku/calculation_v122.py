@@ -1,0 +1,39 @@
+"""Evidence qualification, contradiction and candidate discrimination."""
+from .investigation_calculation import *
+from .calculation_v121 import R as previous
+R=Registry(122,previous)
+R.hypothesis('contradictory-evidence',{},{})
+R.hypothesis('route-access-gap',{},{})
+register(R,'insufficient-scope',
+ (Q('hypothesis:exact_unit_revision_matched'),High('evidence:incompatible_or_unknown_contexts','evidence:required_contexts'),),
+ (Q('cap:technology_context_independently_verified'),Q('hypothesis:exact_unit_revision_matched'),High('evidence:incompatible_or_unknown_contexts','evidence:required_contexts'),),
+ (X('evidence:missing_treated_as_normal'),X('hypothesis:unrelated_default_candidate'),X('measurement:unsupported_fallback'),))
+register(R,'lineage-overlap',
+ (Q('trace:versioned_source_lineage'),High('evidence:shared_lineage_outputs','evidence:eligible_outputs'),),
+ (Q('dep:source_dependency_graph_verified'),Q('trace:versioned_source_lineage'),High('evidence:shared_lineage_outputs','evidence:eligible_outputs'),),
+ (X('evidence:genuinely_independent_measurement'),X('measurement:unsupported_shared_source_assumption'),))
+register(R,'stale-evidence',
+ (AgeExpired('evidence','temporal'),),
+ (Q('measurement:observation_time_and_version_verified'),AgeExpired('evidence','evidence'),),
+ (X('evidence:valid_historical_baseline'),X('temporal:future_dated_or_unmatched_clock'),))
+register(R,'refuted-candidate',
+ (Q('hypothesis:matched_required_predicate_contract'),NecessaryPredicate('evidence','hypothesis'),),
+ (Q('hypothesis:matched_required_predicate_contract'),Q('evidence:independently_qualified_false'),NecessaryPredicate('evidence','hypothesis'),),
+ (X('evidence:refutation_generalized_to_all_faults'),X('measurement:stale_or_unit_mismatched'),))
+register(R,'compound-hypothesis',
+ (Q('hypothesis:distinct_mechanisms_verified'),High('evidence:independently_supported_candidates','hypothesis:eligible_candidates'),),
+ (Q('dep:compatible_effective_boundaries'),Q('hypothesis:distinct_mechanisms_verified'),High('evidence:independently_supported_candidates','hypothesis:eligible_candidates'),),
+ (X('evidence:unresolved_conflict'),X('hypothesis:duplicate_or_incompatible_mechanism'),))
+register(R,'shared-dependency',
+ (Q('dep:effective_relationship_verified'),Q('evidence:independent_symptom_sources'),High('service:dependency_related_deficits','service:eligible_tests'),),
+ (Q('dep:effective_relationship_verified'),Q('paths:independent_boundary_outcomes'),High('service:dependency_related_deficits','service:eligible_tests'),),
+ (X('dep:modeled_only_or_independent_faults'),X('evidence:common_detector_artifact'),X('temporal:coincidence_only'),))
+register(R,'dependency-ambiguity',
+ (Q('dep:alternative_effective_topology_matched'),Q('temporal:bounded_event_time_uncertainty'),FractionGap('evidence:association_first','evidence:association_alternate'),),
+ (Q('paths:independent_path_role'),Q('sync:time_lineage_matched'),FractionGap('dep:association_first','dep:association_alternate'),),
+ (X('dep:known_disjoint_branch'),X('evidence:unsupported_causal_inference'),X('measurement:missing_visibility'),))
+register(R,'evidence-value-gap',
+ (DecisionValue('evidence','hypothesis'),),
+ (Q('trace:source_lineage_matched'),DecisionValue('evidence','hypothesis'),),
+ (X('evidence:unqualified_source_access'),X('hypothesis:already_refuted_candidate'),X('policy:unsupported_information_gain'),))
+FAMILY=R.family

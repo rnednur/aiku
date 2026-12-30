@@ -625,3 +625,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.121 — Trigger qualification, case identity and lifecycle
 
 [10 additional hypotheses](docs/evidence-calculation-v121.md) add 40 required routes. Investigation: **40/144 (27.8%)**, 10/36 hypotheses; overall **3,567/3,671 (97.2%)**, 888/914 complete hypotheses and 2631 distinct calculator IDs. Synthetic and read-only.
+
+### v0.122 — Evidence qualification, contradiction and candidate discrimination
+
+[10 additional hypotheses](docs/evidence-calculation-v122.md) add 40 required routes. Investigation: **80/144 (55.6%)**, 20/36 hypotheses; overall **3,607/3,671 (98.3%)**, 898/914 complete hypotheses and 2663 distinct calculator IDs. Synthetic and read-only.
