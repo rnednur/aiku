@@ -617,3 +617,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.119 — Energy-state review, rebound and scenario validation
 
 [10 additional hypotheses](docs/evidence-calculation-v119.md) add 40 required routes. Site Energy & Investment: **160/192 (83.3%)**, 40/48 hypotheses; overall **3,495/3,671 (95.2%)**, 870/914 complete hypotheses and 2573 distinct calculator IDs. Synthetic and read-only.
+
+### v0.120 — Investment comparability, constraints and outcome verification (site-energy route inventory complete)
+
+[8 additional hypotheses](docs/evidence-calculation-v120.md) add 32 required routes. Site Energy & Investment: **192/192 (100.0%)**, 48/48 hypotheses; overall **3,527/3,671 (96.1%)**, 878/914 complete hypotheses and 2598 distinct calculator IDs. Synthetic and read-only.

@@ -1,0 +1,140 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.site_energy.session.post-saving-service-gap.definition",
+  "version": "0.92.3",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.7.0"
+  },
+  "criteria": {
+    "id": "synthetic.site_energy.session.post-saving-service-gap.criteria",
+    "version": "0.92.3",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.site_energy_meter_intervals",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ed677a88830ce8d207b1a0f14c9ea6095820bfbe18a66a4387e87daaacfece3"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_asset_meter_hierarchy",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49fcb0e67b8532f71e2d719ac848b22fec15e8dbc9959de011cf71e48ff527df"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_unique_delivery_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cf7729aa656856c60904adf68f60ec6a75b8aaa1445ff68b05481df485f4418c"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_demand_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "30766af8f745b13a8dabd2b5fce3156c024c8823980f2bc6882f9265bc8bfcc7"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_protected_service_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "0eea962b5872eac6ac5523a2264deee5c0417c156e7058fab563845cbfa006e5"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_cluster_dependencies",
+        "version": "0.1.0"
+      },
+      "contract_digest": "81137f4ad0e5c13e6edbfae94c9286af364ab0cc895fea4c9437048e73c3686b"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_state_history",
+        "version": "0.1.0"
+      },
+      "contract_digest": "266354aca9e3490a10c930e3d71b1a93ba071bf96387c8e68211caa0b9302994"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_energy_comparators",
+        "version": "0.1.0"
+      },
+      "contract_digest": "032d0961461fa3a877529e82e4fe623e5ec59cfe5cb2665e061cd55816363319"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_site_decision_context",
+        "version": "0.1.0"
+      },
+      "contract_digest": "c67a2d6f6bd762a6e3dfb2ba78a277f6a5b68fddab3b359055fe4b114529cc9c"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "site.en.post-saving-service-gap",
+      "unit_revision": "0.18.0",
+      "evidence_id": "symptom",
+      "route_digest": "5f4e131c3781957479cb15b546b44e7d71e9f9537decd83bac78f5d0b3ee6f92",
+      "predicate_digest": "de0cd53727e52c0412697b809981b3cff8d52b09f6ff01f6a945bfb04ab5aecb",
+      "capability_digest": "a05d6086733fcd59ef3ad5298d6c8e503349d59ee937c5d2c5409b951ec33a9b",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.post_saving_service_gap_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.post-saving-service-gap",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e1",
+      "route_digest": "45c6a0864fde2af38af0aa4bb804f0f07a1d47f1d9e0c9c7e24b898f3b5d7760",
+      "predicate_digest": "bc54af7bf142abb1c6e403e1d725daee6f88a808e2dcc5aeed63f2e5bd17e330",
+      "capability_digest": "a05d6086733fcd59ef3ad5298d6c8e503349d59ee937c5d2c5409b951ec33a9b",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.post_saving_service_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.post-saving-service-gap",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e2",
+      "route_digest": "37bbda15054924a5e1e2bfec9317c072b1ecf6dab1f2319b9bad8a7d3768554b",
+      "predicate_digest": "3f4be89585e85469acc01fe7dea806908090b16d56a4c533b4c5aec62c600ea3",
+      "capability_digest": "a05d6086733fcd59ef3ad5298d6c8e503349d59ee937c5d2c5409b951ec33a9b",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.post_saving_service_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.post-saving-service-gap",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e3",
+      "route_digest": "13e3fee51c85b9ea2a8ce7903f31947123639276b7b87cec8e6a8724375df6f8",
+      "predicate_digest": "1cd8ee72c1d56bf0386b5fcaaac3c28522b3de9e4345b7e0a3bf3024ec445dc7",
+      "capability_digest": "a05d6086733fcd59ef3ad5298d6c8e503349d59ee937c5d2c5409b951ec33a9b",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.post_saving_service_gap_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "bc42d53d52a2aaa71222947d8310f112f8e5ea204512b5728acc20c2aab9b1d0"
+}
