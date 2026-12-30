@@ -444,6 +444,16 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
+    if isinstance(definition,dict) and definition.get('version') in ('0.94.1', '0.94.2'):
+        from .investigation_session_calculation import CONTRACTS,family
+        kind=next(k for k,(r,p,_,_) in CONTRACTS.items() if f'0.{r-27}.{p}'==definition['version'])
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family(kind))
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(94,95)):
+        from importlib import import_module
+        from .qos_calculation import family_for
+        release=int(definition['version'].split('.')[1])+27
+        R=import_module(f'aiku.calculation_v{release:03}').R
+        return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family_for(R,packs,overlay['context']['technology']))
     if isinstance(definition,dict) and definition.get('version') in ('0.89.1', '0.90.1', '0.90.2', '0.90.3', '0.90.4', '0.91.1', '0.91.2', '0.91.3', '0.92.1', '0.92.2', '0.92.3', '0.93.1'):
         from .site_energy_session_calculation import CONTRACTS,family
         kind=next(k for k,(r,p,_,_) in CONTRACTS.items() if f'0.{r-27}.{p}'==definition['version'])

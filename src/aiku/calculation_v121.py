@@ -1,0 +1,38 @@
+"""Trigger qualification, case identity and lifecycle."""
+from .investigation_calculation import *
+R=Registry(121)
+R.hypothesis('silent-trigger-gap',{},{})
+R.hypothesis('duplicate-investigation',{},{})
+register(R,'repeat-trigger',
+ (Q('temporal:independent_eligible_intervals'),High('trigger:distinct_episodes','trigger:eligible_intervals'),),
+ (Q('exposure:deduplicated_population'),Q('service:independent_service_burden'),High('trigger:distinct_episodes','trigger:eligible_intervals'),),
+ (X('alarms:duplicate_notifications'),X('change:planned_periodic_work'),X('measurement:recording_cadence_artifact'),X('trigger:unresolved_episode_identity'),))
+register(R,'transient-trigger',
+ (Q('trigger:qualified_episode'),TriggerResolved('service','temporal'),),
+ (Q('exposure:no_unresolved_affected_population'),TriggerResolved('service','feedback'),),
+ (X('feedback:recurrent_or_censored_recovery'),X('policy:severe_protected_impact'),X('trigger:incomplete_followup'),))
+register(R,'forecast-trigger',
+ (Q('forecast:versioned_future_target'),TriggerCriterion('forecast','trigger'),),
+ (Q('demand:qualified_current_demand'),Q('exposure:matched_population'),Q('forecast:heldout_calibration_verified'),TriggerCriterion('forecast','policy'),),
+ (X('evidence:predicted_outcome_claimed_observed'),X('forecast:leakage_or_stale_forecast'),X('measurement:missing_uncertainty'),))
+register(R,'trigger-data-gap',
+ (Q('temporal:qualified_trigger_window'),Q('trigger:traceable_trigger'),Low('measurement:observed_intervals','measurement:expected_intervals'),),
+ (Q('service:independent_service_observation'),Q('sync:event_time_matched'),Low('measurement:observed_intervals','measurement:expected_intervals'),),
+ (X('measurement:unbounded_unknown_coverage'),X('service:confirmed_independent_disruption'),))
+register(R,'trigger-threshold-drift',
+ (Q('forecast:detector_version_matched'),Q('feedback:matured_labels_verified'),FractionGap('trigger:current_error_share','trigger:reference_error_share'),),
+ (Q('exposure:matched_strata'),Q('feedback:matured_labels_verified'),FractionGap('trigger:current_error_share','trigger:reference_error_share'),),
+ (X('measurement:changed_collection_or_label_censoring'),X('policy:approved_threshold_change'),X('trigger:comparator_shift'),))
+register(R,'case-reopen',
+ (Q('case:prior_case_closed_and_recovered'),F('trigger:independently_new_episode'),),
+ (Q('case:prior_case_closed_and_recovered'),Q('exposure:current_impact_matched'),Q('feedback:versioned_prior_conclusion'),F('trigger:independently_new_episode'),),
+ (X('case:case_still_open'),X('feedback:prior_recovery_unresolved'),X('trigger:stale_or_duplicate_notification'),))
+register(R,'scope-expansion',
+ (Q('case:original_scope_matched'),Q('dep:effective_dependency_verified'),High('exposure:new_eligible_exposure','exposure:eligible_population'),),
+ (Q('dep:effective_dependency_verified'),Q('mob:actual_serving_context'),High('exposure:new_eligible_exposure','exposure:eligible_population'),),
+ (X('case:silent_scope_merge'),X('dep:stale_topology'),X('exposure:duplicate_or_overlap_only'),))
+register(R,'cooldown-conflict',
+ (Q('case:matched_case_episode'),Q('temporal:common_timing_anchor'),Before('case:now_s','policy:not_before_s'),),
+ (Q('trace:independent_attempt_history'),Q('feedback:readiness_context'),Before('case:now_s','case:not_before_s'),),
+ (X('case:unrelated_cooldown'),X('policy:urgent_review_escalation'),X('trigger:new_material_episode'),))
+FAMILY=R.family

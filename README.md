@@ -621,3 +621,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.120 — Investment comparability, constraints and outcome verification (site-energy route inventory complete)
 
 [8 additional hypotheses](docs/evidence-calculation-v120.md) add 32 required routes. Site Energy & Investment: **192/192 (100.0%)**, 48/48 hypotheses; overall **3,527/3,671 (96.1%)**, 878/914 complete hypotheses and 2598 distinct calculator IDs. Synthetic and read-only.
+
+### v0.121 — Trigger qualification, case identity and lifecycle
+
+[10 additional hypotheses](docs/evidence-calculation-v121.md) add 40 required routes. Investigation: **40/144 (27.8%)**, 10/36 hypotheses; overall **3,567/3,671 (97.2%)**, 888/914 complete hypotheses and 2631 distinct calculator IDs. Synthetic and read-only.
