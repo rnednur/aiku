@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.silent-trigger-gap.definition",
+  "version": "0.94.1",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.silent-trigger-gap.criteria",
+    "version": "0.94.1",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_trigger_episodes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "36672308e4ff73052459a2dd2cf77b7c6b3fa4e212981aae8fd8c3a6def2d75c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_effective_scope_relationships",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0489eb57122b40f63e5efd5ed0bc1de9cc7a5089d193bcb3d6d331b7e0c7779"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_aggregate_impact",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8a88d56f21cd1657ad5d7dac5e0ddb7494d813f3283a220c1db7f1b6f5d359bb"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_evidence_quality_lineage",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be80939b68ec9efafb1de149ee07bec1d28c979e2023b77c7deaa8f994fa74f2"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.silent-trigger-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "6284c9d64d1c37b7dc8441b9e113164a615470c888819c839d41859cf215a516",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "a58caafac6be7167dcc7b2ccf77306c89c9559a89090780198ecff1733ff2ae2",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.silent_trigger_gap_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.silent-trigger-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "bc44633611a9fc6326b5b49728049fe02e6c3f8d2f85508c411ac4395af3b4b4",
+      "predicate_digest": "ecc819170e284e93de657fc312ea51b77cf08a2eb58ef24ff2d66457c3cf5238",
+      "capability_digest": "a58caafac6be7167dcc7b2ccf77306c89c9559a89090780198ecff1733ff2ae2",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.silent_trigger_gap_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.silent-trigger-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "2a2208652659c1206d8fdd3eab495ca0fbbabcc4f7f7e5676fbdc4940c29803e",
+      "predicate_digest": "5d23bf39c99d678cd5c747efb999662fb0942c2569d0bcd8f0dd3eb4d2a2f305",
+      "capability_digest": "a58caafac6be7167dcc7b2ccf77306c89c9559a89090780198ecff1733ff2ae2",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.silent_trigger_gap_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.silent-trigger-gap",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "7afc475ec948533daa983f4b7578304381505bb24d0efae6423a172dda2570ba",
+      "predicate_digest": "b531a89d953638d79c29de7c906232e949eab248b5800924cb7de7d1bd2a93a4",
+      "capability_digest": "a58caafac6be7167dcc7b2ccf77306c89c9559a89090780198ecff1733ff2ae2",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.silent_trigger_gap_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "954cb964e1bac4d7ee673b72df1cbc4d1dad326876671035429bd77389add650"
+}

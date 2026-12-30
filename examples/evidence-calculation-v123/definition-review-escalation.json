@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.review-escalation.definition",
+  "version": "0.96.4",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.review-escalation.criteria",
+    "version": "0.96.4",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_effective_scope_relationships",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0489eb57122b40f63e5efd5ed0bc1de9cc7a5089d193bcb3d6d331b7e0c7779"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_aggregate_impact",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8a88d56f21cd1657ad5d7dac5e0ddb7494d813f3283a220c1db7f1b6f5d359bb"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_review_policy_snapshot",
+        "version": "0.1.0"
+      },
+      "contract_digest": "02b64bf062cb8d53363a59f688a8fa27753589df94d74540c20e0cd5dd8a0ca2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_evidence_quality_lineage",
+        "version": "0.1.0"
+      },
+      "contract_digest": "be80939b68ec9efafb1de149ee07bec1d28c979e2023b77c7deaa8f994fa74f2"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_candidate_contracts",
+        "version": "0.1.0"
+      },
+      "contract_digest": "f46c19bd9a4923ebefa633d13b5836c26e6c4299f6479d74181988fc21e3960a"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.review-escalation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "51bc7df81580f9673b2ceb72181c5a95597f2437c69c7fb212f701eeb839a001",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "d1d02c27729da22769aff347ffc24125ccf517e08a4773cb74ea6d83ef787d95",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.review_escalation_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.review-escalation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "f9e6ad1e41a4f667fcfbc88b4bd5db7400059acefc812b02eedb3d53dc9175ee",
+      "predicate_digest": "c57e71c8d8e2b56efab71ccfcf016e6214b845cc38aa7b1b8234af281481ff10",
+      "capability_digest": "d1d02c27729da22769aff347ffc24125ccf517e08a4773cb74ea6d83ef787d95",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.review_escalation_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.review-escalation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "9aa6aed61db1f0dceb4447b6b9b287418fa4767a4b15ae8e11084ef23c25b67e",
+      "predicate_digest": "4dcd1994cff523fbc743e325c10cdec86a2c6d1f11504c82740cbc93495fdaf4",
+      "capability_digest": "d1d02c27729da22769aff347ffc24125ccf517e08a4773cb74ea6d83ef787d95",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.review_escalation_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.review-escalation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "f905653ac4c9fe4a376c93cb02f500390cd3295f8715df4004df3bc670d5e0c4",
+      "predicate_digest": "a99daef9c33a1234dd59312b19f8737284384f7fda11eded9f35519d60248db6",
+      "capability_digest": "d1d02c27729da22769aff347ffc24125ccf517e08a4773cb74ea6d83ef787d95",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.review_escalation_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "f145f83c4564939cfc08a7305265c10db533c2dc6542f4588acd1273b8251a95"
+}

@@ -629,3 +629,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.122 — Evidence qualification, contradiction and candidate discrimination
 
 [10 additional hypotheses](docs/evidence-calculation-v122.md) add 40 required routes. Investigation: **80/144 (55.6%)**, 20/36 hypotheses; overall **3,607/3,671 (98.3%)**, 898/914 complete hypotheses and 2663 distinct calculator IDs. Synthetic and read-only.
+
+### v0.123 — Planning constraints, stopping and independent review
+
+[10 additional hypotheses](docs/evidence-calculation-v123.md) add 40 required routes. Investigation: **120/144 (83.3%)**, 30/36 hypotheses; overall **3,647/3,671 (99.3%)**, 908/914 complete hypotheses and 2698 distinct calculator IDs. Synthetic and read-only.

@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.investigation.session.duplicate-investigation.definition",
+  "version": "0.94.2",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.8.0"
+  },
+  "criteria": {
+    "id": "synthetic.investigation.session.duplicate-investigation.criteria",
+    "version": "0.94.2",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.investigation_trigger_episodes",
+        "version": "0.1.0"
+      },
+      "contract_digest": "36672308e4ff73052459a2dd2cf77b7c6b3fa4e212981aae8fd8c3a6def2d75c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_case_state",
+        "version": "0.1.0"
+      },
+      "contract_digest": "cad6fec7fcd3f51449f0ba7b785690a40477ebd407eba7a7662b407f7caef09c"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_effective_scope_relationships",
+        "version": "0.1.0"
+      },
+      "contract_digest": "a0489eb57122b40f63e5efd5ed0bc1de9cc7a5089d193bcb3d6d331b7e0c7779"
+    },
+    {
+      "source": {
+        "id": "synthetic.investigation_aggregate_impact",
+        "version": "0.1.0"
+      },
+      "contract_digest": "8a88d56f21cd1657ad5d7dac5e0ddb7494d813f3283a220c1db7f1b6f5d359bb"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "invest.int.duplicate-investigation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "symptom",
+      "route_digest": "ae046e80d4febf5ab8d88094f59d1766cb2cff16494259a40437bddcd9bcedc8",
+      "predicate_digest": "f656548a6a6fa402f33341fdf2fbc1f8a1c81c11821f97389910cec687197e59",
+      "capability_digest": "60517d05af0b4f48d20dc001d3d8fe7f4a07da17b4aa14aed1763614e3dcef5c",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.duplicate_investigation_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.duplicate-investigation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e1",
+      "route_digest": "706c20e06cc750b75a808bea5edabdbee3db07e0a84b00acff5c34dfe73c9e1e",
+      "predicate_digest": "d4c3fb903497948203d0739e120cd4096f05dd4375b0cb14cabe398f3a9cadeb",
+      "capability_digest": "60517d05af0b4f48d20dc001d3d8fe7f4a07da17b4aa14aed1763614e3dcef5c",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.duplicate_investigation_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.duplicate-investigation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e2",
+      "route_digest": "d10fc7147a45c983aac7ed700068c170b87e9e97e2924b7341ba882a2df23f7a",
+      "predicate_digest": "1ed728a723cdd3e0987b6866948a99b99c8ef07b4bce60bd90ba362b4de70425",
+      "capability_digest": "60517d05af0b4f48d20dc001d3d8fe7f4a07da17b4aa14aed1763614e3dcef5c",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.duplicate_investigation_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "invest.int.duplicate-investigation",
+      "unit_revision": "0.19.0",
+      "evidence_id": "e3",
+      "route_digest": "d133d106ddc66a15d7a4ef5fc50fec22730edea78bc06ffad957ee6661454d88",
+      "predicate_digest": "29d777bf505ad9b8c8441777fa0bb166e1a3c21e04fe251b959ba89321324af6",
+      "capability_digest": "60517d05af0b4f48d20dc001d3d8fe7f4a07da17b4aa14aed1763614e3dcef5c",
+      "calculator": {
+        "id": "synthetic.calculator.investigation.duplicate_investigation_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "5b3be018d35dbf3ce128bf13cfd2fda62592d27fabdc698de07a908950f557c7"
+}

@@ -444,11 +444,11 @@ def calculate_evidence(definition, snapshot, overlay, request, packs, routes, ca
     All routes validated independently, even when arithmetic is shared. Missing
     evidence stays unknown; report preserves exact input and computation pins.
     """
-    if isinstance(definition,dict) and definition.get('version') in ('0.94.1', '0.94.2', '0.95.1', '0.95.2'):
+    if isinstance(definition,dict) and definition.get('version') in ('0.94.1', '0.94.2', '0.95.1', '0.95.2', '0.96.1', '0.96.2', '0.96.3', '0.96.4', '0.96.5'):
         from .investigation_session_calculation import CONTRACTS,family
         kind=next(k for k,(r,p,_,_) in CONTRACTS.items() if f'0.{r-27}.{p}'==definition['version'])
         return _calculate_family(definition,snapshot,overlay,request,packs,routes,catalog,**family(kind))
-    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(94,96)):
+    if isinstance(definition,dict) and definition.get('version') in tuple(f'0.{v}.0' for v in range(94,97)):
         from importlib import import_module
         from .qos_calculation import family_for
         release=int(definition['version'].split('.')[1])+27
