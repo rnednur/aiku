@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.1",
+  "mode": "synthetic",
+  "definition_id": "synthetic.site_energy.session.idle-baseload.definition",
+  "version": "0.90.3",
+  "catalog": {
+    "id": "synthetic.telecom.data-capabilities",
+    "version": "0.7.0"
+  },
+  "criteria": {
+    "id": "synthetic.site_energy.session.idle-baseload.criteria",
+    "version": "0.90.3",
+    "values": {
+      "bin_seconds": 300,
+      "min_events": 6,
+      "sustained_bin_fraction": 0.66,
+      "adverse_floor": 0.6,
+      "deficit_increase": 0.2,
+      "timing_tolerance_ms": 5,
+      "admission_pressure": 0.8,
+      "rf_drop_db": 5
+    }
+  },
+  "sources": [
+    {
+      "source": {
+        "id": "synthetic.site_energy_meter_intervals",
+        "version": "0.1.0"
+      },
+      "contract_digest": "3ed677a88830ce8d207b1a0f14c9ea6095820bfbe18a66a4387e87daaacfece3"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_asset_meter_hierarchy",
+        "version": "0.1.0"
+      },
+      "contract_digest": "49fcb0e67b8532f71e2d719ac848b22fec15e8dbc9959de011cf71e48ff527df"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_demand_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "30766af8f745b13a8dabd2b5fce3156c024c8823980f2bc6882f9265bc8bfcc7"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_resource_state_history",
+        "version": "0.1.0"
+      },
+      "contract_digest": "266354aca9e3490a10c930e3d71b1a93ba071bf96387c8e68211caa0b9302994"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_environment_and_auxiliary",
+        "version": "0.1.0"
+      },
+      "contract_digest": "5a27311d74b719a2cfd6d54eb4ce72d294dfc38a8e3b164e7ab2be511c89dbc8"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_protected_service_aggregates",
+        "version": "0.1.0"
+      },
+      "contract_digest": "0eea962b5872eac6ac5523a2264deee5c0417c156e7058fab563845cbfa006e5"
+    },
+    {
+      "source": {
+        "id": "synthetic.site_energy_energy_comparators",
+        "version": "0.1.0"
+      },
+      "contract_digest": "032d0961461fa3a877529e82e4fe623e5ec59cfe5cb2665e061cd55816363319"
+    }
+  ],
+  "targets": [
+    {
+      "unit_id": "site.en.idle-baseload",
+      "unit_revision": "0.18.0",
+      "evidence_id": "symptom",
+      "route_digest": "8a5f3c3dc54d0f42bd8e3fec8d01ab61bf08f02e0d59ce6ff74b2055564794b6",
+      "predicate_digest": "de0cd53727e52c0412697b809981b3cff8d52b09f6ff01f6a945bfb04ab5aecb",
+      "capability_digest": "0ea3451b5c118bb120439596c518384c3fadda2cda9dfdd3e6e735d964c6911a",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.idle_baseload_anomaly",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.idle-baseload",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e1",
+      "route_digest": "e10acd6162ee959da8d2d4c752f85dea3d1875d77e4f859e587bba04247354d7",
+      "predicate_digest": "b55e4780f32a493579d1a981b225bdc117a5dd591c34f52d23b2a2be9814b14a",
+      "capability_digest": "0ea3451b5c118bb120439596c518384c3fadda2cda9dfdd3e6e735d964c6911a",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.idle_baseload_observation",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.idle-baseload",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e2",
+      "route_digest": "c92164755f53d5b266a83a8683f98cff876f0d68363827282a91f7b18a3db1ce",
+      "predicate_digest": "94941c1da5138fe16bf37bfedae05b2fada24702ba8c4c4955ba006862e3eacf",
+      "capability_digest": "0ea3451b5c118bb120439596c518384c3fadda2cda9dfdd3e6e735d964c6911a",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.idle_baseload_corroboration",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "unit_id": "site.en.idle-baseload",
+      "unit_revision": "0.18.0",
+      "evidence_id": "e3",
+      "route_digest": "1b658f261e638b440d56cdfd77dab98d37218c123409c9f3820c66f81d2267ed",
+      "predicate_digest": "ea72feaa89783524b593992f202deee6eb019d04997614fa18c3cf96f078075e",
+      "capability_digest": "0ea3451b5c118bb120439596c518384c3fadda2cda9dfdd3e6e735d964c6911a",
+      "calculator": {
+        "id": "synthetic.calculator.site_energy.idle_baseload_discriminator",
+        "version": "0.1.0"
+      }
+    }
+  ],
+  "overlay_digest": "0bb632d7022223767e45317483ecc113438db852510646058b599a559649a9bb"
+}
