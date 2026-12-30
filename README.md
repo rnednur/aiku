@@ -20,6 +20,17 @@ aiku graph examples/packs/demo-ran --catalog examples/catalogs/demo-ran.yaml --o
 python -m unittest discover -s tests -v
 ```
 
+## Vendor and real-data integration (for coding agents)
+
+Start with the [coding-agent integration runbook](docs/agent-vendor-data-integration.md)
+and [private mapping work-item template](docs/templates/agent-mapping-work-item.md).
+They guide authorized vendor document intake, table metadata discovery, exact
+route-to-source mapping, private OKF connector/recipe implementation, and
+independent field validation. The v0.124.0 catalog is a complete **synthetic
+calculated-evidence implementation** of its 3,671 required routes, not a
+production data integration. Keep proprietary mappings and data in approved
+private environments; do not publish them in this repository.
+
 ## Design
 
 | Layer | Responsibility |
