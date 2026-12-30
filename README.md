@@ -605,3 +605,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.116 — Meter boundary, energy accounting and exposure denominators
 
 [10 additional hypotheses](docs/evidence-calculation-v116.md) add 40 required routes. Site Energy & Investment: **40/192 (20.8%)**, 10/48 hypotheses; overall **3,375/3,671 (91.9%)**, 840/914 complete hypotheses and 2473 distinct calculator IDs. Synthetic and read-only.
+
+### v0.117 — Energy intensity, equipment efficiency and auxiliary consumption
+
+[10 additional hypotheses](docs/evidence-calculation-v117.md) add 40 required routes. Site Energy & Investment: **80/192 (41.7%)**, 20/48 hypotheses; overall **3,415/3,671 (93.0%)**, 850/914 complete hypotheses and 2507 distinct calculator IDs. Synthetic and read-only.
