@@ -601,3 +601,7 @@ The caller owns scoped trigger and candidate selection, policy and live executio
 ### v0.115 — Business context, priority sensitivity and outcome feedback (temporal route inventory complete)
 
 [10 additional hypotheses](docs/evidence-calculation-v115.md) add 40 required routes. Temporal: **320/320 (100.0%)**, 80/80 hypotheses; overall **3,335/3,671 (90.8%)**, 830/914 complete hypotheses and 2441 distinct calculator IDs. Synthetic and read-only.
+
+### v0.116 — Meter boundary, energy accounting and exposure denominators
+
+[10 additional hypotheses](docs/evidence-calculation-v116.md) add 40 required routes. Site Energy & Investment: **40/192 (20.8%)**, 10/48 hypotheses; overall **3,375/3,671 (91.9%)**, 840/914 complete hypotheses and 2473 distinct calculator IDs. Synthetic and read-only.

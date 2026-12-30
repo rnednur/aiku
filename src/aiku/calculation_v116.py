@@ -1,0 +1,41 @@
+"""Meter boundary, energy accounting and exposure denominators."""
+from .site_energy_calculation import *
+R=Registry(116)
+R.hypothesis('meter-boundary-gap',{},{})
+register(R,'meter-overlap',
+ (Q('asset:effective_meter_hierarchy_verified'),MeterBalance('energy','energy',True),),
+ (Q('asset:effective_meter_hierarchy_verified'),Q('sync:aligned_channel_lineage'),MeterBalance('energy','energy',True),),
+ (X('energy:independent_supply_or_export'),X('measurement:calibration_or_unit_error'),))
+register(R,'energy-unit-gap',
+ (EnergyUnit('energy','measurement'),),
+ (Q('measurement:independent_register_or_integration_check'),EnergyUnit('energy','measurement'),),
+ (X('energy:actual_load_spike_or_boundary_change'),X('measurement:incomplete_interval'),))
+register(R,'energy-counter-gap',
+ (Q('measurement:meter_identity_matched'),MeterCounter('energy','measurement'),),
+ (Q('powerstate:rollover_lifecycle_matched'),MeterCounter('energy','powerstate'),),
+ (X('energy:bidirectional_export_or_signed_semantics'),X('measurement:changed_multiplier_or_scope'),))
+register(R,'energy-window-gap',
+ (Q('flow:unique_delivery_boundary_matched'),Q('sync:event_time_lineage'),Above('energy:window_offset_s','sync:allowed_offset_s','sec'),),
+ (Q('measurement:independent_recomputation'),Above('energy:window_offset_s','sync:allowed_offset_s','sec'),),
+ (X('energy:actual_energy_change'),X('flow:genuine_load_shift'),X('measurement:missing_intervals_as_zero'),))
+register(R,'traffic-denominator-gap',
+ (Excess('measurement:reported_gb','flow:unique_gb','gb'),),
+ (Q('paths:delivery_path_scope_matched'),Q('pdcp:unique_payload_accounting'),Excess('flow:reported_gb','flow:unique_gb','gb'),),
+ (X('flow:actual_demand_change'),X('measurement:wrong_units_or_zero_exposure'),))
+register(R,'active-user-denominator',
+ (Excess('measurement:summed_distinct_users','exposure:unique_active_users'),),
+ (Q('exposure:privacy_approved_aggregate'),Excess('measurement:summed_distinct_users','exposure:unique_active_users'),),
+ (X('exposure:changed_activity_eligibility'),X('measurement:unresolved_duplicate_or_suppressed_population'),X('sync:window_mismatch'),))
+register(R,'shared-site-allocation',
+ (Allocation('energy','investment'),),
+ (Q('asset:meter_hierarchy_verified'),Allocation('energy','investment'),),
+ (X('energy:directly_measured_independent_load'),X('measurement:unknown_allocation_or_boundary'),))
+register(R,'unmetered-auxiliary',
+ (MeterBalance('energy','energy'),),
+ (Q('asset:meter_boundary_inventory_matched'),MeterBalance('energy','energy'),),
+ (X('energy:nested_meter_overlap_or_storage_flow'),X('measurement:calibration_error'),))
+register(R,'power-source-switch',
+ (Q('powerstate:supply_transition_verified'),Gap('energy:reported_input','energy:reconciled_all_source_input','kwh'),),
+ (Q('powerstate:flow_direction_storage_matched'),Gap('energy:reported_input','energy:reconciled_all_source_input','kwh'),),
+ (X('energy:actual_equipment_shutdown'),X('measurement:register_reset_or_missing_generator'),))
+FAMILY=R.family
